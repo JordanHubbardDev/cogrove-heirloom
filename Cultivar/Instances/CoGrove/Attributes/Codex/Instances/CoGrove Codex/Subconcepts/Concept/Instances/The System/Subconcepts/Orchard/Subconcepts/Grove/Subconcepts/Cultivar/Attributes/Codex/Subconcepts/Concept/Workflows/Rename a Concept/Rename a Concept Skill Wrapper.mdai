@@ -1,0 +1,45 @@
+# Rename a Concept Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Rename a Concept Skill`
+`@Concept`: <Concept>
+New Name: <New Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to rename. Whatever else is named for it will be proposed along with it.
+
+#### Required
+
+#### Values
+
+Any `@Concept` in the `@Cultivar - Ecosystem`.
+
+### New Name
+
+#### Description
+
+The name the `@Concept` will carry. It will be reviewed before anything moves, and each `@Concept` named for it will take it in place of the words it replaces.
+
+#### Required
+
+#### Values
+
+Bare stem; no slashes or extension.
+
+---
+
+## Promise
+
+The `@Concept` will be carefully and completely renamed.

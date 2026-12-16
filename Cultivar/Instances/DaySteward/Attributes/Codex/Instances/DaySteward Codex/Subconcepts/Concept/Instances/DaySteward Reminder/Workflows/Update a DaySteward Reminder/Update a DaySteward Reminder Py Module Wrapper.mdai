@@ -1,0 +1,60 @@
+# Update a DaySteward Reminder Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import update_a_daysteward_reminder_py_module
+```
+
+---
+
+## update_reminder
+
+Changes the reminder whose id is `id`, and returns its row as it stands after the change. The reminder as it would be after the change is checked whole, as `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder` checks a new one, before anything is written. If the changes leave every value of the reminder as it was, nothing is written.
+
+A reminder that fires while it is being changed stays as it fired.
+
+### Use
+
+```
+update_reminder(
+	<id>,
+	changes=<changes>
+)
+```
+
+### Arguments Table
+
+#### id
+
+##### Positional
+
+##### Required
+
+##### Type
+
+int
+
+#### changes
+
+##### Description
+
+What to change, keyed as `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder` keys a reminder. A `minutes_before` or `fires_at` takes the place of the time the reminder holds. A `title` or `body` given as `None` leaves a reminder of an event to show the event's.
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` is raised when no reminder has the id given, when the reminder has fired, and when `changes` is empty or is not a dict. It is also raised when the reminder, as it would be after the change, is one that `insert_reminder` refuses, or would fire for the same event at the same time as another reminder still to fire. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.

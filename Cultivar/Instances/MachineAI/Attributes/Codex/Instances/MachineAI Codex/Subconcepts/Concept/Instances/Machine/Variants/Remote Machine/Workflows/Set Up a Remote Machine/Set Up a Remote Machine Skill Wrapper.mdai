@@ -1,0 +1,23 @@
+# Set Up a Remote Machine Skill Wrapper
+
+Get a server to use however you like, put this `@Grove` on it, or both.
+
+---
+
+## Use
+
+```
+`@Set Up a Remote Machine Skill`
+```
+
+---
+
+## Outcome
+
+A way in to a `@Remote Machine` under a short name you choose, `ssh <name>`, and an `@Artifact` of it that any later `@Agent` gets in by. Where you asked for it, this `@Grove` running there.
+
+---
+
+## Promise
+
+You will be asked only for what you alone can do: what to rent, what to pay for, and what the world may see. No `@Grove` of yours goes there unless you ask for it.

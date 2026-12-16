@@ -1,0 +1,51 @@
+# DaySteward Page Source Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import daysteward_page_source_py_module
+```
+
+---
+
+## fetch_pages
+
+Fetches each page the `@Artifact` of one `@DaySteward Page Source` names, and writes each as fetched to a file of its own under `.cache/daysteward-page-source/<source>/`. Returns `{source, pages, failed}`: each of `pages` as `{page, file, bytes}`, with the `@Grove - Path` of the file, and each of `failed` as `{page, why}`.
+
+Each fetch empties the source's folder first, so it holds only the pages the `@Artifact` names.
+
+### Use
+
+```
+fetch_pages(
+	<source>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a name no `@Artifact` holds, an `@Artifact` that names no page, or one none of whose pages could be fetched.

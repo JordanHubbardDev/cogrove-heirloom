@@ -1,0 +1,27 @@
+# Key Block Standard
+
+---
+
+## Key Line
+
+Each line of a `@Key Block` that is not blank is a key line. Its key is the text up to the first space, and its value is the rest of the line, without the spaces at either end. Each key line gives a value. A blank line between two key lines is skipped.
+
+### `@Example Block`
+
+```
+shelf fiction
+sort author
+sort title
+```
+
+---
+
+## Whole Text
+
+A `@Key Block` is the whole `@Mdai Heading - Body - Text` of its `@Mdai Heading`. No prose sits among its lines, and an `@Mdai Heading` below it, which is not part of it, may hold a `@Key Block` of its own.
+
+---
+
+## Owner
+
+Whatever reads a `@Key Block` names each key it knows, which of them may come back, which are required, and what each value holds. It refuses a key it does not know.

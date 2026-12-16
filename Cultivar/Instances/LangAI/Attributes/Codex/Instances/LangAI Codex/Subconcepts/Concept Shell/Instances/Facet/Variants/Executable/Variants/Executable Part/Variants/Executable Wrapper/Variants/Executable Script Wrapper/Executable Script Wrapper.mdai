@@ -1,0 +1,19 @@
+# Executable Script Wrapper
+
+---
+
+## Earns Its Place
+
+An `@Executable Script` run from a command line interface is outward-facing; one whose only caller is its host, such as an editor extension's entry point, is not. Without its `@Executable Script Wrapper`, an `@Executable Script` is simply left off its invocation surface.
+
+---
+
+## Definition
+
+The `@Mdai Definition` of the `@Executable Script Wrapper` states what the `@Executable Script` does, as its role. When to reach for it sits elsewhere (`## Trigger Placement`).
+
+---
+
+## Trigger Placement
+
+Where an `@Agent` would not know to reach for an `@Executable Script`, a route in a `@Router` says when. The `@Executable Script Wrapper` says only what the `@Executable Script` does. *"Use `@Move Files` when you need to move files"* is a route, and *"`@Move Files` moves files"* is the definition of the `@Executable Script Wrapper`.

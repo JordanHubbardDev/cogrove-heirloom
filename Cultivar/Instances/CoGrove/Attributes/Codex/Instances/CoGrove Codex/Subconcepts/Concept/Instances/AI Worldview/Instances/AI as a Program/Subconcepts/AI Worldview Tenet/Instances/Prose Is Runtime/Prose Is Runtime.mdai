@@ -1,0 +1,39 @@
+# Prose Is Runtime
+
+An `@Agent` acts on prose, so prose has consequences the way code does. A stale or unclear line is a live bug, which is largely silent, and nearly impossible to test for.
+
+---
+
+## Body
+
+Traditionally, prose is commentary: nothing runs it, so a sloppy paragraph costs a confused reader at worst. To an `@Agent`, the prose is the program. Steps run in the order written, a pronoun the reader can't place is a guess the `@Agent` has to make, and a stale line is a live bug — it doesn't fail like a broken test, it competes with the truth.
+
+---
+
+## Test
+
+How could this line drift from the truth through a change made somewhere else?
+
+---
+
+## Stale `@Example Block`
+
+The rules for a loan, after it grew from two weeks to three.
+
+### Bad
+
+Do not leave a line that was true before the change. Nothing fails. An `@Agent` that reads the second line reminds the reader a week early, and one that reads both has to guess which is true.
+
+```
+A loan lasts three weeks.
+Remind the reader on day 12, two days before the book is due.
+```
+
+### Good
+
+Change every line the fact reaches. Better, state the fact once, so the next change has one line to reach.
+
+```
+A loan lasts three weeks.
+Remind the reader two days before the book is due.
+```

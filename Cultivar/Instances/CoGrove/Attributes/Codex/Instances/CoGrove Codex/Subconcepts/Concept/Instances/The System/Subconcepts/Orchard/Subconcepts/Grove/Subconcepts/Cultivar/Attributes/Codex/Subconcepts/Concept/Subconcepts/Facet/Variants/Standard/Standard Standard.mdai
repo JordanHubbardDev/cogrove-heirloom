@@ -1,0 +1,19 @@
+# Standard Standard
+
+---
+
+## Promise and Rule
+
+A statement about a `@Concept` is a rule when it could be written another way and the promise of the `@Concept` would still hold. The rule goes in the `@Standard`, and the promise it keeps stays in the `@Spec`.
+
+### `@Example Block`
+
+The `@Spec` of a `@<Book>` says that it "carries what its author wrote to readers the author will never meet, whole and as written." That is its promise.
+
+Whoever writes a `@<Book>` fits the title on one line, and numbers each chapter. A `@<Book>` would still carry what its author wrote, whole and as written, if the title ran to two lines, or if the chapters had no numbers. Both statements are rules, so they go in the `@Standard` of the `@<Book>`.
+
+---
+
+## Prose Address
+
+A `@Standard` is written in the third person. It states what holds for each thing that its `@Concept` names, and does not give steps to follow in order.

@@ -1,0 +1,21 @@
+# Threshold
+
+A gate for a decision that calls for qualitative judgment, written as a named question with a stated default, so that the decision is not re-litigated in each place it comes up.
+
+---
+
+## Name
+
+The identifier the `@Threshold` is named by.
+
+---
+
+## Question
+
+The subjective judgement, framed as a question.
+
+---
+
+## Default
+
+The lean when the question doesn't decide cleanly, or advice on how to interpret.

@@ -1,0 +1,59 @@
+# DaySteward Reminder
+
+A `@DaySteward Alert` set to fire at a given time.
+
+---
+
+## Reminder and Alert
+
+A reminder is a `@Database Table - Row` that holds when to fire a `@DaySteward Alert`, and what to show on it. It fires on the minute `@Fire DaySteward Reminders` runs.
+
+---
+
+## Time
+
+An `@Agent` states an event's reminder relative to the event's start, and code works out the time. A reminder may take a time of its own instead, as one with no event does. Each time is in `@Machine - Time`.
+
+---
+
+## Event Reminders
+
+A reminder set for an event carries that event's key. Only an Attending event holds reminders. They are set when `@The User` approves it, from the source's preferences and `@DaySteward Calendar Artifact`.
+
+A reminder of an event takes from the event each word of its alert that it was not given, as the event stands when the reminder fires: the event's title, when the event starts, and where.
+
+An event that stops being Attending, or is moved, loses each reminder still to fire, through `@Update a DaySteward Event`. They are set again when `@The User` approves it.
+
+Each occurrence of a repeating event is an event of its own, and holds reminders of its own.
+
+A reminder with no event fires however late it is.
+
+---
+
+## Firing
+
+A reminder fires once. It is marked as fired, and one that is marked never fires again.
+
+### Late
+
+A reminder that no tick reaches in time, such as one that came due while the `@Machine` slept or while the `@Local Cron Switch` was off, is late. The alert of a late reminder says when it was due. A late reminder whose event has ended is marked as fired, with no alert.
+
+### No Longer Attending
+
+A reminder whose event is no longer Attending, or is gone from the calendar, is marked as fired, with no alert.
+
+### No Alert
+
+Where the `@Operating System` shows no alert, a reminder is still marked as fired. The Brief lists each reminder of the day, fired or not, so it reaches `@The User` there.
+
+---
+
+## Changing One
+
+A reminder is removed through `@LocalDb Delete`, and one still to fire is changed through `@Update a DaySteward Reminder`.
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Untrusted Text`

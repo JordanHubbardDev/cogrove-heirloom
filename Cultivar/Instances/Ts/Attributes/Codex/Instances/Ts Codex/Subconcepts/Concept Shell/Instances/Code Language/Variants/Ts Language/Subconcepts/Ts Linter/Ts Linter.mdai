@@ -1,0 +1,26 @@
+# Ts Linter
+
+Mechanical enforcement of TypeScript source, through `eslint`.
+
+---
+
+## Ruleset Source
+
+`@Linter - Ruleset Source`
+Vendored
+
+---
+
+## Config
+
+`eslint.config.mjs` at the `@Grove` `@Folder - Root`: the recommended `eslint` and `typescript-eslint` sets, plus `@Function Standard - Named Arguments` as a `no-restricted-syntax` rule. `@Ts Dependency` declares both packages.
+
+---
+
+## Assets Table
+
+### Config
+
+#### Path
+
+`/eslint.config.mjs`

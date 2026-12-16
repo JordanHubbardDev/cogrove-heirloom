@@ -1,0 +1,57 @@
+# Executable Wrapper Digest
+
+---
+
+## Implementation Narration
+
+LOOK FOR narration of how a `@Function` works: the steps it runs, the order it runs them, or each `@Function` it calls. Maps to `@Intent Over Implementation`.
+
+Edit it to state the intent of the `@Function`: what it is for and what it returns, abstractly enough that the line still holds if the `.py` were rewritten underneath it. Where a detail about one argument or about the return is genuinely load-bearing, relocate it to that argument's row or to `Returns`, never the intent line.
+
+### `@Example Block`
+
+#### Bad
+
+```
+Looks each title up in the card catalog, walks to each shelf, pulls and stacks the books, then checks the due dates.
+iterates every card in the drawer, calls `read_card` per card, then runs `flag_overdue_loans` before returning.
+```
+
+#### Good
+
+```
+The books a reader asked for, ready to lend.
+The loans of one reader.
+```
+
+---
+
+## Schema Restatement
+
+LOOK FOR the fields of what a `@Function` returns, or of any keyed object, listed out when a canonical schema home already lists them. Maps to `@One Home`.
+
+Cut the field list, and name what the `@Function` returns by its intent. The schema's canonical home owns the fields.
+
+### `@Example Block`
+
+#### Bad
+
+```
+Returns the payload dict: `titles`, `scanned_count`, `overdue_count`, `filters`, and `books`.
+the book dict carrying the canonical field schema (`title`, `author`, `shelf`, `due`, ...).
+```
+
+#### Good
+
+```
+Returns the loans.
+one loan.
+```
+
+---
+
+## Caller Naming
+
+LOOK FOR an `@Executable Wrapper` that names a caller of its `@Executable Source`. Maps to `@Executable Wrapper - Caller Naming`.
+
+Cut the caller mention; keep any load-bearing residue (e.g. that an input is required and caller-supplied) without naming the caller.

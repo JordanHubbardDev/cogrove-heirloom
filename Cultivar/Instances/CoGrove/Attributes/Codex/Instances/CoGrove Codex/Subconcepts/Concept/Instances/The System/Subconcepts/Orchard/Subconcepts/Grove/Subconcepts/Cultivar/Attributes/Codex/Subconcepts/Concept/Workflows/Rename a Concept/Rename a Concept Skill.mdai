@@ -1,0 +1,87 @@
+# Rename a Concept Skill
+
+---
+
+## Use
+
+```
+`@Rename a Concept Skill`
+`@Concept`: <Concept>
+New Name: <New Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to rename. Each call of `@Rename a Concept Py Script Wrapper` takes the `@Grove - Path` of its `@Concept - Folder`.
+
+#### Required
+
+#### Values
+
+Any `@Concept` in the `@Cultivar - Ecosystem`.
+
+### New Name
+
+#### Description
+
+The name the `@Concept` will carry. Each `@Concept` named for it takes the new name in place of the words it replaces.
+
+#### Required
+
+#### Values
+
+Bare stem; no slashes or extension.
+
+---
+
+## Goal
+
+Give the `@Concept` its new name everywhere it is carried, along with everything named for it, so that nothing in `@The System` still carries the old `@Concept` by name and nothing that named it points nowhere.
+
+---
+
+## Preparation
+
+---
+
+## The Steps
+
+### Plan
+
+Given the following concerns, come up with a recommendation.
+
+#### Review the Name
+
+`@Review a Concept Name Skill` tests the new name, and each name it makes for what goes with it.
+
+#### Study How Far It Reaches
+
+Read the `@Concept` and examine `@The System` to see how far it reaches. Go on when you could list everything the new name calls for, old to new, and say which of it `@Rename a Concept Py Script Wrapper` does not carry.
+
+### Confirm the Batch
+
+`@AI Chat - Report`
+
+Give everything the rename reaches as one list, old to new, marking what the `@Py Script` will not carry.
+
+### Make It
+
+`@Command - Run` `@Rename a Concept Py Script Wrapper` for what it carries, and carry the rest as you judge best. Where a call stops, the moves before it stand: settle that rename before the next.
+
+---
+
+## Completeness Condition
+
+Each aspect of `@Concept - Reach` carries its new name, and no use in `@The System` names an old one. Nothing is left half renamed.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

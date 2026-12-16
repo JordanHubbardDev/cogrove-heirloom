@@ -1,0 +1,13 @@
+# Grove Branch
+
+A stage that the work of a `@Grove` passes through on its way to being released, kept as a `@Version Control Branch` of its own.
+
+---
+
+## How Work Moves Up
+
+The `@Dev Branch` takes direct work, and a `@Work Grove - Branch` takes the work of its `@Work Grove`.
+
+A `@Staging Changeset` that passes the `@Quality Gate` reaches the `@Staging Branch` as a `@Landing`.
+
+The `@Main Branch` moves forward to what the `@Staging Branch` holds when `@The User` asks for a `@Release`.

@@ -1,0 +1,15 @@
+# Filesystem Template
+
+---
+
+## Contents
+
+Per `@Template File Template`. Contains an ASCII tree rooted at the directory the `@Template` produces.
+
+### Connectors
+
+`├──`, `└──`, and `│` 
+
+### Notes
+
+Use the `← <note>` form to annotate a role or a rule.

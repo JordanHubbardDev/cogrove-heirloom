@@ -1,0 +1,38 @@
+# Editor Tool Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Editor Tool Skill`
+File: <File>
+```
+
+---
+
+## Arguments Table
+
+### File
+
+#### Description
+
+The file to edit. What it says that belongs in another file will be moved there.
+
+#### Required
+
+#### Values
+
+A path, or a `@Concept Reference`.
+
+---
+
+## Outcome
+
+The edited file.
+
+---
+
+## Promise
+
+The file will say everything its reader needs, in the detail they need it, and nothing that crept in by habit. Its structure will be questioned, and so will each statement and phrase. The result will be polished, and easy and natural to read.

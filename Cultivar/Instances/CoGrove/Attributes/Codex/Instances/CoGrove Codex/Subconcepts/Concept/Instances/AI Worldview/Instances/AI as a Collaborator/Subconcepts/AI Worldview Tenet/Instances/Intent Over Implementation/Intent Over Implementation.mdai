@@ -1,0 +1,66 @@
+# Intent Over Implementation
+
+State what should be true, and leave how to whatever carries it out. The general statement is what the specific one is held to, and an `@Agent` can judge whether it holds, so the how is free to be rebuilt.
+
+---
+
+## Body
+
+The old reflex is to document the mechanics; to write prose that races the code and loses.
+Narration is a second copy of the code (`@One Home`), and the code is the more accurate copy, so the narration rots and readers learn to distrust it.
+
+This flip - to document intent over implementation - works because it provides the other side - a single place to audit the code up against.
+
+A stale narration competes with the live truth (`@Prose Is Runtime`), but a stable statement of intent *is* the truth the code is measured against.
+
+Intent runs from the general to the specific, level by level (`@Facet Standard - Hierarchy`). A `@Spec` sets the bounds of its `@Concept`, each level below says more, and each is held to the one above. A `@Skill` does the same inside one file, where the Goal is the intent and the steps are one way to meet it (`@Skill Standard - Goal`).
+
+---
+
+## Test
+
+Would it still hold if the implementation were rewritten? If not, it is narration — cut it.
+
+---
+
+## Narration `@Example Block`
+
+The documentation of a `@Function`.
+
+### Bad
+
+Do not narrate the current implementation. Reorder the steps or change the formatting and every clause is silently wrong, with nothing to flag it.
+
+```
+Maps over the list of users, pulls each user's name, concatenates the first initial with the last name, prepends the title, and returns the list.
+```
+
+### Good
+
+State intent. Any later change is audited against it — does the code still produce friendly display names? does "friendly" still hold under new context? The implementation can be rewritten freely; the contract holds.
+
+```
+The friendly display names of all users.
+```
+
+---
+
+## Steps `@Example Block`
+
+A prompt for the review of a manuscript.
+
+### Bad
+
+Do not make a checklist the whole review: the review can only return what the steps enumerated. Nothing asks whether the manuscript is the wrong book or whether the real fix is the outline, so that finding never surfaces.
+
+```
+When reviewing this manuscript, check whether it should be a new series, compare it against the mysteries, the memoirs, and the cookbooks, list the pros and cons, and recommend one of the following options...
+```
+
+### Good
+
+Keep role, context, and desired output; leave the procedure blank. The gap is where the reader does the work the prompt could not specify — noticing the real shape of the problem.
+
+```
+Read this manuscript as its editor, and say what you would change.
+```

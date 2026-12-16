@@ -1,0 +1,163 @@
+# Mdai Definition Digest
+
+---
+
+## Rules
+
+### Review Each File
+
+Judge each `@Mdai File` on its own, and not once for the whole `@Concept`. A `@Workflow` may have a `@Spec`, a `@Skill` and a `@Skill Wrapper`, and the `@Mdai Definition` slot of each gets a pass of its own.
+
+### The Two Questions
+
+Every `@Mdai File` is put through the two halves of `@Mdai Definition Standard - Inclusion Threshold`.
+
+#### Clarification
+
+Is it obvious from the name alone what the `@Mdai File` does? If it is, no clarification belongs in the `@Mdai Definition`.
+
+A name can be plain and still hide the part that matters most. What overshadows the rest of the file is made apparent in the `@Mdai Definition`. What only elaborates what a reader would expect to find stays in the `@Mdai Body`.
+
+#### Searchability
+
+Would an `@Agent` ever need to *stumble onto* the `@Mdai File` while searching, as opposed to being pointed straight at it? If not, this question earns nothing, and `#### Clarification` alone decides.
+
+When searchability *does* earn an `@Mdai Definition`, add only a short phrase in broader working language, and not a restatement of the name.
+
+### By `@Facet`
+
+The `@Digest` of a `@Facet - Schema` says what is particular to the `@Mdai Definition` of that `@Facet`, as `@Spec Digest`, `@Skill Digest` and `@Skill Wrapper Digest` do.
+
+### Each `@Mdai Definition` `@Earns Its Place`
+
+If no gate calls for an `@Mdai Definition`, leave the entire slot empty.
+
+### Boilerplate Definition
+
+LOOK FOR an `@Mdai Definition` that restates what the `@Facet` is ("the authoritative contract the `.py` is audited against") or enumerates its composition. Maps to `@Mdai Definition Standard - Inclusion Threshold`.
+
+Cut it, and default the definition to empty. The `@Mdai File Title` and each `@Mdai Body Section` are the contract.
+
+#### `@Example Block`
+
+##### Bad
+
+```
+The authoritative contract for the `@Py Module` of `@<Lend a Book>` — the importable lending surface, composed over the rule-owner homes (...).
+```
+
+##### Good
+
+Leave the definition empty.
+
+### General Prose Rules
+
+Read and understand `@Intent Over Implementation`, `@Prose Is Runtime` and `@Generalize Over Enumerate`. The rules below are what they ask of an `@Mdai Definition` in particular.
+
+#### No Stuttering Introduction
+
+Do not open by announcing what kind of thing is being defined.
+
+##### `@Example Block`
+
+###### Bad
+
+```
+A `@<Novel>`;
+A `@<Book>`;
+```
+
+###### Good
+
+Cut the introduction completely.
+
+#### No Tautology or Repetition
+
+Do not restate what the name and the path already say.
+
+##### `@Example Block`
+
+The name `@<Shelve a Book> Skill Wrapper` already says that a book is put on a shelf.
+
+###### Bad
+
+Do not restate the name.
+
+```
+Place a book on its shelf as a shelved book
+```
+
+###### Good
+
+Cut the restatement.
+
+#### No Enumeration
+
+Do not list what the thing does.
+
+##### `@Example Block`
+
+###### Bad
+
+```
+The thing that does A; x, y, then z.
+title, author, and spine read off the book
+```
+
+###### Good
+
+Keep the statement alone. When only searchability is needed, a single discovery phrase takes its place, with no checklist after it.
+
+```
+The thing that does A.
+```
+
+#### No Repeating the Obvious
+
+Do not spell out what a `@Template`, a `@Spec` or a sibling file already implies.
+
+##### `@Example Block`
+
+###### Bad
+
+Do not say that a template is followed. Following it is what a template is for.
+
+```
+and filled in per `@<Book> File Template`
+```
+
+###### Good
+
+Cut it.
+
+### `@<Shelve a Book> Skill Wrapper` `@Example Block`
+
+#### Bad
+
+```
+Place a book on its shelf as a shelved book — title, author, and spine read off the book and filled in per `@<Book> File Template`.
+```
+
+#### Good
+
+Keep an `@Mdai Definition`, for searchability alone. The name is obvious, so clarification earns nothing, but an `@Agent` may search for a way to tidy up.
+
+```
+Put books away, tidy the shelves.
+```
+
+### `@<Shelve a Book>` and `@<Shelve a Book> Skill` `@Example Block`
+
+Cut the `@Mdai Definition` of each. An `@Agent` is pointed straight at both files, so neither one needs to be searchable.
+
+### `@<Bind a Book>` and its `@Skill` and `@Skill Wrapper` `@Example Block`
+
+Cut the `@Mdai Definition` of each. `@<Bind a Book>` is a common `@Workflow`, which is invoked directly and not discovered.
+
+### `@<Reading Level>` `@Example Block`
+
+Keep the `@Mdai Definition`, as a short routing phrase only. `@<Reading Level>` is an entry point that a search should find, because "which book should I give a ten-year-old?" is valid working language.
+
+### `@<Spelling Review Lens>` `@Example Block`
+
+Cut the `@Mdai Definition`. The name is obvious, and whoever uses `@<Spelling Review Lens>` links straight to it instead of stumbling onto it.

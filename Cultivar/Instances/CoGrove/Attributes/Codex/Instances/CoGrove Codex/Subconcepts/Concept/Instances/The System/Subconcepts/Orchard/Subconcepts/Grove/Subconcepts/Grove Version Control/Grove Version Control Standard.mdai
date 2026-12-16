@@ -1,0 +1,39 @@
+# Grove Version Control Standard
+
+---
+
+## Access Control
+
+No limit here is law in itself. Each one protects something, and says what, so that an `@Agent` can reason from what is protected when it meets a case that nothing here foresaw. Outside those limits, an `@Agent` is allowed what it needs to carry out what is asked of it.
+
+### Protected
+
+#### Shared History
+
+History that others hold or build on is not rewritten and not deleted. That keeps out a forced `@Version Control - Push`, and it keeps out `git reset --hard`, which moves a `@Version Control Branch` back and also throws away every edit that is `@Version Control - Uncommitted`. Any other operation that would do the same stays out with them.
+
+#### A Folder in Use
+
+A `@Grove` does not change under each `@Agent` at work in it. A switch of `@Version Control Branch` swaps the files under everyone in the `@Grove` at once, so `git checkout` and `git switch` stay out. A switch is made only where no `@Agent` has work yet.
+
+### Open to an `@Agent`
+
+Whatever else a task needs is open to an `@Agent` with no permission asked, a push that is not forced included. Where `@The System` has a `@Workflow` for an operation, that `@Workflow` is the way to do it, because it checks what a raw `@Command - Line` would skip.
+
+---
+
+## Left Undone by a Merge
+
+Git carries each tracked file and nothing else, so whatever brings work into a `@Folder`, whether a `@Version Control - Merge`, a fast-forward or a plant, leaves the rest undone.
+
+### What the Files Ask For
+
+`@Install What Arrived` brings the `@Grove` in line with the files that arrived.
+
+### Generated Files
+
+A generated file is regenerated from the merged tree by `@Sync Probe Caches`, and is never merged.
+
+### Each `@Artifact` and the `@Env File`
+
+Each `@Artifact` and the `@Env File` sit in files that the `@Grove` ignores, so no merge carries them. `@Artifact History` tracks each `@Artifact`, in the `@Grove - Primary` alone. A `@Work Grove` is planted with a copy of each, and a change that one `@Folder` makes to one of them, and that another has to act on, is noted in the `@Sync Ledger`.

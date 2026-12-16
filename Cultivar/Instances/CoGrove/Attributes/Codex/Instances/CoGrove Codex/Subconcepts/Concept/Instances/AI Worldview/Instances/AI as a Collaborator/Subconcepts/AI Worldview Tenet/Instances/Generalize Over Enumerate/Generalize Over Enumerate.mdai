@@ -1,0 +1,44 @@
+# Generalize Over Enumerate
+
+Describe the concern, not the cases. A list catches only what it names.
+
+---
+
+## Body
+
+"Enumeration" is limited: if you list five things to check, it checks five things.
+"Generalization" scales: if you describe the concern, it finds what you missed.
+
+Also `@One Home`: a general principle lives in one place. A checklist of specific files or issues is another place to update when things change.
+
+Where a miss is costly, list the cases, and let code check them.
+
+`@Negative Space Is Signal` is about when to say nothing. This `@AI Worldview Tenet` is about how to word what is said.
+
+---
+
+## Test
+
+Which matters more here: the cases that are listed, or the cases a list could leave out? Where the ones left out matter more, describe the concern.
+
+---
+
+## `@Example Block`
+
+A pre-merge review instruction.
+
+### Bad
+
+Do not enumerate the cases. The list catches what was enumerated; a stray `print()` in a Python file or a hardcoded test user ID walks straight through.
+
+```
+Before merging, flag any `console.log`, `debugger`, `.only(` in a test, commented-out code, or `localhost:3000` in a URL.
+```
+
+### Good
+
+Name the class. It covers the listed cases and the ones nobody thought to list. A miss costs a stray log line, so a judgment call is the right tool here.
+
+```
+Before merging, flag anything left behind from debugging.
+```

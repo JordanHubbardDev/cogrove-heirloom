@@ -1,0 +1,91 @@
+# GroveHost Machine Entry Point Standard
+
+---
+
+## One per `@Machine`
+
+A `@Machine` holds one `@GroveHost Machine Entry Point`, which serves one `@Orchard`.
+
+---
+
+## Operates from `@Heirloom`
+
+The `@GroveHost Machine Entry Point` belongs to the `@Orchard`, so `@GroveHost` acts on it from the `@Heirloom`. `@GroveHost` travels with every `@Grove`, and in each other one it holds only what that `@Grove` declares.
+
+---
+
+## Caddy
+
+The `@GroveHost Machine Entry Point` is Caddy, the `@Command` that `@GroveHost Dependency` declares, run as the service its package installs, within the `## View of the Disk`.
+
+---
+
+## Address
+
+The `@GroveHost Machine Entry Point - Address` of an `@Orchard` is the one its `@Heirloom` holds: `localhost`, or a domain of two labels or more, as the bare name. The `@GroveHost Machine Entry Point Artifact` of each other `@Grove` is a stub.
+
+---
+
+## Main Config
+
+The `@GroveHost Machine Entry Point - Main Config` is `/etc/caddy/Caddyfile`. It imports each `@GroveHost Machine Entry Point - Site Config` from the `@GroveHost Machine Entry Point - Site Config - Folder`, and ends in a site block that answers 404 for a name no `@Grove` claims.
+
+Where the `@GroveHost Machine Entry Point - Address` is `localhost`, it turns automatic HTTPS off and binds `127.0.0.1` alone, and each `@GroveHost Machine Entry Point - Site Config` opens `http://`. Where it is a domain, each one opens with its hostname alone, so Caddy serves it over HTTPS, with a certificate it gets and renews itself through ports 80 and 443, and asks for no key to the domain.
+
+The config the package came with is kept beside it, as `Caddyfile.as-installed`, and no later run writes that file.
+
+---
+
+## Site Config
+
+A `@GroveHost Machine Entry Point - Site Config` sits in the `@GroveHost Machine Entry Point - Site Config - Folder`, named `<Url Name>.caddy` for the `@Concept - Url Name` of its `@Grove`. Every user can read it, so the `@GroveHost Machine Entry Point - Account` reads what `@The User` owns. `@Sync a GroveHost Machine Entry Point` writes it from what the `@Grove` declares, and nothing else writes one.
+
+### Folder
+
+The `@GroveHost Machine Entry Point - Site Config - Folder` is `/etc/caddy/sites`, beside the `@GroveHost Machine Entry Point - Main Config`. `@The User` owns it, so `@Sync a GroveHost Machine Entry Point` writes to it with no root, and `caddy reload` asks for none.
+
+---
+
+## Account
+
+The `@GroveHost Machine Entry Point - Account` is `caddy`, the user the package gives its service. Its number differs from one `@Machine` to the next, so `@GroveHost` names it by name alone.
+
+The home folder of `@The User` stays as closed as the `@Operating System` made it, since Caddy reaches the `@Orchard` through its view of the disk. Where an earlier install opened the home folder to other accounts, the install closes it again. What `@The System` writes as a secret, it writes closed, through `@Py Lib Py Module Wrapper - write_closed`.
+
+Nothing of a `@Grove` runs under that account, since a `@GroveHost Program` runs as `@The User`.
+
+---
+
+## View of the Disk
+
+Caddy is given an `@Operating System Service - View` of the `@Orchard`, which it only reads. It sees nothing else of `@The User`'s, and a link that leaves the `@Orchard` leads nowhere.
+
+Caddy sees the whole `@Orchard`, and not each served folder alone, so that a `@Grove` that changes what it serves asks for no root. A link that leaves a served folder for another place in the `@Orchard`, added after a sync, is served until the next sync, which stops serving a folder that holds such a link.
+
+---
+
+## Runner
+
+Caddy runs as the service its package installs, turned on so that it starts with the `@Machine`. A `@Machine` that lacks the service, or whose `@Operating System` keeps no `@Operating System Service`, runs no `@GroveHost Machine Entry Point`.
+
+The service runs on the `@GroveHost Machine Entry Point - Main Config` and no other, and starts only once `caddy validate` passes it.
+
+What the `@Operating System Service - Kind` of each `@GroveHost Program` needs in place is a part of the `@GroveHost Machine Entry Point` as well, so the install, which asks for root once, puts it there with the view of Caddy, and no sync asks for root.
+
+---
+
+## At `localhost`
+
+Where the `@GroveHost Machine Entry Point - Address` is `localhost`, the service holds port 80, so a `@Grove` opens at `<grove>.localhost` with no port.
+
+---
+
+## Under a Domain
+
+### Domain
+
+Each name under the domain points at the `@Machine`, which is `@The User`'s to arrange.
+
+### Ports
+
+Ports 80 and 443 are open to every address, and the `@GroveHost Machine Entry Point - Main Config` is in place before either one opens. Where the firewall of a provider stands outside a `@Remote Machine`, `@The User` opens them in the provider's panel, so no provider token sits on the `@Machine`.

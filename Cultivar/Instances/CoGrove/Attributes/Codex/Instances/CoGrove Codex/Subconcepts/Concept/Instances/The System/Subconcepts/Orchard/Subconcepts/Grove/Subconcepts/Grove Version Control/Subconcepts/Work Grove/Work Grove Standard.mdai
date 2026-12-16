@@ -1,0 +1,53 @@
+# Work Grove Standard
+
+---
+
+## `@Work Grove` Threshold
+
+Is the work one contained piece, about twenty to thirty minutes of an `@Agent` at work? Lean toward a `@Work Grove` where it is unclear. A small fix is Direct work, and so is work too big for the `@Agent` closing the `@Work Grove` to settle what comes back with it.
+
+---
+
+## Place
+
+`.worktrees/<name>/` inside the `@Grove` it is made in, which opens it in its own window. Git ignores `.worktrees/`, so that `@Grove` lists no file of a `@Work Grove`, and no stem resolves twice.
+
+---
+
+## What Differs
+
+### It Ends
+
+A `@Work Grove` is removed once the `@Staging Branch` holds its `@Staging Changeset`. It is scoped as one `@Landing`, and a follow-up `@Landing` from it is legitimate.
+
+### Nothing Live
+
+A `@Work Grove` changes nothing that the `@Grove - Primary` keeps running or stored. Each `@Cultivar` that runs, serves or stores something leaves that to the `@Grove - Primary`, where the work reaches it once it is brought in, and says in its own files how.
+
+### Its Artifacts Are Synced
+
+A `@Work Grove` starts with a copy of each `@Artifact` of the `@Grove` it sits in whose `@Concept` it holds, so each `@Concept Reference` to one resolves there as it does in the `@Grove - Primary`. Each copy is a snapshot taken at planting.
+
+At the close of a `@Work Grove`, the `@Agent` closing it carries each change made there to an `@Artifact` straight into the `@Grove - Primary`, through the `@Sync Ledger`.
+
+### No Tended Codebase
+
+Each `@Tended Codebase` stays with the `@Grove`, and a piece of work on one reaches it there.
+
+---
+
+## Working Inside
+
+An `@Agent` told its `@Work Grove` reads, writes, searches and commits inside it.
+
+### Paths
+
+A path the editor gives an `@Agent` names whichever copy of the file is open, and the `@Agent` takes the same place inside its `@Work Grove` instead. `@Commit a Writeset` sees only the copy in the `@Work Grove`, and succeeds when that copy has not changed, so an edit made to the wrong copy goes unnoticed.
+
+### Search
+
+Each search is given the path of the `@Work Grove`, since a search without it sees the copy in the `@Grove - Primary`. A result may print its path without the path of the `@Work Grove` in front, and is inside the `@Work Grove` all the same.
+
+### Where Each Run Starts
+
+A `@Command - Line` that begins with `pycli` or `git` runs with `-C <work grove path>`. Any other begins by moving into the `@Work Grove`, since a move may not carry over to the next `@Command - Run`.

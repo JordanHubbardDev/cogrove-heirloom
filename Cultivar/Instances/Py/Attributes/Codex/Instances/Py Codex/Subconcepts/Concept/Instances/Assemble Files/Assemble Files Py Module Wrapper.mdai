@@ -1,0 +1,111 @@
+# Assemble Files Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import assemble_files_py_module
+```
+
+---
+
+## KEY_STRATEGIES
+
+The supported JSON key strategies: `stem`, `name`, and `path`.
+
+### Type
+
+tuple[str, ...]
+
+---
+
+## assemble
+
+Pure assembly logic: resolve each input, walk every input at its effective depth, apply the key strategy, read file contents, and build the `files` mapping. A file that is not UTF-8 text, such as an image, is left out of `files` and listed under `skipped`; it takes no key. Reads `py_bootstrap.GROVE_FOLDER_ROOT` locally.
+
+### Use
+
+```
+assemble(
+	inputs=<inputs>,
+	git_set=<git_set>,
+	strategy=<strategy>,
+	ext_filter=<ext_filter>,
+	default_deep=<default_deep>
+)
+```
+
+### Arguments Table
+
+#### inputs
+
+##### Description
+
+Each a `@Grove - Path` of a file or a folder. A folder path may end in `#deep` or `#shallow`, which sets that folder's depth over `default_deep`.
+
+##### Required
+
+##### Type
+
+list[str]
+
+#### git_set
+
+##### Description
+
+The only files that may be read, as resolved absolute paths; `py_lib_py_module.git_listed_set()` supplies the usual set. A file outside it is left out without an error.
+
+##### Required
+
+##### Type
+
+set[Path]
+
+#### strategy
+
+##### Description
+
+How each file is keyed in `files`: by `stem`, by `name` with its suffix, or by `path`, its `@Grove - Path`.
+
+##### Required
+
+##### Type
+
+str
+
+#### ext_filter
+
+##### Description
+
+A suffix with its dot, such as `.mdai`, that a file must have to be read. `None` reads any suffix.
+
+##### Required
+
+##### Type
+
+str | None
+
+#### default_deep
+
+##### Description
+
+The depth of a folder input that carries no `#deep` or `#shallow`: `True` reads every subfolder, `False` its direct files alone.
+
+##### Required
+
+##### Type
+
+bool
+
+### Returns
+
+`input_count`, `file_count`, and `files`; `skipped` when any file was not UTF-8 text, each as its `@Grove - Path`.
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` on an unknown `strategy`, before any file is read; on an input that does not exist; on a key collision; or on a file that cannot be opened.

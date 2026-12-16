@@ -1,0 +1,134 @@
+# Sync a DaySteward RegisterBook Source Py Script Wrapper
+
+Open a read of one source, check what the read decided, close it with that, or note that it failed.
+
+---
+
+## Use
+
+```
+pycli sync_a_daysteward_registerbook_source_py_script
+	--source <The source's name>
+	[--open]
+	[--check <JSON: what the read decided>]
+	[--read <JSON: what the read decided>]
+	[--error <Why the read failed>]
+```
+
+Exactly one of `--open`, `--check`, `--read` and `--error` is passed.
+
+---
+
+## Arguments Table
+
+### source
+
+#### Description
+
+The name of the `@Artifact` of the source.
+
+#### Required
+
+#### Type
+
+str
+
+### open
+
+#### Description
+
+Open a read of the source.
+
+#### Type
+
+bool
+
+### check
+
+#### Description
+
+Check what the open read decided, as `--read` takes it, and write nothing.
+
+#### Type
+
+json.loads
+
+### read
+
+#### Description
+
+Close the open read. A JSON object of what the read decided, with each key optional, per `@Sync a DaySteward RegisterBook Source Py Module Wrapper - close_read`: `land`, each `{key, batch, trouble}` of the read file to put on the calendar; `events`, each event the `@Agent` read itself, by column; and `cancelled`, each key of an event the source no longer holds. A read file that the `@Py Script` of the source's kind wrote during the read is taken in whatever the JSON holds, and `{}` closes a read that decided nothing more.
+
+#### Type
+
+json.loads
+
+### error
+
+#### Description
+
+Note a failed read, with why it failed.
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+### Open
+
+`{"source", "kind", "record", "sync_state", "events"}`: the source's name, its kind, the path of its `@Artifact`, its `@DaySteward RegisterBook Source - Sync State`, and each event the calendar holds from it that is still to end.
+
+### Check
+
+`{"source"}`, where `--read` would take what was passed, as the calendar and the read file stand.
+
+### Read
+
+`{"source", "inserted", "updated", "cancelled", "sync_state"}`: how many events the read put on the calendar, changed and cancelled, and the Sync State as the read leaves it.
+
+### Error
+
+`{"source", "sync_state"}`.
+
+### Exit 1
+
+`{"error": <message>}`. What is refused writes nothing. A `--read` that fails partway can leave some of its writes, and closing the read again writes the same rows.
+
+---
+
+## Open Invocation
+
+```
+pycli sync_a_daysteward_registerbook_source_py_script --source "<source>" --open
+```
+
+---
+
+## Check Invocation
+
+An event the `@Agent` read itself, and a held event the source no longer lists.
+
+```
+pycli sync_a_daysteward_registerbook_source_py_script --source "<source>" --check "{\"events\": [{\"title\": \"<title>\", \"starts_at\": \"<starts_at>\"}], \"cancelled\": [\"<key>\"]}"
+```
+
+---
+
+## Read Invocation
+
+Two occurrences of a read file land as one batch.
+
+```
+pycli sync_a_daysteward_registerbook_source_py_script --source "<source>" --read "{\"land\": [{\"key\": \"<key>\", \"batch\": \"<batch>\"}, {\"key\": \"<key>\", \"batch\": \"<batch>\"}]}"
+```
+
+---
+
+## Error Invocation
+
+```
+pycli sync_a_daysteward_registerbook_source_py_script --source "<source>" --error "The feed did not answer."
+```

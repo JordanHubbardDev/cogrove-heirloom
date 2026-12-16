@@ -1,0 +1,72 @@
+# Discard a Trial Work Grove Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import discard_a_trial_work_grove_py_module
+```
+
+---
+
+## discard
+
+Remove the `@Trial Work Grove` named `name` and delete its `@Trial Work Grove - Branch`, per `@Discard a Trial Work Grove`, or say what holds it back.
+
+### Use
+
+```
+discard(
+	<name>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+The trial's name.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder`, that of the `@Grove - Primary` or of any `@Work Grove` but the `@Trial Work Grove` removed. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+`ok`, `status`, `name`, `trial_work_grove_branch`, `work_grove`, `primary_grove_folder`, and the keys `@Discard a Trial Work Grove Py Script Wrapper - Status Table` names for its status. `ok` is false on a refusal, which also carries `reason`, one sentence to say aloud.
+
+#### Type
+
+dict
+
+### Raises
+
+`DiscardATrialWorkGroveError` when `name` is no name a `@Work Grove` can take, nothing of that name exists, its `@Folder` is a `@Work Grove` on another `@Version Control Branch`, or a git step fails.
+
+---
+
+## DiscardATrialWorkGroveError
+
+A `RuntimeError`.

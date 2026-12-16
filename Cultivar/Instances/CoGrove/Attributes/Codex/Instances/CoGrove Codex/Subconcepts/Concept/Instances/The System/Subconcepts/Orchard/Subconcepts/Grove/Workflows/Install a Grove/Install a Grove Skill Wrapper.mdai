@@ -1,0 +1,15 @@
+# Install a Grove Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Install a Grove Skill`
+```
+
+---
+
+## Promise
+
+The `@Machine` will be left ready for the `@Grove`. `@The User` will be asked only for what needs them.

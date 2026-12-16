@@ -1,0 +1,120 @@
+# Editor Tool Skill
+
+---
+
+## Use
+
+```
+`@Editor Tool Skill`
+File: <File>
+```
+
+---
+
+## Arguments Table
+
+### File
+
+#### Description
+
+The file to edit.
+
+#### Required
+
+#### Values
+
+A path, or a `@Concept Reference`.
+
+---
+
+## Goal
+
+Edit one file so that it says, naturally and seamlessly, what its reader needs from it and nothing more.
+
+---
+
+## Preparation
+
+### Learn What It Is For
+
+Read the file, then what it sits among. Go on when you could say who opens the file and what for, and where they would go for what it does not hold.
+
+### Study `@The System`
+
+Read what `@The System` says a file of its kind is, starting from the `@Facet - Schema` of the `@Facet` it plays, and read established files of that kind. Go on when you could tell a good file of its kind from a poor one, and say what makes the difference.
+
+---
+
+## The Steps
+
+### Edit It
+
+You can change anything the file needs, in it and outside it: the way the whole file is arranged, as much as any statement or phrase in it. What you cannot settle alone is left for `@The User` in the `@AI Chat - Report`, sorted with `@Triage Buckets`.
+
+Each statement is edited as the `@Expression Modality` it is written in, whichever file holds it (`@Expression Modality - Within a File`). The `@Spec` of that `@Expression Modality` says who its reader is.
+
+`@Review a Facet for a Concept Skill` places what belongs in another file.
+
+`@Review Prose in a File Skill` words what stays.
+
+#### Cut Over Condense
+
+Cut the statements that don't belong, and let the ones that do stand at their full length.
+
+A film editor cuts the scenes that do not belong, and leaves each one that does at its full length. Some of what stays will still need work: a sentence rejoined where its neighbor was cut, or a padded one said more plainly. That work makes it read better, and the length follows from it.
+
+##### Cut `@Example Block`
+
+A tool's overview.
+
+###### Bad
+
+Do not explain what shelving is, list five kinds of listing where the reader needed none, then recap.
+
+```
+`@<Shelve a Book>` is a `@Workflow` that shelves books. Shelving a book means changing where it stands in the library, which can break anything that points at the old place — such as the card catalog, the reading lists, the loan slips, the shelf labels, or the map by the door. To avoid this, `@<Shelve a Book>` rewrites those listings for you. In short, it shelves the book and keeps everything pointing at it working.
+```
+
+###### Good
+
+State the claim alone. The reader already knows what breaks when a book moves.
+
+```
+`@<Shelve a Book>` shelves a book and rewrites every listing of it.
+```
+
+##### Condense `@Example Block`
+
+A loan policy that reads: "A reader may renew a loan twice. The desk can renew it a third time when nobody else is waiting for the book. Our readers have always enjoyed being able to renew."
+
+###### Bad
+
+Do not keep every statement and squeeze each one. Nothing was cut, and a reader can no longer tell who renews what.
+
+```
+Renewal is twice, thrice by the desk where none waits, which readers hold well.
+```
+
+###### Good
+
+Cut the statement that does no work, and leave the other two as they were.
+
+```
+A reader may renew a loan twice. The desk can renew it a third time when nobody else is waiting for the book.
+```
+
+#### Common Failure Modes
+
+`@Expression Modality Digest`, then the `@Digest` of each `@Expression Modality` and each `@Language` the file is written in, and of the `@Facet` it plays.
+
+---
+
+## Completeness Condition
+
+Whoever reads the file next finds in it what they came for, in the detail they need. Each thing it says, down to the phrase, is one they would miss if it were gone, said once. The organization and structure make sense, and aid readability and understanding. It reads naturally, as if it were written in one sitting, in the `@House Voice`.
+
+---
+
+## Returns
+
+`@AI Chat - Report`

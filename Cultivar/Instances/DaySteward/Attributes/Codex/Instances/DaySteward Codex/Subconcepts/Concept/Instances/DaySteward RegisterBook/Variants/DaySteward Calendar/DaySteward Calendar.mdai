@@ -1,0 +1,19 @@
+# DaySteward Calendar
+
+The `@DaySteward RegisterBook` for events: the native calendar, where each source's events land beside `@The User`'s own.
+
+---
+
+## Native Calendar
+
+The `@Database Table` of `@DaySteward Event` is the native calendar. Each event a sync writes lands Unapproved, and waits for the answer of `@The User`.
+
+A `@Cultivar` puts an event of its own on the calendar through `@Insert a DaySteward Event`.
+
+---
+
+## What Lands
+
+What lands is the call of the `@Agent`, from the rules of `@The User`: which of a source's events `@The User` follows, and how far ahead to bring them. Each occurrence of a repeating event lands as an event of its own.
+
+Which events share one approval is its call too.

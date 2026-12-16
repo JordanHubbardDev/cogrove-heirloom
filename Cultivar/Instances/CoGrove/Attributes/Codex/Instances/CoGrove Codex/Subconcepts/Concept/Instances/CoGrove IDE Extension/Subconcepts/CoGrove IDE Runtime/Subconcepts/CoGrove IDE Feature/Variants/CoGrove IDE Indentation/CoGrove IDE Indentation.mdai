@@ -1,0 +1,15 @@
+# CoGrove IDE Indentation
+
+On-screen indentation of a `.mdai` line by the depth of its `@Mdai Heading`, from the lines `@CoGrove IDE Range Adapter` gives each `@Mdai Heading` and its `@Mdai Heading - Body`. The file's text never changes.
+
+---
+
+## Depth
+
+An H2 sits at the margin, and each deeper `@Mdai Heading` one step further in. The `@Mdai Heading - Body - Text` under each sits one step past it. The `@Mdai Preamble` and each `---` separator above an H2 stay at the margin. A blank line carries no indent.
+
+---
+
+## Inlay Hints
+
+The indent is an inlay hint of spaces at the start of each line. An inlay hint is part of the text the editor wraps, so a padded line's first row still fits the wrap width; a decoration's padding is not, and would push that row past the edge. The editor does not count a hint's spaces as the line's indentation, so the continuation rows of a wrapped line start at the margin.

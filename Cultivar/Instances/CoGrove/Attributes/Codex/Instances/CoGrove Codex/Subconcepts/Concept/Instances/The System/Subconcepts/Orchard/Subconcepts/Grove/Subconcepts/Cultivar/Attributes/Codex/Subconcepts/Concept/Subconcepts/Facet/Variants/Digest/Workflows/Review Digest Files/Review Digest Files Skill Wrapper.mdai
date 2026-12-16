@@ -1,0 +1,44 @@
+# Review Digest Files Skill Wrapper
+
+Stale notes, drift, what no longer matches its source.
+
+---
+
+## Use
+
+```
+`@Review Digest Files Skill`
+Files: <Files>
+```
+
+---
+
+## Arguments Table
+
+### Files
+
+#### Description
+
+The `@Digest` files to review. A run over many may take a while, and the ones left longest without a change will be reviewed first.
+
+#### Repeatable
+
+#### Values
+
+A `@Digest` file name, a `@Concept Reference`, or a path.
+
+#### Default
+
+Every `@Digest` file in the `@Cultivar - Ecosystem`.
+
+---
+
+## Outcome
+
+Each `@Digest` file, brought up to date or deleted, and each new rule it held, now in the `@Facet` that owns it.
+
+---
+
+## Promise
+
+What is kept in a `@Digest` will be worth restating, and none of it will be taken on trust.

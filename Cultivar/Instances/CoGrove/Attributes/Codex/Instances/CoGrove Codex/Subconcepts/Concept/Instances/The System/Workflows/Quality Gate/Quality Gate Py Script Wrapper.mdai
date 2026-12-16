@@ -1,0 +1,40 @@
+# Quality Gate Py Script Wrapper
+
+Run every `@Quality Gate - Check` of each `@Instance` in the `@Grove`, or those of one `@Quality Gate - Tier`, and give the verdict with each `@Quality Gate - Finding`.
+
+---
+
+## Use
+
+```
+pycli quality_gate_py_script
+	[--tier <tier>]
+```
+
+---
+
+## Arguments Table
+
+### tier
+
+#### Description
+
+The `@Quality Gate - Tier` to run.
+
+#### Type
+
+str
+
+#### Default
+
+"full"
+
+#### Values
+
+`fast`, `full`
+
+---
+
+## Returns
+
+The payload of `@Quality Gate Py Module Wrapper - run` as JSON, with exit 0 when `ok` is true, and exit 1 otherwise. A `tier` that is not a `@Quality Gate - Tier` returns `{"error": <message>}` with exit 1.

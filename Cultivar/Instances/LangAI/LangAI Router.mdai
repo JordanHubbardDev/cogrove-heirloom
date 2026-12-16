@@ -1,0 +1,13 @@
+# LangAI Router
+
+---
+
+## Cleaning Up or Shortening a File
+
+`@Editor Tool Skill Wrapper` cuts each statement the file can do without, and moves what belongs in another file there. What stays keeps its full length, so a shorter file is as easy to read as it was.
+
+---
+
+## Making a File Read Better
+
+`@Review Prose in a File Skill Wrapper` rewrites the wording and keeps what the file means. An `@Mdai Heading` it rewords is followed in each file that names it.

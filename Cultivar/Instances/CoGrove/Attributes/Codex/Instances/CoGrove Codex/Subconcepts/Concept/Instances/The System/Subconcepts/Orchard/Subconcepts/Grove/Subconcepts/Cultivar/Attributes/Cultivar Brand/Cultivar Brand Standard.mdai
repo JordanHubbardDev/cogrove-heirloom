@@ -1,0 +1,151 @@
+# Cultivar Brand Standard
+
+---
+
+## Order
+
+Position decides Identity, and Identity decides the Verbal and the Visual. When a later slot will not settle, an earlier one is still open.
+
+---
+
+## Depth
+
+Each slot is filled as far as the first surfaces of the brand need.
+
+---
+
+## Recognition
+
+A brand is recognized by a few things repeated without change: a colour, a mark, a phrase, a shape. Would the audience name the brand from this one thing, with the name covered? Few are chosen, and each is kept the same on every surface.
+
+What a whole category shares names nobody in it. What the audience already recognizes is worth more than a better replacement they have never seen.
+
+---
+
+## Swap Test
+
+The name of the Alternative is put where the name of the brand is. A line that still reads as true belongs to the category, and is yet to become the brand's.
+
+---
+
+## Position
+
+### Audience
+
+The person and the moment are particular enough to say what that person was doing just before they met the brand.
+
+#### `@Example Block`
+
+##### Bad
+
+Do not name a market.
+
+```
+Small businesses that need bookkeeping.
+```
+
+##### Good
+
+```
+A café owner at 11pm, with a shoebox of receipts and a tax deadline on Friday.
+```
+
+### Alternative
+
+The Alternative is a rival, a spreadsheet, a habit, or nothing. What the alternatives have in common is what the Audience has stopped seeing.
+
+### Difference
+
+The Difference is true, it matters to the Audience, and it passes `## Swap Test`. It is the stance in `@Horizon - Framing`, said in the words of the Audience.
+
+---
+
+## Identity
+
+### Name
+
+The Name has one spelling and one casing on every surface. How a `@Cultivar` is named is `@Cultivar Standard - Naming Convention`.
+
+### Tagline
+
+The Tagline is the Difference, short enough to be repeated. It states a benefit or a stance, and it passes `## Swap Test`.
+
+### Elevator Line
+
+The Elevator Line says who the brand is for, what they get, and the Difference, in words the Audience already uses. The `@Mdai Definition` on the `@Spec` of the `@Cultivar` tells `@The System` what the `@Cultivar` is, and this line tells an outsider what they get.
+
+### Personality
+
+Each trait is one a person could have. Its limit takes the form of this, never that. A trait stays only when its opposite would be a real choice for another brand.
+
+#### `@Example Block`
+
+##### Bad
+
+Do not list traits every brand claims.
+
+```
+Friendly. Professional. Innovative.
+```
+
+##### Good
+
+```
+#### Blunt
+
+Says the hard thing in one line. Never unkind.
+```
+
+---
+
+## Verbal
+
+### Tone
+
+Personality is constant, and tone moves with the situation of the reader. The tone is placed between four pairs: formal or casual, serious or funny, respectful or irreverent, matter-of-fact or enthusiastic. How it moves is then given for a reader who is new, stuck, or done. When the reader is stuck, clarity outranks character.
+
+### Vocabulary
+
+One word stands for one thing, the same on every surface. Where the Audience already has a word, the brand uses theirs.
+
+### Sample Lines
+
+The lines are the ones the first surfaces need, such as a headline, a button, an error, and a thanks. Each passes `## Swap Test`. A reader learns the tone from these before they learn it from Tone.
+
+---
+
+## Visual
+
+### Logo
+
+A mark holds when a stranger can describe it in one sentence after a glance, when it survives in one colour, and when it survives at 16 pixels. A mark that fails at a size has a simpler variant for that size.
+
+A mark borrows nothing from another owner's mark. The pull is strongest in a `@Cultivar` named for a third party's product.
+
+### Graphic Style
+
+The Graphic Style is taken from the logo, so that a new graphic looks made by the same designer: its weight of line, its corners, whether it is drawn or geometric, flat or shaded.
+
+### Illustrative Metaphors
+
+One metaphor is dominant, and is drawn from what the `@Cultivar` does. Each supporting metaphor comes from the same world. An image the `@Cultivar Charter` already uses comes ahead of an invented one, and each is held to `@Horizon Standard - Dream - Image Must Earn Its Place`.
+
+### Color
+
+The brand owns one colour, neutrals make up most of a surface, and one accent is used rarely. The owned hue is chosen against the hues the Alternative uses.
+
+The contrast ratio of a swatch and its `Text` swatch is at least 4.5 to 1 for body text, and 3 to 1 for large text and graphics. Whatever a colour signals, a shape or a word signals too.
+
+### Typography
+
+There are at most two families: one with character for headings, and one that disappears for reading. A family is a brand font only when whoever makes each surface can obtain it under its licence.
+
+---
+
+## Family
+
+A member is told apart by one kind of difference, the same kind for each member of one base. It keeps what the family is recognized by.
+
+### Brand Family Threshold
+
+Would the audience meet this `@Cultivar` as part of something they already know? Join that family when they would, and stand alone when the `@Cultivar` is met by itself. Lean toward joining: one family is cheaper to keep recognizable than two brands.

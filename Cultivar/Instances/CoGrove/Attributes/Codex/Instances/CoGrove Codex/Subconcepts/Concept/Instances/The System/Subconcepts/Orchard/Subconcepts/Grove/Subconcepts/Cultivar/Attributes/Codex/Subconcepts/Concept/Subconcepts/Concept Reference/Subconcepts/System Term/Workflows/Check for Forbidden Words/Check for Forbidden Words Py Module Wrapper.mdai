@@ -1,0 +1,49 @@
+# Check for Forbidden Words Py Module Wrapper
+
+Each word a `@System Term` forbids that stands bare in the files given.
+
+---
+
+## Import
+
+```python
+import check_for_forbidden_words_py_module
+```
+
+---
+
+## check_for_forbidden_words
+
+Each mention that `@System Term Py Module Wrapper - forbidden_mentions` finds in each file that `@Check for Forbidden Words - What Is Read` covers, in the order of `paths`, then by line. A path that is no `@Mdai File`, or that holds no file, adds nothing.
+
+Each finding holds its `path` as a `@Grove - Path`, its `line`, its `word`, the `system_term` that forbids the word, and a `message` that says how to reword it.
+
+### Use
+
+```
+check_for_forbidden_words(
+	<paths>
+)
+```
+
+### Arguments Table
+
+#### paths
+
+##### Description
+
+Each file to read, as a `@Grove - Path` or as an absolute path inside the `@Grove`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+list[str]
+
+### Returns
+
+#### Type
+
+list[dict]

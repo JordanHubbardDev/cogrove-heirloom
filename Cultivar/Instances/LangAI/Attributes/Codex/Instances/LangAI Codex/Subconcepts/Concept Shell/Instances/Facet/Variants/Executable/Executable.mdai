@@ -1,0 +1,9 @@
+# Executable
+
+Runnable spine of the `@Facet` hierarchy.
+
+---
+
+## Role
+
+An `@Executable` carries something a host runs: code, which an interpreter or an editor's extension host runs, or prose, which an `@Agent` runs.

@@ -1,0 +1,9 @@
+# Code Fence
+
+Lets an `@Mdai File` show any text, exactly as it is written.
+
+---
+
+## Nesting
+
+A `@Code Fence` can show a whole file, the fences in it included.

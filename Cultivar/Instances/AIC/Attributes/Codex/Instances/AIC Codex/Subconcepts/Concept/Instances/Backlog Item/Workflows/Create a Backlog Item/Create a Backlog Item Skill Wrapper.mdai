@@ -1,0 +1,90 @@
+# Create a Backlog Item Skill Wrapper
+
+Add work, track tasks that need done.
+
+---
+
+## Use
+
+```
+`@Create a Backlog Item Skill`
+Capture: <Capture>
+Name: <Name>
+Category: <Category>
+Readiness: <Readiness>
+Body: <Body>
+```
+
+---
+
+## Arguments Table
+
+### Capture
+
+#### Description
+
+The work to put on the backlog.
+
+#### Required
+
+#### Values
+
+Prose.
+
+### Name
+
+#### Description
+
+A short label that says the goal, without its Category letter.
+
+#### Default
+
+Proposed from Capture, and ratified with whoever captured it.
+
+### Category
+
+#### Description
+
+Where the card goes on the backlog (`@Backlog Item - Category`).
+
+#### Values
+
+The letter of `@Backlog Item - Category`.
+
+#### Default
+
+Proposed from Capture, and ratified with whoever captured it.
+
+### Readiness
+
+#### Description
+
+Whether the work can start as the card leaves it (`@Backlog Item - Readiness`).
+
+#### Values
+
+A rung of `@Backlog Item - Readiness`.
+
+#### Default
+
+Proposed from Capture, and ratified with whoever captured it.
+
+### Body
+
+#### Description
+
+What the card holds beyond its attributes.
+
+#### Values
+
+Prose.
+
+#### Default
+
+Derived from Capture, with the reasoning that came with it.
+
+---
+
+## Promise
+
+The work will be written down as it was meant, with whatever is already known about it, so that whoever takes it up later can start from the card alone.

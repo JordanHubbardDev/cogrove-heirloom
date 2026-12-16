@@ -1,0 +1,41 @@
+# Retire a Work Grove
+
+Remove a `@Work Grove` and its `@Work Grove - Branch` once the `@Staging Branch` holds its `@Staging Changeset` and nothing in it would be lost.
+
+---
+
+## Where It Runs
+
+From the `@Grove - Primary`, or from any `@Work Grove` but the one it removes. A removal would leave a shell inside that one standing in a `@Folder` that is gone, so a run from inside is refused and says where to run instead.
+
+---
+
+## Nothing Is Lost
+
+Removing a `@Work Grove` deletes everything in it, each `@Artifact` included, and `@Artifact History` keeps nothing from a `@Work Grove` to bring one back. A `@Work Grove` with uncommitted work, an open merge, or a commit the `@Staging Branch` lacks is refused. So is one holding a link to a `@Folder` outside it, since a removal could delete through the link. Nothing is ever forced.
+
+---
+
+## Compare Before Closing
+
+Each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary` is listed by its path, with what differs: held by the `@Grove - Primary` alone, held by the `@Work Grove` alone, or changed. The `@Sync Ledger Artifact` of each is left out. The listing decides nothing about any `@Artifact`: the retire is refused while any differs, until the closing `@Agent` passes back the listing it accounted for as settled. A listing that changed since it was read is read again.
+
+The listing can be had alone, removing nothing, which is what `@Run a Sync Ledger` works from.
+
+---
+
+## The `@Version Control Branch`
+
+The `@Work Grove - Branch` is deleted after it is checked against the `@Staging Branch` itself, since git's own check is against another `@Version Control Branch`.
+
+---
+
+## A Removal Git Cannot Finish
+
+When a process holds a file inside the `@Work Grove` open, git unregisters it and deletes all it can. What is left is named, and left for whoever holds it open to close.
+
+---
+
+## Rerun
+
+A retire left half done is finished by running it again with the same name.

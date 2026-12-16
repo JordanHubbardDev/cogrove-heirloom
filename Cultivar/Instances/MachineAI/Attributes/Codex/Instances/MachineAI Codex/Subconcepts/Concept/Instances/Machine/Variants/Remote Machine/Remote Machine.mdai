@@ -1,0 +1,33 @@
+# Remote Machine
+
+Gives `@The User` a server to use as freely as the `@Machine` they sit at, where a program keeps running with nobody logged in.
+
+---
+
+## Way In
+
+What lets someone reach a `@Remote Machine` over the network and work on it. Whoever has a way in can change anything there, and nobody else can.
+
+---
+
+## Open to Whatever `@The User` Asks
+
+An `@Agent` with a `## Way In` can do whatever `@The User` asks for on a `@Remote Machine`, and needs no `@Workflow` made for it. No `@Grove` has to run there.
+
+---
+
+## Nothing Arrives by Itself
+
+A `@Grove` is put on a `@Remote Machine` only when `@The User` asks for it, and a later `@Release` reaches that `@Grove` only when someone with a `## Way In` brings it.
+
+---
+
+## Holds a `@Grove` as Released
+
+A `@Grove` that runs on a `@Remote Machine` holds what was released and nothing newer, and no work is made in it. Each `@Artifact` there, and whatever else git does not carry, belongs to that `@Remote Machine` alone.
+
+---
+
+## Known to the Next `@Agent`
+
+The `@Artifact` of a `@Remote Machine` tells an `@Agent` that has never been there how to get in, what is there, and whose account it is on. Each `@Grove` that uses a `@Remote Machine` keeps an `@Artifact` of its own for it, whether or not that `@Grove` runs there.

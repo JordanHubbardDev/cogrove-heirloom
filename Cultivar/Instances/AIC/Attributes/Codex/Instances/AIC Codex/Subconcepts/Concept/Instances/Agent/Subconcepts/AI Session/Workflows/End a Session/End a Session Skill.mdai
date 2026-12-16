@@ -1,0 +1,49 @@
+# End a Session Skill
+
+---
+
+## Use
+
+```
+`@End a Session Skill`
+```
+
+---
+
+## Goal
+
+Close this `@AI Session` so that `@The User` can step away with nothing forgotten, and a clear view of where their work stands. Look back over the whole of it for whatever came up and was left undone, and put it before them while they are still here to act on it. What they mean to come back to is kept where it will be found again, most often on a `@Backlog Item` (`@Create a Backlog Item Skill`).
+
+---
+
+## The Steps
+
+### Discard Each Trial
+
+Once `@The User` has nothing more for this `@AI Session`, discard each `@Trial Work Grove` it planted, after what that trial proved has left it (`@Trial Work Grove - Never Lands`).
+
+`@Command - Run` `@Discard a Trial Work Grove Py Script Wrapper`
+
+### `@Commit a Writeset`
+
+Commit whatever this `@AI Session` wrote and has not yet committed.
+
+### Meet the `@Staging Branch`
+
+In the `@Grove` on the `@Dev Branch`, run `@Bring Staging In Skill`, then offer `@Make a Landing Skill` to `@The User`, and run it when they accept. Where the offer cannot be made, say why, naming the commits waiting and each thing that holds them back.
+
+### Pass the `@Quality Gate`
+
+Where no `@Landing` was made, run `@Run a Quality Gate Pass Skill`. Where one was, its run of the `@Quality Gate` stands for this one.
+
+---
+
+## Completeness Condition
+
+`@The User` could step away now and lose nothing by it. They have seen each thing this `@AI Session` left undone, and nothing they mean to come back to rests on anyone's memory. What it wrote is committed, what it only tried is gone, and the `@Quality Gate` has run over its work, with each failure fixed or settled with `@The User`. They know, without reading back through the `@AI Session`, what landed, what is waiting and what holds it, and what was kept for later.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

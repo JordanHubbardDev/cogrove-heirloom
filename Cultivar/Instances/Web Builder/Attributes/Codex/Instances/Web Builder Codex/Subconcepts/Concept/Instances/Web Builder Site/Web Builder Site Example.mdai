@@ -1,0 +1,62 @@
+# Web Builder Site Example
+
+The `@Py Module` of a `@Web Builder Site` that a `@Grove` keeps as its own, with a route over each thing the `@Web Builder Site` reads or adds.
+
+---
+
+## `@Py Module`
+
+The `@Web Builder Site` shows each card of the backlog. It keeps a guest book: a page shows each entry, and a form adds one, to the `@Database Table` the `@LocalDb Table` of `@<Guest Book Entry>` declares.
+
+```python
+from datetime import datetime
+
+import py_bootstrap  # noqa: F401
+
+import localdb_get_list_py_module
+import localdb_insert_py_module
+import system_probe_py_module
+from web_builder_route_server_py_module import RouteRefusal
+
+_DATABASE_TABLE = "guest_book_entry"
+
+
+def get_backlog(request: dict) -> dict:
+	cards = system_probe_py_module.probe_system(parent_concept="Backlog Item", facet=["spec"])
+	return {
+		"cards": [
+			{"name": card["concept"], "definition": card["definition"]}
+			for card in cards["system_probe_records"]
+		]
+	}
+
+
+def get_entries(request: dict) -> dict:
+	rows = localdb_get_list_py_module.get_list(
+		database_table=_DATABASE_TABLE,
+		order_by={"column": "written_at", "direction": "DESC"},
+		limit=50,
+	)
+	return {
+		"entries": [
+			{"name": row["name"], "entry": row["entry"], "written_at": row["written_at"]}
+			for row in rows
+		]
+	}
+
+
+def post_entry(request: dict) -> dict:
+	name = str(request.get("name", "")).strip()
+	entry = str(request.get("entry", "")).strip()
+	if not name or not entry:
+		raise RouteRefusal("An entry takes a name and a few words.")
+	localdb_insert_py_module.insert(
+		database_table=_DATABASE_TABLE,
+		row_dict={
+			"name": name,
+			"entry": entry,
+			"written_at": datetime.now().isoformat(timespec="seconds"),
+		},
+	)
+	return {"written": True}
+```

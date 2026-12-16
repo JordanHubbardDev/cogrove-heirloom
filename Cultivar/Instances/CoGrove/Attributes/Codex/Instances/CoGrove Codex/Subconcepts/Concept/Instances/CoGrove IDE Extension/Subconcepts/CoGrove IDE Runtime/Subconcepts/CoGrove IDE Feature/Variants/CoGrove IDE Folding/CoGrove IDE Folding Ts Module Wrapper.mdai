@@ -1,0 +1,27 @@
+# CoGrove IDE Folding Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_folding_ts_module";
+```
+
+---
+
+## registerFolding
+
+Register the folding provider: each `@Mdai Heading - Body` collapses in the gutter.
+
+### Use
+
+```
+registerFolding()
+```
+
+### Returns
+
+#### Type
+
+vscode.Disposable

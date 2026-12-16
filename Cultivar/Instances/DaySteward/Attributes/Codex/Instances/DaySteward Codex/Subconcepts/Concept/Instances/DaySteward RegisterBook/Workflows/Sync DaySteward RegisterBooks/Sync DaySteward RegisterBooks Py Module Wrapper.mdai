@@ -1,0 +1,77 @@
+# Sync DaySteward RegisterBooks Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import sync_daysteward_registerbooks_py_module
+```
+
+---
+
+## CONCEPT
+
+The `@Concept` whose `@Skill` the sync dispatches.
+
+### Type
+
+str
+
+---
+
+## TIER
+
+The tier of `@Coding Agent Harness - AI Model Tiers` the one `@Agent` runs at.
+
+### Type
+
+str
+
+---
+
+## TIMEOUT_SECONDS
+
+How long the whole sync is given, in seconds, under the hour of `@Local Cron Tick Standard - Firing Policy - Timeout`.
+
+### Type
+
+int
+
+---
+
+## sources
+
+Each source the `@Grove` holds, as `{name, kind, path, registerbook, sync_state}`, where `registerbook` is the `@DaySteward RegisterBook` it feeds. A source whose `@Artifact` cannot be read holds `None` as its `registerbook` and its `sync_state`.
+
+### Use
+
+```
+sources()
+```
+
+### Returns
+
+#### Type
+
+list[dict]
+
+---
+
+## sync_all
+
+Dispatches `@Sync DaySteward RegisterBooks Skill` to one `@Agent` through `@Dispatch an Agent`, and waits for it. Returns `{dispatched, ok, text}` with the reply of the `@Agent`.
+
+A `@Grove` with no source dispatches nothing, and returns `{dispatched: False, ok: True, why}`. A dispatch that cannot run, or ends badly, fires one alert through `@DaySteward Alert`, and returns `{dispatched: True, ok: False, why, alert}`.
+
+### Use
+
+```
+sync_all()
+```
+
+### Returns
+
+#### Type
+
+dict

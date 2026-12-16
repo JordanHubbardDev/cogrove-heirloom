@@ -1,0 +1,60 @@
+# Install a CoGrove IDE Extension Py Script Wrapper
+
+Package `@CoGrove IDE Extension` into `dist/cogrove-ide.vsix` and install it into the `@IDE` through the `@IDE - CLI`, replacing any installed copy and removing `local.mdai-ide`, the id it had before it was renamed. With `--uninstall`, remove it instead.
+
+---
+
+## Use
+
+```
+pycli install_a_cogrove_ide_extension_py_script
+	[--uninstall]
+```
+
+---
+
+## Arguments Table
+
+### uninstall
+
+#### Description
+
+Uninstall the extension instead of packaging and installing it.
+
+#### Type
+
+bool
+
+---
+
+## Returns
+
+One JSON document on stdout; tool output on stderr. Exit 0 on success, 1 on `{error}`.
+
+### Success
+
+```json
+{ "status": "installed", "editor": "<IDE CLI>", "extension_id": "local.cogrove-ide", "vsix": "<CoGrove IDE Extension folder>/dist/cogrove-ide.vsix", "removed": ["local.mdai-ide"] }
+```
+
+### Failure
+
+```json
+{ "error": "`<IDE CLI>` not found on PATH" }
+```
+
+---
+
+## Install Invocation
+
+```
+pycli install_a_cogrove_ide_extension_py_script
+```
+
+---
+
+## Uninstall Invocation
+
+```
+pycli install_a_cogrove_ide_extension_py_script --uninstall
+```

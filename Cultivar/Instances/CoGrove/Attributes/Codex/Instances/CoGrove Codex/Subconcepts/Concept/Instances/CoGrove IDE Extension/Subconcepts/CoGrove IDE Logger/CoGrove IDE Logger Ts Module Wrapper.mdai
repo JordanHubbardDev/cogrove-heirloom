@@ -1,0 +1,51 @@
+# CoGrove IDE Logger Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_logger_ts_module";
+```
+
+---
+
+## IdeExtensionLogger
+
+`{ log(line: string): void }` — the narrow interface every component below `activate()` depends on.
+
+---
+
+## createChannelLogger
+
+Wraps an existing `vscode.OutputChannel` — `log(line)` calls `channel.appendLine(line)`.
+
+### Use
+
+```
+createChannelLogger(
+	<channel>
+)
+```
+
+### Arguments Table
+
+#### channel
+
+##### Description
+
+Its lifecycle stays with whatever created it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+vscode.OutputChannel
+
+### Returns
+
+#### Type
+
+IdeExtensionLogger

@@ -1,0 +1,43 @@
+# Operating System Service Standard
+
+---
+
+## Account
+
+A service of a `@Operating System Service - Kind` runs as `@The User`, so it writes its own `@Grove` with no group it shares with another account. It gains no privilege, so nothing it runs reaches root.
+
+---
+
+## In the `@Grove`
+
+The `@Operating System Service - Words` sit in the `@Grove`, in `.cache/<kind>`, one on each line, so a word that holds a space stays whole. The `@Heirloom` lists each service the last sync left running in `.cache/<kind>s`. Both are written before anything is started.
+
+A service whose words did not change is left as it runs, so whoever changes the code a service runs asks for a restart.
+
+---
+
+## `@Ubuntu OS`
+
+systemd keeps each service. An Ubuntu that was not started with systemd keeps none.
+
+### Template
+
+One template, `<kind>@.service`, runs each service of the kind. Root owns it, and nothing that differs from one `@Grove` to the next is written into it. The name of each service holds, after the `@`, the path of the `@Grove` from the `@Orchard`, escaped as `systemd-escape` escapes a name with no `--path`.
+
+Each program the template starts is named by its path in the `@Grove`, so the template rests on no `PATH`. It starts a service again two seconds after it stops, however often that is.
+
+### View
+
+`/home` is emptied for the service, and what it may see is put back at its own path. A link that leaves the `@Operating System Service - View` leads nowhere. What sits outside `/home`, such as the Python of the `@Machine`, is still there.
+
+### No Root
+
+A polkit rule lets the account of `@The User` start, stop and restart a service of the kind, and no other. The rule sits in `/usr/share/polkit-1/rules.d`, since `/etc/polkit-1/rules.d` is closed to every account but polkit's, and there a check reads it back with no root.
+
+### At Boot
+
+The account of `@The User` cannot turn a service on at boot, so a boot service, `<kind>s.service`, starts each one the `@Heirloom` lists. It runs as `@The User`, and so starts nothing their account could not.
+
+### Putting It in Place
+
+Each file is owned by root and read by every account, in a folder made where it is missing. `systemctl daemon-reload` then has systemd read them, `systemctl enable` turns the boot service on, and an installed service that was given a view is restarted.

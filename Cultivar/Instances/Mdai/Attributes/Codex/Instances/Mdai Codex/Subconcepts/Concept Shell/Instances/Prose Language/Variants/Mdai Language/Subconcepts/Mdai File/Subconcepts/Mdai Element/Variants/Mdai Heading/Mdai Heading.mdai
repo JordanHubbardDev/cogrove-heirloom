@@ -1,0 +1,17 @@
+# Mdai Heading
+
+---
+
+## Levels
+
+An `@Mdai Heading` is a line that opens with one to six `#`s and a space: H1 through H6. Two levels have a name of their own, and add rules of their own: the H1 is the `@Mdai File Title`, and an H2 is an `@Mdai Body Section - Title`.
+
+---
+
+## Body
+
+Everything under an `@Mdai Heading`, up to the next one of the same level or shallower, or the end of the file or `@Mdai Fence` it is written in. Where an H2 ends it, the `@Mdai Separator` before that H2 is not part of it.
+
+### Text
+
+The part of the `## Body` above the next `@Mdai Heading` of any level.

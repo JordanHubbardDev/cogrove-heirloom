@@ -1,0 +1,37 @@
+# Agent
+
+An AI at work: the one a piece of work is given to, and the one that answers for it.
+
+---
+
+## Live
+
+The `@Agent` in an `@AI Chat` with `@The User` who commissioned it. The `@Agent` leads where `@The User` is unsure, and collaborates while there is shared understanding.
+
+---
+
+## Orchestrator
+
+Any `@Agent` can choose to become an `## Orchestrator`: a node of the `### Tree` that dispatches work within its own scope to other `@Agent`s.
+
+### Tree
+
+The recursive tree that work is dispatched through. At its root is the `@Agent` that nobody dispatched, which answers for the whole of the work. Each other `@Agent` sits below the one that gave it its work, so it has one parent. An issue is passed up faithfully, one parent at a time, and the root settles it, or takes it to `@The User` where the decision is theirs.
+
+### Scope Authority
+
+An `## Orchestrator` holds authority over its own scope and over the children it dispatches. The `@Agent Standard - Orchestrator Exit Threshold` says where that authority ends.
+
+### Conflict Ownership
+
+A conflict among the children an `## Orchestrator` dispatched belongs to that `## Orchestrator`. It is responsible for preventing the conflict, and for settling it as far as the `@Agent Standard - Orchestrator Exit Threshold` allows.
+
+### Dispatch Brief
+
+What an `## Orchestrator` writes for an `@Agent` it dispatches.
+
+---
+
+## Subagent
+
+An `@Agent` that another `@Agent` dispatched, and its child in the `@Agent - Orchestrator - Tree`.

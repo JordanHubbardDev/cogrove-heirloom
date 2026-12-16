@@ -1,0 +1,25 @@
+# Mdai File
+
+Markdown that a tool or an `@Agent` finds by its stem and reads.
+
+---
+
+## Anatomy
+
+An `@Mdai File` is made of three kinds of thing, each a different look at the same lines. An `@Mdai File Part` is a region of the file, such as the `@Mdai Body`. An `@Mdai Element` is a line that says something about the file, such as an `@Mdai Heading`. An `@Mdai Structure` is a shape its content takes, such as an `@Mdai Table`.
+
+Apart from all three, a file can be an `@Amendment` of another.
+
+---
+
+## Assets Table
+
+### Mdai Parse Fixture
+
+#### Path
+
+`Mdai Parse Fixture.json`
+
+#### Description
+
+`.mdai` texts, each beside the `@Mdai File Title`, the `@Mdai Definition` and the `@Mdai Heading` tree it parses to. The tests in Python and in TypeScript both read it, so the two parse each text alike.

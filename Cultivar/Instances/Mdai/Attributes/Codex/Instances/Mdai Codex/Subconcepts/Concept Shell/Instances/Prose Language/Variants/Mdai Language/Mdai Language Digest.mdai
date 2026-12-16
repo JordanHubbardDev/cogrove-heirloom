@@ -1,0 +1,163 @@
+# Mdai Language Digest
+
+---
+
+## Missed Relationship
+
+LOOK FOR a file that repeats most of another, or a kind of an existing `@Concept` authored as a `@Concept` beside it. Maps to `@Amendment Standard - Amendment Threshold`.
+
+File a kind of an existing `@Concept` as its `@Variant`. Have a file that would be a copy of another with edits amend it, and have one that needs an `@Mdai Heading` of another hold a `@Concept Reference` to it.
+
+---
+
+## `@Mdai Definition`
+
+`@Mdai Definition Digest` holds each catch for the `@Mdai Definition` of an `@Mdai File`.
+
+---
+
+## Hidden Structure
+
+LOOK FOR a shape drawn in Markdown alone where `@The System` defines one. Maps to `@Mdai Structure Standard`.
+
+Edit each one into its defined shape, or cut it.
+
+### Bullets
+
+Each becomes an item of a `@Heading List`.
+
+#### Regex
+
+`\n- `, with its space kept, so that no `@Mdai Separator` matches.
+
+### Numbered Steps
+
+Each becomes an item of a `@Heading List`, without its number.
+
+#### Regex
+
+`\n[0-9]\.`
+
+### Faked `@Mdai Heading`
+
+A bold line standing in for an `@Mdai Heading` becomes the `@Mdai Heading`.
+
+#### Regex
+
+`\n\*\*`
+
+### Label Lines
+
+A label on a line of its own becomes the `@Mdai Heading` it stands in for. `Bad:` and `Good:` become an `@Example Block`.
+
+#### Regex
+
+`\n[A-Z][A-Za-z ]*:\n`
+
+### Settings
+
+Settings that code reads, written as `key: value` bullets or as label lines, become a `@Key Block`.
+
+#### Regex
+
+`\n(- )?[A-Za-z_]+: `
+
+### Pipe Tables
+
+Become an `@Mdai Table`.
+
+#### Regex
+
+`-\|-`
+
+### Drawn Trees
+
+A planned tree of files, drawn in bullets or prose, becomes a `@Folder Layout`.
+
+### Parenthetical Lists
+
+Usually an extraneous citation or enumeration. Cut it.
+
+#### Regex
+
+`\((.*), (.*), (.*)\)`
+
+### Search Scope
+
+Exclude these for a better hit ratio: `.py, .ts, .tsx, .js, .json, .js.map, * Wrapper.mdai, * Cache Output.mdai`
+
+### Multi-Violator `@Example Block`
+
+#### Bad
+
+````md
+### `lend_book(*, reader: str | None = None, due: date | None = None) -> dict`
+
+Lend a `@<Book>` to a reader.
+
+**Parameters:**
+- `reader` — optional name (defaults to the reader at the desk).
+- `due` — optional date (defaults to two weeks from today).
+
+**Returns:** `{status, title, due, renewed}`.
+
+**Behavior:**
+- Finds the card of the `@<Book>` in the drawer.
+- Stamps the card with `due`.
+- Gives the book to the reader, renewing a loan the reader already has.
+- Raises `BookNotFound` if the card is missing.
+````
+
+#### Good
+
+This is ONLY looking at structure, ONLY for parsing ad-libbed structure. The content issues that remain are the next `@Example Block`.
+````md
+### `lend_book(*, reader: str | None = None, due: date | None = None) -> dict`
+Lend a `@<Book>` to a reader.
+
+#### Parameters
+##### reader
+Optional name (defaults to the reader at the desk).
+
+##### due
+Optional date (defaults to two weeks from today).
+
+#### Returns
+`{status, title, due, renewed}`.
+
+#### Behavior
+##### Find the Card
+Finds the card of the `@<Book>` in the drawer.
+
+##### Stamp the Card
+Stamps the card with `due`.
+
+##### Give the Book
+Gives the book to the reader, renewing a loan the reader already has.
+
+##### Raise an Error
+Raises `BookNotFound` if the card is missing.
+````
+
+### Multi-Violator Content `@Example Block`
+
+#### Bad
+
+Do not restate a default the signature shows, or narrate behavior, as the structured version above still does.
+
+#### Good
+
+````md
+### `lend_book(*, reader: str | None = None, due: date | None = None) -> dict`
+Lend a `@<Book>` to a reader.
+
+#### Parameters
+##### reader
+Optional name
+
+###### Default
+The reader at the desk.
+
+#### Returns
+`{status, title, due, renewed}`.
+````

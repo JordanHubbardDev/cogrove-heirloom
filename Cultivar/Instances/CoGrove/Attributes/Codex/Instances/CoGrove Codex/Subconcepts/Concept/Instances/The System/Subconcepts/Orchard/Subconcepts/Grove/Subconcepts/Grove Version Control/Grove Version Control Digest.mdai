@@ -1,0 +1,63 @@
+# Grove Version Control Digest
+
+---
+
+## Body
+
+Under `@Grove Version Control`, work moves in one direction through stages, and each stage has a `@Version Control Branch`. The `@Dev Branch` takes Direct work, and a `@Work Grove - Branch` takes the work of its `@Work Grove`. Once the `@Quality Gate` passes, `@Make a Landing` lands that work on the `@Staging Branch` as a titled `@Staging Changeset`. `@Make a Release` moves the `@Main Branch` forward to what the `@Staging Branch` holds.
+
+An `@Agent` shares the `@Grove` with `@The User` and with other `@Agent`s, all working at the same time. It commits its own writes each turn through `@Commit a Writeset`, and leaves anyone else's uncommitted changes as they are. If the `@Grove` shifts under its own work in flight, it stops and gives an `@AI Chat - Report`.
+
+Each limit that `@Grove Version Control Standard - Access Control` puts on an `@Agent` protects something. Shared history is never rewritten, so a forced push and `git reset --hard` are not allowed. A `@Grove` must not change under an `@Agent` that is working in it, so `git checkout` and `git switch` are not allowed. Only `@The User` decides when the `@Main Branch` moves. A commit, a move, a merge, a push and a `@Work Grove` each go through the `@Workflow` made for them, and never through a raw `git commit`, `git mv`, `git merge` or `git worktree`.
+
+An `@Agent` that is given a `@Work Grove` works inside it. Any `@Agent` plants a `@Trial Work Grove` on its own initiative when trying something out could break the `@Grove` it works in. It then does what the trial proved as ordinary work, and discards the `@Trial Work Grove` before its `@AI Session` ends.
+
+Inside a `@Tended Codebase`, the rules of that codebase govern git, and an `@Agent` commits there only when asked.
+
+`@Make a Landing` is offered at the end of an `@AI Session`. `@Make a Release` is run only when `@The User` asks for a `@Release`, and it moves nothing until they have said yes to its `@Make a Release - Report`.
+
+A `@Grove` with a `@Remote Repository` lands and releases there, and each `@Staging Changeset` lands through a `@Staging Pull Request`. A `@Grove` without one does both on its own `@Machine`. When `@The User` asks, `@Create a Remote Repository` gives it one.
+
+---
+
+## The `@Workflow` for Each Operation
+
+Where an operation has a `@Workflow`, `@Grove Version Control Standard - Access Control - Open to an Agent` makes that `@Workflow` the way to do it.
+
+### A Commit
+
+Each `@Version Control - Commit` of the writes of an actor is made through `@Commit a Writeset`.
+
+### Restoring an `@Artifact`
+
+An `@Artifact` is restored through `@Artifact History Py Script Wrapper`.
+
+### A Move
+
+A file or a `@Folder` is moved or renamed through `@Move Files`.
+
+### A Merge
+
+Each `@Version Control - Merge` is made through `@Bring Staging In`, `@Make a Landing` or `@Sync a Grove`, and that `@Workflow` makes its merge commit. A `@Staging Pull Request` is merged by `@Make a Landing`.
+
+### A Push
+
+A `@Staging Changeset` is pushed by `@Make a Landing`, and a `@Release` by `@Make a Release`. A new `@Remote Repository` is given what it holds by `@Create a Remote Repository`.
+
+### A Pull
+
+An `@Heirloom` is brought up to date by `@Sync Heirloom`. A `@Grove` in `@Orchard Groves` takes in the `@Staging Branch` through `@Bring Staging In`, and what is new in the `@Grove` it was planted from through `@Sync a Grove`. A `@Grove` on a `@Remote Machine` takes in the `@Main Branch` through `@Sync a Remote Machine`.
+
+### A `@Work Grove`
+
+A `@Work Grove` and its `@Work Grove - Branch` are planted together and removed together, by the `@Workflow`s that `@Work Grove` holds.
+
+---
+
+## Reworked
+
+The `@Dev Branch` takes direct work, and a `@Work Grove - Branch` takes the work of its `@Work Grove`.  
+
+A `@Staging Changeset` that passes the `@Quality Gate` reaches the `@Staging Branch` as a `@Landing`.
+
+The `@Main Branch` moves forward to what the `@Staging Branch` holds when `@The User` asks for a `@Release`.

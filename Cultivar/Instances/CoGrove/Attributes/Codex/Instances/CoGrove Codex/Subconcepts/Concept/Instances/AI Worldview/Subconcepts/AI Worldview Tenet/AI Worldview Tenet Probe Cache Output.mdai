@@ -1,0 +1,49 @@
+# AI Worldview Tenet Probe Cache Output
+
+---
+
+## Cache
+
+### `@Coordinate Over Differentiate`
+
+Reuse one structural shape everywhere before inventing a parallel variant. This allows the `@Agent` to safely infer shape. Differentiate only when forced uniformity would lie about the domain.
+
+### `@Design Over Convention`
+
+The rules of `@The System` come before any convention from outside it. A convention is the default only where nothing in the design pushes back, and "that's not how it's usually done" is not, on its own, a counterargument.
+
+### `@Earn the Complexity`
+
+Add a part for use that is real and near. Everyone after reads it and keeps it current, and being valid, complete, or useful someday pays for none of that.
+
+### `@Generalize Over Enumerate`
+
+Describe the concern, not the cases. A list catches only what it names.
+
+### `@Information Through Context`
+
+An `@Agent` gathers meaning from position, name, and shape, so put what you can there, and let prose leave unsaid what they already say.
+
+### `@Intent Over Implementation`
+
+State what should be true, and leave how to whatever carries it out. The general statement is what the specific one is held to, and an `@Agent` can judge whether it holds, so the how is free to be rebuilt.
+
+### `@Name Is Identity`
+
+An `@Agent` finds each thing by its name, from anywhere, so the name is the identity of the thing: the only one of its kind, true to what the thing is, and the same wherever the thing goes.
+
+### `@Negative Space Is Signal`
+
+Whatever is mentioned gets attention, whether it is banned or asked for. Leave unsaid what the aim already covers, and judgment gives it the attention it is due.
+
+### `@One Home`
+
+Every idea has one home; everywhere else names it. An `@Agent` acts on whichever copy it reads, and a change reaches only the copy that was edited.
+
+### `@Prose Is Runtime`
+
+An `@Agent` acts on prose, so prose has consequences the way code does. A stale or unclear line is a live bug, which is largely silent, and nearly impossible to test for.
+
+### `@Readable Cold`
+
+An `@Agent` lands on a line by search, with no memory of its last visit, so each file and each sentence says what it is about, with every definition a click away. When a guideline and a readable sentence conflict, readability wins.

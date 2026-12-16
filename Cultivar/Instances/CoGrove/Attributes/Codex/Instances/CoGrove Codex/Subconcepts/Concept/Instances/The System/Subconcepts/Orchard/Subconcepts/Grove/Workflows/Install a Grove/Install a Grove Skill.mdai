@@ -1,0 +1,81 @@
+# Install a Grove Skill
+
+---
+
+## Use
+
+```
+`@Install a Grove Skill`
+```
+
+---
+
+## Goal
+
+Put onto this `@Machine` everything this `@Grove` needs to run, until `@Check a Grove` reports nothing missing that is not `@Set Up a Grove`'s to fill. Clear by yourself whatever needs nobody, and bring `@The User` in only for what they alone can do or choose. The `@Grove` ends on the `@Version Control Branch` that its place calls for (`@Install a Grove`).
+
+---
+
+## Preparation
+
+### Work Without `@Start a Session`
+
+Until the `@Grove` is installed, `@Start a Session` cannot run (`@Install a Grove - Before Start a Session`). Say so to `@The User` in one line, and work without its bundle. A `@Concept Reference`, written `@<Name>`, names the one file in the `@Grove` whose stem is that name, so find each by its filename. Text after its first ` - ` names an `@Mdai Heading` in that file.
+
+### Learn the `@Machine`
+
+Tell which `@Operating System` the `@Machine` is, and read the `@Instance` that matches it and each `@Instance` it amends. A `@Machine` whose `@Operating System` has no `@Instance` goes by the nearest one (`@Operating System Standard - Filing`). Go on when you know how this `@Machine` installs a package, and who may run the install.
+
+### Read the Check
+
+From the `@Grove` `@Folder - Root`, `@Command - Run` `python py_entry.py check_a_grove_py_script`, which runs where `pycli` does not. It needs a Python as new as `@Py Dependency` asks for, and the `@Instance` of the `@Operating System` says how to install one where the `@Machine` has none. Where `python` does not answer, `python3` runs it, and the check reports the missing name.
+
+Each finding that is not `ok` says what clears it (`@Check a Grove - Checks`), such as a `@Command - Line` the `@Grove` runs itself, or the `@Operating System`, as its `@Instance` says under Package Manager.
+
+---
+
+## The Steps
+
+### Clear What Needs Nobody
+
+Clear each finding that needs nobody, and run the check again after each one. Take each `fail` before each `warn`, and what the `@Operating System` installs before what the `@Grove` installs itself, since the `@Grove` runs each `@Command - Line` of its own on what the `@Operating System` gives it.
+
+In a `@Grove` that was cloned and is no `@Heirloom` (`@Orchard - Place`), the `git` finding needs nobody. Each `@Command - Line` it gives makes a `@Version Control Branch` the clone lacks, or puts the folder on a new `@Dev Branch` at the `@Staging Branch`, which is done before any work is made there. A `@Grove` that only runs on a `@Remote Machine` takes no work, so it stays on the `@Main Branch`.
+
+### Ask Once
+
+Once nothing is left that needs nobody, put all that this install needs from `@The User` in one reply, under Next Install Steps, and wait for each answer. Leave what the install did, and what comes after it, for the end. Where it needs nothing from them, go on.
+
+#### What Takes `@The User`
+
+A password, a browser, a permission window, or a value only they hold, such as their name. Give them the `@Command - Line` that does it.
+
+In an `@Heirloom` (`@Orchard - Place`), which `@Heirloom - Channel` it follows: the `@Main Branch` for each `@Release`, or the `@Staging Branch` for each `@Landing`. Say which `@Version Control Branch` it is on now, and recommend the `@Main Branch` unless they want work before it is released. A fresh clone is on the `@Main Branch`.
+
+#### `@Example Block`
+
+```
+## Next Install Steps
+- **Git identity:** the name and email your commits carry. `git config --global user.name "<name>"`, then `git config --global user.email "<email>"`.
+- **`@Heirloom - Channel`:** this `@Heirloom` is on the `@Main Branch`, so it takes each `@Release`. I recommend keeping it there. If you want the newest work before it is released, say `staging`.
+```
+
+### Finish With Their Answers
+
+Clear each item with its answer, and run the check again until it is clean.
+
+#### The Channel of an `@Heirloom`
+
+Where `@The User` chose another `@Heirloom - Channel` than the one the `@Heirloom` is on, `git switch` puts it there. The switch is made here because no `@Agent` has work in an `@Heirloom` for it to change (`@Grove Version Control Standard - Access Control - Protected - A Folder in Use`), and git alone keeps the choice. An `@Heirloom` is never put on a `@Dev Branch`. A switch puts it where this `@Machine` last fetched the `@Heirloom - Channel`, and `@Sync Heirloom` brings it up to date.
+
+---
+
+## Completeness Condition
+
+`@Check a Grove` reports nothing that fails, and each `warn` it still gives is `@Set Up a Grove`'s. `pycli start_a_session_py_script` runs, and each warning it carries is left for `@Set Up a Grove` to answer. An `@Heirloom` is on the `@Heirloom - Channel` `@The User` chose, a `@Grove` that only runs on a `@Remote Machine` is on the `@Main Branch` (`@Remote Machine Standard - On the Main Branch`), and any other cloned `@Grove` is on its own `@Dev Branch`. `@The User` was asked once, and only for what was theirs to do or choose. `@The User` knows that the install is clean, and that `@Set Up a Grove` comes next.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

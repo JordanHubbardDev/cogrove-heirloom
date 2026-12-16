@@ -1,0 +1,143 @@
+# System Probe Py Script Wrapper
+
+Classify every file of `@The System`, across the `@Cultivar - Ecosystem`, and return each `@System Probe - Record` that matches the given filters.
+
+---
+
+## Use
+
+```
+pycli system_probe_py_script
+	[--facet <slug>]
+	[--concept-kind <kind>]
+	[--parent-concept <name>]
+	[--name-glob <glob>]
+	[--cultivar <name>]
+	[--filetype <suffix>]
+```
+
+---
+
+## Arguments Table
+
+### facet
+
+#### Description
+
+Keep each `@System Probe - Record` whose `@Facet` chain contains one of the named slugs. See Values / `facet_choices()`.
+
+#### Repeatable
+
+#### Type
+
+str
+
+#### Values
+
+`spec`, `asset`, `facet`, `scratch`, `skill`, … — full set is `@System Probe Py Module Wrapper - facet_choices`.
+
+### concept-kind
+
+#### Description
+
+Keep each `@System Probe - Record` whose `@Concept Kind` is one of those named.
+
+#### Repeatable
+
+#### Type
+
+str
+
+#### Values
+
+`subconcept`, `variant`, `instance`, `attribute`, `workflow`, `artifact`
+
+### parent-concept
+
+#### Description
+
+Keep each `@System Probe - Record` whose parent_concept equals this name (exact match).
+
+#### Type
+
+str
+
+### name-glob
+
+#### Description
+
+fnmatch-style glob against the file stem.
+
+#### Type
+
+str
+
+### cultivar
+
+#### Description
+
+Keep each `@System Probe - Record` whose owning `@Cultivar` is one of those named. Default: every `@Cultivar`.
+
+#### Repeatable
+
+#### Type
+
+str
+
+### filetype
+
+#### Description
+
+Keep each `@System Probe - Record` whose file ends in one of the named suffixes, whatever its `@Facet`. A suffix is written with its dot, as `.ts` is.
+
+#### Repeatable
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+JSON: the payload of `@System Probe Py Module Wrapper - probe_system`, verbatim. A refusal returns `{"error": <message>}` with exit 1.
+
+---
+
+## `@Py Script` Invocation
+
+Every `@Py Script` (`.py`).
+
+`--facet py_script`
+
+---
+
+## `@Ts Module` Invocation
+
+Every `@Ts Module` (`.ts`).
+
+`--facet ts_module`
+
+---
+
+## `@Executable Module` Invocation
+
+Every `@Executable Module`, regardless of language.
+
+`--facet executable_module`
+
+---
+
+## `@Instance` Invocation
+
+Every `@Instance` of `@AI Worldview Tenet`.
+
+`--concept-kind instance --parent-concept "AI Worldview Tenet"`
+
+---
+
+## `@Cultivar` Invocation
+
+Every `@Concept` in a `@Cultivar`.
+
+`--facet spec --cultivar Mdai`

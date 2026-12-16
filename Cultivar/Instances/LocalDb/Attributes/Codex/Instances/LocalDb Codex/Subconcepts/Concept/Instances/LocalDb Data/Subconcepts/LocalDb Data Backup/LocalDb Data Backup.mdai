@@ -1,0 +1,31 @@
+# LocalDb Data Backup
+
+Whole-file snapshots of `@LocalDb Data` (`localdb.db`) — the one recovery path for `@LocalDb`.
+
+---
+
+## Snapshot
+
+```
+pycli localdb_data_backup_py_script
+```
+
+Each snapshot is a copy of `@LocalDb Data`, and lands in `.snapshots/` beside `localdb.db`, where the `*.db` line that `@LocalDb Dependency` adds to `.gitignore` keeps it out of git.
+
+### Daily Snapshots
+
+`localdb-YYYYMMDD.db`, scheduled by `@LocalDb Data Backup Cron Schedule` (`@Local Cron`). Same calendar day overwrites.
+
+### Safety Snapshots
+
+`localdb-YYYYMMDD-HHMMSS-before-<operation>.db`, taken before `@LocalDb Migrate` rebuilds a `@Database Table`, before `@LocalDb Drop Table` or `@LocalDb Rename Table`, and before `@LocalDb Data Restore`.
+
+### Retention
+
+Daily and safety snapshots are kept apart: the newest `KEEP_SNAPSHOTS` of each kind survive, and older ones of that kind are deleted as each new one is written.
+
+---
+
+## Restore
+
+`@LocalDb Data Restore`.

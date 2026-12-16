@@ -1,0 +1,25 @@
+# System Probe
+
+Works out the key information about each file and reports it, so that a file can be found by the roles it plays, and one that breaks the shape of `@The System` is noticed.
+
+---
+
+## Overview
+
+Reads `@The System` as the `@Grove` holds it: every `@Cultivar` of the `@Cultivar - Ecosystem`, each `@Source File` inside one, and each `## Root File`, whether it is committed or not.
+
+Reveals identity information about each file as it relates to `@The System`.
+
+A filter narrows what comes back.
+
+---
+
+## Record
+
+What `@System Probe` reports of one file, as a keyed object: the roles the file plays in `@The System`, or the structural error that keeps it from playing any.
+
+---
+
+## Root File
+
+A file of the `@Grove` that no `@Cultivar` holds, as `pyproject.toml` or `.github/workflows/quality-gate.yml`. Each one is claimed by one `@Concept`, through an `@Asset - Assets Table Section - Root Path`, or is a `@Probe Cache Output` that sits at the `@Grove` `@Folder - Root` (`@Probe Cache Output - Placement`). Its `## Record` takes the `@Cultivar` and the `@Concept` that claim it. One that nothing claims carries a structural error that names it, so `@CoGrove Gate` fails.

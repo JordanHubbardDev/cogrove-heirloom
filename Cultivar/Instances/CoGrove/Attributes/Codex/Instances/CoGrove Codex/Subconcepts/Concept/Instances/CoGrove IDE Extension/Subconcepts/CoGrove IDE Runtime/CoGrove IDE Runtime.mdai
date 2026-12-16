@@ -1,0 +1,5 @@
+# CoGrove IDE Runtime
+
+What keeps running after `@CoGrove IDE Extension Startup` returns: each `@CoGrove IDE Grove Root` keeps what is known of one `@Grove` current, and each `@CoGrove IDE Feature` answers the editor from it.
+
+---

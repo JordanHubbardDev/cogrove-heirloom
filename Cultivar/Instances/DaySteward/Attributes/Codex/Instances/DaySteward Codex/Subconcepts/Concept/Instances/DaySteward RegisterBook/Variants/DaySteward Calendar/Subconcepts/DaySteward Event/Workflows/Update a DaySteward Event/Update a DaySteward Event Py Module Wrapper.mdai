@@ -1,0 +1,119 @@
+# Update a DaySteward Event Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import update_a_daysteward_event_py_module
+```
+
+---
+
+## update_event
+
+Changes the event whose key is `key`, and returns the event's row as it stands after the change. If the changes leave every value of the event as it was, nothing is written, and the event keeps the answer that `@The User` gave for it.
+
+An event that was Attending before the change loses each of its `@DaySteward Reminder - Event Reminders` that has not fired yet if the change leaves it no longer Attending, or changes its time or whether it is cancelled. The event is written before its reminders are removed. If removing them then fails, a reminder left over from an event that is no longer Attending shows no alert, and one left over from an event that was moved and is still Attending fires at the time it was set for.
+
+### Use
+
+```
+update_event(
+	<key>,
+	changes=<changes>
+)
+```
+
+### Arguments Table
+
+#### key
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### changes
+
+##### Description
+
+The columns of `@DaySteward Event LocalDb Table` to change, and the new value for each. A time is ISO-8601 text. `attending` takes true for Attending, false for Declined, and null for Unapproved.
+
+If the changes give the event a new time, or change whether it is cancelled, and they do not include `attending`, the event becomes Unapproved. If the event has already ended, a cancellation is dropped from the changes. An event that the changes cancel loses its batch mark. If the changes answer for the event as Attending or Declined and do not include `trouble`, the event's `trouble` is cleared.
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` is raised when `@DaySteward Event Py Module Wrapper - checked_event` would raise it for the event as it would be after the change. It is also raised when no event has the key given, and when `changes` is empty, gives the event a different `key`, or names a column that the `@Database Table` does not have.
+
+`DatabaseBusyError` is raised when the database is busy, as `@LocalDb Connection - Busy Database` describes.
+
+---
+
+## update_batch
+
+Runs `update_event` on each Unapproved event that carries the batch mark, from the earliest event to the latest. It returns the row of each of those events as it stands after the change.
+
+### Use
+
+```
+update_batch(
+	<batch>,
+	changes=<changes>
+)
+```
+
+### Arguments Table
+
+#### batch
+
+##### Description
+
+The mark carried by each event in the `@DaySteward Event - Batch`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### changes
+
+##### Description
+
+The columns to change and their new values, given the way `update_event` takes them. Each event gets the same changes.
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+list[dict]
+
+### Raises
+
+`ValueError` is raised for the same reasons that `update_event` raises it, and also when no Unapproved event carries the mark.
+
+`DatabaseBusyError` is raised when the database is busy, as `@LocalDb Connection - Busy Database` describes.

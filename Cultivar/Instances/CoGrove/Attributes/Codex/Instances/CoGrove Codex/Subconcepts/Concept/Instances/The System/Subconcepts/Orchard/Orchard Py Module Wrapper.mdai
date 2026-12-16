@@ -1,0 +1,235 @@
+# Orchard Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import orchard_py_module
+```
+
+---
+
+## orchard_place
+
+Where the `@Grove` at `root` sits, per `@Orchard - Place`: `HEIRLOOM_GROVE`, `INSIDE_GROVES` or `NO_ORCHARD`, then the `@Orchard` `@Folder - Root`, which is `None` outside an `@Orchard`. A `@Work Grove` answers as the `@Grove` it sits in does. Raises `RuntimeError` outside a `@Version Control Repository`.
+
+### Use
+
+```
+orchard_place(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+A `@Folder` in the `@Grove - Primary` or in a `@Work Grove` of it. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+tuple[str, Path | None]
+
+---
+
+## orchard_of
+
+The `@Folder - Root` of the `@Orchard` a `@Grove` `@Folder` at `folder` sits in, per `@Orchard - Place`, or `None` outside an `@Orchard`. It reads where the `@Folder` sits and nothing inside it, so it answers for a `@Grove` before its `@Folder` is made.
+
+### Use
+
+```
+orchard_of(
+	<folder>
+)
+```
+
+### Arguments Table
+
+#### folder
+
+##### Description
+
+A `@Grove` `@Folder`, made or not. A relative path is read from the current directory.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+Path | None
+
+---
+
+## heirloom_folder
+
+Where the `@Heirloom` of `orchard` sits. It reads nothing, so it answers whether or not the folder is there.
+
+### Use
+
+```
+heirloom_folder(
+	<orchard>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `orchard_place` and `orchard_of` return it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
+## orchard_groves
+
+Each `@Grove` of an `@Orchard`: the `@Heirloom`'s folder, then each folder inside `Groves/`, by name. Each is listed only where `is_grove` answers yes, that of the `@Heirloom` among them.
+
+### Use
+
+```
+orchard_groves(
+	<orchard>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `orchard_place` and `orchard_of` return it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+list[Path]
+
+---
+
+## is_grove
+
+Whether `folder` is a `@Grove` `@Folder - Root`: one that holds each file of `GROVE_MARKERS`. A `@Work Grove` answers yes, as the `@Grove` it sits in does.
+
+### Use
+
+```
+is_grove(
+	<folder>
+)
+```
+
+### Arguments Table
+
+#### folder
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## HEIRLOOM_GROVE
+
+The place of the `@Heirloom`.
+
+### Type
+
+str
+
+---
+
+## INSIDE_GROVES
+
+The place of a `@Grove` inside `Groves/`, whether it was planted or cloned.
+
+### Type
+
+str
+
+---
+
+## NO_ORCHARD
+
+The place of a `@Grove` `@Folder` outside any `@Orchard`.
+
+### Type
+
+str
+
+---
+
+## GROVE_MARKERS
+
+The name of each file at a `@Grove` `@Folder - Root` that `is_grove` looks for: `py_entry.py` and `py_bootstrap.py`.
+
+### Type
+
+tuple[str, ...]
+
+---
+
+## HEIRLOOM_CHANNELS
+
+The name of each `@Heirloom - Channel`: that of the `@Main Branch` for each `@Release`, and that of the `@Staging Branch` for each `@Landing`.
+
+### Type
+
+tuple[str, ...]

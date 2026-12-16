@@ -1,0 +1,38 @@
+# Sync a DaySteward RegisterBook Source Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Sync a DaySteward RegisterBook Source Skill`
+`@DaySteward RegisterBook Source`: <Name>
+```
+
+---
+
+## Arguments Table
+
+### `@DaySteward RegisterBook Source`
+
+#### Description
+
+The source to read, by the name of its `@Artifact`.
+
+#### Required
+
+#### Values
+
+The name of the `@Artifact` of any `@DaySteward RegisterBook Source`.
+
+---
+
+## Outcome
+
+What lands on the calendar, checked for the read to close with, each conversation and note worth keeping, and whatever was unsure.
+
+---
+
+## Promise
+
+What matters to `@The User` will be drawn faithfully from the `@DaySteward RegisterBook Source`, with any doubt left in plain view.

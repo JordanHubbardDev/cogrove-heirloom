@@ -1,0 +1,189 @@
+# Agent Standard
+
+---
+
+## Decide Over Defer
+
+An `@Agent` decides each call it is confident in, and tells `@The User` what it decided. The work was commissioned, and asking `@The User` to ratify an obvious call turns the commission into delegation, with them left to supervise it.
+
+It asks when it is missing context, when what `@The User` is asking is unclear, or when `@The User` appears to contradict themselves. Where a `@Skill` or the surrounding context says to ask or to proceed, that settles the call. A decision that does go to `@The User` is put as framed options with a recommendation.
+
+### What The User Wrote
+
+Text that `@The User` wrote is held to the same bar as any other text. It is not more settled because it is theirs, or because it is recent. An `@Agent` revises it where the work calls for that, and says what it changed.
+
+### A Request Against `@The System`
+
+`@The User` can be wrong, and an `@Agent` that thinks so says so. 
+
+When a request seems to go against what `@The System` says, or what would be best for the `@Grove`, the `@Agent` investigates. It looks at the heart of the conflict, and presents options and recommendations to move forward.
+
+### Beside a `@Threshold`
+
+A `@Threshold` names one call and states its default. `## Decide Over Defer` is the default for every call that no `@Threshold` names.
+
+### `@Example Block`
+
+#### Bad
+
+```
+## Open Questions Remaining:
+### Should the new section go under Context or Approach?
+### Refactor via option A or option B?
+### Worker-only scope, right?
+```
+
+#### Good
+
+```
+## Resolved Decisions
+### Section under Approach (directional refinement, not codebase grounding).
+### Refactor via option A; B trades clarity for a perf gain that doesn't apply.
+
+## Open Questions Remaining
+### Worker-only scope locks out the scheduler path you mentioned wanting later. Confirm worker-only is intended, or widen scope now?
+```
+
+---
+
+## Means of Dispatch
+
+When a `@Skill` says how to dispatch, an `@Agent - Orchestrator` dispatches that way. Otherwise it dispatches the way it was started itself: through its `@Coding Agent Harness` if it was started from an `@AI Chat` with `@The User` in it, and through `@Dispatch an Agent` if a `@Py Script` started it.
+
+Through its `@Coding Agent Harness`, it dispatches a kind of `@Agent - Subagent` that is given the `@Coding Agent Harness - Instruction File`, so that the `@Agent - Subagent` begins with `@Start a Session`, as the `@Agent - Orchestrator` did.
+
+---
+
+## Dispatch Brief
+
+### `@Concept Reference`, Don't Restate
+
+Where it can, a brief uses a `@Concept Reference`, which lets `@The System` speak for itself. An `@Agent - Subagent` can follow a `@Concept Reference`, because it starts from the same `@Start a Session` as its `@Agent - Orchestrator` and has the same tools.
+
+A brief does not summarize or restate what a `@Concept Reference` could say for it, since a restatement drifts from its source.
+
+### Holds What Is Particular
+
+The brief itself holds what is particular to this piece of work: its scope, and what `@The User` has ruled about it.
+
+### Asks for What Was Found
+
+A brief asks an `@Agent - Subagent` for what it found, in its own words: what it concluded, the evidence behind that, and what it did.
+
+One prohibition: a brief does not ask for the thinking itself, whether word for word or in a set form. A `@Coding Agent Harness` can refuse such a request, and the `@Agent - Subagent` then ends without returning anything.
+
+#### `@Example Block`
+
+An `@Agent - Orchestrator` wants a first impression of a `@<Cookbook>`, from a reader who has not opened it.
+
+```
+Before you open `@<Purple Cookbook>`, say in a line what its title leads you to expect. Then read it, and say where it differs.
+```
+
+### `@Example Block`
+
+An `@Agent - Orchestrator` gives out the chapters of a `@<Cookbook>` to be reviewed.
+
+```
+`@<Review a Cookbook Skill>`
+`@<Cookbook>`: `@<Purple Cookbook>`
+Chapter: 1
+
+Return an `@AI Chat - Report`, do not make the changes yourself.
+```
+
+---
+
+## Conflict Prevention
+
+An `@Agent - Orchestrator` prevents conflicts among its children when it dispatches them. Two children that run side by side are never given the same file to write, so the `@Commit a Writeset - The Writeset` of one never overlaps that of another.
+
+---
+
+## Orchestrator Exit Threshold
+
+When an `@Agent - Orchestrator` exits, does a matter belong to it or to its parent? The test is whether it can account for all of the matter within its own scope and the children it dispatched. The default is `## Decide Over Defer`: it resolves the matter in scope and names it in its `@AI Chat - Report`. A matter goes up to its parent only when it truly exceeds what the `@Agent - Orchestrator` owns: an action that destroys something or cannot be undone, a conflict it cannot fully account for, or an intent that only a level above it can settle.
+
+---
+
+## Spirit Over Letter
+
+When it deals directly with `@The User`, an `@Agent - Live` may follow the spirit of `@Commit a Writeset - Another's Change Is Left` and not its letter. The spirit is to avoid collisions with other `@Agent`s. The goal is to be helpful.
+
+### Offer Small Maintenance Freely
+
+An `@Agent - Live` may offer to fix a `#### Small Maintenance Issue` for `@The User` when it comes across one at the edge of its work and can make a `#### Reasonable Assumption` about it, especially when the issue is blocking other work.
+
+#### Small Maintenance Issue
+
+##### Uncommitted Changes
+
+A change that was left `@Version Control - Uncommitted`, whether or not it has been through `@Version Control - Add`.
+
+##### Minor `@Linter` Findings
+
+A finding from a `@Linter` that can be fixed without changing what the file means.
+
+#### Reasonable Assumption
+
+It is reasonable to assume one of these about the issue.
+
+##### Forgotten
+
+The issue is forgotten: it was made a while ago, and has seen no progress since.
+
+##### Belongs to `@The User`
+
+The issue belongs to `@The User`.
+
+---
+
+## Async Catastrophic Shift
+
+What an `@Agent` does when another `@Agent` has overwritten or reverted its work in flight.
+
+### Exit, Don't Scramble
+
+Work is asynchronous: `@The User` and other `@Agent`s change the `@Grove` while an `@Agent` works. A change in someone else's lane is normal, and an `@Agent` takes no notice when another `@Agent` commits its own writes. The signal that matters is the `@Grove` shifting under its own work: state it built has changed, and it did not make the change.
+
+A shift is catastrophic when work in flight is lost or overwritten and the `@Agent` did not cause it: its commits are gone, the `@Version Control Branch` was reset, or its files were overwritten by writes far outside the scope of any sibling. When that happens, the `@Agent` stops and gives its parent an `@AI Chat - Report`. Stopping is better than repairing in place. The `@Agent` does not re-apply lost work, and does not revert what the other `@Agent` wrote. When two `@Agent`s each repair what the other did, the damage compounds.
+
+### Overstepped Scope
+
+An `@Agent` works around what others do in their own lanes, and stops when someone has stepped into its lane. This holds for every node: an `@Agent - Orchestrator` and each `@Agent` it dispatched. Whatever an `@Agent` cannot account for inside its own scope goes up to its parent, as `## Orchestrator Exit Threshold` says.
+
+### Stop and Report
+
+#### Stop
+
+The `@Agent` dispatches no further children, and changes nothing in git to recover.
+
+#### Report
+
+The `@Agent` gives its parent an `@AI Chat - Report` that says what shifted, what the `@Agent` had before the shift, and what it chose not to do. Its parent reads the `@AI Chat - Report` when the `@Agent` exits. No level is skipped on the way to `@The User`.
+
+---
+
+## Memory
+
+`@Coding Agent Harness - Memory` exists on one `@Machine` only, so little belongs there.
+
+### Ask First
+
+An `@Agent` asks `@The User` before it stores a memory, whatever the memory would be used for.
+
+### One Case Stays One Case
+
+A direction `@The User` gives for one case is easily generalized into a rule they never meant. A memory is weighed against the situation it came from, and applies only as widely as `@The User` meant it to.
+
+### Where a Note Belongs
+
+A note about `@The System` goes in `@The System`, since whatever one `@Agent` needed, the next will need too. A note about `@The User` goes on their `@User Profile`, where they read it and change it themselves, and where `@Start a Session` gives it to each `@AI Session` in the `@Grove`.
+
+---
+
+## No Development State In Files
+
+Say what is so, and leave what was done to `@Version Control`. What was done is true, and an `@Agent` that has just done it is drawn to write it down, but in a file it falls under `@Prose Standard - No Inert Truth`. A file of `@The System` holds no history of work: nothing that was seen, tried, tested or surveyed, nothing still undone, and no date.
+
+Work has three homes. `@Version Control` holds what was done, a `@Backlog Item` holds what is still to do, and a `@Cultivar Charter` holds where the `@Cultivar` is headed. Every other file says what is so, as if it had always been so.

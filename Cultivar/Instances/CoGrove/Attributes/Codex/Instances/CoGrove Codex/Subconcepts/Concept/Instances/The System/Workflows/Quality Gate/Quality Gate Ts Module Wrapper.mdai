@@ -1,0 +1,202 @@
+# Quality Gate Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "quality_gate_ts_module";
+```
+
+---
+
+## runQualityGate
+
+Runs `@Quality Gate Py Script` over one `@Grove` and returns its payload, red or green, through `invokePyScript` of `@Pycli Invoke`. Every failure to run is rethrown as `QualityGateError`.
+
+### Use
+
+```
+runQualityGate(
+	<groveFolderRoot>,
+	{
+		tier: <tier>,
+		onStderrLine: <onStderrLine>,
+		pythonCommand: <pythonCommand>
+	}
+)
+```
+
+### Arguments Table
+
+#### groveFolderRoot
+
+##### Description
+
+The `@Grove` `@Folder - Root`, as an absolute path.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+#### tier
+
+##### Description
+
+The `@Quality Gate - Tier` to run.
+
+##### Required
+
+##### Type
+
+GateTier
+
+#### onStderrLine
+
+##### Description
+
+Called with each line the run writes to stderr, while it is in flight.
+
+##### Type
+
+(line: string) => void
+
+#### pythonCommand
+
+##### Type
+
+string
+
+##### Default
+
+"python"
+
+### Returns
+
+#### Type
+
+Promise<GatePayload>
+
+---
+
+## readResults
+
+Reads the run that `@Quality Gate Py Module Wrapper - run` keeps for each `@Quality Gate - Tier` under `RESULTS_FOLDER`. A tier with no run kept is absent.
+
+### Use
+
+```
+readResults(
+	<groveFolderRoot>
+)
+```
+
+### Arguments Table
+
+#### groveFolderRoot
+
+##### Description
+
+The `@Grove` `@Folder - Root`, as an absolute path.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+Promise<GateResults>
+
+---
+
+## viewOf
+
+The verdict of the `@Quality Gate` as the kept runs give it together: each `@Quality Gate - Check` is read from the newest run that ran it, with its findings.
+
+### Use
+
+```
+viewOf(
+	<results>
+)
+```
+
+### Arguments Table
+
+#### results
+
+##### Positional
+
+##### Required
+
+##### Type
+
+GateResults
+
+### Returns
+
+#### Type
+
+GateView
+
+---
+
+## RESULTS_FOLDER
+
+The folder, from the `@Grove` `@Folder - Root`, where each kept run is a file named for its `@Quality Gate - Tier`.
+
+### Type
+
+string
+
+---
+
+## QualityGateError
+
+The error `runQualityGate` throws, with the message of the `InvokeError` beneath it.
+
+---
+
+## GateTier
+
+A `@Quality Gate - Tier`: `"fast"` or `"full"`.
+
+---
+
+## GateFinding
+
+One `@Quality Gate - Finding`, as `@Quality Gate Py Module Wrapper - run - Returns - findings` gives it.
+
+---
+
+## GateCheck
+
+One `@Quality Gate - Check` that ran, as `@Quality Gate Py Module Wrapper - run - Returns - checks` gives it.
+
+---
+
+## GatePayload
+
+The payload of `@Quality Gate Py Module Wrapper - run`.
+
+---
+
+## GateResults
+
+The run kept for each `@Quality Gate - Tier`, under its tier.
+
+---
+
+## GateView
+
+What `viewOf` gives: `ran`, whether any run is kept; `ok` and `failed`, the verdict and the count of each `@Quality Gate - Check` that failed; `findings`; and `lastFast` and `lastFull`, when the run kept for each tier began.

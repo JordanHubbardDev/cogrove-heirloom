@@ -1,0 +1,51 @@
+# Quality Gate
+
+One verdict on whether the whole `@Cultivar - Ecosystem` keeps each rule a `@Cultivar` has made mechanical, with each place where it does not.
+
+---
+
+## Earns Its Place
+
+A `@Cultivar` files an `@Instance` when it has a `## Check` of its own to hold the whole `@Cultivar - Ecosystem` to. A `@Cultivar` with nothing to claim files none.
+
+---
+
+## One Verdict
+
+The `@Quality Gate` passes only when no `## Check` of any filed `@Instance` fails, and its verdict is one answer for the whole `@Cultivar - Ecosystem`. A `## Check` that cannot run fails, so nothing passes because it went unread.
+
+---
+
+## Each Place Is Named
+
+Each place where a rule is not kept reaches its reader as a `## Finding`, at the file that answers for it, and at its line where a line does. Its reader goes from the `## Finding` to what needs fixing, without reading the output of any tool.
+
+---
+
+## Whole Coverage
+
+One run covers the whole `@Cultivar - Ecosystem`. A file is covered as soon as it exists, with nothing to register.
+
+---
+
+## Check
+
+One rule that an `@Instance` holds the whole `@Cultivar - Ecosystem` to. A `## Check` has a name, sits in one `## Tier`, and gives a `## Finding` for each place where its rule is not kept.
+
+---
+
+## Finding
+
+One place where a `## Check` is not kept: the file that answers for it, its lines where a line does, its `### Severity`, a code, and a message.
+
+### Severity
+
+A `## Finding` of severity `error` fails its `## Check`. A `## Finding` of severity `warning` is shown, and fails nothing.
+
+---
+
+## Tier
+
+How much a `## Check` costs to run, and so how often it can run. Each `## Check` is `fast` or `full`. A run of the `fast` `## Tier` runs each `fast` `## Check`, cheaply enough to follow each save of a file. A run of the `full` `## Tier` runs every `## Check`.
+
+A verdict names the `## Tier` it ran, and only a verdict of the `full` `## Tier` speaks for the `@Quality Gate`.

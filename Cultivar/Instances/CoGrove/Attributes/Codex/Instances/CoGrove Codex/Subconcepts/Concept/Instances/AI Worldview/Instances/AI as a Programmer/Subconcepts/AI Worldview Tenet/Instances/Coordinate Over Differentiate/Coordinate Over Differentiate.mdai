@@ -1,0 +1,93 @@
+# Coordinate Over Differentiate
+
+Reuse one structural shape everywhere before inventing a parallel variant. This allows the `@Agent` to safely infer shape. Differentiate only when forced uniformity would lie about the domain.
+
+---
+
+## Body
+
+The reader (human or `@Agent`) learns the shape once. After that, navigation is free.
+
+Align section structure across parallel artifacts — differences live in content, not skeleton.
+
+When something could be an exception, make it a regular case instead. Uniformity in the domain model beats accuracy to edge conditions. When uniformity would lie, split it into a named variant per `## Differentiate Over Exceptionalize`.
+
+---
+
+## Test
+
+Could a reader who knows one of these predict the shape of the next?
+
+---
+
+## `@Example Block`
+
+The `@Mdai Heading`s of three files, each for one step in making a book.
+
+### Bad
+
+Do not give each file a skeleton of its own. A reader who has learned the first learns the next from nothing.
+
+```
+# <Translate a Book>
+## Overview
+## How To
+## Notes
+
+# <Review a Book>
+## Purpose
+## Process
+## Gotchas
+
+# <Publish a Book>
+## Intro
+## Steps
+## Caveats
+```
+
+### Good
+
+Give the three one skeleton. What differs between them is what each section says.
+
+```
+# <Translate a Book>
+## Purpose
+## Steps
+## Edge Cases
+
+# <Review a Book>
+## Purpose
+## Steps
+## Edge Cases
+
+# <Publish a Book>
+## Purpose
+## Steps
+## Edge Cases
+```
+
+---
+
+## Differentiate Over Exceptionalize
+
+When uniformity would lie about the domain, the difference becomes a named type, never an exception.
+
+### `@Example Block`
+
+#### Bad
+
+Do not state a rule and then take part of it back.
+
+```
+A `@<Book>` is lent for three weeks, except a reference book, which stays in the building.
+```
+
+#### Good
+
+Name the two kinds, and say what is true of each.
+
+```
+There are two kinds of `@<Book>`: `@<Lending Book>` and `@<Reference Book>`.
+A `@<Lending Book>` is lent for three weeks.
+A `@<Reference Book>` stays in the building.
+```

@@ -1,0 +1,27 @@
+# CoGrove IDE Symbols Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_symbols_ts_module";
+```
+
+---
+
+## registerSymbols
+
+Register the document symbol provider: each `@Mdai Heading` of a `.mdai` file as its outline.
+
+### Use
+
+```
+registerSymbols()
+```
+
+### Returns
+
+#### Type
+
+vscode.Disposable

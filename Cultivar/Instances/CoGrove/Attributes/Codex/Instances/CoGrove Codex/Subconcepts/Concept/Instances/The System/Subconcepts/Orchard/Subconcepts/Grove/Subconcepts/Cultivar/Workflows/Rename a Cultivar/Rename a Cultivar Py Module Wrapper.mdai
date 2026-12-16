@@ -1,0 +1,58 @@
+# Rename a Cultivar Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import rename_a_cultivar_py_module
+```
+
+---
+
+## rename
+
+Rename a `@Cultivar` and each `@Concept` inside it named for it, then regenerate every `@Probe Cache` output, which `@Sync Probe Caches` commits. A rename that is refused, or that stops at a move, regenerates nothing. Progress lines go to stderr.
+
+### Use
+
+```
+rename(
+	old_name=<old_name>,
+	new_name=<new_name>
+)
+```
+
+### Arguments Table
+
+#### old_name
+
+##### Required
+
+##### Type
+
+str
+
+#### new_name
+
+##### Description
+
+The new name, bare. Unlike `old_name`, a leading `@` is not stripped: it is refused.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+`@Rename a Concept`'s `execute_rename` result, plus `old_name` and a `next_step`.
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` when `@Rename a Concept`'s name check refuses, when the `@Cultivar` is missing, when a `@Cultivar` already has the new name, or when a mid-run `@Move Files` refuses; the message names the failing move.

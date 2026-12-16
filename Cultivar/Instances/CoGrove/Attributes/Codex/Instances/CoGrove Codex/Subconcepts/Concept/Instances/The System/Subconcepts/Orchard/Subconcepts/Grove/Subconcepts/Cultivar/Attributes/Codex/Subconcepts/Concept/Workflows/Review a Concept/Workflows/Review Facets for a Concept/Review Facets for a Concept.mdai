@@ -1,0 +1,5 @@
+# Review Facets for a Concept
+
+A read of one `@Concept` whole, so that each statement about it sits in the file whose `@Facet` it belongs to, or is cut.
+
+---

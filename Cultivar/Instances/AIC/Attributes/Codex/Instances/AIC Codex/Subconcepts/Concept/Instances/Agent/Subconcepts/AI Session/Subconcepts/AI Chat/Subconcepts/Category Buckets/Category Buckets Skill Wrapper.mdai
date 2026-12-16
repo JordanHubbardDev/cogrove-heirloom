@@ -1,0 +1,51 @@
+# Category Buckets Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Category Buckets Skill`
+List: <List>
+Buckets: <Buckets>
+```
+
+---
+
+## Arguments Table
+
+### List
+
+#### Description
+
+The items to sort.
+
+#### Required
+
+#### Values
+
+A passage, a file, a todo list, or prose in the call.
+
+### Buckets
+
+#### Description
+
+The buckets to sort into, each a name and a description of what belongs in it (`@Category Buckets - Bucket`).
+
+#### Required
+
+#### Values
+
+An `@Instance` of `@Category Buckets`, or buckets named in the call.
+
+---
+
+## Outcome
+
+A grouped list, as an `@AI Chat - Response`.
+
+---
+
+## Promise
+
+The whole list will be returned, with each item where it belongs.

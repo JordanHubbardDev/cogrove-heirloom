@@ -1,0 +1,113 @@
+# Name Is Identity
+
+An `@Agent` finds each thing by its name, from anywhere, so the name is the identity of the thing: the only one of its kind, true to what the thing is, and the same wherever the thing goes.
+
+---
+
+## Body
+
+A `@Concept Reference` rests on this. It reaches its `@Concept` by name alone, which works only while no two share one.
+
+---
+
+## Test
+
+Would a search for this name find this thing, only this thing, and everywhere it goes?
+
+---
+
+## Distinctive Naming
+
+Prefer longer, specific names over shorter, more convenient ones. (Especially for files or variables used across multiple files.)
+
+This increases searchability and readability, makes code easier to debug and trace through multiple locations, and makes code easier to understand out of context.
+
+### `@Example Block`
+
+Four files, each in a folder of its own.
+
+#### Bad
+
+Do not give two things one name. A search returns both, and neither name says which is which.
+
+```
+Cover
+Cover
+Branch
+Branch
+```
+
+#### Good
+
+Give each a name that is the only one of its kind, and that says what it is.
+
+```
+Book Cover
+Bed Cover
+Family Tree Branch
+Library Branch
+```
+
+---
+
+## Accurate Naming
+
+Misnaming throws the `@Agent` off — it silently sets expectations. Name the thing what it is, instead of explaining why it isn't.
+
+### `@Example Block`
+
+#### Bad
+
+Do not keep a wrong name and explain it away.
+
+```
+Well, the UserLoginForm is not actually a form, it's actually the spot where it shows whether or not the user is logged in.
+```
+
+#### Good
+
+Rename it to what it is.
+
+```
+UserLoginStatusComponent
+```
+
+---
+
+## Consistent Naming
+
+Use the same name for a variable as it passes through props or from one `@Function` to another, so the `@Agent` can track it.
+
+Within reason. A utility cannot take its name from every place it is called. This is about subtle variations of the same value — the same variable should stay the same name through the code.
+
+### `@Example Block`
+
+One value passed down through props.
+
+#### Bad
+
+Do not give one value three names. A search for `userId` loses it at the first hop.
+
+```
+function ProfilePage({ userId }) {
+  return <Avatar id={userId} />
+}
+
+function Avatar({ id }) {
+  return <img src={avatarUrl({ uid: id })} />
+}
+```
+
+#### Good
+
+Match the names, even though they don't need to match in order to compile.
+
+```
+function ProfilePage({ userId }) {
+  return <Avatar userId={userId} />
+}
+
+function Avatar({ userId }) {
+  return <img src={avatarUrl({ userId })} />
+}
+```

@@ -1,0 +1,143 @@
+# Py Module Wrapper Example
+
+---
+
+## Import
+
+```python
+import person_py_module
+```
+
+---
+
+## greet_person
+
+Builds a greeting for one person.
+
+### Use
+
+```
+greet_person(
+	<name>,
+	age=<age>,
+	cities=<cities>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+Who the greeting is for.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### age
+
+##### Type
+
+int | None
+
+##### Default
+
+None
+
+#### cities
+
+##### Description
+
+Cities that person likes, named in the greeting in this order.
+
+##### Type
+
+tuple[str, ...]
+
+##### Default
+
+()
+
+### Returns
+
+The greeting text.
+
+#### Type
+
+str
+
+### Raises
+
+`ValueError` when `name` is blank.
+
+### Basic Invocation
+
+Greets by name alone:
+```
+greet_person("Robin")
+```
+
+### Multi-City Invocation
+
+Greets with every field:
+```
+greet_person(
+	"Robin",
+	age=100,
+	cities=("Riverton", "Lakeside", "Hilltop")
+)
+```
+
+---
+
+## DEFAULT_GREETING
+
+The greeting used for a person with no name.
+
+### Type
+
+str
+
+---
+
+## Greeter
+
+Sends greetings and remembers them.
+
+### sent
+
+Every greeting sent, oldest first.
+
+#### Type
+
+list[str]
+
+### send
+
+Sends one greeting and adds it to `sent`.
+
+#### Use
+
+```
+<greeter>.send(
+	<greeting>
+)
+```
+
+#### Arguments Table
+
+##### greeting
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str

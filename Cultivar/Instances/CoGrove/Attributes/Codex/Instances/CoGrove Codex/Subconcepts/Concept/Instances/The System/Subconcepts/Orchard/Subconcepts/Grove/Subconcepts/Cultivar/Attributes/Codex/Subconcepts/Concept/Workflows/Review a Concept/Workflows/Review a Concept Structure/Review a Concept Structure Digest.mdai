@@ -1,0 +1,148 @@
+# Review a Concept Structure Digest
+
+---
+
+## The Kind Is in Its Name
+
+Each `@Concept Kind` means what its name says, and nothing more. A `@Subconcept` is a part of the `@Concept` above it, an `@Attribute` is a property of it, a `@Variant` is a kind of it, and a `@Workflow` is something done with it.
+
+Which one a `@Concept` is takes judgment, as choosing between a class and a `@Function` does in code. There is no test to find, and a rule made up to stand in for one is arbitrary. Ask what the `@Concept` is to the one above it, in plain words, and the kind is the word you used.
+
+A kind that reads true stays. A `@Concept` on the line between two is a suggestion at most (`@Concept Kind Digest - Misclassified Concept Kind`).
+
+### `@Example Block`
+
+An `@<Index>` is filed as a `@Subconcept` of `@<Book>`.
+
+#### Bad
+
+Do not work the kind out from a count, or from any other rule the names do not state.
+
+```
+Each `@<Book>` has exactly one `@<Index>`, so it is an `@Attribute`.
+```
+
+#### Good
+
+Say what it is to the one above it.
+
+```
+An `@<Index>` is a part of a `@<Book>`: a `@Subconcept`.
+A `@<Binding>` is a property of a `@<Book>`: an `@Attribute`.
+```
+
+---
+
+## A Flat Folder
+
+A long row of `@Concept`s side by side is reason to look. Some of them usually have something in common that the rest do not, and the folder hides it: a reader cannot tell the structure, and which the others stand on.
+
+Where several share something, give them a parent, even one whose only job is to divide. What the parent has to say is what they have in common: what each of them is, or a rule that holds for each. Where the `@Concept` above already says it, it moves down to the parent (`@One Home`). A parent is divided again in the same way.
+
+A division follows something they have in common. One that shares nothing with the rest stays where it is.
+
+Something in common is something `@The System` acts on. Where it treats each of them the same way, they are equal, and stay side by side, whatever else a few of them share. What some share can also be their place among the rest, as on a scale: the parent above them all says it once, where each is held against the others, and a division would cut it.
+
+### Hidden Groups `@Example Block`
+
+A `@<Book>` holds a `@<Title>`, a `@<Foreword>`, a `@<Prologue>`, a `@<Chapter>`, an `@<Index>`, a `@<Cover>` and a `@<Spine>`.
+
+#### Bad
+
+Do not leave them side by side. The folder says seven equal parts, and hides which of them are alike.
+
+```
+<Book>/Subconcepts/
+  <Title>
+  <Foreword>
+  <Prologue>
+  <Chapter>
+  <Index>
+  <Cover>
+  <Spine>
+```
+
+#### Good
+
+Give each group the parent that says what it has in common. Four of them are each a `@<Book Section>`, and two of those are each a `@<Preliminary Part>`, which comes before the first `@<Chapter>`. The `@<Cover>` and the `@<Spine>` are each a part of the `@<Book Binding>`. The `@<Title>` is used by the rest, and stays.
+
+```
+<Book>/Subconcepts/
+  <Title>
+  <Book Section>/Variants/
+    <Preliminary Part>/Variants/
+      <Foreword>
+      <Prologue>
+    <Chapter>
+    <Index>
+  <Book Binding>/Subconcepts/
+    <Cover>
+    <Spine>
+```
+
+### A Scale `@Example Block`
+
+A `@<Book Condition>` holds a `@<Fine>`, a `@<Near Fine>`, a `@<Very Good>`, a `@<Good>`, a `@<Fair>` and a `@<Poor>`.
+
+#### Bad
+
+Do not divide a scale. The line is drawn through it, and each half ranks only against itself.
+
+```
+<Book Condition>/Variants/
+  <Valuable Condition>/Variants/
+    <Fine>
+    <Near Fine>
+    <Very Good>
+  <Readable Condition>/Variants/
+    <Good>
+    <Fair>
+    <Poor>
+```
+
+#### Good
+
+Leave them side by side. What they have in common is where each sits against the rest, and `@<Book Condition>` says it once.
+
+```
+<Book Condition>/Variants/
+  <Fine>
+  <Near Fine>
+  <Very Good>
+  <Good>
+  <Fair>
+  <Poor>
+```
+
+### Equal Children `@Example Block`
+
+A `@<Book Genre>` holds a `@<Mystery>`, a `@<Romance>`, a `@<Western>`, a `@<Fantasy>`, a `@<Science Fiction>` and a `@<Horror>`. The `@<Library>` shelves, lends and returns a book of each the same way.
+
+#### Bad
+
+Do not divide by a trait nothing acts on. Three of them are speculative, but the parent has nothing to say of them that the `@<Library>` uses.
+
+```
+<Book Genre>/Variants/
+  <Mystery>
+  <Romance>
+  <Western>
+  <Speculative Genre>/Variants/
+    <Fantasy>
+    <Science Fiction>
+    <Horror>
+```
+
+#### Good
+
+Leave them side by side. Each is a `@<Book Genre>`, and nothing more is said of any few of them.
+
+```
+<Book Genre>/Variants/
+  <Mystery>
+  <Romance>
+  <Western>
+  <Fantasy>
+  <Science Fiction>
+  <Horror>
+```

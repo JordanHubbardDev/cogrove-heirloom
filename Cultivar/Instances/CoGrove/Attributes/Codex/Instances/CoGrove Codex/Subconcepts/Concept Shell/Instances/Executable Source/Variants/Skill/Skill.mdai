@@ -1,0 +1,33 @@
+# Skill
+
+A program whose host is an `@Agent`: the goal it is given, and the information it needs to reach it.
+
+---
+
+## Goal
+
+What the steps are for, said plainly and directly, with nothing enumerated.
+
+---
+
+## Preparation
+
+Any information needed prior to starting the `@Skill`, told in narrative form. Any early escapes or checks, that don't impact or take action towards the final work.
+
+---
+
+## The Steps
+
+How the work is arranged around the judgment of the `@Agent`.
+
+---
+
+## Completeness Condition
+
+The promise the procedure ends in, subjective and in detail. It tells the `@Agent` how good the work has to be before it is done.
+
+---
+
+## Returns
+
+What the final response includes, one of the forms of `@AI Chat`, as a `@Concept Reference Standard - Format - Heading Path` to that `@Mdai Heading`.

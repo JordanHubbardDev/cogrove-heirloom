@@ -1,0 +1,29 @@
+# Threshold Standard
+
+---
+
+## Naming Convention
+
+The `@Threshold - Name` is written `<X> Threshold`, and follows `@Name Is Identity`.
+
+---
+
+## Simple And Subjective Threshold Convention
+
+Both the `@Threshold - Question` and the `@Threshold - Default` are short — one or two sentences each. Where either needs paragraphs, it is phrased as simpler, more subjective questions, and the judgement of the `@Agent` is trusted.
+
+A `@Threshold` that becomes too complex is a sign that the procedure is over-defined. Thresholds trust simplicity.
+
+### `@Example Block`
+
+```
+## Retry Threshold
+
+Is this failure one the caller can recover from by trying again? Retry when it is; surface it when it is not.
+```
+
+---
+
+## Placement
+
+A `@Threshold` has no file of its own. It is one `@Mdai Heading` and the paragraph under it, in a file of the `@Concept` whose decision it gates. That file is most often the `@Standard`.

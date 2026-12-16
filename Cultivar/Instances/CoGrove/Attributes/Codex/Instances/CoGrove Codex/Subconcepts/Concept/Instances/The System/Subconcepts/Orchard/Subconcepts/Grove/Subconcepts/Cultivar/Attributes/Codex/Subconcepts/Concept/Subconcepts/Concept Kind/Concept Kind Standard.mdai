@@ -1,0 +1,7 @@
+# Concept Kind Standard
+
+---
+
+## Collector
+
+The `@Concept - Folder` of a `@Concept` sits in the `@Collector` of its `@Concept Kind`.

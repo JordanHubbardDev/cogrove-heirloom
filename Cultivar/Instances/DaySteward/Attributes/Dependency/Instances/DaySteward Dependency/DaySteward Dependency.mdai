@@ -1,0 +1,31 @@
+# DaySteward Dependency
+
+---
+
+## Dependencies
+
+### `@AIC`
+
+### `@CoGrove`
+
+### `@Local Cron`
+
+### `@LocalDb`
+
+### `@MachineAI`
+
+### `@Mdai`
+
+### `@Py`
+
+---
+
+## Python Packages
+
+### icalendar
+
+>=7.3.0,<8
+
+### recurring-ical-events
+
+>=3.8.2,<4

@@ -1,0 +1,35 @@
+# Executable Module
+
+Where the logic of a `@Concept` lives, for another `@Concept` to import and call directly.
+
+---
+
+## Role
+
+A consumer imports an `@Executable Module` by its `@Concept - Programmatic Name` and calls each `@Function` it needs, with no process and no `@Command - Line` between them.
+
+---
+
+## Earns Its Place
+
+A `@Concept` carries an `@Executable Module` when it owns building blocks that another `@Concept` imports. It can carry an `@Executable Script` as well, for a caller that runs it in place of importing it. Code that offers neither surface takes neither shape, and is given one before it is merged.
+
+### Wrong `@Executable Module` Home
+
+Domain logic another `@Concept` would import lives in the `@Executable Module` of the `@Concept` that owns it, and an `@Executable Script` only calls it there.
+
+---
+
+## Resolution
+
+One resolver maps the programmatic name of each `@Executable Module` to its file, and an import uses only the name. A name is unique across the `@Cultivar - Ecosystem`, and a duplicate fails loudly and names both paths.
+
+### Path Arithmetic in an Import
+
+An import that reaches an `@Executable Module` by its path (`"../../Concept Folder/Concept Module"`) in place of its programmatic name (`"concept_module"`), or that changes where the language looks for one so that a path becomes importable. The import is rewritten to the programmatic name.
+
+---
+
+## Dependency Direction
+
+Dependencies between one `@Executable Module` and another run one way. A two-way dependency means a `@Function` is in the wrong one: move it, or pass in what it needs. An import inside a `@Function` can delay the cost of loading, and never closes a cycle.

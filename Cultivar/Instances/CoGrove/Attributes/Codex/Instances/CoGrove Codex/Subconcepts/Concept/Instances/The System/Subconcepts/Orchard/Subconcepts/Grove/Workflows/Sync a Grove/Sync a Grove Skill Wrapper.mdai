@@ -1,0 +1,47 @@
+# Sync a Grove Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Sync a Grove Skill`
+`@Grove`: <Grove>
+Source: <Source>
+```
+
+---
+
+## Arguments Table
+
+### `@Grove`
+
+#### Description
+
+The `@Grove` to sync, by its folder. It is a `@Grove` inside the `Groves/` folder of an `@Orchard`.
+
+#### Default
+
+The `@Grove` the `@AI Session` is in.
+
+### Source
+
+#### Description
+
+The folder or the link to bring new work from.
+
+#### Default
+
+The one `@Sync a Grove - Where It Comes From` gives.
+
+---
+
+## Outcome
+
+A `@Landing` of what is new in the source.
+
+---
+
+## Promise
+
+What the source brings and what `@The User` has made will be fitted together with an understanding of both, and each judgment will be clear to them.

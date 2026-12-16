@@ -1,0 +1,252 @@
+# Rename a Concept Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import rename_a_concept_py_module
+```
+
+---
+
+## rename
+
+A rename made whole: `plan_rename`, then `execute_rename`, then every `@Probe Cache` output regenerated, which `@Sync Probe Caches` commits. A rename that is refused, or that stops at a move, regenerates nothing. Progress lines go to stderr.
+
+### Use
+
+```
+rename(
+	old_path=<old_path>,
+	new_name=<new_name>,
+	recursive=<recursive>
+)
+```
+
+### Arguments Table
+
+#### old_path
+
+##### Description
+
+The `@Concept - Folder`, as a `@Grove - Path`: never the `@Spec` inside it.
+
+##### Required
+
+##### Type
+
+str
+
+#### new_name
+
+##### Description
+
+The new `@Concept - Name`: a bare stem that passes `validate_new_name`.
+
+##### Required
+
+##### Type
+
+str
+
+#### recursive
+
+##### Description
+
+Also renames every nested `@Concept` whose name starts with the words being replaced. Renaming `Local Database` to `Remote Database` replaces `Local`, so a nested `Local Notes` becomes `Remote Notes`.
+
+##### Type
+
+bool
+
+##### Default
+
+False
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` when `plan_rename` or `execute_rename` refuses.
+
+---
+
+## validate_new_name
+
+Refuse a new name that is not a `@Concept - Name`, per `@Concept Standard - Naming Convention - Shape`. A slash, a `.`, a `-`, and a leading `@` are all refused.
+
+### Use
+
+```
+validate_new_name(
+	<new_name>
+)
+```
+
+### Arguments Table
+
+#### new_name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+---
+
+## plan_rename
+
+Build the rename plan. Nothing moves.
+
+### Use
+
+```
+plan_rename(
+	old_path=<old_path>,
+	new_name=<new_name>,
+	recursive=<recursive>
+)
+```
+
+### Arguments Table
+
+#### old_path
+
+##### Description
+
+The `@Concept - Folder`, as a `@Grove - Path`: never the `@Spec` inside it.
+
+##### Required
+
+##### Type
+
+str
+
+#### new_name
+
+##### Description
+
+The new `@Concept - Name`: a bare stem that passes `validate_new_name`.
+
+##### Required
+
+##### Type
+
+str
+
+#### recursive
+
+##### Description
+
+Also renames every nested `@Concept` whose name starts with the words being replaced. Renaming `Local Database` to `Remote Database` replaces `Local`, so a nested `Local Notes` becomes `Remote Notes`.
+
+##### Type
+
+bool
+
+##### Default
+
+False
+
+### Returns
+
+`{old_path, new_name, recursive, operations}`. `operations` is the ordered moves, each an `(old, new)` pair, each side a `@Grove - Path`.
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` when `new_name` fails `validate_new_name` or is the current name, or when `old_path` is outside the `@Grove` or refused by `concept_py_module.validate_concept_target`.
+
+---
+
+## execute_rename
+
+One rename of several: executes a `plan_rename` plan, one `@Move Files` per operation. Each `@Probe Cache` output is left as it was, for a caller that regenerates them once its last rename is made. Progress lines go to stderr.
+
+### Use
+
+```
+execute_rename(
+	<plan>
+)
+```
+
+### Arguments Table
+
+#### plan
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+The plan's own keys, each move made with what it rewrote, the totals, and the review channel `concept_rewrites`. Each path in it is the one its file has once the last move is made.
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` before the first move when something already sits at an operation's new path, or when a tracked file the run would commit holds uncommitted changes (`move_files_py_module.uncommitted_in_the_way`). `ValueError` on the first operation `@Move Files` refuses; the message names it, and the moves before it stay made.
+
+---
+
+## enumerate_recursive_operations
+
+The ordered move-operation list for a recursive rename: the `@Concept - Folder` and that of every nested `@Concept` whose name starts with the words being replaced, deepest first.
+
+### Use
+
+```
+enumerate_recursive_operations(
+	<old_abs>,
+	new_name=<new_name>
+)
+```
+
+### Arguments Table
+
+#### old_abs
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+#### new_name
+
+##### Description
+
+The new `@Concept - Name`: a bare stem, trusted to have passed `validate_new_name`.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+list[tuple[str, str]]

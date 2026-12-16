@@ -1,0 +1,52 @@
+# CoGrove Dependency
+
+---
+
+## Dependencies
+
+### `@AIC`
+
+### `@LangAI`
+
+### `@MachineAI`
+
+### `@Mdai`
+
+### `@Py`
+
+### `@Ts`
+
+---
+
+## `@Command`s
+
+### gh
+
+>=2.17
+
+---
+
+## IDE Extensions
+
+### local.cogrove-ide
+
+### streetsidesoftware.code-spell-checker
+
+---
+
+## Git Ignore
+
+```
+**/Artifacts/
+/.worktrees/
+.env
+.cache/
+/Tended Codebases/
+```
+
+### Keep Searchable
+
+```
+**/Artifacts/
+/Tended Codebases/
+```

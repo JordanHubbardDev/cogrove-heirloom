@@ -1,0 +1,55 @@
+# Facet Standard
+
+---
+
+## Body
+
+A `@Concept` carries a `@Facet` only when that `@Facet` `@Earns Its Place`.
+
+Each statement about a `@Concept` belongs to one `@Facet`, and sits in the one file that plays it. No other file repeats the statement or summarizes it. A `@Concept Reference` to it is not a repeat, and a file at `@Facet Standard - Hierarchy - Derived` is allowed to repeat it. When the file it belongs in does not exist yet, it is created, however small.
+
+---
+
+## A `@Facet` a `@Cultivar` Defines
+
+A `@Cultivar` that reads a kind of file any `@Concept` can carry, the way a `@<Front Desk>` reads each `@<Loan Card>`, defines a `@Facet` for it: a `@Variant` filed through a `@Concept Shell` of `@Facet`. Its code finds each `@Facet - Record` through `@System Probe Py Module Wrapper - probe_system`, wherever the file sits.
+
+---
+
+## Filename Convention
+
+The filename of a `@Spec` is its `@Concept - Name`, with nothing after it (`<Concept>.mdai`). A file whose name is fixed by a tool keeps that name, and is an `@Asset`. Every other file is named for its `@Concept` first, and carries the name of its `@Facet` after that as a suffix.
+
+The name of one `@Facet` can end in the name of another, the way `@File Template` ends in `@Template`. A filename that ends in the longer name ends in the shorter one as well, and the `@Folder` the file sits in settles which of them is its `@Facet`. If the `@Folder` leaves that open, the filename is a structural error.
+
+---
+
+## Hierarchy
+
+The `@Spec` of each `@Facet` says which of these levels of authority that `@Facet` holds.
+
+### Top
+
+A `@Spec` is the highest authority on its `@Concept`, and it sets the bounds. Each other `@Facet`, each `@Concept Kind - Record` and the code say more than the `@Spec` does, and each of them is interpreted within it.
+
+### Secondary Authority
+
+A `@Facet` at this level sits outside the individual ways the `@Concept` is built, or across them. It applies to the whole `@Concept`. What it says holds however the `@Concept` is built, and whatever builds the `@Concept` is held to it.
+
+It can be written before anything is built, and it still upholds `@Intent Over Implementation`.
+
+### Content Wrapper
+
+An `@Executable Wrapper` goes with one individual part of the implementation, and carries the intent of that part.
+
+### Content
+
+A `@Facet` at this level is itself an individual part of the implementation. Pretty much everything the other levels leave is here, as the content that carries out the rules.
+
+### Derived
+
+Anything derived from anything else.
+
+### None
+
+Sits outside the Hierarchy.

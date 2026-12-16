@@ -1,0 +1,43 @@
+# CoGrove IDE Extension Digest
+
+---
+
+## How `@CoGrove IDE Extension` Works
+
+`@CoGrove IDE Extension` is the editor extension of `@The System`: it shows the `@Quality Gate` of each `@Grove`, and makes `@Mdai` a language the editor knows.
+
+It is written in the `@Grove` like any other `@Concept`, then, built into one file the editor can run, and, finally, installed into the editor as a copy. 
+
+Once installed, it serves whichever `@Grove` a file sits in.
+
+### Written Like Any Other `@Concept`
+
+The extension is not a separate codebase. Its `@Concept - Folder` is also the folder an editor expects an extension to be, and each piece of its code is a `@Concept` of its own beneath it: a `@Ts Module`, beside the `@Ts Module Wrapper` that says what it offers.
+
+It imports by `@Concept - Programmatic Name`, not by path, and takes from other `@Cultivar`s what they already offer: how to find a `@Cultivar - Ecosystem`, how to run `@System Probe`, and how to run the `@Quality Gate`.
+
+### Built Into One File
+
+The editor runs one JavaScript file, not a tree of `@Ts Module`s. esbuild starts from `@CoGrove IDE Extension Startup`, follows each `@Concept - Programmatic Name` to its file wherever it sits in the `@Grove`, and bundles it all together. The editor's own API is left out of the bundle, since the editor provides it.
+
+### Installed as a Copy
+
+`@Install a CoGrove IDE Extension` packs the bundle, the manifest and the assets into a VSIX, the package an editor built on VS Code installs from, and gives it to the editor. The editor keeps its own copy, with no link back to the `@Grove` it was built in.
+
+A change to the extension's code reaches the editor only once it is installed again.
+
+### One Install, Every `@Grove`
+
+The installed copy holds the extension's code, and nothing of any `@Grove`. It learns each `@Grove` while it runs, from the files open in it.
+
+#### `@CoGrove IDE Grove Root`
+
+For each open file, and each folder of the window, the extension finds the nearest `@Grove` above it, a `@Work Grove` included, and keeps one `@CoGrove IDE Grove Root` for it.
+
+The root runs that `@Grove`'s own `@System Probe` to fill its `@CoGrove IDE Index`, then the `fast` tier of that `@Grove`'s own `@Quality Gate`, and runs both again when a file under it changes. It reads its findings from the run the `@Quality Gate` keeps for each `@Quality Gate - Tier`, so a run an `@Agent` started in a terminal marks the editor too. Two `@Grove`s open side by side never read each other's.
+
+This is why one install serves every `@Grove`. The rules live in each `@Grove`, and the extension asks each one for them.
+
+#### `@CoGrove IDE Feature`
+
+Each `@CoGrove IDE Feature` answers one kind of question from the editor, such as what a `@Concept Reference` names or where a fault sits. One that needs the `@Grove` reads its file's root, and never builds it (`@CoGrove IDE Runtime Standard - A Feature Only Reads a Root`). One that needs only the open file, such as the outline, works in any folder.

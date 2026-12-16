@@ -1,0 +1,59 @@
+# House Voice Example
+
+---
+
+## Body
+
+````mdai
+# Loan Standard
+
+---
+
+## Who Can Borrow
+
+### Resident
+
+Anyone who lives, works, or goes to school in town.
+
+### Guest
+
+Anyone staying in town for part of the year. Their card expires when they leave.
+
+### Child
+
+Any `@<Reader>` under twelve, with the signature of an adult who will answer for the `@<Loan>`.
+
+---
+
+## Due Date
+
+A `@<Loan>` lasts three weeks. The `@<Front Desk>` stamps the due date inside the front cover, where the `@<Reader>` will see it every time they open the `@<Book>`.
+
+A `@<Reader>` who needs longer can renew the `@<Loan>` twice, in person or by phone. Renewing adds three weeks to the current due date, so nobody loses time by renewing early. The `@<Front Desk>` refuses only when somebody else is waiting for the `@<Book>`, and then tells the `@<Reader>` which day it has to be back.
+
+---
+
+## Late Returns
+
+`@<The Library>` does not charge for a late `@<Book>`. A fine tends to keep people away more than it brings anything back, and the people it keeps away are usually the ones with the least to spend. Instead, a `@<Reader>` cannot borrow another `@<Book>` until the late one is returned.
+
+After sixty days, the `@<Front Desk>` stops waiting and treats the `@<Book>` as lost.
+
+---
+
+## Damage
+
+When a `@<Book>` is returned, the `@<Librarian>` checks it against the `@<Book Condition> - Reader Enjoyment Threshold`. If it does not pass, it has to be replaced.
+
+### Replacement
+
+A `@<Reader>` who loses or destroys a `@<Book>` can pay for it, or bring in another `@<Book> - Copy` that passes the `@<Book Condition> - Reader Enjoyment Threshold`.
+
+`@<The Library>` would rather have the `@<Book> - Copy`, which saves the `@<Librarian>` from ordering and cataloging a new one.
+
+---
+
+## Borrowing for Someone Else
+
+A `@<Reader>` can borrow a `@<Book>` for somebody who cannot come in, such as a neighbor who is ill. The `@<Loan>` still belongs to the `@<Reader>` whose card was used. They are the one the `@<Front Desk>` calls when the `@<Book>` is late, and the one who replaces it if the neighbor loses it.
+````

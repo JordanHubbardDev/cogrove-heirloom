@@ -1,0 +1,41 @@
+# Executable Contract
+
+---
+
+## Arguments
+
+One row per `@Executable Argument`, in call order, in an `@Mdai Table` titled `Arguments Table`.
+
+---
+
+## Returns
+
+What the call returns.
+
+### Type
+
+The return type as the code declares it.
+
+---
+
+## Status
+
+One row per `status` the result can carry, in an `@Mdai Table` titled `Status Table`.
+
+### Ok
+
+Present where `ok` is true on that status.
+
+### Means
+
+What the call did, and what it left undone, when it ends on that status.
+
+### Keys
+
+Each key the result carries on that status alone.
+
+---
+
+## Raises
+
+Each error a caller should expect, and when.

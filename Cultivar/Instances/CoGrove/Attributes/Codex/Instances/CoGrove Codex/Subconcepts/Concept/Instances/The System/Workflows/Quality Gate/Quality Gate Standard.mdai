@@ -1,0 +1,43 @@
+# Quality Gate Standard
+
+---
+
+## A Check Gives Findings
+
+A `@Quality Gate - Check` gives its findings, and raises nothing. A `@Quality Gate - Check` that raises fails with one `error` `@Quality Gate - Finding` that names what was raised, on the `@Py Module` of its `@Instance`.
+
+---
+
+## A Finding Names a File
+
+Each `@Quality Gate - Finding` names, as a `@Grove - Path`, the file that answers for it, such as `requirements.lock` for an advisory against a package that file pins. Its lines count from 1, and are left empty where no line answers for it.
+
+### A Check That Cannot Run
+
+A `@Quality Gate - Check` that cannot run, such as one whose tool is missing, gives one `error` `@Quality Gate - Finding` that says so and names what would put it right. That `@Quality Gate - Finding` names the file that answers for it, such as `package.json` for a tool that npm installs, or else the `@Py Module` of its `@Instance`.
+
+---
+
+## A Tool Is Read From Its Structured Output
+
+A `@Quality Gate - Check` that runs a tool reads what the tool found from its structured output, such as the JSON it writes, and never from the text it writes for people. Where a tool can write both in one run, the text it writes for people still streams to stderr while it runs.
+
+A tool that exits non-zero, and gives no `@Quality Gate - Finding` that can be read, gives one `error` `@Quality Gate - Finding` that says so, so a change to what the tool writes fails the `@Quality Gate - Check` rather than passing it.
+
+---
+
+## The Tier of a Check
+
+A `@Quality Gate - Check` is `fast` when it reads only the files of the `@Grove`: it reaches no network, and runs no code of the `@Grove`, such as a test. Every other `@Quality Gate - Check` is `full`.
+
+---
+
+## Coverage
+
+A `@Quality Gate - Check` finds what it reads from the `@Grove` itself, such as each file git lists, and names no file of its own to read.
+
+---
+
+## Output
+
+The `@Py Script` of the `@Quality Gate`, and the `@Py Script` of each `@Instance`, writes one JSON document to stdout that holds every `@Quality Gate - Finding` of its run, and exits 0 only when the run passes. stderr carries the progress of the run, what each tool prints for people, and a readable rendering of the findings, which ends with the verdict.

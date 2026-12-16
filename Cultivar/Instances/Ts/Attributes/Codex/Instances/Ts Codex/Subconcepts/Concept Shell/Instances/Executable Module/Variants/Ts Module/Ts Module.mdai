@@ -1,0 +1,35 @@
+# Ts Module
+
+Shared TypeScript logic a `@Concept` exposes for import — programmatic-name aliases at build time, not relative paths.
+
+---
+
+## Filename
+
+`<Concept> Ts Module.ts`.
+
+---
+
+## Programmatic Name
+
+Per `@Concept - Programmatic Name`: `import { functionName } from "mdai_heading_ts_module"`.
+
+---
+
+## Resolver
+
+The import map is `tsconfig.paths.json` at the `@Grove` `@Folder - Root`. `compilerOptions.paths` maps each programmatic name to a one-element list holding the `@Grove - Path` of its `.ts` file. Root `tsconfig.json` extends that file, so `tsc` reads it; esbuild and Vitest read `compilerOptions.paths` and take each name's first entry. Resolution is static and build-time. `@Sync Probe Caches` regenerates the file from the `@Ts Module Probe Cache` declaration and fails on a duplicate name; `@CoGrove Gate` fails when the file is stale.
+
+---
+
+## Assets Table
+
+### Compiler Config
+
+#### Path
+
+`/tsconfig.json`
+
+#### Description
+
+What `tsc` reads. It extends `tsconfig.paths.json` (`## Resolver`).

@@ -1,0 +1,15 @@
+# Coding Agent Harness Standard
+
+---
+
+## Only Here
+
+Nothing outside `@Coding Agent Harness` and its `@Coding Agent Harness - Reach` names the product, builds its `@Command - Line`, or reads or writes a file of its own. It asks in the terms of `@Coding Agent Harness`, through `@Coding Agent Harness Py Module Wrapper`, and each value particular to the harness that code uses sits in `@Coding Agent Harness Py Module` alone.
+
+A file the harness keeps in the `@Grove` is ignored through `@AIC Dependency - Git Ignore`, which is in its `@Coding Agent Harness - Reach`.
+
+---
+
+## Build on What It Offers
+
+What `@The System` builds outside `@Coding Agent Harness` rests on a section of `@Coding Agent Harness`.

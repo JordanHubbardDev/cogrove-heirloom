@@ -1,0 +1,55 @@
+# Make a Release
+
+Show `@The User` what a `@Release` would hold, and make it once they say yes.
+
+---
+
+## What `@The User` Calls It
+
+"Merge to main" is what `@The User` says when they ask for a `@Release`. `@Make a Release` is the one `@Workflow` that moves the `@Main Branch`. It makes no `@Landing`, and a `@Release` holds whatever has landed by then.
+
+---
+
+## On `@The User`'s Word
+
+The `@Main Branch` is public, so it moves only on the word of `@The User`. Asked plainly, `@Make a Release` gives its `## Report` and moves nothing. It moves the `@Main Branch` only when it is told to release in so many words, and it is told that only after `@The User` has seen the `## Report` and said yes to it.
+
+---
+
+## Report
+
+What a `@Release` would hold, read before anything moves: each `@Landing` since the last `@Release`, by its title, the version the `@Release` would be given, and anything in the way. On a `@Release - Remote Release` it is read from the `@Remote Repository`, so it sees a `@Release` or a `@Landing` that another `@Machine` made.
+
+A `@Release` is made of the commit the `## Report` gave. Where another `@Landing` was made before the yes came, `@Make a Release` refuses and the `## Report` is read again, so what is released is what `@The User` said yes to.
+
+---
+
+## The Page Is Part of the Yes
+
+On a `@Release - Remote Release`, `@The User` reads the `@Release - Page` along with the `## Report`, and says yes to both. `@Make a Release` publishes the page once the `@Version Control - Tag` is made, and refuses to start without one.
+
+---
+
+## Half Made
+
+`@Make a Release` moves the `@Main Branch` first, and makes the `@Version Control - Tag` second. Where the `@Version Control - Tag` cannot be made, it says that the `@Release` is half made, and a run made again makes the `@Version Control - Tag`.
+
+---
+
+## Any Folder
+
+`@Make a Release` runs the same in the `@Grove - Primary` and in a `@Work Grove`. It changes no file in either, and moves neither the `@Version Control Branch` the `@Grove` is on nor the `@Staging Branch`.
+
+---
+
+## A Server Stays as It Was
+
+A `@Release` reaches no `@Remote Machine` by itself. `@Sync a Remote Machine` brings it there.
+
+---
+
+## A Refusal Says Why
+
+Where a `@Release` cannot be made, nothing moves, and `@Make a Release` says why in plain words.
+
+Two refusals name a state that should never arise: a `@Main Branch` that holds a commit the `@Staging Branch` lacks, and a `@Version Control - Tag` of the next number on a commit the `@Staging Branch` does not hold. Each is reported to `@The User` as it is found. `@Make a Release` repairs neither, because either repair would rewrite history that others hold.

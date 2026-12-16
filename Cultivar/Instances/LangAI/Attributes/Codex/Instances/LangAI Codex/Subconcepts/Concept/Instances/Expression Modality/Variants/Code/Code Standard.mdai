@@ -1,0 +1,67 @@
+# Code Standard
+
+---
+
+## No Redirects
+
+No redirects, renames, legacy code, shims, re-exports, things connect directly so we're not file hopping more than we need to. Don't be lazy.
+
+### `@Example Block`
+
+#### Bad
+
+function_a is called in 4 places, and a new function_b is introduced. Do not rewrite "function_a" to directly pass its own arguments to "function_b", in place of replacing "function_a" with "function_b" wherever it is called. This is bad and lazy.
+
+#### Good
+
+function_a is cut and replaced with function_b. Do the extra work to ensure consistency.
+
+### Specialization Shims
+
+Leave alone. Where a more complex set of settings are localized and passed to another `@Function` is okay.
+
+#### `@Example Block`
+
+function_a takes 8 arguments, and function_b is written to auto-derive 5 of them. This is okay - it's true convenience and consistency.
+
+---
+
+## No Carveouts
+
+No carveouts - no specialized rules for certain named cases.
+
+### `@Example Block`
+
+#### Bad
+
+Do not say, in function_a, "if caller is x, then do y" (this is a carveout for x - x is mentioned by name.)
+
+Do not style `.page-home .button` so the home page's button looks different.
+
+#### Good
+
+Abstract to a flag, add an argument to function_a, and have x pass it. (This is an abstraction - we figure out what behavior is *needed* and allow x to access it.)
+
+Add a `.button--large` modifier the home page applies.
+
+---
+
+## String Quotes
+
+Where the language offers a choice of string quote, string literals use double quotes.
+
+---
+
+## Paths
+
+A path built from a base and fixed segments carries the fixed run as one slash-separated literal (`"a/b/c.py"`), not one literal per segment (`"a", "b", "c.py"`). One literal is one greppable token, so a move rewrites it mechanically; a split run is invisible to find-and-replace. A dynamic segment breaks the run, and the literals on either side of it stay separate.
+
+---
+
+## Naming a `@Concept`
+
+Code that means a `@Concept` names it by its `@Concept - Programmatic Name`, as an import or a `pycli` call names an `@Executable`.
+
+An `@Mdai Heading` of a `@Concept` is named in code by the `@Concept - Programmatic Name`, then by the `@Mdai Heading` in the same form, as `grove_path` names `@Grove - Path`.
+
+A URL names a `@Concept` by its `@Concept - Url Name`, and a file or a folder by its `@Concept - Name`.

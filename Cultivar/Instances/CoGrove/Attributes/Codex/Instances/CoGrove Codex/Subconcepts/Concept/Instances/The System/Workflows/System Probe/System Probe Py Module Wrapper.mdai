@@ -1,0 +1,289 @@
+# System Probe Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import system_probe_py_module
+```
+
+---
+
+## probe_system
+
+The programmatic entry from inside the `@Grove`. Returns each `@System Probe - Record` the filters keep.
+
+Chains come from the is-a graph of `@Concept Py Module` across the `@Cultivar - Ecosystem`, built on first use, with each incoherent name left out (`@Concept Py Module Wrapper - facet_chains`).
+
+Each asset a `@Spec` declares in its `@Asset - Assets Table Section` classifies the matching walked file as `facet: asset`; a declared path with no file, or one another `@Spec` already claims, flags that `@Spec`. Each `@System Probe - Root File` takes the `@Cultivar` of what claims it, and one that nothing claims carries `structural_error` with a null `cultivar`.
+
+### Use
+
+```
+probe_system(
+	cultivar=<cultivar>,
+	facet=<facet>,
+	concept_kind=<concept_kind>,
+	parent_concept=<parent_concept>,
+	name_glob=<name_glob>,
+	filetype=<filetype>,
+	system_probe_records=<system_probe_records>
+)
+```
+
+### Arguments Table
+
+#### cultivar
+
+##### Description
+
+Keeps each `@System Probe - Record` whose owning `@Cultivar` is in the set. `None` keeps every `@Cultivar`.
+
+##### Type
+
+list[str] | None
+
+##### Default
+
+None
+
+#### facet
+
+##### Description
+
+Keeps each `@System Probe - Record` whose `facet_chain` holds any of the slugs, so an ancestor such as `executable_module` keeps every `@Facet` beneath it. Each slug is one of `facet_choices()`.
+
+##### Type
+
+list[str] | None
+
+##### Default
+
+None
+
+#### concept_kind
+
+##### Description
+
+Keeps each `@System Probe - Record` whose `concept_kind` is in the set. Each is one of `CONCEPT_KIND_CHOICES`.
+
+##### Type
+
+list[str] | None
+
+##### Default
+
+None
+
+#### parent_concept
+
+##### Description
+
+Keeps each `@System Probe - Record` whose parent `@Concept` has exactly this name, spelled as the `@Concept - Folder` is (`AI Worldview Tenet`) and not as a slug.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### name_glob
+
+##### Description
+
+Keeps each `@System Probe - Record` whose file stem matches this glob, case-sensitively. A stem has no suffix, so a pattern such as `*.mdai` matches nothing.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### filetype
+
+##### Description
+
+Keeps each `@System Probe - Record` whose path suffix is in the set (e.g. `.mdai`).
+
+##### Type
+
+list[str] | None
+
+##### Default
+
+None
+
+#### system_probe_records
+
+##### Description
+
+A `scan_system_probe_records` result to filter in place of a fresh walk, for a caller that probes more than once.
+
+##### Type
+
+list[dict] | None
+
+##### Default
+
+None
+
+### Returns
+
+The probe payload.
+
+#### scanned_count
+
+The count of each `@System Probe - Record` before filtering.
+
+#### filtered_count
+
+The count of each `@System Probe - Record` the filters keep.
+
+#### filters
+
+The filter set echoed back: each argument but `system_probe_records`.
+
+#### system_probe_records
+
+Each `@System Probe - Record` the filters keep, sorted by `cultivar`, then `path`, with an unclaimed `@System Probe - Root File` first. Each is one classified file.
+
+A file that cannot be classified carries `structural_error` with every classification field null. A classified `@Spec` whose `@Asset - Assets Table Section` is ambiguous, holds a row that gives no path, or names a missing file keeps its classification and also carries `structural_error`.
+
+##### cultivar
+
+The owning `@Cultivar - Name`, or null for a `@System Probe - Root File` that nothing claims.
+
+##### path
+
+Its `@Grove - Path`.
+
+##### facet
+
+The `@Facet` slug — the leaf of `facet_chain`.
+
+##### facet_chain
+
+The full is-a chain of the classifying `@Facet`, each link a `@Concept - Programmatic Name`, root included (e.g. `["facet", "executable", "executable_source", "executable_script", "py_script"]`); `["spec"]` / `["asset"]` for a `@Spec` and an `@Asset`, which carry no suffix.
+
+##### concept
+
+The `@Concept - Name` of the owning `@Concept`.
+
+##### concept_chain
+
+The is-a chain of the owning `@Concept` — its trailing `Variants/` ancestry ending at itself, carried on from the `@Concept - Folder` that a `@Concept Shell` it starts at resolves to, each link a `@Concept - Programmatic Name`. Only `Variants/` hops are is-a; the chain breaks at any other `@Collector` hop, so a chain most often holds the name of its own `@Concept` alone. Null for the `@System Probe - Record` of a `@Scratch`, whose `concept` is a free-form note name, not a graph node.
+
+##### concept_kind
+
+The `@Concept Kind` of the owning `@Concept`.
+
+##### parent_concept
+
+The `@Concept - Name` of the parent `@Concept`.
+
+##### mdai_file_title
+
+The `@Mdai File Title`, for `.mdai` files.
+
+##### definition
+
+The definition text, when present.
+
+##### structural_error
+
+The failure message when classification failed; otherwise null.
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for an unknown `facet` or `concept_kind`. `RuntimeError` for a `cultivar` that names no `@Cultivar`.
+
+---
+
+## scan_system_probe_records
+
+Each classified `@System Probe - Record` in the `@Cultivar - Ecosystem`, and one for each `@System Probe - Root File`, unfiltered: the walk `probe_system` filters.
+
+### Use
+
+```
+scan_system_probe_records()
+```
+
+### Returns
+
+#### Type
+
+list[dict]
+
+---
+
+## translate_filter
+
+A CLI-style filter string translated into `probe_system` keyword arguments. Repeatable flags accumulate into lists; an unknown flag or a missing value raises `RuntimeError`.
+
+### Use
+
+```
+translate_filter(
+	<filter_string>
+)
+```
+
+### Arguments Table
+
+#### filter_string
+
+##### Description
+
+The flags of `@System Probe Py Script Wrapper` as one string, as a `@Command - Line` holds them, such as `--facet spec --parent-concept "AI Worldview Tenet"`. A value with a space is quoted, as in a shell.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## facet_choices
+
+The valid `@Facet` slugs — every `@Concept - Programmatic Name` that appears in any chain rooted at `@Facet` from `@Concept Py Module Wrapper - facet_chains`, plus `spec` and `asset`. Chains include their `facet` root, so `facet` itself is queryable (`--facet facet` = any `@Facet` that carries a suffix). The set the `--facet` CLI flag accepts; a leaf name is an exact match, an ancestor name matches any of its descendants. Vocabulary ownership is `@Concept Py Module`; Probe only exposes the CLI choice set.
+
+### Use
+
+```
+facet_choices()
+```
+
+### Returns
+
+#### Type
+
+tuple[str, ...]
+
+---
+
+## CONCEPT_KIND_CHOICES
+
+The slug of each valid `@Concept Kind`, from `@Cultivar Py Module Wrapper - COLLECTOR_KIND_BY_NAME` — the set the `--concept-kind` CLI flag accepts.
+
+### Type
+
+tuple[str, ...]

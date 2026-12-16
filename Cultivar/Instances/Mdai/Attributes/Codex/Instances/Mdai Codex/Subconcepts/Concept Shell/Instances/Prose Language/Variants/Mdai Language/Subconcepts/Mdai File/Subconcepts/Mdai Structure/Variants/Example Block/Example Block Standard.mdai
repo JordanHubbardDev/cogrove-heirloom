@@ -1,0 +1,41 @@
+# Example Block Standard
+
+---
+
+## Made Up
+
+An `@Example Block` is made up. It speaks of something `@The System` does not hold, such as a book, so that no change to `@The System` can put the example out of date.
+
+---
+
+## `@Mdai Heading`
+
+The `@Mdai Heading` of an `@Example Block` is the `@Concept Reference` `` `@Example Block` ``, one level below the `@Mdai Heading` of whatever it illustrates.
+
+Where several illustrate the same thing, each `@Mdai Heading` has a name in front of the `@Concept Reference` to tell it from the others, and no extra `@Mdai Heading` groups them.
+
+---
+
+## Body
+
+When an `@Example Block` contrasts nothing, its `@Mdai Heading - Body` is the example alone.
+
+---
+
+## Contrast
+
+An `@Example Block` that contrasts what to avoid with what to do has the `@Mdai Heading` `Bad` followed by the `@Mdai Heading` `Good`, each one level below the `@Mdai Heading` of the `@Example Block`. Under each of the two comes prose, then a code fence, or only one of these. Where both share a setting, a line directly under the `@Mdai Heading` of the `@Example Block` describes it.
+
+### Bad
+
+`Bad` shows what to avoid. Its prose is worded as a negative instruction ("Do not…"), so that nobody reads the bad example as a direction to follow.
+
+### Good
+
+`Good` shows what to do instead, and its prose says what action to take. Where the fix is to cut something, the prose says so, and there is no code fence.
+
+---
+
+## One Point
+
+An `@Example Block` makes one point, with at most one `Bad` and one `Good`. Further examples of the same point go under that same `Bad` and `Good`, in its code fence. A different point gets an `@Example Block` of its own.

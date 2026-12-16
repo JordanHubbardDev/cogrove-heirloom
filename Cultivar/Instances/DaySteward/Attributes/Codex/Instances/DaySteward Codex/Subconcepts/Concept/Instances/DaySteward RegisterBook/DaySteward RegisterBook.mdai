@@ -1,0 +1,11 @@
+# DaySteward RegisterBook
+
+Where one kind of thing that reaches `@The User` is kept, such as messages or events, along with the general rules they have for it.
+
+---
+
+## General Rules
+
+Each kind's `@Artifact` holds the rules of `@The User` for that kind in prose, such as what concerns this `@Grove`, or when to remind by default. Its `@File Template` is the shape.
+
+A source's preferences add to these rules, and hold where the two differ.

@@ -1,0 +1,64 @@
+# Review a Digest for a Cultivar Skill
+
+---
+
+## Use
+
+```
+`@Review a Digest for a Cultivar Skill`
+`@Cultivar`: <Cultivar>
+```
+
+---
+
+## Arguments Table
+
+### `@Cultivar`
+
+#### Description
+
+The `@Cultivar` to introduce. A `@Digest` it already has is a draft: keep what is good in it, and you can rewrite the rest.
+
+#### Required
+
+#### Values
+
+A `@Cultivar - Name`.
+
+---
+
+## Goal
+
+Derive the meaning of a `@Cultivar` and write its `@Cultivar - Instance Digest`.
+
+---
+
+## Preparation
+
+### Learn the `@Cultivar`
+
+Study the `@Cultivar`, both what it says of itself, and how its used across `@The System`. Go on when you could explain, simply, what it is for and how its parts come together. Critically examine what the `@Cultivar` says of itself, compared to what it actually does. 
+
+---
+
+## The Steps
+
+### Write It
+
+`@Cultivar Standard - Instance Digest` says how a `@Cultivar - Instance Digest` reads. The `@Review a Digest for a Cultivar Digest` has rules for writing, and `@Review a Digest for a Cultivar Example` shows an example.
+
+`@Review Prose in a File Skill` is there for what you write.
+
+---
+
+## Completeness Condition
+
+Someone new to the `@Cultivar` reads its `@Cultivar - Instance Digest` once, quickly, and comes away with a basic understanding, and helpful questions. 
+
+They understand only the most important `@Concept`s, as they're commonly used, and have a bird's eye view of the core structure. 
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

@@ -1,0 +1,141 @@
+# Cultivar Brand File Template
+
+---
+
+## Instructions
+
+Each slot is held to `@Cultivar Brand Standard`.
+
+Omit a slot nothing is decided for, its `@Mdai Heading` and all.
+
+---
+
+## Format
+
+```mdai
+# [ Cultivar Name ] Cultivar Brand
+
+---
+
+## Amends
+
+[ The brand this one amends, per `@Cultivar Brand - Brand Family`. | Omit on a root. Each `@Mdai Body Section` after it then holds only what differs, and one that matches the base is omitted. ]
+
+---
+
+## Position
+
+### Audience
+
+[ One person in one moment: who they are, and what they are doing when they meet the brand. ]
+
+### Alternative
+
+[ What that person uses or does today instead. ]
+
+### Difference
+
+[ What only this does, as one sentence: "The only <category> that <difference>." ]
+
+---
+
+## Identity
+
+### Name
+
+[ The name as the audience reads it, with its spelling and casing. ]
+
+### Tagline
+
+[ Optional. ]
+
+### Elevator Line
+
+[ One sentence a stranger could repeat. ]
+
+### Personality
+
+#### [ Trait | Three to five. ]
+
+[ What the trait means here, and where it stops. ]
+
+---
+
+## Verbal
+
+### Tone
+
+[ Where the tone sits, and how it shifts with the reader's situation. | A short paragraph. ]
+
+### Vocabulary
+
+[ The words the brand uses the same way every time. ]
+
+### Sample Lines
+
+#### [ Situation | Repeat for each. ]
+
+[ The line as it would appear. ]
+
+---
+
+## Visual
+
+### Logo
+
+[ What the mark depicts and the idea it carries, the smallest size it holds at, and what it may sit on. | Its files are listed under Assets. ]
+
+### Graphic Style
+
+[ The line, shape, and imagery every graphic shares with the logo. ]
+
+### Illustrative Metaphors
+
+#### [ Metaphor | The dominant one first. ]
+
+[ What it stands for. ]
+
+---
+
+## Color Table
+
+### [ Swatch name | Repeat for each. ]
+
+#### Hex
+
+[ `#rrggbb` ]
+
+#### Use
+
+[ Where it appears, and how much of a surface it covers. ]
+
+#### Text
+
+[ The swatch that stays readable on it. | Omit where it never sits behind text. ]
+
+---
+
+## Typography Table
+
+### [ Role | Repeat for each. ]
+
+#### Family
+
+[ The typeface. ]
+
+#### Fallback
+
+[ The system font that stands in when the family cannot load. ]
+
+#### Source
+
+[ Where it is obtained, and its licence. ]
+
+---
+
+## Assets
+
+### [ Asset filename, exact. | Repeat for each file in the sibling `Assets/` folder. ]
+
+[ The role it plays, and when it is used. ]
+```

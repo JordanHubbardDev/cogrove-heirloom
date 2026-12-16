@@ -1,0 +1,61 @@
+# House Voice Digest
+
+---
+
+## Other Voices
+
+Each voice here can be told apart from the `@House Voice`, and is rewritten into it wherever it is found.
+
+### Conversational
+
+Speaks to the reader as a colleague would, with "we", slang, or casual asides.
+
+#### `@Example Block`
+
+##### Bad
+
+```
+Don't let returns stack up at the desk, we end up hunting for books later. It's lazy.
+```
+
+##### Good
+
+```
+During down hours, each returned `@<Book>` goes back on its shelf, so the workload stays manageable for each employee.
+```
+
+### Assistant
+
+The voice of a general-purpose assistant writing documentation: a dash that opens an aside, parentheses, and words borrowed from product writing.
+
+#### `@Example Block`
+
+##### Bad
+
+```
+The Front Desk owns the returns lifecycle — intake, triage (damage, holds) and reshelving — delivering a seamless, first-class experience for readers.
+```
+
+##### Good
+
+```
+The `@<Front Desk>` takes each returned `@<Book>`, checks it for damage, and puts it back on its shelf.
+```
+
+### Circumlocution
+
+Reaches each meaning by a longer road: a chain of "of", a fact put as what something "is no" or "gives", and a plain word traded for a vaguer one.
+
+#### `@Example Block`
+
+##### Bad
+
+```
+A `@<Loan>` can be renewed where the `@<Card Catalog>` gives no other `@<Reader>` as holding a place in line for its `@<Book>`, and where the count of the renewals of the `@<Loan>` is no count past two.
+```
+
+##### Good
+
+```
+A `@<Loan>` can be renewed twice, as long as nobody else is waiting for the `@<Book>`.
+```

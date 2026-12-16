@@ -1,0 +1,121 @@
+# Set Up a Remote Machine Skill
+
+---
+
+## Use
+
+```
+`@Set Up a Remote Machine Skill`
+```
+
+---
+
+## Goal
+
+With `@The User`, open a way in to a `@Remote Machine`, put on it what they want there, and leave written down how to get in. That can be the way in alone, for whatever they ask of it later, or this `@Grove` running there as it was last released. They may never have rented a server: do what needs nobody, and explain what is theirs in plain words.
+
+---
+
+## Preparation
+
+### Learn What Stands
+
+Read `@Remote Machine` and `@Set Up a Remote Machine`. Find what there is already: an `@Artifact` of `@Remote Machine` in this `@Grove`, a name in the SSH config of `@The User`, a `@Remote Repository`, and, where a way in stands, what the `@Remote Machine` holds. Go on when you know what `@The User` wants the `@Remote Machine` for, and which steps are left. A `@Remote Machine` set up by hand may lack only its `@Artifact`.
+
+### Running a `@Command` There
+
+`ssh <name> 'bash -lc "<command line>"'` runs one there. The login shell is the one whose `PATH` is complete (`@Ubuntu OS - Shell`).
+
+---
+
+## The Steps
+
+### Agree on What It Is For
+
+Say what will be put there, and what `@The User` will be asked for. Where they want a `@Remote Machine` to use and no `@Grove` on it, `### Open a Way In` and `### Write Down How to Get In` are the whole of the work.
+
+Where this `@Grove` goes there, it goes as its `@Main Branch` holds it. Where the `@Main Branch` is behind what they expect to see, `@Make a Release Skill` comes first. One with no `@Remote Repository` is given one by `@Create a Remote Repository Skill`.
+
+### Open a Way In
+
+#### Renting One
+
+Recommend one size and one `@Operating System` that has an `@Instance`, with the reason and what it costs now, and let `@The User` choose the company. They rent it in their browser.
+
+#### The Key
+
+Use the SSH key `@The User` has, or make one. Give them the public half to paste where the company asks for it, and never print the private half.
+
+#### The Account
+
+Work there is done as an account of its own that may use `sudo`, and not as root. Where the `@Remote Machine` came with root alone, make that account and give it the same key.
+
+#### The Shortcut
+
+`~/.ssh/config` on the `@Machine - Local` gives the `@Remote Machine` a short name, so that `@The User` and every `@Agent` get in with `ssh <name>`.
+
+Ask `@The User` what to call it. Where this `@Grove` is the only one that will use the `@Remote Machine`, offer the `@Concept - Url Name` of the `@Grove` as the default. Where others will use it too, or no `@Grove` goes there, offer a name that says what it is for. A name the file already holds is taken.
+
+```
+Host <name>
+    HostName <IP address or hostname>
+    User <account>
+    IdentityFile <path of the private key>
+    IdentitiesOnly yes
+```
+
+Where an `@Artifact` of `@Remote Machine` stands and this `@Machine` has no such shortcut, as on a new one, write the shortcut from its Way In and ask for no name.
+
+Go on once `ssh <name>` answers with no password. Then give `@The User` the shortcut to use themselves: `ssh <name>` in a terminal goes in, whatever they type from there runs on the `@Remote Machine`, and `exit` comes back.
+
+### Put an `@Orchard` There
+
+This step and the next are for a `@Grove` that goes there. Where the `@Remote Machine` holds none, clone the `@Orchard` and its `@Heirloom` as `@Readme - Orchard` says, and take the `@Heirloom` through `@Install a Grove Skill` and `@Set Up a Grove Skill` there.
+
+Each `@Command` is shared by every `@Grove` on the `@Remote Machine`. Tell `@The User` before you install a newer one over one that others already run on.
+
+### Put This `@Grove` in It
+
+#### A Key That Reads It
+
+Make a key on the `@Remote Machine` for this `@Grove` alone, and add its public half to the `@Remote Repository` as a read-only deploy key. The host key of GitHub comes from what GitHub publishes, as `gh api meta` gives it, and is not taken on trust.
+
+#### The Clone
+
+The name of its `@Folder` there makes the hostname it is served at (`@Grove - Name`), and need not be the name it has here. Ask `@The User` which address they want before you clone.
+
+Clone it into `@Orchard Groves` on the `@Main Branch`, with the key named in the config of that clone, so that it answers for no other `@Grove`:
+
+```
+git clone -b main -c core.sshCommand="ssh -i <key> -o IdentitiesOnly=yes" <SSH address> "<Folder name>"
+```
+
+#### What It Runs On
+
+`@Install a Grove Skill`, then `@Set Up a Grove Skill`, in the clone. It stays on the `@Main Branch`, so leave the warning that it is not on the `@Dev Branch`. It lands nothing, so leave the one that `gh` is not logged in as well. Write both under `@User Profile - Declined Warnings` there, so that no later `@Agent` clears them.
+
+Turning on its schedules, and showing it on the web, are each `@The User`'s to say. Before anything is put on the web, tell them what it will show, and to whom.
+
+### Write Down How to Get In
+
+Fill an `@Artifact` of `@Remote Machine` in this `@Grove`, on the `@Machine - Local`, from `@Remote Machine File Template`.
+
+---
+
+## An Early End
+
+Each step stands by itself. Where the work stops, write the `@Artifact` with what is known, tell `@The User` what is left, and say that running this again goes on from there.
+
+---
+
+## Completeness Condition
+
+`ssh <name>` gets in with no password, and the `@Artifact` would lead an `@Agent` who knows nothing of the `@Remote Machine` in to it. `@The User` chose the name of the shortcut or took the default, and has used it or could. They know what they pay for and to whom, and that they can ask for anything there. No password or private key was printed, and nothing was put there that they did not ask for.
+
+Where this `@Grove` was put there, it runs on the commit its `@Main Branch` holds, and opens at its address where it was put on the web. The key there reads this `@Grove` and cannot push. `@The User` knows what the world can see, and that `@Sync a Remote Machine` is how a later `@Release` reaches it.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

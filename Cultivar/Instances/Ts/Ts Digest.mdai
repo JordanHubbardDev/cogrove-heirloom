@@ -1,0 +1,37 @@
+# Ts Digest
+
+---
+
+## `@Ts`
+
+`@Ts` is the TypeScript layer of a `@Grove`. Most of the `@Code` in `@The System` is Python. TypeScript is there for what happens inside the `@IDE`, where an extension runs as JavaScript.
+
+### Most TypeScript Lives Outside `@Ts`
+
+`@Ts` says how TypeScript is written in a `@Grove`, and holds very little of it. Each TypeScript file sits with the `@Concept` it serves, in whichever `@Cultivar` that is, and `@CoGrove IDE Extension` is where they come together.
+
+### A Form of What `@LangAI` Defines
+
+`@LangAI` says what good `@Code` is in any language, and `@Ts` adds only what is particular to TypeScript.
+
+#### `@Ts Module`
+
+A `@Ts Module` holds the logic of its `@Concept`. One `@Ts Module` imports another by its `@Concept - Programmatic Name` and never by a path, so a `@Concept` can move without breaking the `@Code` that uses it.
+
+Each name is resolved when the `@Code` is built, not while it runs. The `@IDE` runs a built copy, so a change to a `@Ts Module` is not in the `@IDE` until `@CoGrove IDE Extension` is installed again.
+
+#### `@Ts Script`
+
+A `@Ts Script` is what the `@IDE` loads to start an extension. Unlike a `@Py Script`, it is not run from the terminal.
+
+### `@Pycli Invoke` Asks Python
+
+When TypeScript needs something Python already works out, `@Pycli Invoke` runs the `@Py Script` and brings back its answer. What `@The User` sees in the `@IDE` is then what an `@Agent` is told.
+
+#### Typing Can't Wait for Python
+
+Starting Python takes too long to do at every keystroke. What has to keep up with typing, such as finding each `@Mdai Heading` in a file, is written in both languages, and the two have to agree.
+
+### `@Ts Gate` Checks All of It
+
+`@Ts Gate` is the `@Quality Gate` for the TypeScript of every `@Cultivar`, and not only for what is in `@Ts`.

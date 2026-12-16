@@ -1,0 +1,83 @@
+# Windows OS
+
+Microsoft Windows, with a `@Grove` run on it directly.
+
+---
+
+## Detection
+
+platform win32
+
+---
+
+## Shell
+
+PowerShell 5.1, and Git Bash where the `@Coding Agent Harness` brings its own.
+
+---
+
+## Quirks
+
+### PowerShell Strips the Quotes From an Argument
+
+PowerShell 5.1 removes the double quotes inside an argument it passes to a program, so a JSON list such as `["a", "b"]` arrives as `[a,b]`. Pass such an argument from Git Bash.
+
+### A Heredoc Drops a Level of Backslashes
+
+Code passed to an interpreter through a quoted heredoc in Git Bash loses one level of backslash escaping, so `\\n` arrives as a line break. Write the code to a file and run the file.
+
+### A Scheduled Task Runs in the Logged-In Session
+
+Task Scheduler runs a task registered with no stored password while `@The User` is logged in, a locked screen included. The task stops on battery unless it is registered with `-AllowStartIfOnBatteries` and `-DontStopIfGoingOnBatteries`, and a run still going holds back the next unless it is registered with `-MultipleInstances Parallel`.
+
+### A Windowless Python Opens a Window for Each Child
+
+`pythonw.exe` is the interpreter with no console window. Each console child it starts, such as `git` or `python.exe`, opens a window of its own unless it is started with `CREATE_NO_WINDOW`.
+
+### Pipes Pass On Only Between Console Interpreters
+
+A job started from `pythonw.exe` passes its pipes on to what it starts only when the job runs under a console interpreter, so a job whose output is read runs under the `python.exe` beside it.
+
+### A Venv Keeps Its Python Under Scripts
+
+`.venv/Scripts/python.exe`, where Unix has `.venv/bin/python`. The user scripts `@Folder` `pip install --user` fills is `Scripts` as well.
+
+### A Running Program's File Cannot Be Deleted
+
+A running `python.exe` cannot be unlinked, so a `.venv` cannot be deleted by a process its own Python started. A running file can be renamed out of the way.
+
+### A File Held Open Cannot Be Deleted or Replaced
+
+A file another process holds open is refused a delete and a replace, even when that process is neither reading nor writing it.
+
+### A Folder in Use Cannot Be Removed
+
+A `@Folder` cannot be removed while a process works inside it, or holds a file in it open. A watch on the `@Folder` holds it the same way.
+
+### A Replaced Process Reads as Finished
+
+When a process replaces itself through `os.execv`, its caller sees it exit at once and never gets the real exit code. Start a child and return its code.
+
+### Python Has No fcntl
+
+A lock on an open file is `msvcrt.locking` over a byte range, taken after a seek to the range's start.
+
+### A Link to a Folder May Be a Junction
+
+A junction links to a `@Folder` and is no symlink: `os.DirEntry.is_junction` finds it, and `is_symlink` does not.
+
+### Paths Fold Case
+
+One `@Folder` arrives spelled in more than one letter case, so a path kept as a key is lowered first.
+
+### A Long Path Needs core.longpaths
+
+Git stops a clone at "Filename too long" on a path past 260 characters, until `git config --global core.longpaths true`.
+
+### Arguments Are Capped in Length
+
+A long list of paths passed as arguments fails with WinError 206. Pass the list on stdin.
+
+### A Backgrounded rg Hangs the Next
+
+A backgrounded `rg` leaves `rg.exe` running, and the next shell `rg` hangs. Run it in the foreground.

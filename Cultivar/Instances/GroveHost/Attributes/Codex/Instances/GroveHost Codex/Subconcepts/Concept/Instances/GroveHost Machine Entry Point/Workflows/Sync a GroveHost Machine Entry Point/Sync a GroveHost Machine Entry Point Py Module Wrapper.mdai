@@ -1,0 +1,176 @@
+# Sync a GroveHost Machine Entry Point Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import sync_a_grovehost_machine_entry_point_py_module
+```
+
+---
+
+## sync_grovehost_machine_entry_point
+
+Write the `@GroveHost Machine Entry Point - Site Config` of each `@Grove` `@GroveHost Site Py Module Wrapper - grovehost_sites` gives as served into the `@GroveHost Machine Entry Point - Site Config - Folder`, reload Caddy, bring the `@GroveHost Program` of each `@Grove` in line with what it declares, list each `@Grove` in the `@Heirloom`, and ask each address and the port of each `@GroveHost Program`. Returns `ok`, `detail`, `orchard`, `address`, `grovehost_machine_entry_point_site_config_folder`, `written`, `removed`, `units`, and `groves`: the list `@GroveHost Site Py Module Wrapper - grovehost_sites` gives, each `@Grove` with `status`, `answered`, `unit`, `running` and `port_answered` beside the rest. `ok` is true once each `@GroveHost Machine Entry Point - Site Config` has landed and Caddy has reloaded, and `detail` says which of the two did not happen, in Caddy's words.
+
+### Use
+
+```
+sync_grovehost_machine_entry_point(
+	orchard=<orchard>,
+	address=<address>,
+	config_folder=<config_folder>,
+	system_folder=<system_folder>,
+	user=<user>,
+	run=<run>,
+	ask=<ask>,
+	wait=<wait>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+As `@GroveHost Site Py Module Wrapper - grovehost_sites` takes it.
+
+##### Required
+
+##### Type
+
+Path
+
+#### address
+
+##### Description
+
+As `@GroveHost Site Py Module Wrapper - grovehost_sites` takes it.
+
+##### Required
+
+##### Type
+
+str
+
+#### config_folder
+
+##### Description
+
+The folder that holds Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`, `sites`. Defaults to `/etc/caddy`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+#### system_folder
+
+##### Description
+
+As `@Check a GroveHost Machine Entry Point Py Module Wrapper - entry_point_report` takes it.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+#### user
+
+##### Description
+
+As `@Check a GroveHost Machine Entry Point Py Module Wrapper - entry_point_report` takes it.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### run
+
+##### Description
+
+What runs a `@Command - Line` on the `@Machine`, called as `run(<argv>, stdin=<text>)`, where `stdin` is what the `@Command - Run` reads on its standard input, or `None`. It returns the finished `@Command - Run`. One whose `@Command` is not found, or that never ends, comes back as a failed one. Defaults to `@Py Lib Py Module Wrapper - run_command_line`.
+
+##### Type
+
+Callable[..., subprocess.CompletedProcess[str]] | None
+
+##### Default
+
+None
+
+#### ask
+
+##### Description
+
+What asks an address, called as `ask(<url>, host=<host>)`. It sends one `GET` to `url`, with `host` as its `Host` header where one is given, and returns the status, or `None` where nothing answers. Defaults to asking.
+
+##### Type
+
+Callable[..., int | None] | None
+
+##### Default
+
+None
+
+#### wait
+
+##### Description
+
+What waits between two asks of a `@GroveHost Program` just started, called as `wait(<seconds>)`. Defaults to sleeping.
+
+##### Type
+
+Callable[[float], None] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` where `entry_point_report` finds a part of the entry point lacking, naming each lacking check and `@Install a GroveHost Machine Entry Point`. Nothing is written first.
+
+### Site Config
+
+One `@GroveHost Machine Entry Point - Site Config` for each served `@Grove`, named and kept as `@GroveHost Machine Entry Point Standard - Site Config` says. It serves the folder of the `@Grove` with its dotfiles hidden: at `http://<name>.localhost` for an `address` of `localhost`, and at `<name>.<domain>` for any other. Where the `@GroveHost Program` of the `@Grove` is run, the `@GroveHost Machine Entry Point - Site Config` passes each request under `/api/` to `127.0.0.1` at the port of the `@Grove`, and serves the folder for every other.
+
+### Password Hash
+
+A `@Grove` that asks for a password has it hashed by `caddy hash-password`, which takes it on its standard input. The `@GroveHost Machine Entry Point - Site Config` holds the hash under the Url Name of the `@Grove` as the user's name, ahead of what passes a request to the `@GroveHost Program` of the `@Grove`. Where Caddy gives no hash the `@Grove` is not served, and its `reason` says so. The password is in no `@Command - Line`, no file, and no part of what is returned.
+
+### Landing
+
+Each new `@GroveHost Machine Entry Point - Site Config` is read by `caddy validate`, all together beside the main config for `address`, in a folder made for the check. Where Caddy refuses one, the `@GroveHost Machine Entry Point - Site Config - Folder` is left as it was and Caddy is not reloaded. Otherwise each `@GroveHost Machine Entry Point - Site Config` that differs is written, each `.caddy` file there that is the `@GroveHost Machine Entry Point - Site Config` of no served `@Grove` is removed, and `caddy reload` is run as the user it runs as.
+
+### Each `@Grove` Listed
+
+Once each `@GroveHost Machine Entry Point - Site Config` has landed, `@GroveHost Site Py Module Wrapper - write_grovehost_site_list` is given `groves`.
+
+### Answered
+
+A served `@Grove` is asked for once each new `@GroveHost Machine Entry Point - Site Config` has landed or been refused. For `localhost` the request goes to `http://127.0.0.1/` with the hostname of the `@Grove` as `host`, and for a domain to `https://<name>.<domain>/`. `status` is what `ask` returned. `answered` is true for 200, or for 401 where a password is asked. A `@Grove` that is not served is not asked.
+
+### Each `@GroveHost Program`
+
+Once each `@GroveHost Machine Entry Point - Site Config` has landed, `@Operating System Service Py Module Wrapper - sync_services` is given each served `@Grove` whose `@GroveHost Program` is run, and `units` is what it returns. Where Caddy refused a new `@GroveHost Machine Entry Point - Site Config`, no `@GroveHost Program` is touched and `units` is `None`.
+
+For each `@Grove` whose `@GroveHost Program` was brought in line, `unit` is the name of its unit, as `@Operating System Service Py Module Wrapper - service_name` gives it, `running` is what `@Operating System Service Py Module Wrapper - service_runs` gives, and `port_answered` is whether `ask` got any status from `http://127.0.0.1:<port>/`. A `@GroveHost Program` just started or restarted is asked up to 20 times, with `wait` called for half a second between two asks, and any other is asked once.

@@ -1,0 +1,217 @@
+# Quality Gate Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import quality_gate_py_module
+```
+
+---
+
+## Finding
+
+One `@Quality Gate - Finding`, as a `@Quality Gate - Check` gives it: `path`, a `@Grove - Path`; `message`; `code`; `severity`, `"error"` or `"warning"`, which defaults to `"error"`; and `start_line` and `end_line`, counted from 1, each `None` where no line answers for it.
+
+---
+
+## Check
+
+One `@Quality Gate - Check`: `name`, `tier`, `"fast"` or `"full"`, and `run`, which takes nothing and returns a list of `Finding`.
+
+---
+
+## GateInstance
+
+One filed `@Instance`: `cultivar`, `concept`, `py_module`, the programmatic name of its `@Py Module`, and `path`, the `@Grove - Path` of that `@Py Module`. The `@Py Module` of an `@Instance` offers `checks()`, which returns a list of `Check`.
+
+---
+
+## emit_progress
+
+Print one line of progress on stderr, which is never part of the JSON on stdout.
+
+### Use
+
+```
+emit_progress(
+	<message>
+)
+```
+
+### Arguments Table
+
+#### message
+
+##### Positional
+
+##### Type
+
+str
+
+##### Default
+
+""
+
+---
+
+## discover_instances
+
+Probe every `@Cultivar` for the `@Spec` of each `@Instance` of `@Quality Gate`, and return one `GateInstance` for each.
+
+### Use
+
+```
+discover_instances()
+```
+
+### Returns
+
+#### Type
+
+list[GateInstance]
+
+---
+
+## tool_findings
+
+Return `findings`, with one `error` `Finding` of code `tool-unread` added on `path` when `returncode` is not 0 and `findings` holds no `error`.
+
+### Use
+
+```
+tool_findings(
+	<findings>,
+	returncode=<returncode>,
+	path=<path>,
+	tool=<tool>
+)
+```
+
+### Arguments Table
+
+#### findings
+
+##### Description
+
+What was read from the structured output of the tool.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+list[Finding]
+
+#### returncode
+
+##### Required
+
+##### Type
+
+int
+
+#### path
+
+##### Description
+
+The `@Grove - Path` of the file that answers for the tool.
+
+##### Required
+
+##### Type
+
+str
+
+#### tool
+
+##### Description
+
+The `@Command - Line` that ran the tool, as its reader would type it.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+list[Finding]
+
+---
+
+## run
+
+Run each `@Quality Gate - Check` of `tier`, of every filed `@Instance` or of the one named `gate`, in turn, with progress and a readable rendering of each `@Quality Gate - Finding` on stderr. A `@Quality Gate - Check` that raises, and an `@Instance` whose checks cannot be read, each give one `error` `Finding` on the `@Py Module` of that `@Instance`.
+
+A run with no `gate` keeps its payload in `.cache/quality-gate/<tier>.json`, put in place whole, so a reader never finds half of it. A run of one `@Instance` keeps nothing, since it is no verdict on the `@Grove`.
+
+### Use
+
+```
+run(
+	tier=<tier>,
+	gate=<gate>
+)
+```
+
+### Arguments Table
+
+#### tier
+
+##### Description
+
+The `@Quality Gate - Tier` to run. One that is not `fast` or `full` raises `ValueError`.
+
+##### Type
+
+str
+
+##### Default
+
+"full"
+
+#### gate
+
+##### Description
+
+The `@Concept - Name` of one `@Instance` to run alone. One that names no filed `@Instance` raises `ValueError`.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+### Returns
+
+#### ok
+
+Whether no `@Quality Gate - Check` that ran failed.
+
+#### tier
+
+The `@Quality Gate - Tier` that ran.
+
+#### started
+
+When the run began, in UTC, as ISO 8601 to the second.
+
+#### checks
+
+Each `@Quality Gate - Check` that ran, as `{gate, check, tier, ok}`.
+
+#### findings
+
+Each `@Quality Gate - Finding`, as `{gate, check, path, message, code, severity, start_line, end_line}`.
+
+#### Type
+
+dict

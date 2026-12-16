@@ -1,0 +1,19 @@
+# Operating System Timer
+
+A `@Command - Line` the `@Operating System` runs every minute, with nobody there to start it.
+
+---
+
+## Promises
+
+### Runs With Nobody There
+
+A timer runs each minute the `@Machine` is awake, with no terminal open. A minute the `@Machine` sleeps through is missed, and is not made up.
+
+### Found by Its Name
+
+A timer is turned off, and looked for, by the name it was turned on under. Turning one on again under the same name leaves one.
+
+### Leaves the Rest Alone
+
+What else the `@Operating System` runs on a schedule, for `@The User` or for another name, stays as it was.

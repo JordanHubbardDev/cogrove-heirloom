@@ -1,0 +1,128 @@
+# Create a Concept Skill
+
+---
+
+## Use
+
+```
+`@Create a Concept Skill`
+Existing `@Instance`: <Existing Instance>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Existing `@Instance`
+
+#### Description
+
+A draft `@Concept - Folder` to read and continue from, if any.
+
+#### Values
+
+Any `@Instance` of `@Concept`.
+
+#### Default
+
+Will create a new `@Concept` if none is provided.
+
+### Notes
+
+#### Description
+
+What `@The User` wants the new `@Concept` to be — treat as starting intent before dialogue fills gaps.
+
+#### Values
+
+Prose.
+
+---
+
+## The Steps
+
+### Identify Target & Intent
+
+Read the `@Spec` and each `@Template` of `@Concept` - they are the schema you work against, and the one the talk in `@AI Chat` works with. Read each `@Facet` of `@Concept` and get a full understanding of the purpose and shape of a `@Concept`.
+
+### Ground with `@The User`
+
+#### For a New `@Concept`
+
+Ask questions to understand `@The User`'s Intent vs. `@The System`, taking into account the `@Concept Standard - Earns Its Place` and `@Coordinate Over Differentiate`.
+
+You have authority to guide `@The User` for the best way to implement their thoughts into `@The System` as it stands. Where what they want is too big to build at once, `@Grove Narrative - Stories - A Big Idea` shows how to say that.
+
+#### For an Existing `@Instance`
+
+If an Existing `@Instance` is provided, read it carefully. Summarize the read back to `@The User` — what it looks like `@The User` is going for, where the existing content lands against the shape of a `@Concept`, what slots are populated and what's still open.
+
+Verify with `@The User` their feelings towards it - are we:
+
+##### Starting completely clean
+
+Take everything as a rough draft - some things may stay, but we're starting over.
+
+##### Making Deep Edits
+
+There's some core things changing - get ready to pivot.
+
+##### Making Shallow Edits
+
+Most things are good - some things to touch up.
+
+##### Purely Additive
+
+Everything is good - we just want to add.
+
+Confirm alignment before moving forward; correct yourself where it's off.
+
+### Exploration Mode
+
+Optional. Open dialogue, brainstorming, research, ideas. Discovery — `@The User` feels heard, their ideas are parsed at a general level, the shape of a `@Concept` is taken into account from a high level. No pressure to decide or narrow.
+
+Judge whether this is a valid `@Concept`. Determine the best location and type for the new `@Concept`: a place `@Review a Concept Structure Skill` would leave as it is. It should serve the `@Cultivar Charter` of a `@Cultivar`; read the candidates' Framing before choosing.
+
+### Lock in the Name
+
+Once you have a good understanding of `@The User`'s intent, confirm with them, and suggest a name, if one does not exist.
+Run `@Review a Concept Name Skill` on each name before you suggest it.
+
+### Author the Grounding `@Spec`
+
+Create a grounding `@Spec` file at the correct location, per `@Create a Concept File Template`.
+
+Do not capture all information given to you just yet. Fill in the Definition and the scaffolded sections only — these will be cleaned and updated throughout the procedure.
+
+### Planning
+
+Move toward implementable. Surface and resolve open questions, draft the approach, work the structure with `@The User`. Hold off on the materialization itself; the goal is a plan that `### Implementation` lands cleanly.
+
+Consider each `@Facet` and `@Concept Kind` the new `@Concept` needs to carry, and anything else the `@Concept` may need to work as expected.
+
+Outline the needed files, per `@Folder Layout`, in the `@Create a Concept File Template - Format - Folder Layout Construction` section of the new `@Spec` file. Each path follows `@Concept Kind Standard - Collector` and `@Concept Standard - Record Path`.
+
+Go over questions with `@The User`, take in their input, and build your mental model. Do not churn files at this time.
+
+### Implementation
+
+Materialize or update the files of the `@Concept`. The approach is treated as committed; new open questions that surface get raised, answered with `@The User`, and absorbed into the work. Go through and refine the files with `@The User`.
+
+`@House Voice Example` shows what good prose looks like here.
+
+Sort what `Notes` and the dialogue gave before a file is written. What the `@Concept` is goes in its `@Spec`, and nothing else does (`@Spec Standard - Intent Only`). What a caller relies on goes in the `@Executable Wrapper`. The rest of how the `@Concept` works is left out, since the code holds it, and so is what was tested or weighed to plan it.
+
+Create all files outlined in the `@Create a Concept File Template - Format - Folder Layout Construction` section.
+
+Clean any `@Create a Concept File Template - Format - Folder Layout Construction` sections — they are no longer needed.
+
+### Review
+
+Run `@Review Facets for a Concept Skill` on the new `@Concept`. Once everything is in the right place, run `@Review Prose in a File Skill` on each `@Mdai File` that was written.
+
+### Report
+
+`@AI Chat - Report`
+
+Pass on the `@AI Chat - Report` of `@Review Facets for a Concept`.

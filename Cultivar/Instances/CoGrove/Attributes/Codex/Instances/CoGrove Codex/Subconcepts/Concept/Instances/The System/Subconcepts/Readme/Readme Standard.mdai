@@ -1,0 +1,31 @@
+# Readme Standard
+
+---
+
+## `@Concept Reference`
+
+A `README.md` writes each name that `@The System` defines as a `@Concept Reference`, as an `@Mdai File` does. Nothing resolves on GitHub, and the `@Concept Reference` does two other things there. It marks the README, quietly, as one of `@The System`'s own. It also gets each `@Agent` that reads the README used to the format, before it opens its first `@Mdai File`.
+
+### `@Example Block`
+
+#### Bad
+
+The names of `@Install a Grove` and `@Set Up a Grove` are written as plain words.
+
+```
+Ask for Install a Grove, then Set Up a Grove.
+```
+
+#### Good
+
+Each is written as its `@Concept Reference`.
+
+```
+Ask for `@Install a Grove`, then `@Set Up a Grove`.
+```
+
+---
+
+## A Step Something Else Carries
+
+A step that a check or a `@Skill` carries is left to it, and the README only says to ask for it.

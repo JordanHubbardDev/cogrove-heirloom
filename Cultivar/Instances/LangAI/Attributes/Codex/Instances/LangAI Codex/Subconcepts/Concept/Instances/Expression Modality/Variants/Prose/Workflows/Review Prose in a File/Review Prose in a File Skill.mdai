@@ -1,0 +1,70 @@
+# Review Prose in a File Skill
+
+---
+
+## Use
+
+```
+`@Review Prose in a File Skill`
+File: <File>
+```
+
+---
+
+## Arguments Table
+
+### File
+
+#### Description
+
+The file to rewrite.
+
+#### Required
+
+#### Values
+
+A path, or a `@Concept Reference`.
+
+---
+
+## Goal
+
+Rewrite the `@Prose` of one file so that it reads well and still means what it meant before.
+
+---
+
+## Preparation
+
+### Learn What It Is About
+
+Read the file, then what it describes: the code, the tests, and the files it names. Go on when, with the file closed, you could explain to someone what it is about.
+
+---
+
+## The Steps
+
+### Rewrite It
+
+`@House Voice Example` shows prose that reads well. Its format is one of several that `@The System` allows, and `@Mdai Structure Standard` gives the others. `@Prose Digest - Prose and Truth` says more about the `## Goal`.
+
+You can change anything in the file, each `@Mdai Heading` included, and anything outside the file that names something you changed.
+
+`@Prose Standard - Naming a Concept` says how a `@Concept` is named in prose. Where a word has a `@System Term`, `@Review a System Term - What a Mention Ends As` says what to do with each mention of that word.
+
+When you are in doubt about the order or the layout of the file, the `@Facet - Schema` of the `@Facet` it plays says what a file of that kind is for.
+
+---
+
+## Completeness Condition
+
+A reader who opens the file for the first time can read it through once and then say, in their own words, what it says. Nothing in it makes them stop to work out what a sentence is about, and they would not reword any of it.
+
+A reader who knew the file before finds everything it said and nothing it did not say. Nothing it said has become stricter or looser.
+
+Each `@Concept` the file means is named the way `@The System` names one. Whatever named an `@Mdai Heading` of the file still reaches that `@Mdai Heading`.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

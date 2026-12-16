@@ -1,0 +1,31 @@
+# DaySteward Page Source File Template
+
+---
+
+## Instructions
+
+The shape of the `@Artifact` of one website, under the name `@The User` gives the place. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+
+---
+
+## Format
+
+```mdai
+# [ The name `@The User` gives the place. ]
+
+[ What the place is, in a line. ]
+
+---
+
+## Pages
+
+### [ What the page lists, such as "Weekly Schedule". One `@Mdai Heading` for each page. ]
+
+[ The page's address. ]
+
+---
+
+## DaySteward Calendar Preferences
+
+[ What `@The User` follows from this place and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+```

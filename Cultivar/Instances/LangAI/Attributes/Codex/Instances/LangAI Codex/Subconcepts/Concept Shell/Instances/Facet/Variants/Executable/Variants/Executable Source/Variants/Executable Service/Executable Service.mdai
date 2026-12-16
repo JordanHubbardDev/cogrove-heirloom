@@ -1,0 +1,45 @@
+# Executable Service
+
+An entry point its host starts and keeps running.
+
+---
+
+## Role
+
+An `@Executable Service` stays up until its host stops it, and answers for as long as it runs. An `@Executable Script` is one invocation with one outcome, which a service never reaches.
+
+---
+
+## Earns Its Place
+
+A `@Concept` carries an `@Executable Service` when part of what it does has no end of its own. The service sits beside the `@Executable Module` of that `@Concept`, and beside its `@Executable Script` where it has one.
+
+---
+
+## Contract
+
+### A Log While It Runs
+
+What a service prints while it runs is a log for its host.
+
+### A Refusal to Start
+
+A service that cannot start refuses as an `@Executable Script` does: one JSON document on stdout that carries the diagnostic in `error`, and exit 1 (`@Executable Script - CLI-Tool-First Contract`).
+
+### Ends Where Its Host Stops It
+
+The contract holds from the start of a service until its host stops it. The exit code of a stopped service is its host's to read.
+
+### Arguments Come From the `@Executable Service Wrapper`
+
+The parser is built from the `@Executable Contract - Arguments` of the `@Executable Service Wrapper`, so the `@Executable Service Wrapper` documents exactly what the `@Executable Service` accepts.
+
+### Long Flags Only
+
+A service takes no short form of a flag, as an `@Executable Script` takes none.
+
+---
+
+## Thin Shim
+
+A service written in code is a thin shim over the main `@Function` of the `@Executable Module` of its `@Concept`, as `@Executable Script - Thin Shim` holds of an `@Executable Script`.

@@ -1,0 +1,117 @@
+# CoGrove IDE Extension
+
+Shows `@The User`, in the editor, what `@The System` says of each `@Grove`: the verdict of its `@Quality Gate`, with each `@Quality Gate - Finding` where it sits, and `@Mdai` as a language the editor knows, so that they read and write prose there as they would code.
+
+---
+
+## Promises
+
+### It Shows What `@The System` Says
+
+The extension has no checks and no rules of its own. It shows what the `@Quality Gate` of a `@Grove` finds, and what `@Mdai` says of a `.mdai` file.
+
+### Each File Is Read in Its Own `@Grove`
+
+The extension is installed once in an editor, and works in every `@Grove` opened there. 
+
+The installed copy keeps nothing from the `@Grove` it was built in. Each file is read against the `@Grove` it sits in (`@CoGrove IDE Grove Root`), so following a name inside a `@Work Grove` opens the file in that `@Work Grove`.
+
+---
+
+## Language
+
+`mdai` is the language the editor treats each `.mdai` file as. Each `@CoGrove IDE Feature` is registered for that language, so the extension acts on `.mdai` files and no others.
+
+The `### Grammar` and the `### Injection Grammar` give each piece of a `.mdai` file a scope, and the `### Manifest` gives each scope its color, as the default of `editor.tokenColorCustomizations` under `configurationDefaults`. The editor reads both from the installed extension, so a `.mdai` file is colored in every `@Grove`, even before the extension's code has started. The `### Manifest` also wraps each long line of a `.mdai` file, as the default of `editor.wordWrap` for the `mdai` language.
+
+The editor merges `editor.tokenColorCustomizations` across each level of settings, but takes its `textMateRules` whole from the highest level that sets it, since that value is a list. A `textMateRules` in the settings of `@The User` or of a `@Grove` drops every color of the `### Manifest`, so a color of a `.mdai` file is changed in the `### Manifest`.
+
+---
+
+## Native Folder
+
+This `@Concept - Folder` is itself the extension's native folder, so the files an editor expects at the root of an extension sit here.
+
+---
+
+## Assets Table
+
+### Manifest
+
+#### Path
+
+`package.json`
+
+#### Description
+
+An extension for VS Code, or for an editor built on it, is a folder with a `package.json` at its root. That file tells the editor what the extension adds and what code to run.
+
+### Lockfile
+
+#### Path
+
+`package-lock.json`
+
+#### Description
+
+The lockfile built from the `### Manifest`. It pins nothing, since the `### Manifest` asks for no package. It is here because `@Ts Gate` runs an npm audit beside every `package.json`, and npm refuses to audit a folder that has no lockfile.
+
+### Bundle Script
+
+#### Path
+
+`esbuild.js`
+
+#### Description
+
+Turns each `@Ts Module` the extension is written in into the single JavaScript file the editor runs.
+
+### Grammar
+
+#### Path
+
+`Assets/mdai.tmLanguage.json`
+
+#### Description
+
+The coloring a `.mdai` file takes from Markdown unchanged, such as that of an `@Mdai Heading`.
+
+### Injection Grammar
+
+#### Path
+
+`Assets/mdai-injection.tmLanguage.json`
+
+#### Description
+
+The coloring the extension adds on top of that, for the one piece of syntax only `@Mdai` has: a `@Concept Reference`.
+
+### Language Configuration
+
+#### Path
+
+`Assets/language-configuration.json`
+
+#### Description
+
+Gives a `.mdai` file the typing help an editor gives `@Code`, such as closing a bracket and toggling a `@Comment`.
+
+### File Icon
+
+#### Path
+
+`Assets/mdai.svg`
+
+#### Description
+
+The icon each `.mdai` file carries in the editor's file list and on its tab.
+
+### Color Example
+
+#### Path
+
+`Assets/CoGrove IDE Color Example.mdai`
+
+#### Description
+
+An `@Mdai File` that holds one of each thing the `### Manifest` colors, so a change to a color or to either grammar can be previewed in one place.

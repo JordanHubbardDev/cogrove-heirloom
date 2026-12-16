@@ -1,0 +1,9 @@
+# Concept Shell
+
+A `@Codex`'s re-declaration of a `@Concept` homed in another `@Codex`, so its `@Cultivar` can file under that `@Concept`.
+
+---
+
+## Home
+
+A `@Concept Shell` gives a place to declare a child `@Concept` of any `@Concept Kind` using a `@Collector`. It links to another `@Concept` by resolving to exactly one `@Concept` in another `@Codex`.

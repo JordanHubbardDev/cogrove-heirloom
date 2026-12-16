@@ -1,0 +1,99 @@
+# Discard a Trial Work Grove Py Script Wrapper
+
+Remove a `@Trial Work Grove` and delete its `@Trial Work Grove - Branch`, with all they hold.
+
+---
+
+## Use
+
+```
+pycli -C <primary grove path> discard_a_trial_work_grove_py_script <name>
+```
+
+Run it from a shell whose folder is outside the trial.
+
+---
+
+## Arguments Table
+
+### name
+
+#### Description
+
+The trial's name.
+
+#### Positional
+
+#### Required
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+### Exit 0
+
+`discarded`, with `name`, `trial_work_grove_branch`, `work_grove` and `primary_grove_folder`.
+
+### Exit 1
+
+Every other status, with `error` set to its `reason`. Otherwise `{"error": <message>}` alone: a name that is no name a `@Work Grove` can take, nothing of that name, a `@Folder` that is a `@Work Grove` on another `@Version Control Branch`, or a git failure.
+
+---
+
+## Status Table
+
+### discarded
+
+#### Ok
+
+#### Means
+
+The trial and its `@Trial Work Grove - Branch` are gone.
+
+#### Keys
+
+`removed`, whether a registered `@Trial Work Grove` was removed this run. `trial_work_grove_branch_deleted`, the commit the `@Trial Work Grove - Branch` held, or `null` when it was already gone.
+
+### inside
+
+#### Means
+
+The run is inside the trial. Nothing was removed. `reason` gives the `@Py CLI - Command - Line` to run instead.
+
+### linked
+
+#### Means
+
+The trial holds a link to a folder outside it. Nothing was removed.
+
+#### Keys
+
+`links`, each `{"path", "target"}`.
+
+### remove_refused
+
+#### Means
+
+Git refused the removal and removed nothing.
+
+### leftover
+
+#### Means
+
+The `@Folder` is no longer a `@Work Grove` of the `@Grove - Primary`, and still holds files: what a process held open when git removed the rest. The `@Trial Work Grove - Branch` was deleted when it was still there.
+
+#### Keys
+
+`leftover`, `trial_work_grove_branch_deleted`.
+
+---
+
+## Invocation
+
+```
+pycli -C ~/Code/Grove discard_a_trial_work_grove_py_script try-the-rename
+```

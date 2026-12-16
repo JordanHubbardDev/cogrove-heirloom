@@ -1,0 +1,40 @@
+# Create a Remote Repository Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Create a Remote Repository Skill`
+Name: <Name>
+```
+
+---
+
+## Arguments Table
+
+### Name
+
+#### Description
+
+The name of the `@Remote Repository` on GitHub, where `@The User` wants another than the name of the `@Grove`.
+
+#### Values
+
+A name GitHub keeps as it is given (`@Create a Remote Repository Py Script Wrapper - Arguments Table - name`).
+
+#### Default
+
+The name of the `@Grove`.
+
+---
+
+## Outcome
+
+A private `@Remote Repository`, on the account of `@The User`.
+
+---
+
+## Promise
+
+`@The User` will decide with a clear understanding of what they grant, and nothing on their account will come as a surprise.

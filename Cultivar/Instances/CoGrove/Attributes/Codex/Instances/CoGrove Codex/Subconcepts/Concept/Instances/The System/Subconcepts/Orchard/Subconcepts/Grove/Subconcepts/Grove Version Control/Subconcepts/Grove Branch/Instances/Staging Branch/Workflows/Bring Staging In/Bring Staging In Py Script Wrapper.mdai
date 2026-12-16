@@ -1,0 +1,180 @@
+# Bring Staging In Py Script Wrapper
+
+Run `@Bring Staging In` in this `@Grove`, or conclude or abort the merge it opened.
+
+---
+
+## Use
+
+```
+pycli bring_staging_in_py_script
+	[--open]
+	[--conclude]
+	[--abort]
+```
+
+At most one flag is passed.
+
+---
+
+## Arguments Table
+
+### open
+
+#### Description
+
+Open the merge when an authored file conflicts, and leave it open for the `@Agent`.
+
+#### Type
+
+bool
+
+### conclude
+
+#### Description
+
+Conclude the open merge once each conflict is resolved.
+
+#### Type
+
+bool
+
+### abort
+
+#### Description
+
+Abort the open merge.
+
+#### Type
+
+bool
+
+---
+
+## Returns
+
+### Exit 0
+
+The `@Bring Staging In Py Module Wrapper - bring_staging_in` result: `current`, `brought_in`, `opened` or `aborted`.
+
+### Exit 1
+
+The same result with `error` set to its `reason`: `unfinished`, `busy`, `blocked`, `in_the_way`, `conflict`, `merge_open` or `unresolved`. Otherwise `{"error": <message>}` alone, as when the `@Version Control Repository` has no `@Staging Branch`.
+
+### The Remote
+
+A run with no flag, in a `@Grove` with a `@Remote Repository`, carries `fetched` whatever its status: true when the `@Staging Branch` on this `@Machine` followed that of the `@Remote Repository`. When it is false, `fetch_error` is one line saying why in git's own words, with any sign-in the address of the `@Remote Repository` holds left out, and the run went on with the `@Staging Branch` on this `@Machine`. A `@Grove` with no `@Remote Repository` carries neither key.
+
+---
+
+## Status Table
+
+### current
+
+#### Ok
+
+#### Means
+
+The `@Version Control Branch` this `@Grove` is on already holds what the `@Staging Branch` holds. Nothing changed.
+
+### busy
+
+#### Means
+
+Another run that merges into this folder is at work in it now: one of `@Bring Staging In`, with any flag, or one of `@Sync a Grove`. Nothing was touched.
+
+#### Keys
+
+`reason`.
+
+### brought_in
+
+#### Ok
+
+#### Means
+
+The `@Version Control Branch` this `@Grove` is on now holds what the `@Staging Branch` holds, and no merge is open. `head` is the new commit. What arrived is installed.
+
+#### Keys
+
+`fast_forward`, `regenerated`, and `changed`, each `@Grove - Path` the merge changed. `stranded_artifacts`, each `Artifacts/` folder left on disk at a path the merge emptied of tracked files, empty when there is none. `regenerate_error` when the merged tree could not be regenerated and the folder's own generated files were kept. `steps`, `findings` and `left_changed`, each as `@Install What Arrived Py Module Wrapper - install_after_merge` gives it.
+
+### unfinished
+
+#### Means
+
+As `brought_in`, the `@Version Control Branch` this `@Grove` is on now holds what the `@Staging Branch` holds, and no merge is open, but a step of `@Install What Arrived` failed, or is held for an `@Agent` to judge. What was brought in stays.
+
+#### Keys
+
+The keys of `brought_in`, and `reason`, which gives each step left and its `@Command - Line`.
+
+### opened
+
+#### Ok
+
+#### Means
+
+Asked to, the merge was left open over authored conflicts.
+
+#### Keys
+
+`conflicts`.
+
+### blocked
+
+#### Means
+
+A file that `@Version Control - Add` holds, or an uncommitted one the `@Staging Branch` also changed, would block the merge. Nothing was opened.
+
+#### Keys
+
+`blocking`, `reason`.
+
+### in_the_way
+
+#### Means
+
+The `@Staging Branch` has a file at a path where the folder holds one that is not `@Version Control - Tracked`, whether or not it is `@Version Control - Ignored`. Nothing was opened, and no file was touched.
+
+#### Keys
+
+`in_the_way`, each such path. `reason`.
+
+### conflict
+
+#### Means
+
+An authored file conflicts, and no merge was opened.
+
+#### Keys
+
+`conflicts`, `reason`.
+
+### merge_open
+
+#### Means
+
+A merge is already open in the folder.
+
+#### Keys
+
+`reason`.
+
+### unresolved
+
+#### Means
+
+Concluding was refused: a file still holds a conflict marker. The merge stays open.
+
+#### Keys
+
+`conflicts`, `reason`.
+
+### aborted
+
+#### Ok
+
+#### Means
+
+The open merge was aborted.

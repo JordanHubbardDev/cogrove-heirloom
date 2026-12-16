@@ -1,0 +1,27 @@
+# CoGrove IDE Indentation Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_indentation_ts_module";
+```
+
+---
+
+## registerIndentation
+
+Register the inlay hints that indent a `.mdai` line on screen by the depth of its `@Mdai Heading`.
+
+### Use
+
+```
+registerIndentation()
+```
+
+### Returns
+
+#### Type
+
+vscode.Disposable

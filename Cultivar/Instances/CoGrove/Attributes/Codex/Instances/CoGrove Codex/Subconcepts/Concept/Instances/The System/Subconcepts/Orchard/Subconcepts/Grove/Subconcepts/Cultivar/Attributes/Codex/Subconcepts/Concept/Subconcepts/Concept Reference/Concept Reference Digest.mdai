@@ -1,0 +1,19 @@
+# Concept Reference Digest
+
+---
+
+## Placeholder
+
+### `@Example Block`
+
+#### Bad
+
+Do not show a form with a real stem. It resolves and is read as a use, and once its target is renamed it shows nothing.
+
+#### Good
+
+Show the form with a placeholder.
+
+```
+A `@Concept Reference` reads `@<Book> - <Chapters> - <Numbering>`.
+```

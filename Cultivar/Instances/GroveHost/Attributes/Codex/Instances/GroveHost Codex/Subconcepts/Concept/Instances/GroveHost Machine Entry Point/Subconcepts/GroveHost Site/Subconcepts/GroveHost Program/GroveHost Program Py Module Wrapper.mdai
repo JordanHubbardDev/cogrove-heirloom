@@ -1,0 +1,200 @@
+# GroveHost Program Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import grovehost_program_py_module
+```
+
+---
+
+## declared_grovehost_program
+
+What `grove` declares of its `@GroveHost Program`, as `{ "service", "arguments", "port" }`, read from its `@GroveHost Program Artifact` at the path that file has in this `@Grove`. `None` where the `@Grove` holds none, or a stub.
+
+### Use
+
+```
+declared_grovehost_program(
+	<grove>
+)
+```
+
+### Arguments Table
+
+#### grove
+
+##### Description
+
+The `@Grove` `@Folder - Root`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+dict | None
+
+### Raises
+
+`ValueError` where the declaration cannot be read, where its service is no name `pycli` starts a service under, and where its port is no port from 1024 up. Its words open on `its` or `the`, to follow the name of a `@Grove`.
+
+---
+
+## write_declaration
+
+Write the `@GroveHost Program Artifact` of `grove`, at the path `declared_grovehost_program` reads it from, so that it declares `service`, each of `arguments` on a line of its own, and `port`. The file carries `@Mdai Linter Standard - No-Lint Directive - Concept Reference`, as `@GroveHost Program File Template` has it. Returns the path written.
+
+### Use
+
+```
+write_declaration(
+	<grove>,
+	service=<service>,
+	arguments=<arguments>,
+	port=<port>
+)
+```
+
+### Arguments Table
+
+#### grove
+
+##### Description
+
+The `@Grove` `@Folder - Root`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+#### service
+
+##### Description
+
+The `@Py Service` it runs, by its name on `pycli`.
+
+##### Required
+
+##### Type
+
+str
+
+#### arguments
+
+##### Description
+
+Each word the service is started with, in order. The port is left out.
+
+##### Required
+
+##### Type
+
+Sequence[str]
+
+#### port
+
+##### Description
+
+The port the `@GroveHost Program` listens on.
+
+##### Required
+
+##### Type
+
+int
+
+### Returns
+
+#### Type
+
+Path
+
+### Raises
+
+`ValueError` where its service is no name `pycli` starts a service under, in the words of `declared_grovehost_program`, and where an argument holds a line break. Nothing is written first.
+
+---
+
+## service_kind
+
+The `@Operating System Service - Kind` of every `@GroveHost Program` of `orchard`: the `@Grove`'s own Python, on its `py_entry.py`.
+
+### Use
+
+```
+service_kind(
+	<orchard>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+operating_system_service_py_module.ServiceKind
+
+---
+
+## service_words
+
+The `@Operating System Service - Words` of a `@GroveHost Program`: its service, each argument, then `--port` and the port.
+
+### Use
+
+```
+service_words(
+	<grovehost_program>
+)
+```
+
+### Arguments Table
+
+#### grovehost_program
+
+##### Description
+
+As `declared_grovehost_program` returns it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+list[str]

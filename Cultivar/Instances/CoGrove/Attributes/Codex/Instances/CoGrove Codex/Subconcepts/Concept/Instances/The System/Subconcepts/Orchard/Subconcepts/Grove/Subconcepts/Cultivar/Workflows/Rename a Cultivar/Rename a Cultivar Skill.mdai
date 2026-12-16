@@ -1,0 +1,85 @@
+# Rename a Cultivar Skill
+
+---
+
+## Use
+
+```
+`@Rename a Cultivar Skill`
+`@Cultivar`: <Cultivar>
+New Name: <New Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Cultivar`
+
+#### Description
+
+The `@Cultivar` to rename. `@Rename a Cultivar Py Script Wrapper` takes its `@Cultivar - Name`.
+
+#### Required
+
+#### Values
+
+Any `@Cultivar` in the `@Cultivar - Ecosystem`.
+
+### New Name
+
+#### Description
+
+The name the `@Cultivar` will carry. Each `@Concept` named for it takes the new name in place of the words it replaces.
+
+#### Required
+
+#### Values
+
+Bare stem; no slashes or extension.
+
+---
+
+## Goal
+
+Give the `@Cultivar` its new name everywhere it is carried, along with everything named for it, so that nothing in `@The System` still carries the old `@Cultivar` by name and nothing that named it points nowhere.
+
+---
+
+## Preparation
+
+### Learn How Far It Reaches
+
+A `@Cultivar` carries its name as a `@Concept` does, through everything it holds.  Go on when you could list everything the new name calls for, old to new, and say which of it `@Rename a Cultivar Py Script Wrapper` does not carry.
+
+`@Review a Concept Name Skill` tests the new name, and each name it makes for what goes with it.
+
+---
+
+## The Steps
+
+### Agree the Batch
+
+Nothing moves until `@The User` agrees to the whole of it, so a refusal leaves nothing half renamed.
+
+#### Check In
+
+`@AI Chat - Report`
+
+Give everything the rename reaches as one list, old to new, marking what the `@Py Script` will not carry, and ask once whether to make all of it.
+
+### Make It
+
+`@Command - Run` `@Rename a Cultivar Py Script Wrapper` for what it carries, and carry the rest as you judge best. Where a call stops, the moves before it stand: settle that before the next.
+
+---
+
+## Completeness Condition
+
+Each aspect of `@Cultivar` reach carries its new name, and no use in `@The System` names an old one. Nothing is left half renamed.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

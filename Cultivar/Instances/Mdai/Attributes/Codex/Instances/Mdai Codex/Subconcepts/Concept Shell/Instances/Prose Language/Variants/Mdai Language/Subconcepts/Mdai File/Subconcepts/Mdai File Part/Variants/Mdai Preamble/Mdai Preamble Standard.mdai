@@ -1,0 +1,13 @@
+# Mdai Preamble Standard
+
+---
+
+## Nothing Else
+
+An `@Mdai Preamble` holds its `@Mdai File Title`, and its `@Mdai Definition` where it has one. Anything else that stands in it is an error.
+
+---
+
+## Missing Boundary
+
+A file with no `@Mdai Separator` to end its `@Mdai Preamble` breaks `@Mdai Separator Standard - Placement`, and `@Mdai Linter` reports it. Its `@Mdai Preamble` is read up to its first `@Mdai Heading` of H2 or deeper, so its `@Mdai File Title` and its `@Mdai Definition` are still read.

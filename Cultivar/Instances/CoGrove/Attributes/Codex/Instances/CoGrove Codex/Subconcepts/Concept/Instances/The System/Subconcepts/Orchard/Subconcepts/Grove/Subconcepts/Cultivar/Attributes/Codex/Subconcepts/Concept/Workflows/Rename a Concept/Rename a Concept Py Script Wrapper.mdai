@@ -1,0 +1,64 @@
+# Rename a Concept Py Script Wrapper
+
+Rename the folder and files of a `@Concept` and rewrite everything that names them.
+
+---
+
+## Use
+
+```
+pycli rename_a_concept_py_script
+	--old-path <Current `@Grove - Path` of the `@Concept - Folder`>
+	--new-name <Bare new stem (no slashes, no extension)>
+	[--recursive]
+```
+
+---
+
+## Arguments Table
+
+### old-path
+
+#### Description
+
+Current `@Grove - Path` of the `@Concept - Folder`. A folder that carries no `@Spec` of its own is refused.
+
+#### Required
+
+#### Type
+
+str
+
+### new-name
+
+#### Description
+
+Bare new stem (no slashes, no extension).
+
+#### Required
+
+#### Type
+
+str
+
+### recursive
+
+#### Description
+
+Also rename every nested `@Concept` whose name starts with the words being replaced, deepest first. Renaming `Local Database` to `Remote Database` replaces `Local`, so a nested `Local Notes` becomes `Remote Notes`. A `@Concept` named for it outside the `@Concept - Folder` takes a run of its own. Off by default.
+
+#### Type
+
+bool
+
+---
+
+## Returns
+
+### Exit 0
+
+JSON with planned/executed operation stats and review channels. Each tracked file the run changed is committed, each `@Probe Cache` output included, so its caller commits none of them.
+
+### Exit 1
+
+JSON `{"error": "..."}` naming the refuse or the move that stopped the run. stderr carries the progress log through that break. Each move made before the break is committed.

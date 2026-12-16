@@ -1,0 +1,15 @@
+# Mdai Body Section Standard
+
+---
+
+## Naming Convention
+
+An `@Mdai Body Section - Title` names what its section holds. Where no name of its own is apparent, it is one of these.
+
+### "Body"
+
+The content itself. Any other section supports it.
+
+### "Overview"
+
+A read of the sections that follow it, so present only where some do.

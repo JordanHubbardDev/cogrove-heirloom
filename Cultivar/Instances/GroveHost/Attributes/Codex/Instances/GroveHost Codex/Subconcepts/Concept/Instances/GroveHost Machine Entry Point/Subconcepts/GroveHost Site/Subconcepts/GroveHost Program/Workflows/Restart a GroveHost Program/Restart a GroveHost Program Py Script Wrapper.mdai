@@ -1,0 +1,36 @@
+# Restart a GroveHost Program Py Script Wrapper
+
+Restart the `@GroveHost Program` of one `@Grove`, so it takes up code that changed under it.
+
+---
+
+## Use
+
+```
+pycli restart_a_grovehost_program_py_script
+	--primary-grove <primary-grove>
+```
+
+---
+
+## Arguments Table
+
+### primary-grove
+
+#### Description
+
+The folder name of the `@Grove`, as `Heirloom` or a folder inside `Groves/`.
+
+#### Required
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+JSON. Exit 0: `primary_grove`, `unit`, and `running`, which is whether the unit runs once it has been restarted.
+
+Exit 1: `{ "error": "<message>" }`. It refuses in a `@Grove` inside `Groves/` and in a `@Work Grove`, giving the `@Py CLI - Command - Line` that runs it in the right folder, and outside an `@Orchard`. It refuses a `@Grove` the `@Orchard` does not hold, one whose `@GroveHost Program` the last sync did not run, and where the `@Operating System` does not restart the unit, in systemd's words.

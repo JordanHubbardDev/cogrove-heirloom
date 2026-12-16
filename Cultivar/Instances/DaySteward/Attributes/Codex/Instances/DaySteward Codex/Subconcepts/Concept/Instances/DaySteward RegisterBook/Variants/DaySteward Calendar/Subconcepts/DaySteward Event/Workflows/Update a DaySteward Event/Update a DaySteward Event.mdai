@@ -1,0 +1,13 @@
+# Update a DaySteward Event
+
+Change an event on the native calendar, or note the answer of `@The User` for it.
+
+---
+
+## Body
+
+Each change keeps `@DaySteward Event - Changes`, whoever makes it, so a sync and an `@Agent` in `@AI Chat` with `@The User` write an event by one set of rules.
+
+One call answers for a batch: the change reaches each Unapproved event that carries the mark.
+
+An event that stops being Attending, or is moved, loses each of its `@DaySteward Reminder - Event Reminders` still to fire, since each was set for the event as `@The User` approved it.

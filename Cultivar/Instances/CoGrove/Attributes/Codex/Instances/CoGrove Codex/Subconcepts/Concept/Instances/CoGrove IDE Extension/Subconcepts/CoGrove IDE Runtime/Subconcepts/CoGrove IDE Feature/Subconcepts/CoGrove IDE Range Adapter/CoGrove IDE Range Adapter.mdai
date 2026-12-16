@@ -1,0 +1,5 @@
+# CoGrove IDE Range Adapter
+
+The ranges in an open document of what `@Mdai` reads from its text: each `@Concept Reference`, and the lines each `@Mdai Heading` and its `@Mdai Heading - Body` span.
+
+---

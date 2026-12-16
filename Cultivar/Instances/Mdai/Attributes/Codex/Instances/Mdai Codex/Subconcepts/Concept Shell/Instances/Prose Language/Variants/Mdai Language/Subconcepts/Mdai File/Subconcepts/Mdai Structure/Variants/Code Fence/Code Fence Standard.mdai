@@ -1,0 +1,9 @@
+# Code Fence Standard
+
+---
+
+## Delimiters
+
+A `@Code Fence` opens on a line that begins with three or more backticks, and whatever follows them on that line is its tag. It closes on the next line that begins with at least as many backticks and holds nothing else. Every line between the two is its content, so a longer `@Code Fence` can hold a shorter one.
+
+A `@Code Fence` that never closes is an error. It is read as running to the end of the file, or of the `@Mdai Fence` it is written in, so nothing after it is read as an `@Mdai Element`.

@@ -1,0 +1,85 @@
+# CoGrove IDE Extension Standard
+
+---
+
+## A Name Leads to What It Names
+
+In a `.mdai` file, `@The User` can see what a `@Concept Reference` names without leaving the line, open it in one step, and write a new one by picking from what the `@Grove` holds.
+
+### Hover
+
+Hovering over a `@Concept Reference` shows what it names (`@CoGrove IDE Hover`). One that names a file shows that file's `@Mdai Definition`. One that names an `@Mdai Heading` shows the `@Mdai Heading - Body` under it. If the `@Mdai Heading` is not found, or matches more than one, the hover shows the file's `@Mdai Definition` and says which of the two happened.
+
+### Navigation
+
+The stem of a `@Concept Reference` is a link, and the editor's go to definition works anywhere inside one (`@CoGrove IDE Navigation`). Both open the file at the `@Mdai Heading` it names. If that `@Mdai Heading` is not found, or matches more than one, the file still opens at its top, and the link's tooltip says so.
+
+### Completion
+
+While a `@Concept Reference` is being typed, the editor offers what can come next (`@CoGrove IDE Completion`). After the `@`, it offers each stem in the `@Grove`, with its `@Mdai Definition`. After each ` - `, it offers each `@Mdai Heading` one level below what is already typed.
+
+---
+
+## A Fault Is Marked Where It Sits
+
+Each `@Quality Gate - Finding` is marked on its file, from the run the `@Quality Gate` keeps for each `@Quality Gate - Tier`, whoever started that run. A save runs the `fast` tier, so `@The User` sees a problem in a file when they save it, without running anything.
+
+### Diagnostics
+
+Each `@Quality Gate - Finding` is marked at its severity, whether or not its file is open (`@CoGrove IDE Diagnostics`). A finding about a `@Concept Reference` marks that `@Concept Reference`, each other finding marks its lines, and a finding with no line marks the first line of the file it names. Each `@Quality Gate - Check` is read from the newest run that ran it, so a finding of the `full` tier stays until the next run of that tier. A finding of `@Mdai Linter` carries the source `mdai`, and each other finding the name of its gate.
+
+### Left to Their Own Extensions
+
+The checks `ruff`, `eslint` and `typecheck` are not marked, since the ruff, ESLint and TypeScript extensions mark them as a file is typed. The verdict still counts them.
+
+### Quick Fix
+
+On a `@Concept Reference` whose stem matches no file, the editor offers the closest stems in the `@Grove`, and picking one replaces the stem.
+
+---
+
+## The Verdict Is in View
+
+### Status Bar
+
+In each window whose file in view sits in a `@Grove`, one item gives the verdict of the `@Quality Gate` of that `@Grove`: passing, failing with the count of each failed `@Quality Gate - Check`, or running while a run the window started is in flight (`@CoGrove IDE Status Bar`). Its tooltip gives when the last run of each `@Quality Gate - Tier` began. A click offers to run the `full` tier, or to show the log.
+
+### Run on Request
+
+`CoGrove: Run Quality Gate` runs the `full` tier over the `@Grove` of the file in view.
+
+### One Run at a Time
+
+Each `@Quality Gate - Tier` has one run of the window in flight at a time, and a request during that run queues one more. The extension never stops a run.
+
+### Log
+
+The output channel `CoGrove IDE` gives the progress of each run while it is in flight.
+
+---
+
+## The Shape of a File Is in View
+
+The editor shows a `.mdai` file by its `@Mdai Heading`s. All of this is read from the open file alone, so it works for a `.mdai` file in any folder, and none of it changes the file's text.
+
+### Outline
+
+The editor's outline lists each `@Mdai Heading` in the file, nested as it is in the file (`@CoGrove IDE Symbols`).
+
+### Folding
+
+Each `@Mdai Heading` folds together with its `@Mdai Heading - Body` (`@CoGrove IDE Folding`).
+
+### Indentation
+
+Each line is indented on screen by the depth of the `@Mdai Heading` it sits under (`@CoGrove IDE Indentation`).
+
+### Coloring
+
+A `.mdai` file is colored as Markdown, with each `@Mdai Heading` colored by its depth and each `@Concept Reference` colored differently from other code spans, in every `@Grove` the editor opens (`@CoGrove IDE Extension - Language`).
+
+---
+
+## The Editor Runs What Was Last Installed
+
+The installed copy holds each `@Ts Module` the extension imports, whichever `@Cultivar` it belongs to, and reads what the `@System Probe` and the `@Quality Gate` of each `@Grove` put out. A change to any of these is met by code built before it, until `@Install a CoGrove IDE Extension` installs the extension again.

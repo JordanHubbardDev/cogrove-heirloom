@@ -1,0 +1,78 @@
+# Operating System Standard
+
+---
+
+## One Base Each
+
+The `@Instance` of an `@Operating System` amends the `@Instance` of the one it descends from or runs inside, and names one base. Each `@Instance` sits beside the others, and none is nested.
+
+---
+
+## Filing
+
+A fact sits on the `@Instance` of the most specific `@Operating System` it holds for, and on a base where it holds for each `@Instance` that amends the base. A `@Machine` whose `@Operating System` has no `@Instance` goes by the nearest one.
+
+A fact stays where it is likeliest to be looked for. How one `@Operating System` does an `@Operating System - Job` belongs to the `@Concept` of that job. What the `@Coding Agent Harness` or the `@IDE` does on one `@Operating System` alone belongs to the `@Instance` of the `@Coding Agent Harness` or of the `@IDE`, and names the `@Operating System` there. An `@Operating System` `@Instance` leaves a `@Concept Reference` to such a fact where that helps.
+
+---
+
+## Detection
+
+The `@Operating System - Detection` of an `@Instance` is a `@Key Block` with one test on each line. The `@Instance` matches when every one of its tests holds. An `@Instance` with no test is reached only through one that amends it.
+
+`env <NAME>` holds when that environment variable is set. `platform <name>` holds when Python's `sys.platform` is that name. `release <KEY>=<value>` holds when the release file of the `@Operating System`, `/etc/os-release`, gives that key that value. `kernel <text>` holds when the kernel's release, as `uname -r` prints it, contains that text in any letter case.
+
+A test reads what every process on the `@Operating System` can read. A variable that only a login session holds fails in a job the scheduler of the `@Operating System` starts.
+
+---
+
+## A Job
+
+How an `@Operating System - Job` is built, so that each one reads like the last.
+
+### One `@Concept` Each
+
+A job is a `@Subconcept` of `@Operating System`, named `Operating System <Job>`. Its `@Spec` says what is promised wherever it runs. What one `@Operating System` does to keep that promise goes in its `@Standard`, under the name of that `@Operating System`, where a reader needs more than the code.
+
+### Asked in the Words of the Job
+
+Each public name of a job says what is wanted, such as `turn_timer_on`, and takes nothing that only one `@Operating System` would understand. The `@Cultivar` that asks keeps why it asks, and what a limit or a name is for.
+
+### The Map
+
+The `@Py Module` of a job holds one map, `_WAYS`, from each `@Operating System` `@Instance` to its way to do the job. Every `@Instance` has a line, and `None` says that there is no way there yet. Two that do the job the same way name the same way.
+
+A way is one `def` where the job is one act, and a class where the job is several. Each way in one map is called alike, and its names are the job's own, not those of the tool behind it.
+
+`@Operating System Py Module Wrapper - way_here` picks the way. Nothing else in a job asks which `@Operating System` it is on.
+
+#### `@Example Block`
+
+A job that rings a bell. A Mac rings the one every Unix has, and nobody has found the bell on Windows.
+
+```python
+_WAYS = {
+	"Unix OS": _terminal_bell,
+	"Ubuntu OS": _terminal_bell,
+	"WSL OS": _windows_chime,
+	"Mac OS": _terminal_bell,
+	"Windows OS": None,
+}
+
+
+def ring_bell(times: int) -> None:
+	ring = operating_system_py_module.way_here(_WAYS, job="ring a bell")
+	ring(times)
+```
+
+### Failing
+
+A job that is not done raises `@Operating System Py Module Wrapper - OperatingSystemError`, whether there is no way to do it or the `@Operating System` refused, and the message says which. What the caller got wrong raises `ValueError`.
+
+#### When a Failure Stops Nothing
+
+A job whose `@Spec` promises that a failure stops nothing catches the error itself, and returns the reason in its place. A job that does many at once carries on past the one that failed, and returns the reason for each.
+
+#### Never Half Done
+
+A way that cannot keep all of what was asked, such as a bound on what a program may see, raises in place of doing the rest.

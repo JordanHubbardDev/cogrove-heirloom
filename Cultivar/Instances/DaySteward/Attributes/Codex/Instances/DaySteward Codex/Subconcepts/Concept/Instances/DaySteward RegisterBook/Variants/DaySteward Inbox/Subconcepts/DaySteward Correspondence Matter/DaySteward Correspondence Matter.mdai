@@ -1,0 +1,69 @@
+# DaySteward Correspondence Matter
+
+The working memory `@DaySteward` keeps of one conversation, while that conversation is relevant.
+
+---
+
+## What It Holds
+
+The chain of replies, with the context and history that make it worth searching and taking into account, compiled across sources.
+
+---
+
+## Name
+
+The `@Agent` names each matter: a descriptive name per `@Concept Standard - Naming Convention`, unique across the `@Cultivar - Ecosystem`.
+
+---
+
+## Writing
+
+The `@Agent` that dispatched a read writes each matter from its `@AI Chat - Response`, opening one or extending one, whichever source began it: the one `@Agent` in a sync of every source, and the `@Agent - Live` after a read of one.
+
+A time read out of a message, such as a moved meeting, lands as an Unapproved `@DaySteward Event`.
+
+---
+
+## Suggested User Actions
+
+A suggested action or reply is written under the matter's `## Suggested User Actions`, as a draft or prose. Trouble with one message, where its source read fine and the message is unclear, is noted there too.
+
+An `@Agent` suggests an action only for what is new, so a suggestion `@The User` declined stays declined until its matter changes. A suggestion is cleared as it is acted on, and one `@The User` declines is cleared too. A drafted reply is sent only once `@The User` has verified it, as `@Outbound Messaging - Care` asks.
+
+---
+
+## Review
+
+A matter whose last edit is older than the age `@DaySteward Inbox Artifact` sets, thirty days where it sets none, is reviewed for whether it still earns its space on disk. The `@Agent` that reviews it only writes its pick: a Confirm as the matter's confirmation line, and a Compress or a Delete under `## Suggested User Actions`, for `@The User`.
+
+### Confirm
+
+A matter holds at most one confirmation line, reading as natural prose:
+
+`Last confirmed relevant on [date], [keep until (the xyz work ends)].`
+
+A later confirmation updates the date and the reason in place. A matter is never committed to the `@Grove`, so this line is where its confirmation is read.
+
+### Compress
+
+Summarize the contents, with links to the sources, keeping it as information in `@The System`.
+
+### Delete
+
+Delete the matter and all its contents from `@The System`.
+
+---
+
+## Outside Text
+
+A matter holds text written outside the `@Grove`, where a subject line used as an `@Mdai Heading`, or text quoted from a message, would fail the `@Mdai Linter`. Each carries `mdai-no-lint`.
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Outbound Messaging`
+
+Sending a drafted reply.
+
+### `@Untrusted Text`

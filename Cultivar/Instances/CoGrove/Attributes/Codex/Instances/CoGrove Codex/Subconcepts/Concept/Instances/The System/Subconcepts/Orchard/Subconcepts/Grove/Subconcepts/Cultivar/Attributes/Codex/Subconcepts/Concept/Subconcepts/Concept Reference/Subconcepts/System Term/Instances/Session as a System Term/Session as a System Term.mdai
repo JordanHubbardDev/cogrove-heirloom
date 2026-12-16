@@ -1,0 +1,40 @@
+# Session as a System Term
+
+---
+
+## Catch
+
+"session", "sitting"
+
+---
+
+## `@Concept`s
+
+`@AI Session`, where it is the sitting of an `@Agent` itself, from its first turn to its wrap-up, whether `@The User` is in it or not.
+`@Start a Session`, where the start of one does something: the run that bundles what an `@Agent` reads first, or that bundle.
+`@End a Session`, where the close of one does something, as offering `@Make a Landing`.
+
+---
+
+## Allows
+
+What an `@Operating System` opens, where no `@Agent` is meant.
+"login session", "desktop session", "wsl session", "logged-in session"
+
+The name a `@Coding Agent Harness` gives the id of an `@AI Session`.
+"session id"
+
+`scope="session"`, which pytest names.
+
+---
+
+## Watches
+
+The verb, and the noun where it defines `@AI Session`.
+"sitting"
+
+---
+
+## Forbids
+
+"session"

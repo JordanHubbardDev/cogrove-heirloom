@@ -1,0 +1,105 @@
+# Mdai File Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "mdai_file_ts_module";
+```
+
+---
+
+## prepareText
+
+`text` as every reader of `.mdai` sees it: a leading byte-order mark dropped, and each line ending a plain `\n`.
+
+### Use
+
+```
+prepareText(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+string
+
+---
+
+## splitLines
+
+The lines of `text`, as each `@Function` here counts them: a leading byte-order mark is dropped, `\r\n` and a lone `\r` end a line as `\n` does, and a final newline opens no empty last line.
+
+### Use
+
+```
+splitLines(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+string[]
+
+---
+
+## isBlank
+
+Whether `line` holds nothing but whitespace.
+
+### Use
+
+```
+isBlank(
+	<line>
+)
+```
+
+### Arguments Table
+
+#### line
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+boolean

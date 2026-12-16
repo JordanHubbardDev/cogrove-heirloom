@@ -1,0 +1,156 @@
+# Concept Shell Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import concept_shell_py_module
+```
+
+---
+
+## is_concept_shell
+
+Whether a folder is a `@Concept Shell`: one that sits directly under a `Subconcepts/Concept Shell/Instances/` collector.
+
+### Use
+
+```
+is_concept_shell(
+	<folder>
+)
+```
+
+### Arguments Table
+
+#### folder
+
+##### Description
+
+The folder's path as its components, the folder's own name last.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+tuple[str, ...]
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## spec_path
+
+The `@Grove - Path` the `@Spec` of a folder takes, whether or not the file exists.
+
+### Use
+
+```
+spec_path(
+	<folder>
+)
+```
+
+### Arguments Table
+
+#### folder
+
+##### Description
+
+The folder's path as its components, the folder's own name last.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+tuple[str, ...]
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## nearest_spec_path
+
+The file a problem with a folder is shown on: the `@Spec` in the folder, or in the nearest folder above it that holds one. Empty when none does.
+
+### Use
+
+```
+nearest_spec_path(
+	<folder>,
+	concept_folders=<concept_folders>
+)
+```
+
+### Arguments Table
+
+#### folder
+
+##### Description
+
+The folder's path as its components, the folder's own name last.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+tuple[str, ...]
+
+#### concept_folders
+
+##### Description
+
+Each `@Concept - Folder` of the `@Cultivar - Ecosystem`.
+
+##### Required
+
+##### Type
+
+set[tuple[str, ...]] | frozenset[tuple[str, ...]]
+
+### Returns
+
+#### Type
+
+list[str]
+
+---
+
+## concept_shell_problems
+
+One problem per folder under an `Instances/` collector that breaks `@Concept Shell`: an `@Instance` without its `@Spec` outside a `@Codex`'s `Concept Shell/Instances/`, or a `@Concept Shell` that sits outside an `@Instance` of `@Codex`, carries a `@Spec`, or does not resolve to exactly one `@Concept - Folder` in another `@Codex`. Built from git on each call.
+
+### Use
+
+```
+concept_shell_problems()
+```
+
+### Returns
+
+#### sentence
+
+What is wrong, naming the folder.
+
+#### paths
+
+The files the problem is shown on, each as a `@Grove - Path`: the `@Spec` a `@Concept Shell` carries, the `@Spec` of each `@Concept - Folder` it resolves to, or the nearest `@Spec` above a folder that holds none.
+
+#### Type
+
+tuple[dict, ...]

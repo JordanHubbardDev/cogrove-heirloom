@@ -1,0 +1,39 @@
+# GroveHost Program File Template
+
+---
+
+## Instructions
+
+`@Declare a GroveHost Program` writes the `@GroveHost Program Artifact`, since code gives the port.
+
+The directive stays. A declaration names a service that any `@Cultivar` may hold, and with the directive that name is no use of that `@Cultivar` by `@GroveHost` (`@Dependency - Dependencies - Use`).
+
+---
+
+## Format
+
+```mdai
+# GroveHost Program Artifact
+
+---
+
+<!-- mdai-no-lint concept-reference -->
+
+---
+
+## Service
+
+[ The `@Py Service` this `@Grove` runs, by its name on `pycli`. ]
+
+---
+
+## Arguments
+
+[ Each word the service is started with, on a line of its own. | Leave the `@Mdai Body Section` out where it takes none. ]
+
+---
+
+## Port
+
+[ The port the `@GroveHost Program` listens on. ]
+```

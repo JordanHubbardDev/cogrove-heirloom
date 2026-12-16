@@ -1,0 +1,49 @@
+# Set Up a DaySteward RegisterBook Source Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Set Up a DaySteward RegisterBook Source Skill`
+Source: <Source>
+`@DaySteward RegisterBook`: <DaySteward RegisterBook>
+```
+
+---
+
+## Arguments Table
+
+### Source
+
+#### Description
+
+The place to set up, as `@The User` names it.
+
+#### Required
+
+### `@DaySteward RegisterBook`
+
+#### Description
+
+The `@DaySteward RegisterBook` the source is set up for.
+
+#### Values
+
+Any `@Variant` of `@DaySteward RegisterBook`.
+
+#### Default
+
+The one `@The User` says the source feeds, once asked.
+
+---
+
+## Outcome
+
+The `@Artifact` of the source, and what its first read brought in.
+
+---
+
+## Promise
+
+Whatever comes in from the source will be what `@The User` wants from it, on terms they understand.

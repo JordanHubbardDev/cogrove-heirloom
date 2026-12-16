@@ -1,0 +1,51 @@
+# Code Digest
+
+Editing catches.
+
+---
+
+## Copied Variant
+
+LOOK FOR a `@Function` or class that mostly repeats an existing one with a few differences. Maps to `@Code Standard - No Carveouts`.
+
+Generalize the existing one with an argument each caller passes. A class that genuinely is the other with overrides extends it.
+
+---
+
+## Wrong `@Executable Module` Home
+
+LOOK FOR domain logic that another `@Concept` would import, trapped inside an `@Executable Script`. Maps to `@Executable Module - Earns Its Place - Wrong Executable Module Home`.
+
+Relocate it to the `@Executable Module` of the `@Concept` that owns it, minting one if absent.
+
+---
+
+## Contract Echo
+
+LOOK FOR a `@Docstring` or `@Comment` in source that restates what the `@Executable Wrapper` of that source says. Maps to `@Executable Wrapper - Contract Echo`.
+
+Cut the echo; keep one home.
+
+---
+
+## Defensive Dead Branch
+
+LOOK FOR a branch of the code that guards a condition its surrounding logic cannot produce: a fallback for an input the caller already excludes, or a guard for a state that earlier validation or the type system rules out. Maps to `@Function Standard - Defensive Dead Branch`.
+
+Cut when the branch of the code is plainly unreachable; surface when reachability is arguable.
+
+---
+
+## Trapped Primitive
+
+LOOK FOR a helper kept private in one `@Executable Module`, or copied into another, once a second one needs it. Maps to `@Executable Module Wrapper - Public Surface - Export Threshold - Trapped Primitive`.
+
+Promote it, to the home that `@Mdai Heading` names.
+
+---
+
+## Path Arithmetic in an Import
+
+LOOK FOR an import that reaches an `@Executable Module` by its path instead of its programmatic name, or that changes where the language looks for one so a path becomes importable. Maps to `@Executable Module - Resolution - Path Arithmetic in an Import`.
+
+Replace it with the programmatic name.

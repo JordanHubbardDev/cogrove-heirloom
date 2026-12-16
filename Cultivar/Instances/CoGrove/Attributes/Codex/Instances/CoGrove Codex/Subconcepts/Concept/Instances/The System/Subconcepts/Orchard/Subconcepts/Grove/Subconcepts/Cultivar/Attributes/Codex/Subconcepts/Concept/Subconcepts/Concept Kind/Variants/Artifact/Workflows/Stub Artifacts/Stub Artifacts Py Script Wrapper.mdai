@@ -1,0 +1,27 @@
+# Stub Artifacts Py Script Wrapper
+
+Write a stub for each `@Artifact` `@The System` names and this `@Grove` lacks, in a checkout that nobody sets up.
+
+---
+
+## Use
+
+```
+pycli stub_artifacts_py_script
+```
+
+---
+
+## Returns
+
+JSON. Exit 0: `written`, each stub this run wrote, and `kept`, each `@Artifact` that was there already and is left as it is, each listed by its `@Grove - Path`. Exit 1: `{ "error": "<message>" }`.
+
+---
+
+## Invocation
+
+A checkout holds no `@Artifact`, and its `@Quality Gate` is about to run with nobody there to fill one.
+
+```
+pycli stub_artifacts_py_script
+```

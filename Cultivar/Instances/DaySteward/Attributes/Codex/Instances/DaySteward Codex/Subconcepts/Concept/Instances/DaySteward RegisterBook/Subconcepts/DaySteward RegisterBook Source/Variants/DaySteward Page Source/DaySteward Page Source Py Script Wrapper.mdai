@@ -1,0 +1,42 @@
+# DaySteward Page Source Py Script Wrapper
+
+Fetch to a file each page the `@Artifact` of a website names, for an `@Agent` to read.
+
+---
+
+## Use
+
+```
+pycli daysteward_page_source_py_script
+	--source <The website's name>
+```
+
+---
+
+## Arguments Table
+
+### source
+
+#### Description
+
+The name of the `@Artifact` of the `@DaySteward Page Source` to fetch.
+
+#### Required
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+`{"source", "pages", "failed"}`. Each of `pages` is `{page, file, bytes}`: the page's name in the `@Artifact`, and the `@Grove - Path` of the file it is written to, as fetched. Each of `failed` is `{page, why}`, for a page that could not be fetched.
+
+---
+
+## Invocation
+
+```
+pycli daysteward_page_source_py_script --source "<source>"
+```

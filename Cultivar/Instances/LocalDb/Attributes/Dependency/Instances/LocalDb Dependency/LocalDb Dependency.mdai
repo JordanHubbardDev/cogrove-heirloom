@@ -1,0 +1,26 @@
+# LocalDb Dependency
+
+---
+
+## Dependencies
+
+### `@AIC`
+
+### `@CoGrove`
+
+### `@Local Cron`
+
+### `@MachineAI`
+
+### `@Mdai`
+
+### `@Py`
+
+---
+
+## Git Ignore
+
+```
+*.db
+*.db.tmp
+```

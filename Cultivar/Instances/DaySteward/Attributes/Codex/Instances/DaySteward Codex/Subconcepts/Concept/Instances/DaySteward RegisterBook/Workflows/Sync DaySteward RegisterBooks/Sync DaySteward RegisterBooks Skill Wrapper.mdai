@@ -1,0 +1,21 @@
+# Sync DaySteward RegisterBooks Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Sync DaySteward RegisterBooks Skill`
+```
+
+---
+
+## Outcome
+
+Each `@DaySteward RegisterBook` brought up to date from its sources, and a new `@DaySteward Brief Artifact`.
+
+---
+
+## Promise
+
+What reaches `@The User` will be weighed as they asked, and what to do about it will be left to them.

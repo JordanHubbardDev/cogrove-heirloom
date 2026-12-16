@@ -1,0 +1,119 @@
+# Build a Skill Skill
+
+---
+
+## Use
+
+```
+`@Build a Skill Skill`
+`@Skill`: <Skill>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### `@Skill`
+
+#### Description
+
+The `@Skill` to build. What it says now is a draft, and you can rewrite all of it.
+
+#### Default
+
+A new one, made from Notes.
+
+#### Values
+
+A `@Concept Reference`.
+
+### Notes
+
+#### Description
+
+What `@The User` expects the `@Skill` to achieve. Hold what you build to it.
+
+---
+
+## Goal
+
+With `@The User`, make a `@Skill` that an `@Agent` runs well from the call alone.
+
+---
+
+## Preparation
+
+### Learn What a `@Skill` Is
+
+Read the `@Facet - Schema` of `@Skill` and that of `@Skill Wrapper`, and each one above them in the `@Facet - Family`. Go on when you could tell a good `@Skill` from a poor one, and say what makes the difference.
+
+### Learn What This One Is For
+
+#### If It Exists
+
+Read the `@Skill` and its `@Concept`, then what it names and what names it. Ask `@The User` for what none of them says. Go on when you could say what the work is for, and describe a result that `@The User` would call good.
+
+#### If It Is New
+
+Where there is no `@Concept` for it yet, read `@Create a Concept Skill` to prepare to make one.
+
+---
+
+## The Steps
+
+### Plan Your Refinement
+
+The `@Skill - Goal` and the `@Skill - Completeness Condition` should take focus, because an `@Agent` works from them more than from any step.
+
+`@Review a Concept Skill` ensures the `@Skill` fits in its `@Concept`, and its `@Concept` fits into `@The System`.
+
+#### Check In
+
+`@AI Chat - Report` - `@Triage Buckets`
+
+Say what you would change in the `@Skill` or in `@The System`, and why.
+
+### Implementation
+
+You can change whatever the `@Skill` needs elsewhere in `@The System` in order to work.
+
+#### Check In
+
+`@AI Chat - Response`
+
+Suggest a target for its trial: work the `@Skill` was written for, whose result the two of you could judge. `@The User` picks the target with you.
+
+### Dispatch
+
+Dispatch an `@Agent - Subagent` on that target, with the call alone (`@Agent Standard - Dispatch Brief`). Ask it to say afterward what it had trouble with, what it did not understand, and what it did not know.
+
+#### Discuss
+
+`@AI Chat - Report`
+
+Go over the output with `@The User`.
+
+##### Judge the Output, Not the Account
+
+An `@Agent` cannot see its own flaws, so the pattern in its work tells more than its account of it. Say what the output holds that you would have done differently. An `@Agent` that claims confusion and does good work needs nothing changed. Bad output is the problem.
+
+One run is one case. A single miss is not yet a pattern, and a pointer the run never used may matter most in a case that did not come up.
+
+### Repeat
+
+What the two of you found begins the next round, at `### Plan Your Refinement`. Where the output fell short, find what in the `@Skill` let it, starting from whether the `@Skill - Goal` and the `@Skill - Completeness Condition` ask for the same thing. Where a pointer led to too little, the place it points to is put right.
+
+The round that leaves nothing to change is the last.
+
+---
+
+## Completeness Condition
+
+ The `@Skill` itself is high-quality, simple, and elegant, leaving all judgement and freedom for the `@Agent`. It upholds all conventions, and fits both in its `@Concept`, and into its spot in the `@The System`. An `@Agent` that is given only the call runs the `@Skill`, and `@The User` keeps the work it turns in.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

@@ -1,0 +1,31 @@
+# Sync Ledger File Template
+
+---
+
+## Instructions
+
+The shape of `@Sync Ledger Artifact`. A new one holds each `@Mdai Body Section` and no note.
+
+---
+
+## Format
+
+```mdai
+# Sync Ledger Artifact
+
+---
+
+## Made Here
+
+### [ What was acted on ]
+
+[ What was done, and why. What has to happen at the sync. | Repeat for each action. ]
+
+---
+
+## Waiting Here
+
+### [ What has to be done ]
+
+[ What to do, the folder that left it, and what it waits on. | Repeat for each note. ]
+```

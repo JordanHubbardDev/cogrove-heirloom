@@ -1,0 +1,119 @@
+# Dispatch an Agent Py Script Wrapper
+
+Dispatch the `@Skill` of a `@Concept` to a nested `@Agent` and return its reply.
+
+---
+
+## Use
+
+```
+pycli dispatch_an_agent_py_script
+	--concept <`@Concept` whose `@Skill` to dispatch>
+	[--arguments <JSON object>]
+	[--tier <tier of `@Coding Agent Harness - AI Model Tiers`: Assistant, Coding, or Review>]
+	[--timeout <Seconds before the dispatch is killed>]
+```
+
+---
+
+## Arguments Table
+
+### concept
+
+#### Description
+
+The `@Concept` whose `@Skill` to dispatch. Refuses when it carries none.
+
+#### Required
+
+#### Type
+
+str
+
+### arguments
+
+#### Description
+
+JSON object of opaque context for the `@Skill`. The dispatched `@Agent` parses it; no key or value is validated before that.
+
+#### Type
+
+json.loads
+
+#### Default
+
+{}
+
+### tier
+
+#### Description
+
+The tier to dispatch at: Assistant, Coding, or Review, from `@Coding Agent Harness - AI Model Tiers`.
+
+#### Type
+
+str
+
+#### Default
+
+"Assistant"
+
+### timeout
+
+#### Description
+
+Seconds before the dispatch is killed. Pass 0 to disable the timer.
+
+#### Type
+
+float
+
+#### Default
+
+600.0
+
+---
+
+## Returns
+
+### JSON Object
+
+#### ok
+
+#### text
+
+#### ai_session_id
+
+#### model
+
+#### raw
+
+#### exit_code
+
+#### stderr
+
+Exit 0 when `ok` is true; exit 1 with the same object when the `@Agent` ran but `ok` is false. A refusal or dispatch failure returns `{"error": <message>}` with exit 1 instead.
+
+---
+
+## Basic Invocation
+
+```
+pycli dispatch_an_agent_py_script --concept "Run a Quality Gate Pass"
+```
+
+---
+
+## Arguments Invocation
+
+```
+pycli dispatch_an_agent_py_script --concept "Review a Concept" --arguments "{\"concept\": \"Mdai Linter\"}"
+```
+
+---
+
+## Tier and Unbounded Timeout Invocation
+
+```
+pycli dispatch_an_agent_py_script --concept "Run a Quality Gate Pass" --tier Review --timeout 0
+```

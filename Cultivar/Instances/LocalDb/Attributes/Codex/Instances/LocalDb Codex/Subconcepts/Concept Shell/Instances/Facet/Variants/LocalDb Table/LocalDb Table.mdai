@@ -1,0 +1,15 @@
+# LocalDb Table
+
+Declares the `@Database Table` of a given `@Concept` through `@Mdai`.
+
+---
+
+## Authority
+
+`@Facet Standard - Hierarchy - Content`
+
+---
+
+## Overview
+
+A `@LocalDb Table` is the only place the `@Database Table - Schema` of its `@Database Table` is written. `@LocalDb Migrate` creates the `@Database Table` from it, and brings it in line with each later change.

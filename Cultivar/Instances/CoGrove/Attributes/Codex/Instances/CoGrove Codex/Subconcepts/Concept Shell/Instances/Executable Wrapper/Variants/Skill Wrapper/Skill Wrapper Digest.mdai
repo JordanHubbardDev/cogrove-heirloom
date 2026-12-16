@@ -1,0 +1,183 @@
+# Skill Wrapper Digest
+
+---
+
+## Definition
+
+The `@Mdai Definition` of the `@Spec` has most often said what the `@Skill` does. A `@Skill Wrapper` whose `@Mdai Definition` would only say it again has none.
+
+The `@Skill Wrapper` of a common `@Workflow` is invoked directly, so an `@Agent` should not be asking "how do I add a new review?" the way it might ask "how should I keep track of work we didn't do?" A phrase to be searched by belongs on a `@Skill Wrapper` that an `@Agent` might need to discover.
+
+### `@Example Block`
+
+#### Bad
+
+Do not say what the `@Spec` of `@<Shelve a Book>` says.
+
+```
+Puts a book where it can be found again.
+```
+
+#### Good
+
+```
+Put books away, tidy the shelves.
+```
+
+---
+
+## Arguments
+
+Each `@Executable Argument` a caller can pass has a row, because the caller never reads the `@Skill`. The row says the same as the row in the `@Skill`, and what it says of the argument and of each value is written for the caller. An argument that allows only one value has no row, since it leaves the caller nothing to choose.
+
+Could a caller choose a value from the row alone? When the name of a value does not tell what choosing it does, the row does. When leaving the argument out leads to something, the row says what, under Default.
+
+A Description that is only a `@Concept Reference` describes nothing until it is opened. Say it in the words of the caller, with the `@Concept Reference` beside it.
+
+### `@Example Block`
+
+#### Bad
+
+Do not leave what each value does to the `@Skill`.
+
+```
+### Finish
+
+#### Values
+
+`plain`, `fine`, or `archival`
+```
+
+#### Good
+
+```
+### Finish
+
+#### Values
+
+`plain` trims the pages and does nothing more. `fine` trims them and smooths their edges. `archival` leaves them untrimmed, so that the copy can be bound again.
+```
+
+---
+
+## Outcome
+
+Could the caller point to it? An Outcome names what was delivered, and the `## Promise` says how good it will be. What the `@Skill` does along the way is neither. It is left out when the name of the `@Skill` already says it.
+
+An Outcome that has to say "where" is listing each way the steps can go. Name what they all come to.
+
+### `@Example Block`
+
+#### Bad
+
+Do not tell what is done on the way to it.
+
+```
+The manuscript is proofed, and each copy is printed, dried and bound.
+```
+
+#### Good
+
+```
+The bound copies.
+```
+
+---
+
+## Promise
+
+### Say the Quality
+
+A list of what the `@Skill` does reaches no further than its steps. A quality reaches a case that no step foresaw. A caller knows from it what they can count on, and a reviewer has something to hold the `@Skill` to.
+
+A clause that can be matched to one step is that step retold, even when it is turned into what will not happen. Ask what the step is there to protect, and whether other steps protect it too. That is the quality.
+
+#### `@Example Block`
+
+The manuscript arrives with two pages out of order, and no step of `@<Print a Book> Skill` says what to do about it.
+
+##### Bad
+
+Do not retell the steps. Each clause is kept, and the pages are still printed out of order.
+
+```
+The proof will be shown before anything is printed. No copy will be bound until the ink is dry.
+```
+
+##### Good
+
+A reviewer who holds the `@Skill` to "true to the manuscript" finds the step it lacks.
+
+```
+A brand new copy will be provided, true to the manuscript and neatly bound according to preference.
+```
+
+### Length
+
+One sentence usually suffices. Where there are more, read each clause and ask what a caller or a reviewer would do differently without it. If the answer is nothing, the clause is cut.
+
+### It Holds However a Run Ends
+
+Read the `## Promise` against each way a run can end: one that finishes, one that is refused, and one that stops halfway. A clause that one of them breaks promises too much. A clause that lets go of something the `@Spec` holds to gives too much away.
+
+#### `@Example Block`
+
+`@<Print a Book> Skill` asks again when a color of cloth has run out.
+
+##### Bad
+
+Do not promise what that step breaks.
+
+```
+The caller will be asked about the binding only once.
+```
+
+##### Good
+
+```
+The caller will be asked only what is theirs to choose.
+```
+
+### It Tells One `@Skill` From the Next
+
+Cover the name of the `@Skill`, and read the `## Promise` again. When it could belong to the `@Skill` beside it, it has not yet said what makes this one unique.
+
+#### `@Example Block`
+
+`@<Print a Book>` and `@<Print a Newspaper>` sit side by side.
+
+##### Bad
+
+Do not write what either one could promise.
+
+```
+A clean copy will be provided, with care for what it says.
+```
+
+##### Good
+
+```
+A copy will be provided in time to be news.
+```
+
+### A Subjective Word Is Still a Plain One
+
+A subjective word is welcome, as long as the reader knows which quality it names. A phrase that could name more than one leaves them to guess which was promised.
+
+#### `@Example Block`
+
+##### Bad
+
+```
+The binding will earn its keep.
+```
+
+##### Good
+
+```
+The binding will last.
+```
+
+### Nothing Is Lost When It Is Rewritten
+
+An old `## Promise` may be the only place that says something. Before one is replaced, look in it for what is delivered, what a value does, what happens when an argument is left out, and what is owed to `@The System`. Each goes to the place that holds its kind, which is most often Outcome, the row of the argument, or the `@Spec`. Where the `@Spec` is empty, expect more of it.

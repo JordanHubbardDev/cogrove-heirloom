@@ -1,0 +1,18 @@
+# Py Service Wrapper
+
+AI-facing `pycli` contract for a `@Py Service`.
+
+---
+
+## Help Line
+
+`pycli` prints the `@Mdai Definition` of a `@Py Service Wrapper` as the help of its `@Py Service`, so each `@Py Service Wrapper` carries one.
+
+---
+
+## Use
+
+```
+pycli <`@Concept - Programmatic Name`>_py_service
+	--flag <value>
+```

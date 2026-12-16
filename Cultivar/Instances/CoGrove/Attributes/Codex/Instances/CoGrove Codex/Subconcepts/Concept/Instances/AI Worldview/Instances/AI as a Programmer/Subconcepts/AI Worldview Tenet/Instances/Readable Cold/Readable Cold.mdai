@@ -1,0 +1,41 @@
+# Readable Cold
+
+An `@Agent` lands on a line by search, with no memory of its last visit, so each file and each sentence says what it is about, with every definition a click away. When a guideline and a readable sentence conflict, readability wins.
+
+---
+
+## Body
+
+Write ordinary English, in complete sentences that carry the context a reader needs. Each sentence makes clear what it is about, even when the `@Mdai Heading` already says it, and uses the verb that says what actually happens. An `@Mdai Heading - Body` that is a single definition may be a fragment.
+
+`@Information Through Context` covers a fact the structure already carries, such as where a file sits. A sentence leaves that fact unsaid, and still names its own subject.
+
+---
+
+## Test
+
+Does the sentence make sense quoted alone?
+
+---
+
+## `@Example Block`
+
+Two lines about a `@<Card Catalog>`, each under an `@Mdai Heading` that names it.
+
+### Bad
+
+Do not leave the `@Mdai Heading`, or a word such as "it", to say what the sentence is about.
+
+```
+It goes in the first drawer.
+A book with no author is off it.
+```
+
+### Good
+
+Name the subject, and say what happens to it. A reader who does not know what a `@<Card Catalog>` is can open it.
+
+```
+The card for a new book goes in the first drawer of the `@<Card Catalog>`.
+A book with no author is left out of the `@<Card Catalog>`.
+```

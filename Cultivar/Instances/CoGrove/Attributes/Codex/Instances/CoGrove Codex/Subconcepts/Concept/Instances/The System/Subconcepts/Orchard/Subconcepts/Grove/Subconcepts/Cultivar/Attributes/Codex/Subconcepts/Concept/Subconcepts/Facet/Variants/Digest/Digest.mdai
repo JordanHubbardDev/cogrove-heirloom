@@ -1,0 +1,17 @@
+# Digest
+
+A place to keep helpful context information in a manner that can be easily traced and accounted for. 
+
+---
+
+## Authority
+
+`@Facet Standard - Hierarchy - Derived`
+
+---
+
+## The Problem
+
+Keeping to `@One Home` is best for long-term maintainability, however, its unrealistic to expect an `@Agent` to always be able to make the connections we need it to, just because it exists somewhere technically within its reach.
+
+In the cases we need to recompile information, state the obvious, or give other information we don't want to have to commit as part of `@The System` long-term, we need a way to store that information, clearly mark it, and keep it maintained.

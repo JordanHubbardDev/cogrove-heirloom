@@ -1,0 +1,69 @@
+# Commit a Writeset Py Script Wrapper
+
+Commit exactly the given paths with the given message.
+
+---
+
+## Use
+
+```
+pycli commit_a_writeset_py_script
+	--message <Commit message>
+	--paths <JSON array of writeset paths, each a Grove Path>
+```
+
+---
+
+## Arguments Table
+
+### message
+
+#### Description
+
+The commit message, as `@Commit a Writeset - The Message` describes it: a title of 72 characters at most, then a blank line before anything more. A message in any other shape is refused.
+
+#### Required
+
+#### Type
+
+str
+
+### paths
+
+#### Description
+
+JSON array of the writeset files to commit, each a `@Grove - Path`. A folder is refused.
+
+#### Required
+
+#### Type
+
+json.loads
+
+---
+
+## Returns
+
+`{"committed": <sha>}`: the new commit's SHA, or the current `HEAD` SHA when every path already matches `HEAD` or is an `@Artifact`. A refusal or git failure returns `{"error": <message>}` with exit 1. A commit is refused while a merge is open in the folder, before `@Version Control - Add` takes anything.
+
+Where the writeset names an `@Artifact`, `artifact_history` says what became of it, with its `paths`: `committed`, the commit of `@Artifact History` that holds it; `not_kept`, in a `@Work Grove`, which keeps no `@Artifact History`; or `error`, also told on stderr, while `committed` still stands.
+
+Once the commit stands, `forbidden_words` lists each finding of `@Check for Forbidden Words` in the writeset, as `@Check for Forbidden Words Py Module Wrapper - check_for_forbidden_words` gives it. The key is absent when there is none. A failure of the check is told on stderr while `committed` still stands.
+
+---
+
+## Basic Invocation
+
+```
+pycli commit_a_writeset_py_script --message "Add new file" --paths '["new_file.txt"]'
+```
+
+---
+
+## Multiple Paths Invocation
+
+```
+pycli commit_a_writeset_py_script --message "Add new files
+
+Each one holds a part of what new_file.txt held alone." --paths '["new_file.txt", "new_file_2.txt", "new_file_3.txt"]'
+```

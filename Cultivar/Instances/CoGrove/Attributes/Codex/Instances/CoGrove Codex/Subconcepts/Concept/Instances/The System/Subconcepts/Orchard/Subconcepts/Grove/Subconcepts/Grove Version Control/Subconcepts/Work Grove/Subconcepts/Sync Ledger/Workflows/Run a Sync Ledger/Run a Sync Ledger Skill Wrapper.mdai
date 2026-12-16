@@ -1,0 +1,32 @@
+# Run a Sync Ledger Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Run a Sync Ledger Skill`
+`@Work Grove`: <Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Work Grove`
+
+#### Description
+
+The name of the `@Work Grove` to sync.
+
+---
+
+## Outcome
+
+Each difference the last listing holds and how it was settled, and the `settled` token of that listing.
+
+---
+
+## Promise
+
+What is `@Grove Version Control Standard - Left Undone by a Merge` will reach the `@Grove` as it was meant, with care for the work already there.

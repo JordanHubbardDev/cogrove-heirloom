@@ -1,0 +1,5 @@
+# CoGrove IDE Resolver
+
+Finds what one `@Concept Reference` names in an `@CoGrove IDE Index`: its file, and the `@Mdai Heading` it names there, or which of the two it failed to find.
+
+---

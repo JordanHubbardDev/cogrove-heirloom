@@ -1,0 +1,13 @@
+# Mdai File Standard
+
+---
+
+## Canonical Form
+
+Each `@Mdai File` is kept in canonical form, matched byte for byte. It is UTF-8 without a byte-order mark, with LF newlines only and exactly one trailing LF. Each `@Mdai Separator` stands where `@Mdai Separator Standard - Placement` puts it.
+
+### Blocks
+
+A block is an `@Mdai Heading`, an `@Mdai Separator`, the `@Mdai Directive` or the `@Mdai Definition`, or else a run of text between them, with each `@Code Fence` in it. One blank line stands between one block and the next.
+
+Within a run of text, each run of blank lines is one blank line, and lines with no blank between them stay that way, as a paragraph and a `@Code Fence` directly under it do. Each line inside a `@Code Fence` stays as it is written.

@@ -1,0 +1,9 @@
+# Mdai Linter
+
+Mechanical enforcement of `@Mdai` file shape and prose.
+
+---
+
+## Clearing a Finding
+
+A finding is cleared by saying the same thing in a way the `@Mdai Linter` accepts. What the text meant never changes to quiet it.

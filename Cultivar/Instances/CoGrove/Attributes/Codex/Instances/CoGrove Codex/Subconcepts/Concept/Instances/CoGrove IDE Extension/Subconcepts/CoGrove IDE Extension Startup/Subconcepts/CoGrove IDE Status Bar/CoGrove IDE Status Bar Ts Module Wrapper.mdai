@@ -1,0 +1,136 @@
+# CoGrove IDE Status Bar Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_status_bar_ts_module";
+```
+
+---
+
+## registerStatusBar
+
+The item stands hidden until the first `show` names a `@Grove`. A click opens a menu: run the full `@Quality Gate`, or show the log.
+
+### Use
+
+```
+registerStatusBar(
+	{
+		label: <label>,
+		commandPrefix: <commandPrefix>,
+		onRunFull: <onRunFull>,
+		onShowLog: <onShowLog>
+	}
+)
+```
+
+### Arguments Table
+
+#### label
+
+##### Description
+
+The label shown in the item's text and tooltip. Display only: it need not name a `@Cultivar`.
+
+##### Required
+
+##### Type
+
+string
+
+#### commandPrefix
+
+##### Description
+
+Prefix of the click command, registered as `<commandPrefix>.statusBarClick`.
+
+##### Required
+
+##### Type
+
+string
+
+#### onRunFull
+
+##### Description
+
+Called when the menu's run of the full `@Quality Gate` is picked.
+
+##### Required
+
+##### Type
+
+() => void
+
+#### onShowLog
+
+##### Description
+
+Called when the menu's log is picked.
+
+##### Required
+
+##### Type
+
+() => void
+
+### Returns
+
+#### Type
+
+StatusBar
+
+---
+
+## StatusBar
+
+The registered item, disposable.
+
+### show
+
+Render the verdict of the `@Grove` of the file in view: spinning while a run this window started is in flight, an empty circle before any run is kept, `$(check)` when it passes, and `$(error)` with the count of each failed `@Quality Gate - Check` when it fails. The tooltip gives the path of the `@Grove` and when its last fast and last full runs began. The item hides when `groveFolderRoot` is `undefined`.
+
+#### Use
+
+```
+<statusBar>.show(
+	{
+		groveFolderRoot: <groveFolderRoot>,
+		view: <view>,
+		running: <running>
+	}
+)
+```
+
+#### Arguments Table
+
+##### groveFolderRoot
+
+###### Required
+
+###### Type
+
+string | undefined
+
+##### view
+
+###### Description
+
+The `@Quality Gate Ts Module Wrapper - viewOf` of the kept runs of that `@Grove`.
+
+###### Required
+
+###### Type
+
+GateView | undefined
+
+##### running
+
+###### Required
+
+###### Type
+
+boolean

@@ -1,0 +1,51 @@
+# LangAI Digest
+
+---
+
+## `@LangAI`
+
+`@LangAI` says what makes `@Prose` and `@Code` good, whatever `@Language` either one is written in.
+
+### Each `@Language` Adds Only Its Differences
+
+The `@Cultivar` of a `@Language`, such as `@Py` or `@Mdai`, starts from `@LangAI` and says only what is different there. A rule that more than one of them needs is moved up into `@LangAI`.
+
+### `@Prose` and `@Code` Are Both Run
+
+`@Code` is for work that is mechanical, and `@Prose` is for work that takes judgment. An `@Agent` acts on `@Prose` the way a `@Machine` acts on `@Code`, so an unclear sentence is a bug too, and one that raises no error.
+
+#### `@Expression Modality` Belongs to the Statement, Not the File
+
+`@Prose` and `@Code` are each an `@Expression Modality`, and one file can hold both. A `@Comment` is `@Prose`, even in a `@Code File`, and is held to what is asked of `@Prose`.
+
+#### `@Prose Standard`
+
+A statement has to change what its reader does. Being true is not enough for it to stay.
+
+#### `@House Voice`
+
+Every file reads as if the same writer wrote it, whether that was `@The User` or an `@Agent`.
+
+#### `@Code Standard`
+
+`@Code` connects directly. When something is replaced, everything that used it changes too, and nothing stays behind to redirect from the old to the new.
+
+### An `@Executable` Is Anything a Host Runs
+
+An interpreter runs a `@Py Script`, and an `@Agent` runs a `@Skill`. Each is an `@Executable`, and each tells its caller what it takes and what it gives in the same form.
+
+#### The `@Executable Wrapper` Is for the Caller
+
+The host runs the `@Executable Source`. A caller reads the `@Executable Wrapper` beside it, and never needs to open the source. An `@Executable Source` with no `@Executable Wrapper` is not offered to anyone else.
+
+#### The `@Executable Module` Holds the Logic
+
+The logic of a `@Concept` lives in its `@Executable Module`, where other code can import it. An `@Executable Script`, which runs once, and an `@Executable Service`, which keeps running, are ways in from outside.
+
+#### An `@Executable Test` Starts as a Story
+
+An `@Executable Test` is written from a story of someone using the `@Concept`, so it is also a place to learn what the code is for.
+
+### `@Linter` and `@Editor Tool`
+
+A `@Linter` checks what is mechanical, and each `@Language` has its own. `@Editor Tool` is for what takes judgment, starting with whether a statement should be there at all.

@@ -1,0 +1,99 @@
+# Executable Module Test
+
+---
+
+## Filename
+
+The filename of the covered `@Executable Module` with ` Test` before the extension. Spaces stay on disk per `@Information Through Context`.
+
+---
+
+## Placement
+
+A sibling of the `@Executable Module` it covers, at the root of the `@Concept - Folder`. A test is not an export, so it carries no `@Executable Wrapper`.
+
+---
+
+## Sections
+
+A test file holds six sections, in this order. A section says what kind of claim its tests make, and how a case is staged is a separate matter.
+
+### Scenario
+
+The file's one scenario, told in prose (`@Executable Test - Scenario and Stories`). The head of the file holds the story alone.
+
+Each case's line of its story sits above its test, and the test's name states the rule the case shows.
+
+A case the scenario cannot hold is a sign of testing something that can't happen.
+
+### Smoke
+
+Exactly 0 or 1 test.
+
+#### When Red
+
+It broke before we could test it. The rest is noise.
+
+### Public Unit Tests
+
+Each public export, with its edge cases.
+
+A unit test runs real collaborators, and that claims nothing.
+
+#### When Red
+
+A promise of the `@Executable Module Wrapper` broke.
+
+### Private Unit Tests
+
+Each sizable internal, for what the public tests leave uncovered.
+
+An internal is used inside its `@Executable Module` and nowhere outside it, and its code still runs through some public export. A public export's tests can cover every edge case of that export and leave edge cases of the internal uncovered. Those get a test on the internal. A case a test in the same file already covers is written once.
+
+A case a public test can show at reasonable cost sits in Public Unit Tests. A test calls an internal only for a case no input to a public export can produce.
+
+#### When Red
+
+The machinery of the `@Executable Module` broke or moved.
+
+### Integration Tests
+
+Each case that claims support for another `@Concept`. A case becomes a claim of support by sitting here, and the `@Grove` keeps each claim true.
+
+#### When Red
+
+A claimed support broke.
+
+### Staging
+
+What builds the scenario: the list of its files, the fixtures, and each `@Function` an assertion reads with. A name in staging says the thing's part in the scenario. A list of the scenario's files is held true by a test.
+
+---
+
+## Jurisdiction
+
+The test file of each `@Executable Module` holds the edge cases of its own code. An `@Executable Module` holds to its own contract, alone: that its caller puts a thing right afterward is no reason to leave a case out.
+
+Another `@Concept` named in the source is one the `@Executable Module` is built from, or one it supports. Look for the `if`, not the `import`.
+
+### Built From
+
+Imported and called, to build this `@Executable Module`. Its own file holds its edge cases. Where this `@Executable Module` calls its check, one case in Public Unit Tests shows the check is made.
+
+### Supported
+
+A branch of the code is made for it: a carve-out for the kind of thing that `@Concept` is, or a behavior that emerges between the two. Each is a case in Integration Tests.
+
+### `@Example Block`
+
+`@<Print a Book>` carves out a `@<Cookbook>`, which is printed on coated paper. It is built from `@<Set Type>`, which holds each way a page is set.
+
+### `@Executable Script`
+
+An `@Executable Script` is built from its `@Executable Module`, so the test file of the `@Executable Module` holds no case of it.
+
+---
+
+## `@Executable Module Wrapper` Invocation
+
+The `@Executable Usage - Invocation` of an `@Executable Module Wrapper` is one call, and a use case is a different thing. A reader who wants to see a call reads it there, never in the tests.

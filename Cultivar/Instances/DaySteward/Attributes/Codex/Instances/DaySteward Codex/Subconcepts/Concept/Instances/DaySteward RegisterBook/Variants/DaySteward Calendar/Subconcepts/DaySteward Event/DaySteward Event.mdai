@@ -1,0 +1,69 @@
+# DaySteward Event
+
+One event on the native calendar, and where it stands with `@The User`.
+
+---
+
+## Standing
+
+An event's `attending` value says where it stands with `@The User`. One they have answered for is Approved, as Attending or Declined.
+
+### Unapproved
+
+No value. `@The User` has not answered for it as it now stands.
+
+### Attending
+
+True. They are going. Only an Attending event holds a reminder.
+
+### Declined
+
+False. They are not going.
+
+---
+
+## Changes
+
+A change to an event's time or cancellation that comes with no answer leaves the event Unapproved, since `@The User` answered for it as it stood. An answer that comes with the change stands, since `@The User` gave it for the event as it now is. An event written again unchanged keeps the answer of `@The User`.
+
+An answer of Attending or Declined that comes with no `trouble` clears the event's `trouble`, since `@The User` settled what was unclear when they answered.
+
+An event that stops being Attending, or is moved, loses each of its `@DaySteward Reminder - Event Reminders` still to fire.
+
+### Cancellation
+
+A cancelled event stays on the calendar, marked cancelled, so `@The User` sees that it was. It is never Attending, and it leaves its batch, so `@The User` answers for it alone. Only an event still to end is cancelled; one that has ended has passed.
+
+---
+
+## Time
+
+Each time is in `@Machine - Time`.
+
+An all-day event is marked all-day and held at midnight, since a `@LocalDb Table Standard - Type Vocabulary - datetime` column refuses a bare date. It starts at the midnight that opens its first day, and ends at the one that closes its last.
+
+An event with no end ends as it starts.
+
+---
+
+## Key
+
+Each event holds a key no other event shares. Code keys each event a sync writes from its source and from what tells the event apart there, such as its UID in a feed, or its title and start where an `@Agent` read the event, so the same event written twice is one row.
+
+---
+
+## Source
+
+A sync writes only its own source's events. An event `@The User` or a `@Cultivar` added names no source, and no sync touches it.
+
+---
+
+## Batch
+
+Events that carry the same batch mark share one approval: `@The User` answers once for each of them still Unapproved. The `@Agent` that writes an event marks it, from the preferences of `@The User`.
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Untrusted Text`

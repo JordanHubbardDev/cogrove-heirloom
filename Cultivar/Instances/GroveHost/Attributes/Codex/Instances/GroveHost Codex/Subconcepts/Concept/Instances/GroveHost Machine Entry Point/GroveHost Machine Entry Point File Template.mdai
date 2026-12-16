@@ -1,0 +1,19 @@
+# GroveHost Machine Entry Point File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+```mdai
+# GroveHost Machine Entry Point Artifact
+
+---
+
+## Address
+
+[ `localhost`, which keeps the `@Orchard` to the `@Machine` it is on, or the domain it is served under, as the bare name. ]
+```

@@ -1,0 +1,35 @@
+# Work Grove
+
+A `@Version Control Worktree` of a `@Grove`, on a `@Version Control Branch` of its own, where one contained piece of work is made apart from the rest.
+
+---
+
+## Branch
+
+`work/<name>`, made with the `@Work Grove` and deleted with it.
+
+---
+
+## Kept Apart Until It Lands
+
+A `@Work Grove` holds one contained piece of work, apart from all other work until that piece lands as one `@Staging Changeset`. `@Work Grove Standard - Work Grove Threshold` says which work is contained enough.
+
+---
+
+## Works as the `@Grove` Does
+
+An `@Agent` in a `@Work Grove` follows the rules it follows in the `@Grove`, and needs to be told only which `@Work Grove` it is in. Each way a `@Work Grove` differs is named in `@Work Grove Standard - What Differs`, and any other difference is a defect.
+
+---
+
+## Relies on the Name of Its `@Grove`
+
+Git holds the whole path between a `@Grove` and each `@Work Grove` in it.
+
+### Before the Rename
+
+Land or retire each `@Work Grove` that is finished.
+
+### After the Rename
+
+`git worktree repair` in the `@Grove`, given the `@Folder` of each one left, joins them again.

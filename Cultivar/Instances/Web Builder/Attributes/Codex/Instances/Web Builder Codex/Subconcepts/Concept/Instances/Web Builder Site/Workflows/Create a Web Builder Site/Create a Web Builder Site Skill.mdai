@@ -1,0 +1,162 @@
+# Create a Web Builder Site Skill
+
+---
+
+## Use
+
+```
+`@Create a Web Builder Site Skill`
+Existing `@Instance`: <Existing Instance>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Existing `@Instance`
+
+#### Description
+
+The `@Web Builder Site` to change.
+
+#### Values
+
+Any `@Instance` of `@Web Builder Site`.
+
+#### Default
+
+The `@Web Builder Site` of its own that the `@Grove` already holds, or a new one where it holds none.
+
+### Notes
+
+#### Description
+
+What the `@Web Builder Site` is for, or what changes, in the words of `@The User`.
+
+#### Values
+
+Prose.
+
+---
+
+## The Steps
+
+### Identify Target & Intent
+
+Read `@Web Builder`, `@Web Builder Site`, `@Web Builder Site Example` and `@Web Builder Route Server`. `@Web Builder Site File Template` is the schema the talk in `@AI Chat` works with.
+
+For a `@Web Builder Site` that stands, read its `@Instance`, each file in its `Assets/`, and each route of its `@Py Module` with its entry on the `@Py Module Wrapper` and its cases in the test.
+
+### Ground with `@The User`
+
+#### For a New `@Instance`
+
+Ask what the `@Web Builder Site` is for, who opens it, and how it looks as its own. For each thing it shows of the `@Grove` or takes in, ask what a `@Visitor` does with it: reads it, adds to it, or both.
+
+You have authority to guide `@The User` for the best way to implement their thoughts into `@The System` as it stands.
+
+#### For an Existing `@Instance`
+
+Summarize the read back to `@The User` — what it looks like `@The User` is going for, where the existing content lands against the shape of a `@Web Builder Site`, what slots are populated and what's still open.
+
+Ask what changes, and verify with `@The User` their feelings towards what stands - are we:
+
+##### Starting completely clean
+
+Take everything as a rough draft - some things may stay, but we're starting over.
+
+##### Making Deep Edits
+
+There's some core things changing - get ready to pivot.
+
+##### Making Shallow Edits
+
+Most things are good - some things to touch up.
+
+##### Purely Additive
+
+Everything is good - we just want to add.
+
+Confirm alignment before moving forward; correct yourself where it's off.
+
+### Exploration Mode
+
+Optional. Open dialogue, brainstorming, research, ideas. Discovery — `@The User` feels heard, their ideas are parsed at a general level, the shape of a `@Web Builder Site` is taken into account from a high level. No pressure to decide or narrow.
+
+### Lock in the Name
+
+A new `@Web Builder Site` is named `<Name> Web Builder Site` (`@Web Builder Site - An Instance of Its Cultivar`). Once you have a good understanding of `@The User`'s intent, confirm with them, and suggest a name, if one does not exist.
+Run `@Review a Concept Name Skill` on each name before you suggest it.
+
+### Planning
+
+Move toward implementable. Surface and resolve open questions, draft the approach, work the structure with `@The User`. Hold off on the materialization itself; the goal is a plan that `### Implementation` lands cleanly.
+
+For each thing the `@Web Builder Site` shows of its `@Grove` or takes in, find what the `@Grove` already exports for it, as an entry on a `@Py Module Wrapper`, and plan a route over that entry (`@Web Builder Site - Routes`).
+
+Where nothing in the `@Grove` answers what a page would show, tell `@The User` that the `@Web Builder Site` cannot show it yet (`@Web Builder Site - Routes - What a Route Reaches`).
+
+Where the `@Grove` holds no `@Concept` for what a page takes in, plan one under the `Subconcepts/` of the `@Web Builder Site`, with a `@LocalDb Table`.
+
+### Implementation
+
+The approach is treated as committed; new open questions that surface get raised, answered with `@The User`, and absorbed into the work. Go through and refine the files with `@The User`.
+
+`@House Voice Example` shows what good prose looks like here.
+
+#### Write the `@Instance`
+
+Write or update the `@Instance` of the `@Web Builder Site`, per `@Web Builder Site File Template`.
+
+#### Start Each Page From a Copy
+
+Copy each `@Asset` of `@Web Builder Site` into the `Assets/` of a new `@Web Builder Site`. Start each new page from the page of the `@Web Builder Site - Starter Site`. Name each `.js` and `.json` file of `Assets/` in the `@Asset - Assets Table Section` of the `@Instance`.
+
+#### Make the `@Database Table`
+
+Where a `@Concept` was planned for what a page takes in, make it through `@Create a Concept Skill`, then run `@LocalDb Migrate`, so the `@Database Table` stands before its route is written.
+
+Where a route takes in what a `@Visitor` wrote, add the marker of `@Untrusted Text` to the `@Spec` and the `@LocalDb Table` of the `@Concept` whose `@Database Table` the route adds to.
+
+#### Write Each Route
+
+Write each route in the `@Py Module` of the `@Web Builder Site`, per `@Web Builder Site Example`, with its entry on the `@Py Module Wrapper` and its cases in the test. The test holds each route to the keys it returns, as `@Web Builder Site - Routes - What a Route Passes On` asks.
+
+Run the test of the `@Web Builder Site`, and go on once it passes.
+
+#### Declare What It Uses
+
+Where a route or the `@Instance` comes to use a `@Cultivar` that `@Web Builder Dependency` does not declare, declare it there, in this `@Grove`.
+
+#### `@Commit a Writeset`
+
+Where the `@Web Builder Site` gained or lost a `@Py Module`, `@Command - Run` `@Sync Probe Caches Py Script Wrapper`. `@Commit a Writeset` what was written.
+
+#### Give the `@Web Builder Site` to `@GroveHost`
+
+Learn whether the `@Orchard` has an entry point by running `@Check a GroveHost Machine Entry Point Py Script Wrapper`. It has one where the report's `ok` is true. In a `@Grove` inside `Groves/`, `@Check a GroveHost Machine Entry Point Py Script` refuses and gives the `@Py CLI - Command - Line` that runs it in the `@Heirloom`, so run that one. Any other refusal means it has none.
+
+Where it has none, or the `@Grove` sits in no `@Orchard` (`@Orchard - Place`), give `@GroveHost` nothing, and tell `@The User` where the `Assets/` folder of the `@Web Builder Site` is.
+
+Where it has one, give `@GroveHost` each part the `@Grove` does not already declare as it now stands. A `@Web Builder Site` given to `@GroveHost` before, with its folder and the name of its `@Py Module` as they were, is not given again.
+
+##### The `@GroveHost Program`
+
+Where the `@Web Builder Site` carries a `@Py Module`, `@Command - Run` `@Declare a GroveHost Program Py Script Wrapper` first, with `web_builder_route_server_py_service` as the service and `["--web-builder-site", "<Name> Web Builder Site"]` as its arguments. A declaration starts nothing, and the sync that follows runs it.
+
+##### The Folder
+
+Run `@Set Up a GroveHost Site Skill`, with the `@Grove - Path` of the `Assets/` folder of the `@Web Builder Site` as its Folder.
+
+#### Load What Was Written
+
+Load each page written, and each route a page reads, at the address of the `@Grove`. Send nothing to a route that adds a row: the test of the `@Web Builder Site` holds its cases.
+
+Where the `@Grove` asks for a password, keep it out of `@AI Chat`. Take 401 at the address as each page's answer, and ask each route a page reads on the port of the `@GroveHost Program` itself, at `127.0.0.1`.
+
+### Response
+
+`@AI Chat - Response`
+
+Give the address of the `@Grove` where the `@Web Builder Site` was given to `@GroveHost`, and where it was not, the folder and why.

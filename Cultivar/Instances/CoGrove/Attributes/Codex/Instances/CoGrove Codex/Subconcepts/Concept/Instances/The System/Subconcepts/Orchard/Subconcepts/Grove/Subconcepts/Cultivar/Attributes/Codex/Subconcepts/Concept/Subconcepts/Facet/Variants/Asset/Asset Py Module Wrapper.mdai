@@ -1,0 +1,195 @@
+# Asset Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import asset_py_module
+```
+
+---
+
+## ASSETS_TABLE
+
+The `@Mdai Heading` of the `@Asset - Assets Table Section`.
+
+### Type
+
+str
+
+---
+
+## ROOT_PREFIX
+
+What a `Path` begins with when it is an `@Asset - Assets Table Section - Root Path`.
+
+### Type
+
+str
+
+---
+
+## grove_path_of
+
+The `@Grove - Path` of the file a `Path` cell gives: from the `@Grove` `@Folder - Root` for an `@Asset - Assets Table Section - Root Path`, and from the `@Concept - Folder` of the `@Spec` for any other.
+
+### Use
+
+```
+grove_path_of(
+	<path>,
+	spec_path=<spec_path>
+)
+```
+
+### Arguments Table
+
+#### path
+
+##### Description
+
+The path a row gives, as `parse_assets_table` returns it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### spec_path
+
+##### Description
+
+The `@Grove - Path` of the `@Spec` that holds the row.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## parse_assets_table
+
+The path each row of the `@Asset - Assets Table Section` of a `@Spec` gives in its `Path` cell, in the order the rows are written. A `@Spec` with no such section declares none.
+
+### Use
+
+```
+parse_assets_table(
+	<spec_text>
+)
+```
+
+### Arguments Table
+
+#### spec_text
+
+##### Description
+
+The whole text of the `@Spec`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+list[str]
+
+### Raises
+
+`MdaiAmbiguousAddressError` where the `@Spec` holds the section more than once.
+
+`ValueError` where a row gives no `Path`, or one that is not a single path in backticks. It names the row.
+
+---
+
+## follow_moves
+
+The text of a `@Spec` once the `Path` of each row of its `@Asset - Assets Table Section` gives its file where the file now sits, with the count of rows rewritten. The name of a row is left as written. A row follows a file that is renamed or moved inside the `@Concept - Folder` of the `@Spec`. A folder that moves whole changes no row, and a file that leaves it is left for `@System Probe` to flag. A row that gives an `@Asset - Assets Table Section - Root Path` follows its file wherever it moves.
+
+### Use
+
+```
+follow_moves(
+	<spec_text>,
+	spec_path=<spec_path>,
+	new_spec_path=<new_spec_path>,
+	moves=<moves>
+)
+```
+
+### Arguments Table
+
+#### spec_text
+
+##### Description
+
+The whole text of the `@Spec`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### spec_path
+
+##### Description
+
+The `@Grove - Path` of the `@Spec` before the moves.
+
+##### Required
+
+##### Type
+
+str
+
+#### new_spec_path
+
+##### Description
+
+The `@Grove - Path` of the `@Spec` once they are made.
+
+##### Required
+
+##### Type
+
+str
+
+#### moves
+
+##### Description
+
+Each `@Grove - Path` that moves, keyed to the one it moves to.
+
+##### Required
+
+##### Type
+
+dict[str, str]
+
+### Returns
+
+#### Type
+
+tuple[str, int]

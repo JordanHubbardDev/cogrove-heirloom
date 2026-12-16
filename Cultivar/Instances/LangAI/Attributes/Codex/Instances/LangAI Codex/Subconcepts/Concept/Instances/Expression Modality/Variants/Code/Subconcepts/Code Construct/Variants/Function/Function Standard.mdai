@@ -1,0 +1,31 @@
+# Function Standard
+
+---
+
+## Named Arguments
+
+The subject of a `@Function`, the one thing it acts on, may be positional. Every other parameter is named, so a caller cannot pass it by position.
+
+A signature its caller sets (a callback, an override, a protocol method) follows that caller.
+
+### `@Example Block`
+
+#### Bad
+
+Do not pass every argument by position. The reader opens the signature to learn that `None` is the header, and a call that swaps `rows` and `locale` still runs.
+
+```
+render_table(rows, locale, None)
+```
+
+#### Good
+
+```
+render_table(rows, locale=locale, header=None)
+```
+
+---
+
+## Defensive Dead Branch
+
+A `@Function` does not guard a condition its surrounding logic cannot produce: a fallback for an input the caller already excludes, or a guard for a state that earlier validation or the type system rules out.

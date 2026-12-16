@@ -1,0 +1,111 @@
+# Review a Concept Name Skill
+
+---
+
+## Use
+
+```
+`@Review a Concept Name Skill`
+Name: <Name>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Name
+
+#### Description
+
+The name under test. Where there are several, weigh each one, then compare them.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`, or one or more bare stems.
+
+### Notes
+
+#### Description
+
+What the name is to stand for, where no `@Concept` bears it yet, and anything already known about it.
+
+#### Values
+
+Prose.
+
+---
+
+## Goal
+
+Judge whether a name tells whoever meets it what its `@Concept` holds, and find the one that does.
+
+---
+
+## Preparation
+
+### Learn the Rules for a Name
+
+Every `@Concept - Name` takes the form that `@Concept Standard - Naming Convention` gives it. Whatever the `@Concept` is filed under can add rules of its own, in its `@Standard` or its `@Spec`, as `@Workflow Standard - Naming Convention` does for each `@Workflow`.
+
+Some words have been used often enough that `@The System` has settled what they mean. Each of those has a `@System Term`, which names each `@Concept` the word can mean, and says what is done with every other use of it.
+
+---
+
+## The Steps
+
+### Read It Cold
+
+A name is judged by what its reader expects of it before they open what it names. That reader knows `@The System`, and has never opened this `@Concept`. They meet the name at the start of a filename, inside a sentence that refers to it, and as a plain word.
+
+Write down what the name promises that reader before you read what it stands for, because once you have read it, you can no longer read the name cold. When you already know what the name stands for, an `@Agent - Subagent` that does not can still give you that reading.
+
+#### `@Example Block`
+
+A `<Concept> Context` file promises nothing a reader can state, since every file they read is context.
+
+### Hold It to What It Stands For
+
+Read everything that bears the name. For most names that is the `@Concept` itself, but the name of a `@Facet` or a `@Concept Kind` is borne by each one of its kind, across the `@Cultivar - Ecosystem`.
+
+Wherever what you found differs from your cold reading, the name sets an expectation it does not keep (`@Name Is Identity - Accurate Naming`). It has to keep it for every bearer, and not only for the one it was chosen for.
+
+When the bearers are not one kind of thing, no name can fit all of them, and the review ends there. The `@Concept` is what needs changing, and a new name would only hide that, so the `@AI Chat - Report` says so in place of a verdict.
+
+#### What a Reader Brings to It
+
+Each word of the name carries a sense already, in `@The System` and in software at large. A reader brings that sense with them whatever the `@Spec` says, so a sense that differs from yours is a `@System Term - Collision`, even where no stem is taken.
+
+The names beside it set a pattern. Names of the same kind share one, down to word order and article, so that a reader who knows one can tell the shape of the next (`@Coordinate Over Differentiate`). Where the thing already has a name somewhere in `@The System`, a second one is a `@System Term - Drift`.
+
+The name of a `@Facet` becomes the suffix of each stem of its kind, so it is also read in each stem that already ends in its word.
+
+##### `@Example Block`
+
+Once `Cover` is a suffix, `@<Book Cover>` reads as the cover of `@<Book>`, and no longer as a name of its own.
+
+#### Closing the Gap
+
+A name that falls short takes the smallest change that closes the gap, since a new name changes every file that names it. In order, that is a reading stated as its `@Mdai Definition`, then a longer name, with a word that tells it from its neighbors (`@Name Is Identity - Distinctive Naming`), then a new name, which is read cold in its turn, as this one was.
+
+A reading makes the name true of every bearer, and a cold reader accepts it as soon as they are told it. A definition that explains why the `@Concept` is not what its name says is no reading, and the name still fails `@Name Is Identity - Accurate Naming`.
+
+##### `@Example Block`
+
+`@<Companion>` holds for a book of maps once its definition says what it accompanies: the novel the maps are drawn from.
+
+---
+
+## Completeness Condition
+
+Each name has a verdict that whoever met it cold would come to as well, once they had seen everything it stands for. The `@AI Chat - Report` says what decided each verdict, and for a name that falls short, what would close the gap.
+
+One name is recommended. The `@Concept - Name` is for `@The User` to settle, and they could settle it from the `@AI Chat - Report` alone, without opening the `@Concept`.
+
+---
+
+## Returns
+
+`@AI Chat - Report`

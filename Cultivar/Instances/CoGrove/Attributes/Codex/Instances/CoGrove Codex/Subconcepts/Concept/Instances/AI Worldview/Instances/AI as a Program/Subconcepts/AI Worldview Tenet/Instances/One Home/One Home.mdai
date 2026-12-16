@@ -1,0 +1,77 @@
+# One Home
+
+Every idea has one home; everywhere else names it. An `@Agent` acts on whichever copy it reads, and a change reaches only the copy that was edited.
+
+---
+
+## Body
+
+A program defines a `@Function` once and calls it by name. Prose does the same, and a `@Concept Reference` is the call.
+
+Writing for a person repeats on purpose, because a person reads once and forgets. An `@Agent` takes each copy as the truth and follows a name at no cost, so a second copy buys nothing and is one more thing to keep true.
+
+The home is part of the idea. A rule filed under the wrong `@Concept`, or in a child when it holds for the parent, sits where nobody looks for it, and the next author writes it again.
+
+`@Facet Standard` is this `@AI Worldview Tenet` applied to the files of one `@Concept`, and it names the files that are allowed to say a thing again (`@Facet Standard - Hierarchy - Derived`). `@Earn the Complexity` says when an idea that repeats gets a home of its own.
+
+---
+
+## Test
+
+Were the idea to change, how many files would change with it? More than one, and it has more than one home.
+
+---
+
+## Restated `@Example Block`
+
+Three files all narrate the same `@Workflow`.
+
+### Bad
+
+Do not paraphrase one idea three ways. An edit to one doesn't sync the others; readers can't tell whether the three name the same `@Workflow` or three different ones.
+
+```
+File A: "The user registration process kicks off when a new user submits the signup form..."
+File B: "Member signup forms pass to the account creation flow once the email is verified..."
+File C: "Once the signup is complete, accounts are created via the auth backend..."
+```
+
+### Good
+
+Use one canonical name; its home doc owns the Definition. Each `@Concept Reference` resolves to the same source of truth; edits propagate by reading the name.
+
+```
+File A: "`@<User Registration Workflow>` kicks off when a new user submits the signup form..."
+File B: "`@<User Registration Workflow>` passes the verified signup to the auth backend..."
+File C: "Once `@<User Registration Workflow>` completes, accounts are written to the auth backend..."
+```
+
+---
+
+## Misplaced `@Example Block`
+
+How long a loan lasts holds for every `@<Book>`.
+
+### Bad
+
+Do not file under one child what holds for each of them. The author of `@<Cookbook>` looks in `@<Book>`, finds nothing, and writes the rule a second time.
+
+```
+# <Novel> Standard
+
+## Loan
+
+A loan lasts three weeks.
+```
+
+### Good
+
+File it where each reader who needs it will look.
+
+```
+# <Book> Standard
+
+## Loan
+
+A loan lasts three weeks.
+```

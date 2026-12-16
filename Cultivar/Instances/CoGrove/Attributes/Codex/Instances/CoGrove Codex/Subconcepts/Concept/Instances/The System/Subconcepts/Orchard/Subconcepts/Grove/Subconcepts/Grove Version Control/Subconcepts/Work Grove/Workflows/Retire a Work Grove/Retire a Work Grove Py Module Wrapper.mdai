@@ -1,0 +1,144 @@
+# Retire a Work Grove Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import retire_a_work_grove_py_module
+```
+
+---
+
+## artifact_differences
+
+The listing `@Retire a Work Grove - Compare Before Closing` describes: each `@Artifact` that differs between the `@Work Grove` named `name` and the `@Grove - Primary`, with the token that passes this listing as settled. Removes nothing, and runs from the `@Grove - Primary` or any `@Work Grove`.
+
+### Use
+
+```
+artifact_differences(
+	<name>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+The name of the `@Work Grove`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder`, that of the `@Grove - Primary` or of a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+The `listed` result `@Retire a Work Grove Py Script Wrapper - Status Table` describes.
+
+#### Type
+
+dict
+
+### Raises
+
+`RetireAWorkGroveError` when `name` is no name a `@Work Grove` can take or the `@Work Grove` has no `@Folder`.
+
+---
+
+## retire
+
+Remove the `@Work Grove` named `name` and delete its `@Work Grove - Branch`, per `@Retire a Work Grove`, or say what holds it back.
+
+### Use
+
+```
+retire(
+	<name>,
+	settled=<settled>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+The name of the `@Work Grove`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### settled
+
+##### Description
+
+The `settled` token of the listing the closing `@Agent` accounted for.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder`, that of the `@Grove - Primary` or of any `@Work Grove` but the one removed. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+`ok`, `status`, `name`, `work_grove_branch`, `work_grove`, `primary_grove_folder`, and the keys `@Retire a Work Grove Py Script Wrapper - Status Table` names for its status. `ok` is false on a refusal, which also carries `reason`, one sentence to say aloud.
+
+#### Type
+
+dict
+
+### Raises
+
+`RetireAWorkGroveError` when `name` is no name a `@Work Grove` can take, the `@Grove - Primary` has no `@Staging Branch`, nothing of that name exists, its `@Folder` is a `@Work Grove` on another `@Version Control Branch`, or a git step fails.
+
+---
+
+## RetireAWorkGroveError
+
+A `RuntimeError`.

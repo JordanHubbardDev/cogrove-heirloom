@@ -1,0 +1,97 @@
+# Web Builder Site
+
+What a `@Grove` builds for the web: the files a browser opens, and the routes those files use to read from the `@Grove` and send to it.
+
+---
+
+## An `@Instance` of Its `@Cultivar`
+
+Each `@Web Builder Site` is an `@Instance`, so every change to one is a commit. Its name is `<Name> Web Builder Site`, because one named only for its `@Grove` would have the same stem as a `@Cultivar` there.
+
+A `@Grove` keeps its own `@Web Builder Site` here, beside `@Orchard Directory Web Builder Site`, which ships with the `@Heirloom`. `@CoGrove Web Builder Site` ships too, as a finished example. It is shown to nobody until it is given to `@GroveHost`, and `@The User` is expected to make it their own. `@Web Builder` holds each `@Web Builder Site` it builds, so a landing page does not need a `@Cultivar` of its own. The `@Web Builder Site` goes along with `@Web Builder` to any `@Grove` planted from the one that built it.
+
+Each `@Instance` follows `@Web Builder Site File Template`, and describes the `@Web Builder Site` in the words of `@The User`.
+
+---
+
+## The Files It Shows
+
+A `@Web Builder Site` is made of plain files: HTML pages, one stylesheet, and one JavaScript file. They are served exactly as they are written, with no build step.
+
+The files are in the `Assets/` folder beside the `@Instance`, and that folder is what gets served. Only what a `@Visitor` may see goes in it, so that neither the `@Instance` nor the `@Py Module` is ever served.
+
+`@System Probe` treats a `.js` or `.json` file in that folder as part of the `@Cultivar - Ecosystem`, so the `@Instance` lists each one in its `@Asset - Assets Table Section`.
+
+---
+
+## Starter Site
+
+The page, the stylesheet, and the JavaScript that ship with `@Web Builder Site`. A new `@Web Builder Site` starts from its own copies of them.
+
+Because a `@Web Builder Site` has its own copies, a later change to the `@Web Builder Site - Starter Site` does not reach one that is already built. `@Sync a Grove` brings the newer one into a `@Grove` and leaves each `@Web Builder Site` there as it is, so anything a `@Web Builder Site` should take from it comes in as a change made through `@Create a Web Builder Site`.
+
+A page is served as it was written, so it shows nothing from the `@Grove` until its JavaScript asks for it. The JavaScript reads a route into the page, and sends a form to one. It is plain JavaScript, because TypeScript would need a build step.
+
+---
+
+## Routes
+
+A `@Web Builder Site` that reads from its `@Grove`, or takes anything in, has a `@Py Module` with a `@Py Module Wrapper` and a `@Py Module Test`. `@Web Builder Route Server` runs its routes, and answers when a page asks, so the page shows what is true at the moment it is opened. A `@Web Builder Site` that is only pages has no `@Py Module`, and no `@Web Builder Route Server` runs for it. It is just a folder.
+
+A route is a `@Function` that the `@Py Module` exports. A request to the address of the route calls the `@Function`, and what it returns is the response. Nothing else in the `@Grove` answers a `@Visitor`.
+
+The name of the `@Function` sets the address. `get_<slug>` answers a `GET` to `/api/<slug>`, and `post_<slug>` answers a `POST` to it. An underscore in the slug becomes a hyphen in the address, so `get_book_list` answers at `/api/book-list`. Every `@Function` exported under a name like these is a route.
+
+### What a Route Takes and Returns
+
+A route receives the request as one object: the values in the address for a `GET`, or the JSON that was sent for a `POST`. It uses only the fields it names from that object, and it returns what goes in the response.
+
+To refuse a request and tell the `@Visitor` why, a route raises `@Web Builder Route Server Py Module Wrapper - RouteRefusal`. A `@Visitor` never sees the message of any other error.
+
+### What a Route Reaches
+
+A route works with its `@Grove` the way any Python there does: it imports what a `@Concept` exports, and it does not run a `@Py Script`. A `@Web Builder Site` can therefore show only what the `@Grove` is already able to answer.
+
+### What a Route Passes On
+
+A route never passes along everything it read, because what the `@Grove` exports may include a path on the `@Machine`, or a field that no page shows. It builds its response from the fields its page shows. `@Web Builder Route Server` does not check which fields a route returns, so the test of the `@Web Builder Site` does.
+
+### What a Route Takes In
+
+Whatever a route takes in is stored in a `@Database Table`. When that needs a new `@Concept`, the `@Concept` goes under the `Subconcepts/` of the `@Web Builder Site`, along with its `@LocalDb Table`. A route that takes in a message also notes when it arrived.
+
+What a `@Visitor` sends is `@Untrusted Text`, and it stays in the rows of that `@Database Table`. Each `@Concept` whose `@Database Table` a route adds to therefore has the `@Untrusted Text` marker on both its `@Spec` and its `@LocalDb Table`.
+
+---
+
+## Assets Table
+
+### Index.html
+
+#### Path
+
+`Assets/index.html`
+
+#### Description
+
+The page that every page of a `@Web Builder Site` starts from.
+
+### Site.css
+
+#### Path
+
+`Assets/site.css`
+
+#### Description
+
+The stylesheet a `@Web Builder Site` starts from.
+
+### Site.js
+
+#### Path
+
+`Assets/site.js`
+
+#### Description
+
+The JavaScript a `@Web Builder Site` starts from. It reads a route into a page, and sends a form to one.

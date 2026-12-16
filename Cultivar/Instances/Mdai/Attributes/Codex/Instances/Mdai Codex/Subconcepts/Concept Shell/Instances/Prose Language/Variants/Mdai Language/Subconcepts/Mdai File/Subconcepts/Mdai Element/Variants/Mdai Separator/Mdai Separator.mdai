@@ -1,0 +1,5 @@
+# Mdai Separator
+
+A `---` line that divides an `@Mdai File` into its `@Mdai Preamble` and each `@Mdai Body Section`.
+
+---

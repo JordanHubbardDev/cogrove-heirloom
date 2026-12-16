@@ -1,0 +1,2058 @@
+# Mdai File Py Module Wrapper
+
+One friendly Python import for everything `.mdai` — load, read, build, mutate, lint, render, and write.
+
+---
+
+## Import
+
+```python
+import mdai_file_py_module
+```
+
+This is the one door; each `@Py Module` behind it is an internal, not an alternate API.
+
+---
+
+## MDAI_SUFFIX
+
+The canonical `.mdai` file-extension constant. Importing it initializes neither `@Grove Version Control` nor a document parse.
+
+### Type
+
+str
+
+---
+
+## NO_LINT_DIRECTIVE
+
+The literal text of `@Mdai Linter Standard - No-Lint Directive - Whole File`. It stands where `@Mdai Directive Standard - Placement` puts it; parse folds it into `doc.no_lint` rather than exposing it as an `@Mdai Body Section`.
+
+### Type
+
+str
+
+---
+
+## NO_LINT_CONCEPT_REFERENCE_DIRECTIVE
+
+The literal text of `@Mdai Linter Standard - No-Lint Directive - Concept Reference`, in the same slot; parse folds it into `doc.no_lint_concept_reference`. Where a file carries both, the whole-file one holds. A line that only resembles a directive is text of the `@Mdai Body`.
+
+### Type
+
+str
+
+---
+
+## MdaiFile
+
+The document object, and the root node of its own tree. `@Mdai Preamble`, `@Mdai Body`, concrete tokens, parent links, revision index, and source fingerprint are private state; there is no `mdai_preamble` / `mdai_body` escape hatch.
+
+### from_text
+
+Build a document from raw `.mdai` text. `path` and the source fingerprint stay unset.
+
+#### Use
+
+```
+MdaiFile.from_text(
+	<text>
+)
+```
+
+#### Arguments Table
+
+##### text
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+MdaiFile
+
+### from_path
+
+Read `path` as UTF-8 and build a document, keeping `doc.path` and the source-byte fingerprint optimistic writes compare against.
+
+#### Use
+
+```
+MdaiFile.from_path(
+	<path>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+A relative path resolves against the working directory, not the `@Grove` `@Folder - Root`.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+Path | str
+
+#### Returns
+
+##### Type
+
+MdaiFile
+
+### from_stem
+
+Resolve `stem` to its one `<stem>.mdai`, then `from_path`. No match raises `MdaiResolutionAbsentError`; more than one raises `MdaiResolutionCollisionError`. Resolution runs over `@Py Lib Py Module Wrapper - git_listed_paths`, so an untracked new file and an `@Artifact` both resolve by stem.
+
+#### Use
+
+```
+MdaiFile.from_stem(
+	<stem>
+)
+```
+
+#### Arguments Table
+
+##### stem
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+MdaiFile
+
+### create
+
+An unwritten, valid document shaped per `@Mdai File File Template`. Structure arrives through the node doors; nothing touches disk until `write`.
+
+#### Use
+
+```
+MdaiFile.create(
+	mdai_file_title=<mdai_file_title>,
+	definition=<definition>,
+	no_lint=<no_lint>,
+	path=<path>
+)
+```
+
+#### Arguments Table
+
+##### mdai_file_title
+
+###### Required
+
+###### Type
+
+str
+
+##### definition
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+##### no_lint
+
+###### Type
+
+bool
+
+###### Default
+
+False
+
+##### path
+
+###### Description
+
+The default destination for `write`, which expects no file there yet. A relative path resolves against the working directory, not the `@Grove` `@Folder - Root`.
+
+###### Type
+
+Path | str | None
+
+###### Default
+
+None
+
+#### Returns
+
+##### Type
+
+MdaiFile
+
+### path
+
+`Path` when loaded from path or stem, or created with one; otherwise `None`.
+
+#### Type
+
+Path | None
+
+### mdai_file_title
+
+The `@Mdai File Title`. `None` on a malformed document that has none; assignment takes a non-blank one-line string.
+
+#### Type
+
+str | None
+
+### definition
+
+The one-line `@Mdai Definition`, or `None` when the slot is empty. Assignment takes a valid line, or `None` to clear.
+
+#### Type
+
+str | None
+
+### no_lint
+
+Read-write boolean for `@Mdai Linter Standard - No-Lint Directive - Whole File`. Assignment adds or removes it. Adding it replaces the other form.
+
+#### Type
+
+bool
+
+### no_lint_concept_reference
+
+Read-write boolean for `@Mdai Linter Standard - No-Lint Directive - Concept Reference`. Assignment adds or removes it. Adding it replaces the other form.
+
+#### Type
+
+bool
+
+### base_stem
+
+The stem that `@Amendment Standard - Amends Slot` names, read without touching disk, or `None` when the first H2 is not `Amends`. A slot whose first line is not one `@Concept Reference` to a stem, written alone, raises `MdaiResolutionError`.
+
+#### Type
+
+str | None
+
+### base
+
+The base of an `@Amendment`: `base_stem` loaded through `from_stem`, so an absent stem and a stem collision raise as they do there. `None` when the file amends nothing. The base is the file as written; `base.base` steps up a chain.
+
+#### Type
+
+MdaiFile | None
+
+### blocks
+
+Immutable lossless projection in source order: `MdaiHeadingNode` and `MdaiTextBlock` handles. Untitled prose is retained here.
+
+#### Type
+
+tuple[object, ...]
+
+### mdai_body_sections
+
+The projection of `blocks` that holds only each `@Mdai Body Section`, in document order. Untitled prose is not a fake one.
+
+#### Type
+
+tuple[MdaiHeadingNode, ...]
+
+### get_mdai_heading
+
+Walk the segments of a `@Concept Reference Standard - Format - Heading Path`, without its stem, to the `@Mdai Heading` they name. A code fence is text here, whatever its tag.
+
+#### Use
+
+```
+<mdai_file>.get_mdai_heading(
+	<path>...,
+	required=<required>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+Each `@Mdai Heading` on the walk down from this node, one per actual parent-child edge: an H4 directly under an H2 takes two segments, mirroring `` `@<Stem> - H2 - H4` ``. Matching ignores case and surrounding whitespace. At least one segment: none raises `ValueError`.
+
+###### Positional
+
+###### Repeatable
+
+###### Type
+
+str
+
+##### required
+
+###### Description
+
+`True` raises `MdaiNotFoundError` on absence; `False` returns `None`. More than one match raises `MdaiAmbiguousAddressError` either way.
+
+###### Type
+
+bool
+
+###### Default
+
+True
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode | None
+
+### mdai_tables
+
+Each `@Mdai Table` in the document, at every level, as a live `MdaiTable` view in document order. A row or column whose title ends in `Table` is part of its own `@Mdai Table`, and is not listed.
+
+#### Type
+
+tuple[MdaiTable, ...]
+
+### mdai_table
+
+One `@Mdai Table`, by the path to its `@Mdai Heading`.
+
+#### Use
+
+```
+<mdai_file>.mdai_table(
+	<path>...,
+	required=<required>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+The `@Mdai Heading` of the `@Mdai Table`, walked as `get_mdai_heading` walks it: one segment for a child, as `"Assets Table"`, and one more for each level below it, as `"from_text", "Arguments Table"`. A path that ends on any other `@Mdai Heading` names no `@Mdai Table`. At least one segment: none raises `ValueError`.
+
+###### Positional
+
+###### Repeatable
+
+###### Type
+
+str
+
+##### required
+
+###### Description
+
+`True` raises `MdaiNotFoundError` on absence; `False` returns `None`. More than one match raises `MdaiAmbiguousAddressError` either way.
+
+###### Type
+
+bool
+
+###### Default
+
+True
+
+#### Returns
+
+##### Type
+
+MdaiTable | None
+
+### key_block
+
+The `@Key Block` that the `@Mdai Heading - Body - Text` of one `@Mdai Heading` holds, read per `@Key Block Standard - Key Line`. What each key means, and which keys are refused, is for the caller to judge.
+
+#### Use
+
+```
+<mdai_file>.key_block(
+	<path>...,
+	required=<required>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+The `@Mdai Heading` that holds the `@Key Block`, walked as `get_mdai_heading` walks it. At least one segment: none raises `ValueError`.
+
+###### Positional
+
+###### Repeatable
+
+###### Type
+
+str
+
+##### required
+
+###### Description
+
+`True` raises `MdaiNotFoundError` on absence; `False` returns `None`. More than one match raises `MdaiAmbiguousAddressError` either way.
+
+###### Type
+
+bool
+
+###### Default
+
+True
+
+#### Returns
+
+##### Type
+
+tuple[MdaiKeyLine, ...] | None
+
+### append_mdai_heading
+
+Create a trailing H2 child and return it.
+
+#### Use
+
+```
+<mdai_file>.append_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Type
+
+str | list[str]
+
+###### Default
+
+""
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### insert_mdai_heading
+
+Create an H2 child before the named sibling and return it.
+
+#### Use
+
+```
+<mdai_file>.insert_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>,
+	before=<before>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Type
+
+str | list[str]
+
+###### Default
+
+""
+
+##### before
+
+###### Description
+
+The `@Mdai Body Section - Title` of a sibling to land directly before. One that matches no sibling raises `MdaiNotFoundError`.
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### replace_mdai_heading
+
+Replace the `@Mdai Heading - Body` of the named child, preserving its handle, and return it.
+
+#### Use
+
+```
+<mdai_file>.replace_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Required
+
+###### Type
+
+str | list[str]
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### upsert_mdai_heading
+
+Replace when present, insert when absent.
+
+#### Use
+
+```
+<mdai_file>.upsert_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>,
+	before=<before>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Required
+
+###### Type
+
+str | list[str]
+
+##### before
+
+###### Description
+
+The `@Mdai Body Section - Title` of a sibling to land directly before, whether the target is new or already there; one that matches no sibling raises `MdaiNotFoundError`. Omitted, an existing target keeps its position and a new one is appended. Naming the target itself raises `ValueError`.
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### remove_mdai_heading
+
+Detach the named child. Removing an absent target raises.
+
+#### Use
+
+```
+<mdai_file>.remove_mdai_heading(
+	<mdai_heading>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+### set_mdai_body
+
+Replace the `@Mdai Body` and return self. This is the `@Sync Probe Caches` regeneration door.
+
+#### Use
+
+```
+<mdai_file>.set_mdai_body(
+	<mdai_body>
+)
+```
+
+#### Arguments Table
+
+##### mdai_body
+
+###### Description
+
+The `@Mdai Body`, as one string or a list of lines. Each block of it is an `@Mdai Body Section`: never an H1, the boundary of an `@Mdai Preamble`, text ahead of the first H2, or a deeper `@Mdai Heading` with no H2 above it. A leading no-lint directive line becomes the document's directive; without one the document keeps the directive it has.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str | list[str]
+
+#### Returns
+
+##### Type
+
+MdaiFile
+
+### upsert_mdai_table
+
+Get-or-create an H2 `@Mdai Table` and return its live view. An existing one keeps its rows.
+
+#### Use
+
+```
+<mdai_file>.upsert_mdai_table(
+	<mdai_heading>,
+	before=<before>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Description
+
+The `@Mdai Heading` of the `@Mdai Table`. An existing child is matched ignoring case, and one that is no `@Mdai Table` raises `ValueError`; the final word of a new one must be `Table`.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### before
+
+###### Description
+
+The `@Mdai Heading` of a sibling to land directly before, whether the `@Mdai Table` is new or already there; one that matches no sibling raises `MdaiNotFoundError`. Omitted, an existing one keeps its position and a new one is appended. Naming the target itself raises `ValueError`.
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+#### Returns
+
+##### Type
+
+MdaiTable
+
+### remove_mdai_table
+
+Remove an H2 `@Mdai Table` and every row under it. One that is absent raises `MdaiNotFoundError`.
+
+#### Use
+
+```
+<mdai_file>.remove_mdai_table(
+	<mdai_heading>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+### lint
+
+The one document judgment door. Findings are the codes in `@Mdai Linter Standard - Rules Table`: those of the `@Mdai Preamble`, each `@Mdai Heading`, each `@Mdai Table` and each `@Concept Reference`, and `non-canonical-form` when the loaded bytes are not `@Mdai File Standard - Canonical Form`. An `mdai` fence is judged per `@Mdai Fence Standard`, each finding on its own line inside the fence. A freshly parsed document reports source lines; after a mutation, lines follow the current revision. A `no_lint` document returns empty without reading `context`. A `no_lint_concept_reference` document returns every finding but the `@Concept Reference` ones, and does not read `context` either.
+
+#### Use
+
+```
+<mdai_file>.lint(
+	context=<context>
+)
+```
+
+#### Arguments Table
+
+##### context
+
+###### Description
+
+Built by `MdaiResolutionContext.from_system_probe_records`; `@Mdai Linter`'s `lint_ecosystem` builds one for a pass over the whole `@Cultivar - Ecosystem`.
+
+###### Required
+
+###### Type
+
+MdaiResolutionContext
+
+#### Returns
+
+##### Type
+
+tuple[MdaiFinding, ...]
+
+### read_concept_reference
+
+The scalar door that reads a `@Concept Reference`, on the class. A `@Concept Reference Standard - Format - Heading Path` resolves to the `@Mdai Heading - Body - Text` of the `@Mdai Heading` it names, a `@Concept Reference Standard - Format - Fenced Mdai Heading` included. A bare stem returns the whole canonical rendered document.
+
+#### Use
+
+```
+MdaiFile.read_concept_reference(
+	<concept_reference>,
+	required=<required>
+)
+```
+
+#### Arguments Table
+
+##### concept_reference
+
+###### Description
+
+A `@Concept Reference` in any written form: with or without its backticks and its `@`, a `@Concept Reference Standard - Format - Heading Path` or not.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### required
+
+###### Description
+
+Governs only the absence of an `@Mdai Heading`: `False` returns `None` when the `@Concept Reference Standard - Format - Heading Path` matches nothing. An absent stem, a stem collision, and an ambiguous `@Mdai Heading` always raise.
+
+###### Type
+
+bool
+
+###### Default
+
+True
+
+#### Returns
+
+##### Type
+
+str | None
+
+### render
+
+Canonical text per `@Mdai File Standard - Canonical Form`.
+
+#### Use
+
+```
+<mdai_file>.render()
+```
+
+#### Returns
+
+##### Type
+
+str
+
+### write
+
+Render, encode, write a same-directory temporary file, then atomically replace the destination. `doc.path` and the fingerprint move only after a successful replacement. Destination drift since load raises `MdaiWriteConflictError`. So does a file already at any destination other than the path the document was loaded from: a created or `from_text` document expects none anywhere.
+
+#### Use
+
+```
+<mdai_file>.write(
+	path=<path>,
+	commit=<commit>,
+	force=<force>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+The destination when it is not `doc.path`; a document without a path needs one. A relative path resolves against the working directory, not the `@Grove` `@Folder - Root`, and the folder must already exist.
+
+###### Type
+
+Path | str | None
+
+###### Default
+
+None
+
+##### commit
+
+###### Description
+
+The commit message. Given one, the written file is committed alone through `@Grove Version Control` and its commit SHA returned; a blank message or a destination outside the `@Grove` raises before any byte lands. `None` writes only. A multi-file operation commits its own writeset instead.
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+##### force
+
+###### Description
+
+`True` overwrites the destination without the conflict check, for a caller that owns the whole file, as a generator owns its output.
+
+###### Type
+
+bool
+
+###### Default
+
+False
+
+#### Returns
+
+##### Type
+
+str | None
+
+---
+
+## MdaiHeadingNode
+
+One shape for an `@Mdai Heading` of every level, H2 through H6, returned by each door above that gives an `@Mdai Heading` and composing the same child, query, and mutate members as the document root.
+
+### mdai_heading
+
+Read-write while attached; non-blank, no ` - `, and unique among siblings as `@Concept Reference Standard - Resolution` matches an `@Mdai Heading`.
+
+#### Type
+
+str
+
+### level
+
+2 through 6.
+
+#### Type
+
+int
+
+### source_span
+
+Immutable parse provenance as an `MdaiSourceSpan`, or `None` for a node built rather than parsed.
+
+#### Type
+
+MdaiSourceSpan | None
+
+### line
+
+The 1-indexed line of the `@Mdai Heading` in the current revision, or `None` when the node is detached.
+
+#### Type
+
+int | None
+
+### parent
+
+The owning `MdaiHeadingNode` or `MdaiFile`, or `None` once detached.
+
+#### Type
+
+MdaiHeadingNode | MdaiFile | None
+
+### mdai_heading_body_text_lines
+
+`@Mdai Heading - Body - Text`, with edge blanks stripped — the same extraction a cell of an `@Mdai Table` uses.
+
+#### Type
+
+tuple[str, ...]
+
+### mdai_heading_body_text
+
+`"\n".join(mdai_heading_body_text_lines).strip()`. The field-map read.
+
+#### Type
+
+str
+
+### mdai_heading_body_lines
+
+`@Mdai Heading - Body`. What domain grammars consume.
+
+#### Type
+
+tuple[str, ...]
+
+### mdai_heading_body
+
+`mdai_heading_body_lines` joined and stripped.
+
+#### Type
+
+str
+
+### mdai_headings
+
+Each direct child `@Mdai Heading`, in document order.
+
+#### Type
+
+tuple[MdaiHeadingNode, ...]
+
+### get_mdai_heading
+
+The same edge-addressed walk as the document, rooted at this node.
+
+#### Use
+
+```
+<mdai_heading_node>.get_mdai_heading(
+	<path>...,
+	required=<required>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+Each `@Mdai Heading` on the walk down from this node, one per actual parent-child edge: an H4 directly under an H2 takes two segments, mirroring `` `@<Stem> - H2 - H4` ``. Matching ignores case and surrounding whitespace. At least one segment: none raises `ValueError`.
+
+###### Positional
+
+###### Repeatable
+
+###### Type
+
+str
+
+##### required
+
+###### Description
+
+`True` raises `MdaiNotFoundError` on absence; `False` returns `None`. More than one match raises `MdaiAmbiguousAddressError` either way.
+
+###### Type
+
+bool
+
+###### Default
+
+True
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode | None
+
+### key_block
+
+The same read as the document's, rooted at this node. With no path, it reads the `@Key Block` of this node itself.
+
+#### Use
+
+```
+<mdai_heading_node>.key_block(
+	<path>...,
+	required=<required>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+The `@Mdai Heading` below this node that holds the `@Key Block`, walked as `get_mdai_heading` walks it. None reads this node.
+
+###### Positional
+
+###### Repeatable
+
+###### Type
+
+str
+
+##### required
+
+###### Description
+
+`True` raises `MdaiNotFoundError` on absence; `False` returns `None`. More than one match raises `MdaiAmbiguousAddressError` either way.
+
+###### Type
+
+bool
+
+###### Default
+
+True
+
+#### Returns
+
+##### Type
+
+tuple[MdaiKeyLine, ...] | None
+
+### mdai_tables
+
+Each `@Mdai Table` below this node, at every level, as a live `MdaiTable` view in document order. A row or column whose title ends in `Table` is part of its own `@Mdai Table`, and is not listed.
+
+#### Type
+
+tuple[MdaiTable, ...]
+
+### mdai_table
+
+The same read as the document's, rooted at this node.
+
+#### Use
+
+```
+<mdai_heading_node>.mdai_table(
+	<path>...,
+	required=<required>
+)
+```
+
+#### Arguments Table
+
+##### path
+
+###### Description
+
+The `@Mdai Heading` of the `@Mdai Table`, walked as `get_mdai_heading` walks it: one segment for a child, as `"Assets Table"`, and one more for each level below it, as `"from_text", "Arguments Table"`. A path that ends on any other `@Mdai Heading` names no `@Mdai Table`. At least one segment: none raises `ValueError`.
+
+###### Positional
+
+###### Repeatable
+
+###### Type
+
+str
+
+##### required
+
+###### Description
+
+`True` raises `MdaiNotFoundError` on absence; `False` returns `None`. More than one match raises `MdaiAmbiguousAddressError` either way.
+
+###### Type
+
+bool
+
+###### Default
+
+True
+
+#### Returns
+
+##### Type
+
+MdaiTable | None
+
+### set_mdai_heading_body
+
+Replace the `@Mdai Heading - Body` of this node and return self. An `@Mdai Heading` of the same level or higher, an H7+, or a structural separator that would escape the owner raises `ValueError` before anything changes.
+
+#### Use
+
+```
+<mdai_heading_node>.set_mdai_heading_body(
+	<mdai_heading_body>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str | list[str]
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### append_mdai_heading
+
+Create a child one level deeper and return it. Raises on an H6 owner.
+
+#### Use
+
+```
+<mdai_heading_node>.append_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Type
+
+str | list[str]
+
+###### Default
+
+""
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### insert_mdai_heading
+
+The positioned form of `append_mdai_heading`.
+
+#### Use
+
+```
+<mdai_heading_node>.insert_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>,
+	before=<before>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Type
+
+str | list[str]
+
+###### Default
+
+""
+
+##### before
+
+###### Description
+
+The `@Mdai Heading` of a sibling to land directly before. One that matches no sibling raises `MdaiNotFoundError`.
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### replace_mdai_heading
+
+Replace the `@Mdai Heading - Body` of the named child, preserving its handle.
+
+#### Use
+
+```
+<mdai_heading_node>.replace_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Required
+
+###### Type
+
+str | list[str]
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### upsert_mdai_heading
+
+Replace or insert the named child.
+
+#### Use
+
+```
+<mdai_heading_node>.upsert_mdai_heading(
+	<mdai_heading>,
+	mdai_heading_body=<mdai_heading_body>,
+	before=<before>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### mdai_heading_body
+
+###### Description
+
+`@Mdai Heading - Body`, as one string or a list of lines.
+
+###### Required
+
+###### Type
+
+str | list[str]
+
+##### before
+
+###### Description
+
+The `@Mdai Heading` of a sibling to land directly before, whether the target is new or already there; one that matches no sibling raises `MdaiNotFoundError`. Omitted, an existing target keeps its position and a new one is appended. Naming the target itself raises `ValueError`.
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+#### Returns
+
+##### Type
+
+MdaiHeadingNode
+
+### remove_mdai_heading
+
+Detach the named child.
+
+#### Use
+
+```
+<mdai_heading_node>.remove_mdai_heading(
+	<mdai_heading>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+### upsert_mdai_table
+
+The same door as the document's, making the `@Mdai Table` a child of this node. A new one that would stand below H4, or inside another `@Mdai Table`, raises `ValueError`.
+
+#### Use
+
+```
+<mdai_heading_node>.upsert_mdai_table(
+	<mdai_heading>,
+	before=<before>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Description
+
+The `@Mdai Heading` of the `@Mdai Table`. An existing child is matched ignoring case, and one that is no `@Mdai Table` raises `ValueError`; the final word of a new one must be `Table`.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### before
+
+###### Description
+
+The `@Mdai Heading` of a sibling to land directly before, whether the `@Mdai Table` is new or already there; one that matches no sibling raises `MdaiNotFoundError`. Omitted, an existing one keeps its position and a new one is appended. Naming the target itself raises `ValueError`.
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+#### Returns
+
+##### Type
+
+MdaiTable
+
+### remove_mdai_table
+
+Remove an `@Mdai Table` that is a child of this node, and every row under it. One that is absent raises `MdaiNotFoundError`.
+
+#### Use
+
+```
+<mdai_heading_node>.remove_mdai_table(
+	<mdai_heading>
+)
+```
+
+#### Arguments Table
+
+##### mdai_heading
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+### remove
+
+Detach this node from its parent. A second call raises `MdaiDetachedError`.
+
+#### Use
+
+```
+<mdai_heading_node>.remove()
+```
+
+---
+
+## MdaiTextBlock
+
+Text ahead of the first H2, which `@Mdai Body Standard - Sections Only` rules out, retained in `blocks` so it can be repaired. Immutable `lines` / `text` reads plus `source_span` and `line`; `replace` and `remove` are the repair doors.
+
+### replace
+
+Swaps in new prose and returns the block. Structure is refused — an `@Mdai Heading` is the job of `append_mdai_heading`.
+
+#### Use
+
+```
+<mdai_text_block>.replace(
+	<text>
+)
+```
+
+#### Arguments Table
+
+##### text
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str | list[str]
+
+#### Returns
+
+##### Type
+
+MdaiTextBlock
+
+#### Raises
+
+`ValueError` when the text is empty, leaves a code fence open, or holds an `@Mdai Heading` or a separator. `MdaiDetachedError` once the block is detached.
+
+### remove
+
+Detaches the block from its document.
+
+#### Use
+
+```
+<mdai_text_block>.remove()
+```
+
+#### Raises
+
+`MdaiDetachedError` once the block is detached.
+
+---
+
+## MdaiBlock
+
+`MdaiHeadingNode | MdaiTextBlock` — the element type of `doc.blocks`.
+
+---
+
+## MdaiTable
+
+A node-backed live view over the `@Mdai Heading` of an `@Mdai Table`, at any level from H2 to H4. Mutations write through to each underlying `MdaiHeadingNode`; every attached handle observes the current document revision, and repeated lookups are not promised the same handle. Renaming that `@Mdai Heading` so it is no longer an `@Mdai Table` invalidates the view.
+
+### mdai_heading
+
+Read-write; the assigned `@Mdai Heading` keeps the `Table` final word.
+
+#### Type
+
+str
+
+### rows
+
+Every `MdaiRow` in document order.
+
+#### Type
+
+tuple[MdaiRow, ...]
+
+### row_ids
+
+The row ids in document order.
+
+#### Type
+
+tuple[str, ...]
+
+### column_order
+
+Canonical column order, derived by first appearance walking rows in document order. `@Mdai Table Standard - Column Order`
+
+#### Type
+
+tuple[str, ...]
+
+### row
+
+A data probe: `None` when absent, `MdaiAmbiguousAddressError` when duplicated.
+
+#### Use
+
+```
+<mdai_table>.row(
+	<row_id>
+)
+```
+
+#### Arguments Table
+
+##### row_id
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+MdaiRow | None
+
+### upsert_row
+
+Get-or-create a row and return it. An existing row keeps its cells.
+
+#### Use
+
+```
+<mdai_table>.upsert_row(
+	<row_id>,
+	before=<before>
+)
+```
+
+#### Arguments Table
+
+##### row_id
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### before
+
+###### Description
+
+The id of a sibling row to land directly before, whether the row is new or already there; one that matches no row raises `MdaiNotFoundError`. Omitted, an existing row keeps its position and a new one is appended. Naming the target itself raises `ValueError`.
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+#### Returns
+
+##### Type
+
+MdaiRow
+
+### remove_row
+
+Remove a row. An absent target raises.
+
+#### Use
+
+```
+<mdai_table>.remove_row(
+	<row_id>
+)
+```
+
+#### Arguments Table
+
+##### row_id
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+### remove
+
+Remove the whole `@Mdai Table`.
+
+#### Use
+
+```
+<mdai_table>.remove()
+```
+
+---
+
+## MdaiRow
+
+### id
+
+Read-write row id; non-blank and case-insensitively unique within the `@Mdai Table`.
+
+#### Type
+
+str
+
+### columns
+
+Every `MdaiColumnValue` in document order.
+
+#### Type
+
+tuple[MdaiColumnValue, ...]
+
+### column_names
+
+The column names in document order.
+
+#### Type
+
+tuple[str, ...]
+
+### column
+
+A data probe, with the same absence and ambiguity treatment as `row`.
+
+#### Use
+
+```
+<mdai_row>.column(
+	<name>
+)
+```
+
+#### Arguments Table
+
+##### name
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+MdaiColumnValue | None
+
+### set
+
+Write a cell and return self. Placement honors canonical column order without repairing unrelated malformed order.
+
+#### Use
+
+```
+<mdai_row>.set(
+	<name>,
+	value=<value>
+)
+```
+
+#### Arguments Table
+
+##### name
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+##### value
+
+###### Description
+
+The `@Mdai Heading - Body - Text` of the cell, which is a leaf, so an `@Mdai Heading` in it raises `ValueError`. `None` writes a boolean-by-presence column; a whitespace-only value normalizes to `None`, because the format cannot express an empty non-boolean cell.
+
+###### Required
+
+###### Type
+
+str | None
+
+#### Returns
+
+##### Type
+
+MdaiRow
+
+### remove_column
+
+Remove a cell. An absent target raises.
+
+#### Use
+
+```
+<mdai_row>.remove_column(
+	<name>
+)
+```
+
+#### Arguments Table
+
+##### name
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+### remove
+
+Remove this row.
+
+#### Use
+
+```
+<mdai_row>.remove()
+```
+
+---
+
+## MdaiColumnValue
+
+### name
+
+Read-write column name within the row.
+
+#### Type
+
+str
+
+### value
+
+Read-write `@Mdai Heading - Body - Text` of the cell, or `None` for boolean-by-presence.
+
+#### Type
+
+str | None
+
+### is_boolean
+
+True when the `@Mdai Heading` of the column carries no `@Mdai Heading - Body - Text`.
+
+#### Type
+
+bool
+
+### remove
+
+Remove this cell.
+
+#### Use
+
+```
+<mdai_column_value>.remove()
+```
+
+---
+
+## MdaiKeyLine
+
+Frozen `key` and `value` of one key line of a `@Key Block`, in source order. A line that gives no value has an empty `value`.
+
+---
+
+## MdaiFinding
+
+Frozen `code`, `severity` (`"error"` or `"warning"`), `message`, and `span`. What `doc.lint()` returns and what `@Mdai Linter` aggregates.
+
+---
+
+## MdaiSourceSpan
+
+Frozen 1-indexed `start_line` / `end_line`. On a node, the original parse provenance; mutation does not rewrite it. On a finding, the source line while the document is still that parse, and the current revision's line after a mutation.
+
+---
+
+## MdaiResolutionContext
+
+What one lint pass resolves each `@Concept Reference` against, read once, so judging each `@Concept Reference` in each file never lists the `@Grove` again. `stems` is every stem a `@Concept Reference` may name; `stem_paths` maps each stem to the paths that listing produced, so the lint of a `@Concept Reference Standard - Format - Heading Path` loads its target through `from_path` and caches the parse on the context — never a `from_stem` for each one.
+
+### from_system_probe_records
+
+Build a context from each `@System Probe - Record` one run of `@System Probe` returns, widened to every listed stem so a `@Concept Reference` to a `.py` `@Facet` or any other listed file resolves the way `from_stem` would. `@Mdai Linter` builds one per pass and injects it into every `doc.lint(context=…)`.
+
+#### Use
+
+```
+MdaiResolutionContext.from_system_probe_records(
+	<system_probe_records>
+)
+```
+
+#### Arguments Table
+
+##### system_probe_records
+
+###### Description
+
+Each `@System Probe - Record` needs only its `path`, a `@Grove - Path`.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+Sequence[dict]
+
+#### Returns
+
+##### Type
+
+MdaiResolutionContext
+
+---
+
+## findings_for_concept_reference
+
+Judge one `TextualConceptReference` against `context` — the half of `doc.lint()` that judges each `@Concept Reference`, for text that is not an `MdaiFile`.
+
+### Use
+
+```
+findings_for_concept_reference(
+	<concept_reference>,
+	context=<context>
+)
+```
+
+### Arguments Table
+
+#### concept_reference
+
+##### Description
+
+One hit from `@Concept Reference Py Module Wrapper - check_text_for_concept_references`, scanned against `context.stems`: its `status` is trusted, not re-derived.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+TextualConceptReference
+
+#### context
+
+##### Description
+
+Built by `MdaiResolutionContext.from_system_probe_records`; `@Mdai Linter`'s `lint_ecosystem` builds one for a pass over the whole `@Cultivar - Ecosystem`.
+
+##### Required
+
+##### Type
+
+MdaiResolutionContext
+
+### Returns
+
+#### Type
+
+list[MdaiFinding]
+
+---
+
+## MdaiError
+
+The base of every error below, so callers and tests can distinguish policy. `ValueError` still covers invalid argument combinations and any structured mutation that would create invalid Mdai; `OSError` and `UnicodeError` stay native.
+
+---
+
+## MdaiNotFoundError
+
+An absent required `@Mdai Heading`, `@Mdai Table`, row-removal target, or column-removal target.
+
+---
+
+## MdaiAmbiguousAddressError
+
+More than one normalized match.
+
+---
+
+## MdaiResolutionError
+
+A failure to resolve a stem or a `@Concept Reference`.
+
+---
+
+## MdaiResolutionAbsentError
+
+No `.mdai` for the stem.
+
+---
+
+## MdaiResolutionCollisionError
+
+More than one `.mdai` for the stem.
+
+---
+
+## MdaiDetachedError
+
+A handle no longer attached to the document shape it represents.
+
+---
+
+## MdaiOwnershipError
+
+A cross-document or wrong-parent operation.
+
+---
+
+## MdaiWriteConflictError
+
+Destination bytes no longer match the loaded or expected-absent revision.

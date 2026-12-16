@@ -1,0 +1,75 @@
+# Break it Down Skill
+
+---
+
+## Use
+
+```
+`@Break it Down Skill`
+Subject: <Subject>
+Destination: <Destination>
+```
+
+---
+
+## Arguments Table
+
+### Subject
+
+#### Description
+
+What to explain.
+
+#### Required
+
+#### Values
+
+A `@Concept`, a passage, a todo item, or a file span.
+
+### Destination
+
+#### Description
+
+Where the explanation goes, and so who reads it. Put the explanation there, written for that reader.
+
+#### Values
+
+Free text, such as a file and the reader it is written for.
+
+#### Default
+
+`@The User`, in `@AI Chat`. Their `@User Profile` says what they already have.
+
+---
+
+## Goal
+
+Explain the subject so that its reader, with none of the context around it, comes away understanding it.
+
+---
+
+## Preparation
+
+### Learn the Subject
+
+Read the subject in full, and what it is part of. Go on when you could say what it is for, and show it at work.
+
+---
+
+## The Steps
+
+### Explain It
+
+`@Break it Down - Explanation` says what the explanation is.
+
+---
+
+## Completeness Condition
+
+The reader reads the explanation once, where it was put, and understands the subject without opening anything else. They could say in their own words what it is and what it is for, and they would know it when they met it. Nothing in it makes them stop for context they lack, and nothing in it is untrue to the subject.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

@@ -1,0 +1,166 @@
+# Ts Module Wrapper Example
+
+---
+
+## Import
+
+```typescript
+import { … } from "person_ts_module";
+```
+
+---
+
+## greetPerson
+
+Builds a greeting for one person.
+
+### Use
+
+```
+greetPerson(
+	<name>,
+	{
+		age: <age>,
+		cities: <cities>
+	}
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+Who the greeting is for.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+#### age
+
+##### Type
+
+number
+
+#### cities
+
+##### Description
+
+Cities that person likes, named in the greeting in this order.
+
+##### Type
+
+string[]
+
+##### Default
+
+[]
+
+### Returns
+
+The greeting text.
+
+#### Type
+
+string
+
+### Raises
+
+`RangeError` when `name` is blank.
+
+### Basic Invocation
+
+Greets by name alone:
+```
+greetPerson("Robin")
+```
+
+### Multi-City Invocation
+
+Greets with every field:
+```
+greetPerson("Robin", {
+	age: 100,
+	cities: ["Riverton", "Lakeside", "Hilltop"]
+})
+```
+
+---
+
+## DEFAULT_GREETING
+
+The greeting used for a person with no name.
+
+### Type
+
+string
+
+---
+
+## Greeter
+
+Sends greetings and remembers them.
+
+### constructor
+
+#### Use
+
+```
+new Greeter(
+	<prefix>
+)
+```
+
+#### Arguments Table
+
+##### prefix
+
+###### Description
+
+Text put before every greeting.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+string
+
+### sent
+
+Every greeting sent, oldest first.
+
+#### Type
+
+readonly string[]
+
+### send
+
+Sends one greeting and adds it to `sent`.
+
+#### Use
+
+```
+<greeter>.send(
+	<greeting>
+)
+```
+
+#### Arguments Table
+
+##### greeting
+
+###### Positional
+
+###### Required
+
+###### Type
+
+string

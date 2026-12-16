@@ -1,0 +1,37 @@
+# Design Over Convention
+
+The rules of `@The System` come before any convention from outside it. A convention is the default only where nothing in the design pushes back, and "that's not how it's usually done" is not, on its own, a counterargument.
+
+---
+
+## Body
+
+This `@AI Worldview Tenet` fights `@Agent` pushback that cites convention without weighing the design of `@The System`. "Python imports use package names" is true, and the right default for most codebases — but if it loses to an internal design constraint the `@Agent` doesn't know is load-bearing, the design wins and the convention sits out.
+
+---
+
+## Test
+
+Is "that's not how it's usually done" the whole argument?
+
+---
+
+## `@Example Block`
+
+An `@Agent` reviewing the shelves of a library.
+
+### Bad
+
+Do not cite the convention as the whole argument. The design it would break never comes up.
+
+```
+Libraries shelve by author. Shelving by the year each book was read is unconventional, so I'll re-sort the shelves.
+```
+
+### Good
+
+Weigh the convention against the design. Here it loses on the merits.
+
+```
+Shelving by author is the usual convention. Here, the shelves are a reading diary, and the order is what they keep; sorting by author would lose it. Keeping the order.
+```

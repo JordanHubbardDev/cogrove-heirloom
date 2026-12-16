@@ -1,0 +1,112 @@
+# Review a System Term Py Script Wrapper
+
+List each place the words of a `@System Term` are written, with where each one stands and what its `@System Term` says of it.
+
+---
+
+## Use
+
+```
+pycli review_a_system_term_py_script
+	--system-term <system term>
+	[--batches <mentions>]
+	[--place <place> ...]
+```
+
+```
+pycli review_a_system_term_py_script
+	--survey
+	[--rows <rows>]
+```
+
+---
+
+## Arguments Table
+
+### system-term
+
+#### Description
+
+The `@System Term` to list, by its name or by its word. A word no `@System Term` is named for yet is listed alone, as its own `@System Term - Catch`, and stands `@System Term - Unresolved`.
+
+#### Type
+
+str
+
+### batches
+
+#### Description
+
+Cut the mentions into batch files of about this many, a `@Folder` whole in each.
+
+#### Type
+
+int
+
+### place
+
+#### Description
+
+Keep a batch to these places. Without it, a batch holds each place.
+
+#### Repeatable
+
+#### Type
+
+str
+
+#### Values
+
+`prose`, `mdai heading`, `quoted`, `backticks`, `fence`, `mdai fence`, `artifact`, `comment`, `name`, `string`, `string in test`, `plain file`
+
+### survey
+
+#### Description
+
+Rank each `@Concept - Name`, and each word taken from a longer name, by the lines it stands bare in.
+
+#### Type
+
+bool
+
+### rows
+
+#### Description
+
+How many names, and how many words, a survey returns.
+
+#### Type
+
+int
+
+#### Default
+
+50
+
+---
+
+## Returns
+
+JSON. Exit 1 is `{ "error": "<message>" }`.
+
+### A `@System Term`
+
+`system_term`, and `written`, false for a word no `@System Term` is named for yet. `problems` holds each way the `@System Term` breaks, as `@System Term Py Module Wrapper - SystemTerm - problems` has it. `mention_count`, `file_count`, and `by_bucket`. `counts` holds a count for each place, then for each word. `rows_path` is the file of every mention, and `batches` lists each batch file with its `mentions` and `files`. Each run replaces the files that the run before it wrote for that `@System Term`.
+
+Each mention holds its `path`, `line`, `place`, `word`, `bucket` and `text`. Its `bucket` is the `@Mdai Body Section - Title` a line of words lists the word under, or `Unresolved` where none does. A word between quote marks in prose is named and not used, and is listed as `quoted`. A string in code that holds only the word is listed as a `string`.
+
+A `@Concept Reference` is never a mention. Neither is a word inside a name that already holds the `@Concept - Programmatic Name` of a `@Concept` the `@System Term` names, of two words or more, as `run_command_line` holds that of `@Command - Line`.
+
+### A Survey
+
+`names` and `short_forms`, the most lines first. Each holds its `lines`, `mdai_heading_lines` and `files`, and `settled`, true where a `@System Term` already searches for the word. A short form holds up to four of the `names` it was taken from. A survey reads the prose and each `@Mdai Heading` of each tracked `@Mdai File`.
+
+---
+
+## Invocation
+
+Every place a word is written, cut for each `@Agent` of a pass.
+
+```
+pycli review_a_system_term_py_script --system-term grove --batches 110
+```

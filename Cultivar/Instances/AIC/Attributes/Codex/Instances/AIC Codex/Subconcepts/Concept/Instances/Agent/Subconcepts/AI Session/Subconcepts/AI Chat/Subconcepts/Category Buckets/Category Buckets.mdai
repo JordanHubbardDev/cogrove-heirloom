@@ -1,0 +1,21 @@
+# Category Buckets
+
+A way to sort a list into named buckets, with room for an item that fits none of them.
+
+---
+
+## Bucket
+
+A name, and a description of what belongs in it, which can also say what an entry there gives. A filed set of buckets is an `@Instance`.
+
+---
+
+## Added Bucket
+
+The bucket that holds each item that fits none of those named. It comes last, and Unsorted is its usual name.
+
+---
+
+## Numbering
+
+The entries are numbered in one count that runs on from each bucket into the next, so that a number alone names an entry.

@@ -1,0 +1,70 @@
+# Review a System Term Digest
+
+---
+
+## Scope
+
+All text in `@The System`.
+
+### `@Source File`s 
+
+Including, not limited to:
+
+#### Prose in an `@Mdai File`
+
+#### Each `@Comment` in a `@Code File`
+
+#### Variables
+
+A name in code is in as well: a variable or a `@Function` named for what a `@Concept` names takes its `@Concept - Programmatic Name`.
+
+#### Tests and strings
+
+Especially, but not limited to, needlessly using the word in a test string when a generic ("book") would work as well.
+
+#### Code Fences & Backticks
+
+#### Each `@Artifact`
+
+Even though git does not track them, backlog items specifically are often one of the first exposures an `@Agent` has to `@The System`. The patterns we're establishing in this `@Workflow` should certainly carry through the cards.
+
+### `@The User` Facing Text
+
+Just like you might name a plain Javascript `Function()`, and include the parens as a way to signal, "Even though they aren't doing anything, they represent a `@Function`."
+
+The help of a command line interface, feedback, errors, plain markdown files, anywhere that `@The User` solely sees the text, and it doesn't somehow break a convention in that external system, it should use the official format, eagerly.
+
+### As a "Brand"
+
+Text a `@Visitor` may see, as the `@The System` mark, as a hashtag is. 
+
+### Edge Cases
+
+#### Punctuation
+
+A pattern that skips a word before a full stop or a hyphen. Mine missed "tested on this system." 
+
+#### no-lint
+
+Some files silence each `@Concept Reference` finding.
+
+#### A web page
+
+`<code>@Word</code>`, and the bare mark in a `<title>`.
+
+#### A name built at run time
+
+`@{path.stem}`
+
+#### A made-up name in a test
+
+Generic, with each value derived from it.
+
+#### An `@Example` or an `@Example Block`
+
+A placeholder, never a real stem.
+
+### Leave
+
+Text git already holds, commit messages.
+A use that `@System Term - Allows` holds.

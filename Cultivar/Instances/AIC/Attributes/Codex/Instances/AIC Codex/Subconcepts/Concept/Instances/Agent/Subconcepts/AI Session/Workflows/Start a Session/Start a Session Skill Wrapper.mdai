@@ -1,0 +1,15 @@
+# Start a Session Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Start a Session Skill`
+```
+
+---
+
+## Promise
+
+The `@Agent` will come to its first task oriented. `@The User` will be told whatever waits on them, and nothing of theirs will be changed without their word.

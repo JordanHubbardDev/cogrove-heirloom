@@ -1,0 +1,19 @@
+# Build a DaySteward Brief Py Script Wrapper
+
+Write a new DaySteward Brief with each of its lists, and keep the one it replaces.
+
+---
+
+## Use
+
+```
+pycli build_a_daysteward_brief_py_script
+```
+
+No arguments.
+
+---
+
+## Returns
+
+`{"brief", "previous", "reminders", "today", "this_week", "sources", "failing_sources", "approvals", "matters"}`: the `@Grove - Path` of `@DaySteward Brief Artifact`, the path of the last Brief `@The User` was shown, or `null` where none is kept, and how many items each list holds. `approvals` counts each answer that waits, so a batch is one. `failing_sources` counts each source that holds a last error, or whose `@Artifact` could not be read.

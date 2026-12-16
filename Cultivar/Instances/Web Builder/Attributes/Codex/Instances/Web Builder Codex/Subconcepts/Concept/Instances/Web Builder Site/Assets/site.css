@@ -1,0 +1,122 @@
+:root {
+	color-scheme: light dark;
+	--ink: #1f2a22;
+	--soft: #56635a;
+	--ground: #f6f4ee;
+	--line: #c9cfc4;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--ink: #e6ebe3;
+		--soft: #a3ad9f;
+		--ground: #171c18;
+		--line: #3a443c;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* An element marked hidden stays hidden, whatever else styles it. */
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	padding: 3rem 1.25rem;
+	background: var(--ground);
+	color: var(--ink);
+	font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+	width: 100%;
+	max-width: 34rem;
+	margin: 0 auto;
+}
+
+.maker {
+	margin: 0 0 1.5rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--line);
+	color: var(--soft);
+	font-size: 0.875rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+h1 {
+	margin: 0 0 1rem;
+	font-size: 1.75rem;
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+h2 {
+	margin: 2rem 0 0.75rem;
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+p,
+ul,
+ol {
+	margin: 0 0 1rem;
+}
+
+ul,
+ol {
+	padding-left: 1.25rem;
+}
+
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+}
+
+.soft {
+	color: var(--soft);
+}
+
+form {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0 0 1rem;
+}
+
+label {
+	display: grid;
+	gap: 0.25rem;
+	color: var(--soft);
+	font-size: 0.875rem;
+}
+
+input,
+textarea,
+button {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 0.375rem;
+	background: transparent;
+	color: var(--ink);
+	font: inherit;
+}
+
+textarea {
+	min-height: 7rem;
+	resize: vertical;
+}
+
+button {
+	justify-self: start;
+	cursor: pointer;
+}
+
+button:disabled {
+	color: var(--soft);
+	cursor: default;
+}

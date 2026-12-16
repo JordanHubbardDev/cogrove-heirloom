@@ -1,0 +1,51 @@
+# IDE
+
+Lets the rest of `@The System` work with the editor `@The User` is in without knowing which product it is, so that a move to another editor changes nothing there.
+
+---
+
+## One Editor
+
+`@The System` is built and tested on `@VS Code IDE` alone, on purpose, and answers for no other editor.
+
+---
+
+## CLI
+
+The `@Command` that opens a `@Folder` or a file in the `@IDE`, and manages its `## Extensions`.
+
+---
+
+## URL Scheme
+
+The scheme of a link that opens the `@IDE`, on a file or on an extension inside it.
+
+---
+
+## Ignore Files
+
+The files of a `@Grove` that tell the search of the `@IDE` what to leave out, and what to bring back that git leaves out.
+
+---
+
+## Extensions
+
+The ID an extension of the `@IDE` goes by, and how one is installed, listed and removed through `## CLI`.
+
+---
+
+## Workspace Settings
+
+The files of a `@Grove` that the `@IDE` reads as its settings for that `@Grove`.
+
+---
+
+## Recommended Extensions
+
+The file of a `@Grove` that lists each extension the `@IDE` recommends there.
+
+---
+
+## Quirks
+
+Each thing the `@IDE` does that `@The User` or an `@Agent` would not expect.

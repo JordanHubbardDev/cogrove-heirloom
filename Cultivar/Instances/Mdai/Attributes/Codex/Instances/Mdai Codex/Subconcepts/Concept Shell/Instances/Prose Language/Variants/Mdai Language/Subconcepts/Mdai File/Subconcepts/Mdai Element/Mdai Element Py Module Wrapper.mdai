@@ -1,0 +1,261 @@
+# Mdai Element Py Module Wrapper
+
+The fence-aware scanner behind `@Mdai File`.
+
+---
+
+## Import
+
+```python
+import mdai_element_py_module
+```
+
+No other code re-walks lines with a competing grammar.
+
+---
+
+## step_fence
+
+The fence state after `line`, per `@Code Fence Standard - Delimiters`: the value to pass as `open_run` with the line that follows. A return that differs from `open_run` marks `line` as a delimiter.
+
+### Use
+
+```
+step_fence(
+	<line>,
+	open_run=<open_run>
+)
+```
+
+### Arguments Table
+
+#### line
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### open_run
+
+##### Description
+
+The length of the backtick run that opened the fence `line` sits in, or `0` outside one. A file's first line takes `0`.
+
+##### Required
+
+##### Type
+
+int
+
+### Returns
+
+#### Type
+
+int
+
+---
+
+## SEPARATOR
+
+The text of a separator line.
+
+### Type
+
+str
+
+---
+
+## MDAI_HEADING_NODE_MIN_LEVEL
+
+The level of the highest `@Mdai Heading` that is no H1, an H2.
+
+### Type
+
+int
+
+---
+
+## MDAI_HEADING_NODE_MAX_LEVEL
+
+The level of the lowest `@Mdai Heading`, an H6.
+
+### Type
+
+int
+
+---
+
+## is_separator_line
+
+Whether `line` is a separator line: `SEPARATOR` from its first character, with nothing after it but whitespace. An indented one is text.
+
+### Use
+
+```
+is_separator_line(
+	<line>
+)
+```
+
+### Arguments Table
+
+#### line
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## scan_mdai_heading_token
+
+`(level, mdai_heading)` when `line` opens with one to six `#`s and a space, else `None`.
+
+### Use
+
+```
+scan_mdai_heading_token(
+	<line>
+)
+```
+
+### Arguments Table
+
+#### line
+
+##### Description
+
+One line, without its line ending. Fences are the caller's to track with `step_fence`: a `#` line inside one still reads as an `@Mdai Heading`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+tuple[int, str] | None
+
+---
+
+## introduces_h2
+
+Whether the `---` at `after_index` is a separator: the next line that holds something, at most one blank line below it, is an H2.
+
+### Use
+
+```
+introduces_h2(
+	<lines>,
+	after_index=<after_index>
+)
+```
+
+### Arguments Table
+
+#### lines
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Sequence[str]
+
+#### after_index
+
+##### Description
+
+Index into `lines` of the `---`.
+
+##### Required
+
+##### Type
+
+int
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## scan_mdai_elements
+
+`lines` as tokens in source order: a `ScannedMdaiHeading` per `@Mdai Heading`, a `ScannedMdaiSeparator` per `---` that introduces an H2, and a `ScannedText` for each run of everything else. Lines inside a code fence stay text.
+
+### Use
+
+```
+scan_mdai_elements(
+	<lines>
+)
+```
+
+### Arguments Table
+
+#### lines
+
+##### Description
+
+Lines without their line endings, starting outside any code fence.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Sequence[str]
+
+### Returns
+
+#### Type
+
+tuple[ScannedToken, ...]
+
+---
+
+## ScannedMdaiHeading
+
+Frozen `level`, `mdai_heading`, and 0-indexed `line_index`.
+
+---
+
+## ScannedMdaiSeparator
+
+Frozen 0-indexed `line_index`.
+
+---
+
+## ScannedText
+
+Frozen `lines`, and the 0-indexed `line_index` the first one stands on.
+
+---
+
+## ScannedToken
+
+One of `ScannedMdaiHeading`, `ScannedMdaiSeparator` or `ScannedText`.

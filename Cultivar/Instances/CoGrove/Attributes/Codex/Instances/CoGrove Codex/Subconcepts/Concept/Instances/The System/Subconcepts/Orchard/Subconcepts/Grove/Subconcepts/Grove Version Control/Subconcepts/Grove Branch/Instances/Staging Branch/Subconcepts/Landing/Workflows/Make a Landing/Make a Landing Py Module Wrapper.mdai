@@ -1,0 +1,85 @@
+# Make a Landing Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import make_a_landing_py_module
+```
+
+---
+
+## make_a_landing
+
+Make the `@Landing` of the `HEAD` of this `@Grove`. Checks what is in the way and that the `@Staging Changeset` has a name, a title and a summary, runs `@Install Dependencies Py Script` in a process of its own, refuses where the install fails or leaves a file `@Version Control - Uncommitted`, runs the `@Quality Gate`, and checks again that nothing changed while it ran.
+
+Where `@Version Control Py Module Wrapper - has_remote` is false, it then makes the `@Landing` with `git commit-tree`, from the tree of `HEAD` and with the `@Staging Branch` and `HEAD` as its parents, and moves the `@Staging Branch` onto it with `git push . <commit>:refs/heads/staging`, which git refuses when the `@Staging Branch` has moved or is open in the `@Grove - Primary` or in any `@Work Grove`.
+
+Where it is true, the `@Landing` is made on the remote through `@Remote Repository Py Module`, and none is made on the `@Machine`. The remote and its token are read before the install runs. After the gate, `HEAD` is pushed under the name of the `@Staging Changeset`, its `@Staging Pull Request` is opened, and the `@Remote Quality Gate` is waited for. The `@Staging Pull Request` is merged when the `@Remote Quality Gate` is green and the `@Staging Changeset` is not behind the `@Staging Branch` of the `@Remote Repository`, which is asked both before the opening and after the wait. The `@Staging Branch` on this `@Machine` then follows, by `@Staging Branch - Fetch`. It blocks for as long as `@Remote Repository Py Module Wrapper - wait_for_remote_quality_gate` waits.
+
+### Use
+
+```
+make_a_landing(
+	name=<name>,
+	title=<title>,
+	summary=<summary>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+The name of the `@Staging Changeset`, and on a `@Landing - Remote Landing` its `@Staging Changeset - Branch`. In a `@Work Grove` it is the `@Work Grove - Branch`, and nothing but that or `None` is taken.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### title
+
+##### Description
+
+The title of the `@Staging Changeset`, which is the first line of the message of the `@Landing`, and on a `@Landing - Remote Landing` the title of the `@Staging Pull Request`. The first line then ends in the number of the `@Staging Pull Request`. It is no longer than `@Grove Version Control Py Module Wrapper - TITLE_LIMIT`.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### summary
+
+##### Description
+
+The summary of the `@Staging Changeset`, the rest of the message of the `@Landing` and the body of the `@Staging Pull Request`.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+### Returns
+
+`ok`, `status`, `version_control_branch` (null when detached), `staging_branch` and `head` as commit ids, `waiting` as `{"sha", "subject"}` for each commit the `@Staging Branch` lacks, newest first, and any key `@Make a Landing Py Script Wrapper - Status Table` names for its status. On `landed`, `staging_branch` is the commit of the `@Landing` and `name` is the name of the `@Staging Changeset`. `ok` is false on a refusal, which also carries `reason`, to say aloud. On a `@Landing - Remote Landing` it also carries the keys of `@Make a Landing Py Script Wrapper - Returns - The Remote`.
+
+#### Type
+
+dict
+
+### Raises
+
+`RuntimeError` when the `@Version Control Repository` has no `@Staging Branch`, or a git step on the `@Machine` fails. What git or GitHub refuses on the remote, and an install that fails, is a status and is not raised.

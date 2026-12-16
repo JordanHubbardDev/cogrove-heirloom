@@ -1,0 +1,21 @@
+# Folder
+
+Lets whoever speaks of a folder on disk say how much of it they mean.
+
+---
+
+## Root
+
+The `@Folder` itself: the place a path into it starts from.
+
+---
+
+## Shallow
+
+The `@Folder` and each file directly in it.
+
+---
+
+## Deep
+
+The `@Folder` and all beneath it.

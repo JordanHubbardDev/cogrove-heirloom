@@ -1,0 +1,27 @@
+# Sync a Remote Machine
+
+Bring this `@Grove` on a `@Remote Machine` to what its `@Main Branch` holds, with a `@Release` first where `@The User` wants one.
+
+---
+
+## Promises
+
+### Only What Was Released
+
+A `@Remote Machine` is given the `@Main Branch` and nothing else.
+
+### Seen Before It Moves
+
+`@The User` sees what the `@Remote Machine` would gain before anything there changes.
+
+### Nothing There Is Lost
+
+The `@Grove` there moves by a fast-forward alone. Where a file was edited or a commit was made there, git refuses the move and leaves both as they were.
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Grove Access`
+
+For what a `@Release` needs installed on the `@Remote Machine`.

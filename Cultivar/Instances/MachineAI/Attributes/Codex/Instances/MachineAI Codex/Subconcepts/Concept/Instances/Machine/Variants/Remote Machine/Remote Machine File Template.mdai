@@ -1,0 +1,57 @@
+# Remote Machine File Template
+
+---
+
+## Instructions
+
+The `@Artifact` takes a name of its own, such as the one `@The User` calls the `@Remote Machine` by. It names where a password or a key is kept, and never holds one.
+
+The SSH name is defined in the SSH config of one `@Machine - Local`, which no `@Grove` carries, so Way In holds all it takes to define it again on another.
+
+---
+
+## Format
+
+```mdai
+# [ `@Mdai File Title` ]
+
+[ One line: what this `@Remote Machine` is for. ]
+
+---
+
+## Way In
+
+### SSH Name
+
+[ The name `~/.ssh/config` gives it, as `ssh <name>` takes it. ]
+
+### Host
+
+[ Its IP address or hostname. ]
+
+### Account
+
+[ The account to sign in as, and whether it uses `sudo` with no password. ]
+
+### Key File
+
+[ The path of the private key on the `@Machine - Local`, never the key. ]
+
+---
+
+## This `@Grove` There
+
+[ Where this `@Grove` sits there, as a whole path, and the address a `@Visitor` opens it at, where it has one. | Omit where this `@Grove` does not run there. ]
+
+---
+
+## What Else Is There
+
+[ Each other thing `@The User` uses it for, and where it sits. | Omit where there is none. ]
+
+---
+
+## Accounts
+
+[ The company it is rented from and the one the domain is held at, and whose account each is on. ]
+```

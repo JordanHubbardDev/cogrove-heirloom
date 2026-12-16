@@ -1,0 +1,37 @@
+# Grove Version Control
+
+Lets any number of actors, in one `@Grove` or across many, build on each other's work without losing any of their own.
+
+---
+
+## Actors
+
+### Concurrent `@Agent`s
+
+`@Agent`s can work on the same `@Version Control Branch` for small tweaks and other general work, and no one's work in progress is ever another's problem to wait on, untangle or recover from.
+
+### Concurrent `@Version Control Branch`s
+
+`@Agent`s can coordinate larger sections of work on their own faithful `@Work Grove`, which then can be incorporated back in as needed.
+
+### Different Teams
+
+Work from several people, and from several `@Machine`s, meets and aligns on one `@Version Control Branch`.
+
+### More than a Merge
+
+However far a `@Grove` has drifted from another, even one in another `@Version Control Repository`, it takes in what the other advanced through the judgement of an `@Agent`, and loses nothing it made itself.
+
+---
+
+## Assets Table
+
+### Git Attributes
+
+#### Path
+
+`/.gitattributes`
+
+#### Description
+
+Has git keep each text file with `LF` line endings, whatever the `@Operating System` of the `@Machine` that commits it.

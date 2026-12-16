@@ -1,0 +1,29 @@
+# Mdai
+
+Markdown with firm rules, so that an `@Agent`, `@Code` and `@IDE` each read the shape of a file from its syntax, and reach any part of it by name, instead of working it out from the prose each time.
+
+---
+
+## Promises
+
+### One Reading
+
+Whoever reads an `@Mdai File` finds the same title, definition, sections and structures in it, from its syntax alone.
+
+### Every Part Has an Address
+
+Each `@Mdai Heading` has an address of its own, so a `@Concept Reference` can lead to any part of any file, and to exactly one.
+
+### A Shape Is Learned Once
+
+Content of a kind that `@The System` has given a shape takes that shape wherever it is written, so whoever has read one reads every one.
+
+### Markdown at Heart
+
+Each rule of `@Mdai` asks more of Markdown, and none asks for anything Markdown cannot hold, so a person who has never heard of `@Mdai` can still open an `@Mdai File` and read it.
+
+---
+
+## `@Heirloom`
+
+`@Heirloom - Shipped`

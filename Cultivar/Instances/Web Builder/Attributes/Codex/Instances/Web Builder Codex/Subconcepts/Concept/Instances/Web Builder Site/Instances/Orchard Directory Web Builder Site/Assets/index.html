@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heirloom · Your Orchard</title>
+<link rel="icon" type="image/png" href="cogrove-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="masthead">
+	<span class="wordmark">CoGrove</span>
+	<span class="quiet">Your Orchard</span>
+</header>
+
+<main>
+
+	<section class="hero">
+		<img class="mark" src="cogrove-logo.png" alt="The CoGrove mark: two square rings, stood on their corners and linked." width="72" height="72">
+		<p class="eyebrow">Welcome to the Orchard</p>
+		<h1>Heirloom</h1>
+		<p class="lede">Each Grove of yours, and where to start the next one.</p>
+	</section>
+
+	<section>
+		<h2>Your Groves</h2>
+		<ul class="groves" data-read="groves" data-each="groves">
+			<template>
+				<li><a data-href="address"><strong data-field="name"></strong><span data-field="address"></span></a></li>
+			</template>
+			<li class="soft" data-failed hidden>No Grove could be listed. Open a chat in the Heirloom, and ask it to sync GroveHost.</li>
+		</ul>
+	</section>
+
+	<section>
+		<h2>Start here</h2>
+		<p>Open the Heirloom as its own window in VS Code, start a chat in Claude Code there, and paste one of these.</p>
+
+		<div class="command">
+			<h3>Plant a new Grove</h3>
+			<p>Talks through what the Grove is for, plants it in <code>Groves/</code>, and lists it above.</p>
+			<div class="prompt">
+				<pre><code>Create a Grove</code></pre>
+				<button type="button" data-copy>Copy</button>
+			</div>
+		</div>
+
+		<div class="command">
+			<h3>Bring the Heirloom up to date</h3>
+			<p>Takes in what is new in CoGrove, and says what arrived. Each Grove of yours takes it in only when you ask for <code>Sync a Grove</code> there.</p>
+			<div class="prompt">
+				<pre><code>Sync Heirloom</code></pre>
+				<button type="button" data-copy>Copy</button>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer class="footer">
+	<img src="cogrove-logo.png" alt="" width="32" height="32">
+	<p><strong>CoGrove.</strong> Tend your Grove. Share your Cultivars.</p>
+</footer>
+
+</body>
+</html>

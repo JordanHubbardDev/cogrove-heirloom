@@ -1,0 +1,105 @@
+# Create a Remote Repository
+
+Give a `@Grove` a `@Remote Repository` of its own: a private one on the account of `@The User`, set the way `@Make a Landing` needs.
+
+---
+
+## When It Runs
+
+`@Set Up a Grove` offers it to a `@Grove` that has none, and `@The User` can ask for it at any later time. Nothing runs it unasked, since a `@Grove` that has none loses nothing by it (`@Remote Repository - A Grove Has One`).
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Repository Administration`
+
+The `@Remote Repository` is made with the token that `@Remote Repository - The Token` names, the one `gh` holds for its login on this `@Machine`.
+
+---
+
+## The Acceptance Comes First
+
+A planted `@Grove` starts with no acceptance of its own, so `@Repository Administration` is raised with `@The User` before any call is made.
+
+### Settled Before the `@Py Script` Runs
+
+`@Create a Remote Repository Py Script` cannot judge whether `@The User` has consented, so it does not look for that `@Artifact`. `@Create a Remote Repository Skill` holds that step, and `@Create a Remote Repository Py Script` is run only after it.
+
+---
+
+## Where It Refuses
+
+`@Create a Remote Repository` refuses before anything is made, and says why in a plain sentence, in each `@Grove` of these.
+
+### A `@Grove` With a Remote
+
+A `@Grove` that already has an `origin` keeps the one it has.
+
+### An `@Heirloom`
+
+An `@Heirloom` is left as cloned (`@Heirloom - Promises - Passed Down`). Its `@Remote Repository` is the official one, and it is given no other.
+
+### A `@Grove` With No Token
+
+Nothing can be made without the token, so a `@Grove` on a `@Machine` whose `gh` gives none is told so before any call, with `gh auth login --scopes workflow`.
+
+### A Folder Without Its `@Main Branch` or `@Staging Branch`
+
+A `@Remote Repository` is given the `@Main Branch` and the `@Staging Branch`, so a `@Grove` that lacks either one is told which.
+
+---
+
+## Private, on `@The User`'s Own Account
+
+The `@Remote Repository` is made on the account the token belongs to, and it is always private. Nothing here makes a public one or makes a private one public: whether a `@Grove` is shown to the world is for `@The User` alone to decide, and to do on GitHub.
+
+The `@Remote Repository` is named for the `@Grove`, in the hostname form that `@Grove - Name` gives its name, unless `@The User` gives another name. A name that the account already holds is refused in GitHub's own words. No other name is tried in its place, since a `@Remote Repository` with a name `@The User` did not choose would be a surprise on their account.
+
+---
+
+## What the Remote Is Given
+
+The new `@Remote Repository` is added to the `@Grove` as `origin`. The `@Main Branch`, the `@Staging Branch` and each `@Version Control - Tag` of the `@Grove` are then pushed to it, signed in with the token as `@Make a Landing` signs in, and none of them is forced. The `@Main Branch` is pushed first, so that it is the one an outside reader is given by default. The `@Dev Branch` is never pushed (`@Dev Branch - Private to One Clone`).
+
+This is the one time the `@Staging Branch` is pushed whole instead of landing through a `@Staging Pull Request`. The `@Remote Repository` is new and holds nothing, and whatever the `@Staging Branch` holds had already passed the `@Quality Gate` on the `@Machine` when it landed there. From then on the `@Grove` lands as every `@Grove` with a `@Remote Repository` does.
+
+---
+
+## Set as a Remote Is Set
+
+The `@Remote Repository` is given what `@Remote Repository - How It Is Set` asks, and a run that ends well has seen each setting in GitHub's answer.
+
+---
+
+## What the Account Cannot Do
+
+What a `@Remote Repository` can do depends on the plan of the account it is on, so the report says what this account refuses, and each point in it is read from GitHub and none is assumed.
+
+### Branch Protection
+
+GitHub is asked whether it offers `@GitHub Forge - Branch Protection` for the new `@Remote Repository`, and the report gives its answer. Where it offers none, nothing on the `@Remote Repository` holds a `@Staging Pull Request` back (`@Staging Pull Request - Held by the Workflow Alone`). Asking protects nothing: where GitHub does offer it, none is set here.
+
+### The Minutes of the `@Remote Quality Gate`
+
+The `@Remote Quality Gate` runs on GitHub, for each `@Staging Pull Request` and for each push to the `@Staging Branch`, the first push included. Every run draws on the account's own allowance of minutes, and the report says so in plain words. No count of the minutes left is given, since the token of the `@Grove` cannot read it.
+
+### What `@Make a Landing` Reads
+
+The token is checked against the new `@Remote Repository` for what `@Make a Landing` reads there: each `@Staging Pull Request` on it and each run of the `@Remote Quality Gate`. Whether the token may also open and merge a `@Staging Pull Request` is not seen until the first `@Landing`, because only a write shows it.
+
+---
+
+## A Run That Stops Halfway
+
+Once the `@Remote Repository` is made, a step that fails leaves it where it is. The report then says exactly which steps are done and which are not, and a run made again does what is left and repeats nothing that is done.
+
+Only the `@Machine` that made the `@Remote Repository` knows it as one left unfinished, so a run on another `@Machine` refuses the `@Grove` as one that already has a `@Remote Repository`.
+
+It never deletes a `@Remote Repository`, and never makes a second one to get past a first that failed.
+
+---
+
+## A Refusal Names the Permission
+
+Whenever GitHub refuses a call, the report names the one of `@GitHub Forge - Permissions` that GitHub says the call takes, so `@The User` knows what their token lacks.

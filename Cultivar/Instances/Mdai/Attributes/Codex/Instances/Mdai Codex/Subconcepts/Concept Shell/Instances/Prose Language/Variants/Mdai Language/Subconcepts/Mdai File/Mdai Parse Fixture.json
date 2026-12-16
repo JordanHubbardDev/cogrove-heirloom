@@ -1,0 +1,504 @@
+{
+  "cases": [
+    {
+      "name": "skipped level",
+      "text": "# Title\n\n---\n\n## Body\n\nprose\n\n#### Fourth\n\nvalue\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 4,
+          "mdai_heading_body_text": "prose",
+          "mdai_headings": [
+            {
+              "level": 4,
+              "mdai_heading": "Fourth",
+              "line": 8,
+              "mdai_heading_body_text": "value",
+              "mdai_headings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "skipped level then a later sibling",
+      "text": "# Title\n\n---\n\n## Parent\n\n#### Deep\n\n### Middle\n\ntext\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Parent",
+          "line": 4,
+          "mdai_heading_body_text": null,
+          "mdai_headings": [
+            {
+              "level": 4,
+              "mdai_heading": "Deep",
+              "line": 6,
+              "mdai_heading_body_text": null,
+              "mdai_headings": []
+            },
+            {
+              "level": 3,
+              "mdai_heading": "Middle",
+              "line": 8,
+              "mdai_heading_body_text": "text",
+              "mdai_headings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orphan mdai heading",
+      "text": "# Title\n\n---\n\n### Orphan\n\nbody\n\n---\n\n## Real\n\nr\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 3,
+          "mdai_heading": "Orphan",
+          "line": 4,
+          "mdai_heading_body_text": "body",
+          "mdai_headings": []
+        },
+        {
+          "level": 2,
+          "mdai_heading": "Real",
+          "line": 10,
+          "mdai_heading_body_text": "r",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "fenced mdai heading and separator",
+      "text": "# Title\n\n---\n\n## Body\n\n```\n## Fenced Heading\n---\n```\n\nafter\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 4,
+          "mdai_heading_body_text": "```\n## Fenced Heading\n---\n```\n\nafter",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "domain divider",
+      "text": "# Title\n\n---\n\n## One\n\nbefore\n---\nafter\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "before\n---\nafter",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "structural separator",
+      "text": "# Title\n\n---\n\n## One\n\na\n\n---\n\n## Two\n\nb\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "a",
+          "mdai_headings": []
+        },
+        {
+          "level": 2,
+          "mdai_heading": "Two",
+          "line": 10,
+          "mdai_heading_body_text": "b",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "separator with an extra blank stays in the body",
+      "text": "# Title\n\n---\n\n## One\n\nbefore\n---\n\n\n## Two\n\nafter\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "before\n---",
+          "mdai_headings": []
+        },
+        {
+          "level": 2,
+          "mdai_heading": "Two",
+          "line": 10,
+          "mdai_heading_body_text": "after",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "an indented separator stays in the body",
+      "text": "# Title\n\n---\n\n## One\n\nbody\n\n   ---\n\n## Two\n\nvalue\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "body\n\n   ---",
+          "mdai_headings": []
+        },
+        {
+          "level": 2,
+          "mdai_heading": "Two",
+          "line": 10,
+          "mdai_heading_body_text": "value",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "one-line definition",
+      "text": "# Title\n\nOne line of definition.\n\n---\n\n## Body\n\nprose\n",
+      "mdai_file_title": "Title",
+      "definition": "One line of definition.",
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 6,
+          "mdai_heading_body_text": "prose",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "multiline definition is not a definition",
+      "text": "# Title\n\nline one\nline two\n\n---\n\n## One\n\nx\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 7,
+          "mdai_heading_body_text": "x",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "definition is the first paragraph",
+      "text": "# Title\n\nThe definition.\n\nA second paragraph.\n\n---\n\n## Body\n\nx\n",
+      "mdai_file_title": "Title",
+      "definition": "The definition.",
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 8,
+          "mdai_heading_body_text": "x",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "definition with no separator",
+      "text": "# Title\n\nOne line of definition.\n\n## Body\n\nprose\n",
+      "mdai_file_title": "Title",
+      "definition": "One line of definition.",
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 4,
+          "mdai_heading_body_text": "prose",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "unterminated fence",
+      "text": "# Title\n\n---\n\n## One\n\n```\nopen forever\n## nope\n---\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "```\nopen forever\n## nope\n---",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "hash line that is not an mdai heading",
+      "text": "# Title\n\n---\n\n## One\n\n#not-a-heading\n####### Too Deep\n\nstill\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "#not-a-heading\n####### Too Deep\n\nstill",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "h1 stays in the body",
+      "text": "# Title\n\n---\n\n## One\n\n# Second H1\n\nafter\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "# Second H1\n\nafter",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "two h1 lines in the body keep the blank between them",
+      "text": "# Title\n\n---\n\n## One\n\n# First\n\n# Second\n\nafter\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "# First\n\n# Second\n\nafter",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "camel-case mdai heading",
+      "text": "# Title\n\n---\n\n## MdaiTable\n\nDocumentation prose, not table data.\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "MdaiTable",
+          "line": 4,
+          "mdai_heading_body_text": "Documentation prose, not table data.",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "mdai heading keeps the extra space",
+      "text": "# Title\n\n---\n\n##  Double\n\nvalue\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": " Double",
+          "line": 4,
+          "mdai_heading_body_text": "value",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "blank run collapses",
+      "text": "# Title\n\n---\n\n## One\n\na\n\n\n\nb\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "a\n\nb",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "fence with an info string",
+      "text": "# Title\n\n---\n\n## One\n\n```md\n## Still fenced\n```\n\nafter\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "One",
+          "line": 4,
+          "mdai_heading_body_text": "```md\n## Still fenced\n```\n\nafter",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "separator inside a fence above the boundary",
+      "text": "# Title\n\ndef\n\n```\n---\n## Not a heading\n```\n\n---\n\n## Real\n\nyes\n",
+      "mdai_file_title": "Title",
+      "definition": "def",
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Real",
+          "line": 11,
+          "mdai_heading_body_text": "yes",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "nested mdai headings",
+      "text": "# Title\n\n---\n\n## Body\n\nprose\n\n### Deeper\n\nmore\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 4,
+          "mdai_heading_body_text": "prose",
+          "mdai_headings": [
+            {
+              "level": 3,
+              "mdai_heading": "Deeper",
+              "line": 8,
+              "mdai_heading_body_text": "more",
+              "mdai_headings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "definition keeps its spaces",
+      "text": "# Title\n\n  spaced  \n\n---\n",
+      "mdai_file_title": "Title",
+      "definition": "  spaced  ",
+      "mdai_body_sections": []
+    },
+    {
+      "name": "text ahead of the first H2 is not an mdai body section",
+      "text": "# Title\n\n---\n\nuntitled prose\n\n---\n\n## Body\n\nb\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 8,
+          "mdai_heading_body_text": "b",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "crlf and byte order mark",
+      "text": "﻿# Title\r\n\r\ndef\r\n\r\n---\r\n\r\n## Body\r\n\r\nprose\r\n",
+      "mdai_file_title": "Title",
+      "definition": "def",
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 6,
+          "mdai_heading_body_text": "prose",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "no trailing newline",
+      "text": "# Title\n\n---\n\n## Body\n\nprose",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 4,
+          "mdai_heading_body_text": "prose",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "prose in place of an h1",
+      "text": "just prose\n\n## Section\n\nbody\n",
+      "mdai_file_title": null,
+      "definition": "just prose",
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Section",
+          "line": 2,
+          "mdai_heading_body_text": "body",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "longer fence holds a shorter one",
+      "text": "# Title\n\n---\n\n## Body\n\n````\n```\n## Inner Heading\n```\n\n---\n\n## Still Fenced\n````\n\n---\n\n## After\n\ntext\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 4,
+          "mdai_heading_body_text": "````\n```\n## Inner Heading\n```\n\n---\n\n## Still Fenced\n````",
+          "mdai_headings": []
+        },
+        {
+          "level": 2,
+          "mdai_heading": "After",
+          "line": 18,
+          "mdai_heading_body_text": "text",
+          "mdai_headings": []
+        }
+      ]
+    },
+    {
+      "name": "fence line with an info string does not close",
+      "text": "# Title\n\n---\n\n## Body\n\n```\n```python\n## Still Fenced\n```\n\n---\n\n## After\n\ntext\n",
+      "mdai_file_title": "Title",
+      "definition": null,
+      "mdai_body_sections": [
+        {
+          "level": 2,
+          "mdai_heading": "Body",
+          "line": 4,
+          "mdai_heading_body_text": "```\n```python\n## Still Fenced\n```",
+          "mdai_headings": []
+        },
+        {
+          "level": 2,
+          "mdai_heading": "After",
+          "line": 13,
+          "mdai_heading_body_text": "text",
+          "mdai_headings": []
+        }
+      ]
+    }
+  ]
+}

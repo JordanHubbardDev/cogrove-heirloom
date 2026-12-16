@@ -1,0 +1,35 @@
+# Probe Cache
+
+The declaration of a committed index, drawn from a `@System Probe` filter.
+
+---
+
+## Authority
+
+`@Facet Standard - Hierarchy - Content`
+
+---
+
+## Declaration Schema
+
+A `@Concept` desiring to carry a `@Probe Cache` holds a `<Concept> Probe Cache.mdai` file in the `@Concept - Folder`, written from `@Probe Cache File Template`. Its fields sit under `@Probe Cache File Template - Format - Cache Declaration`.
+
+Read through `@Mdai File` — `doc.get_mdai_heading("Cache Declaration", "<field>", required=False)`, then the returned node's `.mdai_heading_body_text`. Every field is an optional address, so a missing one comes back as `None` and reaches the generator's own diagnostic instead of raising on the way to it.
+
+---
+
+## Two-File Shape
+
+Every `@Probe Cache` is two files: the declaration, written as `@Codex` content, and the `@Probe Cache Output` generated from it.
+
+---
+
+## Earns Its Place
+
+A `@Concept` carries a `@Probe Cache` when it owns a derived index that downstream consumers read as committed state — the index is generated from a Probe filter and must stay current with the source set.
+
+---
+
+## Discovery
+
+`@System Probe` discovers all `@Probe Cache` declarations via `--facet probe_cache`. `@Sync Probe Caches` uses this discovery to regenerate every cache, and `@CoGrove Gate` to check every cache is current.

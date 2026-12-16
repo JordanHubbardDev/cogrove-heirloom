@@ -1,0 +1,7 @@
+# Mdai Separator Standard
+
+---
+
+## Placement
+
+An `@Mdai Separator` stands before each H2. The first one in a file ends the `@Mdai Preamble`, and every file has it, whether an H2 follows it or not. Any other `---` line outside a `@Code Fence` is an error, and is read as text where it sits.

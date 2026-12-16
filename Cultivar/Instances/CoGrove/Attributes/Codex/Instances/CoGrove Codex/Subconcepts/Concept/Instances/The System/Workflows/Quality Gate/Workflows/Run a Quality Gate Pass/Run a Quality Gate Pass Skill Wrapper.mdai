@@ -1,0 +1,36 @@
+# Run a Quality Gate Pass Skill Wrapper
+
+Fix failing tests, get every check green.
+
+---
+
+## Use
+
+```
+`@Run a Quality Gate Pass Skill`
+Scope: <Scope>
+```
+
+---
+
+## Arguments Table
+
+### Scope
+
+#### Description
+
+The part of the work to bring to green, such as the files a batch touched. A failure outside it will be reported and left to whoever owns it.
+
+#### Default
+
+The whole `@Cultivar - Ecosystem`.
+
+#### Values
+
+Prose.
+
+---
+
+## Promise
+
+A green `@Quality Gate` will be one that can be trusted, and `@The User` will be asked only what takes their judgment.

@@ -1,0 +1,15 @@
+# CoGrove IDE Feature
+
+One kind of language support the extension gives a `.mdai` file in the editor, registered once by `@CoGrove IDE Extension Startup` on the `@CoGrove IDE Extension - Language`.
+
+---
+
+## Registration
+
+### Reads a Root
+
+A feature that resolves a `@Concept Reference` or shows a finding of `@Mdai Linter` registers through one `@Function` that takes the `GroveRoots` (`@CoGrove IDE Grove Root Ts Module Wrapper - GroveRoots`). How it reads them is in `@CoGrove IDE Runtime Standard - A Feature Only Reads a Root`.
+
+### Reads the Open File
+
+A feature that reads only the open file needs no root. It registers through one `@Function` that takes nothing, ahead of the roots, so it serves a `.mdai` file in any folder.

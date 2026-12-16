@@ -1,0 +1,66 @@
+# Land a Work Grove Skill
+
+---
+
+## Use
+
+```
+`@Land a Work Grove Skill`
+`@Work Grove`: <Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Work Grove`
+
+#### Description
+
+The name of the `@Work Grove` to land. Its `@Folder` is `.worktrees/<name>/` in the `@Grove - Primary` `@Folder`.
+
+---
+
+## Goal
+
+Carry the finished piece of work in the `@Work Grove` to its `@Landing`, from inside it. What landed before it is taken in and settled there, and nothing is done in the `@Grove - Primary`.
+
+---
+
+## Preparation
+
+### Work Inside It
+
+The piece of work is done and committed in the `@Work Grove`. Each read, write and `@Command - Run` is made there, as `@Work Grove Standard - Working Inside` says.
+
+---
+
+## The Steps
+
+### Take In What Landed Before It
+
+Run `@Bring Staging In Skill` in the `@Work Grove`. Settling what the `@Staging Branch` brought is the work of the `@Agent` closing the `@Work Grove`, so open and resolve a conflict without asking first (`@Bring Staging In Skill - The Steps - Resolve an Open Merge`). Bring one to `@The User` only where you cannot tell what each side meant.
+
+What arrived that is `@Grove Version Control Standard - Left Undone by a Merge` is done in the `@Work Grove` before the `@Quality Gate` runs there. `@Sync Ledger - Made Here` in the `@Sync Ledger Artifact` of the `@Grove - Primary` says what was done about it there.
+
+### Make the `@Landing`
+
+Run `@Make a Landing Skill` in the `@Work Grove`.
+
+Where the `@Quality Gate` fails in an `@Artifact` the piece of work never touched, the `@Artifact` is a stale snapshot (`@Land a Work Grove - A Stale Artifact`). Copy it from the `@Grove - Primary` over the one in the `@Work Grove`, in place of repairing it.
+
+Where the `@Staging Branch` moved meanwhile, go back to `### Take In What Landed Before It`, as often as it moves.
+
+Where `@Make a Landing` reports `fetched` as false, the `@Staging Branch` on this `@Machine` lacks the `@Landing` until `@Bring Staging In Skill`, run in the `@Work Grove`, fetches it. `@Retire a Work Grove` judges what would be lost against the `@Staging Branch` on this `@Machine`.
+
+---
+
+## Completeness Condition
+
+The `@Staging Branch` holds the `@Landing` of the `@Work Grove`, on this `@Machine` as well as on any `@Remote Repository`, with what landed before it settled as each side meant; or `@The User` knows what holds it back. They were asked only what took their judgment, nothing in the `@Grove - Primary` changed, and they have the commit of the `@Landing`.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

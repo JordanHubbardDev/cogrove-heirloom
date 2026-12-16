@@ -1,0 +1,413 @@
+# Concept Reference Py Module Wrapper
+
+`@Concept Reference` parsing and rewrite.
+
+---
+
+## Import
+
+```python
+import concept_reference_py_module
+```
+
+---
+
+## CONCEPT_REFERENCE_RE
+
+Compiled regex for a `@Concept Reference`, `` `@<name>` ``. Capture group 1 is the `<name>` token. A newline inside the capture is one `@Concept Reference` wrapped across lines.
+
+### Type
+
+re.Pattern
+
+---
+
+## CODE_CONCEPT_REFERENCE_SUFFIXES
+
+The suffixes of each `@Code File` where a `@Comment`, or a string outside an `@Executable Test`, can hold a `@Concept Reference`: `.py`, `.ts`, `.tsx`, `.js`, `.mjs`, `.toml`. `.mdai` stays on `doc.lint`.
+
+### Type
+
+tuple[str, ...]
+
+---
+
+## check_text_for_concept_references
+
+Bucket each `@Concept Reference` and each bare mention in `text` as known or unknown against the `stems` the caller supplies, returning one `TextualConceptReference` per hit.
+
+### Use
+
+```
+check_text_for_concept_references(
+	<text>,
+	stems=<stems>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### stems
+
+##### Description
+
+The stems that count as known. The scan loads no stems of its own.
+
+##### Required
+
+##### Type
+
+frozenset[str] | set[str]
+
+### Returns
+
+#### Type
+
+list[TextualConceptReference]
+
+---
+
+## TextualConceptReference
+
+One hit: `concept_name`, `status`, `line`, `end_line`, and `start`. `line` is the 1-indexed line of the match within the scanned text. `end_line` is the line of the closing backtick. `start` is the character offset of the match.
+
+### status
+
+What the scan made of the hit.
+
+#### Type
+
+str
+
+#### Values
+
+##### valid
+
+A proper backtick form whose stem is in `stems`.
+
+##### bare_mention
+
+A known stem missing its backticks. The longest stem matches first, so nested names do not double-hit.
+
+##### broken
+
+A proper backtick form whose stem is not in `stems` and still fits `@Concept Standard - Naming Convention - Shape`.
+
+##### placeholder_stem
+
+A placeholder whose stem brackets a name in `stems`.
+
+##### spans_lines
+
+The backtick form contains a newline. No `@Mdai Heading` is resolved for that match.
+
+---
+
+## string_spans
+
+The `(start, end)` character spans of each string in the `text` of a `@Code File`. Python is read by its tokenizer, and any other suffix as JavaScript. A `@Comment` is never inside one. A regular expression is no string, and a quote mark inside one opens none.
+
+### Use
+
+```
+string_spans(
+	<text>,
+	rel=<rel>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### rel
+
+##### Description
+
+The `@Grove - Path` of the file.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+list[tuple[int, int]]
+
+---
+
+## non_concept_reference_spans
+
+The `(start, end)` character spans in the `text` of a `@Code File` where a backtick form is not a `@Concept Reference`: the strings of an `@Executable Test`, so a fixture can name a stem. Empty for any other file.
+
+### Use
+
+```
+non_concept_reference_spans(
+	<text>,
+	rel=<rel>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### rel
+
+##### Description
+
+The `@Grove - Path` of the file.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+list[tuple[int, int]]
+
+---
+
+## split_stem_mdai_heading
+
+Split the `<name>` of a `@Concept Reference` at `@Concept Reference Standard - Format - Delimiter` into `(stem, mdai_heading | None)`.
+
+### Use
+
+```
+split_stem_mdai_heading(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+tuple[str, str | None]
+
+---
+
+## split_mdai_heading_path
+
+Split the `<name>` of a `@Concept Reference` into `(stem, [segment, ...])` — empty segment list when unqualified. Each segment is one parent-child edge, not one level of `@Mdai Heading`.
+
+### Use
+
+```
+split_mdai_heading_path(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+tuple[str, list[str]]
+
+---
+
+## is_concept_name_shape
+
+True when `name` fits `@Concept Standard - Naming Convention - Shape`. Rejects placeholder shapes before resolution.
+
+### Use
+
+```
+is_concept_name_shape(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+A stem on its own. A name that is a `@Concept Reference Standard - Format - Heading Path` fails the test, so split it with `split_stem_mdai_heading` first.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## stem_collisions
+
+Stem uniqueness across the `@Cultivar - Ecosystem`: every stem that more than one non-`asset` `@System Probe - Record` shares, keyed by `@Cultivar` then paths.
+
+Each `@System Probe - Record` with `facet: asset` is excluded — `@Asset` filenames are not `@Concept` identity claims.
+
+### Use
+
+```
+stem_collisions(
+	<system_probe_records>
+)
+```
+
+### Arguments Table
+
+#### system_probe_records
+
+##### Positional
+
+##### Required
+
+##### Type
+
+list[dict]
+
+### Returns
+
+#### Type
+
+dict[str, dict[str, list[str]]]
+
+---
+
+## hyphenated_stems
+
+No-dash check across the `@Cultivar - Ecosystem`: every `@Spec` stem containing a hyphen, keyed by `@Cultivar` then paths.
+
+### Use
+
+```
+hyphenated_stems(
+	<system_probe_records>
+)
+```
+
+### Arguments Table
+
+#### system_probe_records
+
+##### Positional
+
+##### Required
+
+##### Type
+
+list[dict]
+
+### Returns
+
+#### Type
+
+dict[str, dict[str, list[str]]]
+
+---
+
+## rewrite_concept_references
+
+Rewrite each `@Concept Reference` in `text` whose stem appears in `renames`, returning `(rewritten_text, change_count)`. A `@Concept Reference Standard - Format - Heading Path` keeps its qualifier; an unqualified token rewrites only when the whole token is a renamed stem.
+
+### Use
+
+```
+rewrite_concept_references(
+	<text>,
+	renames=<renames>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### renames
+
+##### Description
+
+Old `@Concept` stem → new stem. Stems absent from the map are left untouched.
+
+##### Required
+
+##### Type
+
+dict[str, str]
+
+### Returns
+
+#### Type
+
+tuple[str, int]

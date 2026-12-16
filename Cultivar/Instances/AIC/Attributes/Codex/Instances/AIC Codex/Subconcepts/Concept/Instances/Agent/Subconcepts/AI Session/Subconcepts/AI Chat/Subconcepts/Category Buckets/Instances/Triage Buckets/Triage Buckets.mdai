@@ -1,0 +1,64 @@
+# Triage Buckets
+
+Three buckets for how settled an answer is.
+
+---
+
+## Use
+
+Sort a list with `@Category Buckets`.
+
+---
+
+## Buckets
+
+### Auto-fixes
+
+One possible answer, high confidence, and small enough to pass on as a list.
+
+### Recommendations
+
+High confidence, more than one option, and one option is the clearest. Give the pros and cons, and a recommendation. May need research or extra scope.
+
+### Questions
+
+Low confidence. Something is off, and the answer is not clear. Give the pros and cons.
+
+---
+
+## Outcomes
+
+### Fix
+
+Make sure there are no remaining questions, and fix the next pass.
+
+### Defer
+
+This is a valid issue, but it requires more focus than the next pass can give it. Keep it in your mind, and bring it back up.
+
+### Skip
+
+This is an invalid issue for the current context (incorrect assumption, or out of scope). Skip it, and do not bring it back up, unless it legitimately arises on its own again.
+
+---
+
+## Item Template
+
+```
+## [ Number. ] [ The Issue, Shorthand ]
+
+[ A short description of the issue. ]
+
+### What Is Happening, Where
+
+[ Only accounts of what is happening, and at least one occurrence in one file mentioned. The goal is providing enough context to look, without overloading with every occurrence. ]
+
+### What Should Happen
+
+[ What that is wrong, and what should happen instead.]
+
+### Recommendation
+
+[ The recommendation for what to do. ]
+
+```

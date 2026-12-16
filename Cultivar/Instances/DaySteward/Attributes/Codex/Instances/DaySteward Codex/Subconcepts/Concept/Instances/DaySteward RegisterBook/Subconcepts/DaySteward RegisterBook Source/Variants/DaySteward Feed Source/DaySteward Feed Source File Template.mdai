@@ -1,0 +1,29 @@
+# DaySteward Feed Source File Template
+
+---
+
+## Instructions
+
+The shape of the `@Artifact` of one feed, under the name `@The User` gives the feed. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+
+---
+
+## Format
+
+```mdai
+# [ The name `@The User` gives the feed. ]
+
+[ What the feed is, in a line. ]
+
+---
+
+## Address
+
+[ `@DaySteward Feed Source - Address` ]
+
+---
+
+## DaySteward Calendar Preferences
+
+[ What `@The User` follows from this feed and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+```

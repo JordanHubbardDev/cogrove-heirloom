@@ -1,0 +1,200 @@
+import os
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+import py_bootstrap
+import py_lib_py_module
+
+
+def _git(*args: str, root: Path) -> subprocess.CompletedProcess[str]:
+	return subprocess.run(
+		["git", "-C", str(root), *args],
+		capture_output=True,
+		text=True,
+	)
+
+
+def _identify(monkeypatch: pytest.MonkeyPatch) -> None:
+	for role in ("AUTHOR", "COMMITTER"):
+		monkeypatch.setenv(f"GIT_{role}_NAME", "t")
+		monkeypatch.setenv(f"GIT_{role}_EMAIL", "t@t")
+
+
+def _grove_with_work_grove(tmp_path: Path, *, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+	_identify(monkeypatch)
+	grove = tmp_path / "grove"
+	(grove / "sub").mkdir(parents=True)
+	_git("init", "-q", root=grove)
+	(grove / "sub" / "file.txt").write_text("base", encoding="utf-8")
+	_git("add", ".", root=grove)
+	_git("commit", "-q", "-m", "base", root=grove)
+	added = _git("worktree", "add", "-q", "-b", "work/alpha", ".worktrees/alpha", root=grove)
+	assert added.returncode == 0, added.stderr
+	return grove.resolve(), (grove / ".worktrees" / "alpha").resolve()
+
+
+def test_every_folder_names_the_primary_grove(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+	grove, work_grove = _grove_with_work_grove(tmp_path, monkeypatch=monkeypatch)
+
+	for root in (grove, grove / "sub", work_grove, work_grove / "sub"):
+		assert py_lib_py_module.primary_grove_folder(root=root) == grove
+
+
+def test_only_a_work_grove_is_a_work_grove(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+	grove, work_grove = _grove_with_work_grove(tmp_path, monkeypatch=monkeypatch)
+
+	assert not py_lib_py_module.is_work_grove(root=grove)
+	assert not py_lib_py_module.is_work_grove(root=grove / "sub")
+	assert py_lib_py_module.is_work_grove(root=work_grove)
+	assert py_lib_py_module.is_work_grove(root=work_grove / "sub")
+
+
+def test_the_default_folder_is_the_grove_folder_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+	grove, work_grove = _grove_with_work_grove(tmp_path, monkeypatch=monkeypatch)
+	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", work_grove)
+
+	assert py_lib_py_module.is_work_grove()
+	assert py_lib_py_module.primary_grove_folder() == grove
+
+
+def test_outside_a_repository_is_refused(tmp_path: Path) -> None:
+	with pytest.raises(RuntimeError):
+		py_lib_py_module.is_work_grove(root=tmp_path)
+
+
+def test_an_unmerged_file_is_listed_once(
+	tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+	_identify(monkeypatch)
+	shared = tmp_path / "shared.txt"
+	_git("init", "-q", root=tmp_path)
+	shared.write_text("base", encoding="utf-8")
+	_git("add", "shared.txt", root=tmp_path)
+	_git("commit", "-q", "-m", "base", root=tmp_path)
+	_git("branch", "theirs", root=tmp_path)
+	shared.write_text("ours", encoding="utf-8")
+	_git("commit", "-q", "-am", "ours", root=tmp_path)
+	_git("switch", "-q", "theirs", root=tmp_path)
+	shared.write_text("theirs", encoding="utf-8")
+	_git("commit", "-q", "-am", "theirs", root=tmp_path)
+	_git("switch", "-q", "-", root=tmp_path)
+	assert _git("merge", "theirs", root=tmp_path).returncode == 1
+	# Git itself names the conflicted file once for each side of it.
+	assert _git("ls-files", root=tmp_path).stdout.split().count("shared.txt") == 3
+	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", tmp_path)
+
+	assert py_lib_py_module.git_listed_paths().count("shared.txt") == 1
+
+
+def test_a_url_name_writes_each_underscore_as_a_hyphen() -> None:
+	assert py_lib_py_module.url_name_from_concept("Tea Shop") == "tea-shop"
+	assert py_lib_py_module.url_name_from_concept("Coloring Book Py Script") == "coloring-book-py-script"
+	assert py_lib_py_module.url_name_from_concept("Subconcept") == "subconcept"
+	# An underscore the name itself holds is written the same way.
+	assert py_lib_py_module.url_name_from_concept("tea_shop") == "tea-shop"
+
+
+@pytest.mark.parametrize(
+	"label",
+	["a", "a" * 63, "tea-shop", "Tea-Shop", "2026"],
+	ids=["one character", "63 characters", "a hyphen inside", "capital letters", "digits alone"],
+)
+def test_a_label_inside_every_edge_is_a_hostname_label(label: str) -> None:
+	assert py_lib_py_module.is_hostname_label(label)
+
+
+@pytest.mark.parametrize(
+	"label",
+	[
+		"",
+		"a" * 64,
+		"tea!shop",
+		"tea_shop",
+		"tea shop",
+		"tea.shop",
+		"caf\N{LATIN SMALL LETTER E WITH ACUTE}",
+		"\N{ARABIC-INDIC DIGIT THREE}",
+		"-shop",
+		"shop-",
+		"-",
+		"shop\n",
+	],
+	ids=[
+		"empty",
+		"64 characters",
+		"a mark",
+		"an underscore",
+		"a space",
+		"a dot",
+		"an accented letter",
+		"a digit of another writing system",
+		"a hyphen first",
+		"a hyphen last",
+		"a hyphen alone",
+		"a line break last",
+	],
+)
+def test_a_label_past_any_edge_is_no_hostname_label(label: str) -> None:
+	assert not py_lib_py_module.is_hostname_label(label)
+
+
+def test_a_value_lands_only_once_its_file_is_closed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+	stood = tmp_path / "stood.txt"
+	stood.write_bytes(b"what it held, and longer")
+	stood.chmod(0o664)
+	fresh = tmp_path / "fresh.txt"
+	held: list[bytes] = []
+	set_mode = os.fchmod
+
+	def closing(descriptor: int, mode: int) -> None:
+		# What the file holds at the moment it is closed.
+		held.append(target.read_bytes())
+		set_mode(descriptor, mode)
+
+	monkeypatch.setattr(py_lib_py_module.os, "fchmod", closing)
+	for target in (stood, fresh):
+		py_lib_py_module.write_closed(target, content=b"a value")
+		assert target.read_bytes() == b"a value"
+		assert stat.S_IMODE(target.stat().st_mode) == py_lib_py_module.CLOSED_MODE == 0o600
+	assert held == [b"what it held, and longer", b""]
+
+
+# A `@Command` is run for real here: this Python, which every `@Machine` that runs
+# a test has.
+def test_a_command_run_reads_what_it_is_given_on_standard_input() -> None:
+	result = py_lib_py_module.run_command_line(
+		[sys.executable, "-c", "import sys; print(sys.stdin.read().upper(), end='')"], stdin="made-up\n"
+	)
+	assert (result.returncode, result.stdout) == (0, "MADE-UP\n")
+
+
+# A `@Command - Run` given nothing finds nothing to read, and does not wait on
+# a terminal for it.
+def test_a_command_run_given_nothing_reads_nothing() -> None:
+	result = py_lib_py_module.run_command_line([sys.executable, "-c", "import sys; print(repr(sys.stdin.read()))"])
+	assert (result.returncode, result.stdout.strip()) == (0, "''")
+
+
+# ...But the `@Command` is not on the `@Machine`, and the `@Command - Run` comes
+# back as one that failed.
+def test_a_command_that_is_not_found_has_failed() -> None:
+	assert py_lib_py_module.run_command_line(["no-such-command", "validate"]).returncode == 127
+
+
+# The last line a `@Command - Run` said is taken from its standard error first,
+# and its exit code stands in where it said nothing.
+@pytest.mark.parametrize(
+	("stdout", "stderr", "said"),
+	[
+		("printed\n", "first\nlast\n", "last"),
+		("first\nlast\n", "", "last"),
+		("", "", "exit 3"),
+	],
+)
+def test_the_last_line_a_command_run_said(stdout: str, stderr: str, said: str) -> None:
+	result = subprocess.CompletedProcess(["made-up"], returncode=3, stdout=stdout, stderr=stderr)
+	assert py_lib_py_module.last_line(result) == said

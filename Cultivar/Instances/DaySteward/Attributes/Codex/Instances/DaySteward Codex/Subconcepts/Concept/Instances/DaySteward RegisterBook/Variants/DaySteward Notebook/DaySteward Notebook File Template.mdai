@@ -1,0 +1,21 @@
+# DaySteward Notebook File Template
+
+---
+
+## Instructions
+
+The shape of `@DaySteward Notebook Artifact`. Each `@Mdai Body Section` holds `@The User`'s own words, which an `@Agent` reads as a rule. One they have no rule for is left out.
+
+---
+
+## Format
+
+```mdai
+# DaySteward Notebook Artifact
+
+---
+
+## What Concerns This `@Grove`
+
+[ Which notes belong in this `@Grove`, such as "Notes related to my business." ]
+```

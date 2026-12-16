@@ -1,0 +1,62 @@
+# Review a Router for a Cultivar Example
+
+A run on `@<City Library>`, and the `@Cultivar - Instance Router` it writes.
+
+---
+
+## Use
+
+```
+`@Review a Router for a Cultivar Skill`
+`@Cultivar`: `@<City Library>`
+```
+
+---
+
+## Instantiation
+
+### Imitate
+
+#### Met in Passing
+
+Anyone can carry a book across town, and whoever does has something else on their mind, so nobody stops to ask whether `@<City Library>` has a way to do it. Each route meets its reader there, and lets them get back to what they were doing.
+
+#### The `@Concept` Does the Work
+
+Each route says what a `@Concept` does, and not what its reader has to do.
+
+### Do Not Imitate
+
+#### Wording
+
+Of any `@Mdai Heading` or sentence. Each `@Cultivar` calls for its own.
+
+#### How Many Routes
+
+Or how long each one is. A `@Cultivar` has as many as it has something to announce.
+
+---
+
+## What It Writes
+
+```
+# City Library Router
+
+---
+
+## Carrying a Book to Another Branch
+
+`@<Shelve a Book>` moves the `@<Copy>`, and each `@<Hold>` on it along with it.
+
+---
+
+## Someone Wants a Book That Is Out
+
+A `@<Hold>` saves the next `@<Copy>` to come back, at whichever `@<Branch>` the `@<Patron>` likes.
+
+---
+
+## Throwing Out a Worn Book
+
+`@<Withdraw a Copy>` retires the one `@<Copy>`. Its `@<Book>` stays in the `@<Catalog>`.
+```

@@ -1,0 +1,69 @@
+# Version Control
+
+Keeping the history of a set of files, so that what was made can be recovered, compared, and brought together with what was made elsewhere.
+
+---
+
+## Tracked
+
+A file whose history a `@Version Control Repository` keeps.
+
+---
+
+## Ignored
+
+A file that a `@Version Control Repository` keeps out of its history on purpose. Another `@Version Control Repository` can still hold it as `## Tracked`.
+
+---
+
+## Uncommitted
+
+What differs from the last `## Commit`: a change to a `## Tracked` file, or a new file that is not `## Ignored`.
+
+---
+
+## Add
+
+Chooses what the next `## Commit` will hold.
+
+---
+
+## Commit
+
+Writes what `## Add` holds into the history as one point, with a message.
+
+---
+
+## Merge
+
+Brings the history of one `@Version Control Branch` into another. It is open from when it starts until it is committed or aborted.
+
+---
+
+## Revert
+
+Makes a new `## Commit` that undoes an earlier one, which stays in the history.
+
+---
+
+## Fetch
+
+Brings over what a `## Remote` holds, and changes no file.
+
+---
+
+## Push
+
+Sends what `## Commit` wrote to a `## Remote`.
+
+---
+
+## Tag
+
+Gives a `## Commit` a lasting name.
+
+---
+
+## Remote
+
+The name a `@Version Control Repository` keeps for another `@Version Control Repository`.

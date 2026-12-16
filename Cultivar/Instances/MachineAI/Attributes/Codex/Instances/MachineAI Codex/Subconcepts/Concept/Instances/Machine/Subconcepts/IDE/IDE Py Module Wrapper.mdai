@@ -1,0 +1,215 @@
+# IDE Py Module Wrapper
+
+Each value is read from the one `@Instance` of `@IDE`, where `@IDE File Template` says code finds it.
+
+---
+
+## Import
+
+```python
+import ide_py_module
+```
+
+---
+
+## IdeError
+
+A `RuntimeError`, raised where `@IDE` has other than one `@Instance`, or where the `@Instance` gives no value that is asked for.
+
+---
+
+## instance_path
+
+The file of the one `@Instance` of `@IDE`.
+
+### Use
+
+```
+instance_path()
+```
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
+## cli
+
+The `@IDE - CLI`: the first code span under it in the `@Instance`.
+
+### Use
+
+```
+cli()
+```
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## url_scheme
+
+The `@IDE - URL Scheme`: the first code span under it in the `@Instance`.
+
+### Use
+
+```
+url_scheme()
+```
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## install_extension_line
+
+The `@Command - Line` under `@IDE - Extensions` that installs an extension from `source`, as a list of arguments that starts with the `@IDE - CLI`, with `source` in place of its `<...>`.
+
+### Use
+
+```
+install_extension_line(
+	<source>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The packaged file of the extension, or its ID as `publisher.name`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path | str
+
+### Returns
+
+#### Type
+
+list[str]
+
+---
+
+## list_extensions_line
+
+The `@Command - Line` under `@IDE - Extensions` that lists each extension installed, as a list of arguments that starts with the `@IDE - CLI`.
+
+### Use
+
+```
+list_extensions_line()
+```
+
+### Returns
+
+#### Type
+
+list[str]
+
+---
+
+## uninstall_extension_line
+
+The `@Command - Line` under `@IDE - Extensions` that removes the extension `extension_id`, as a list of arguments that starts with the `@IDE - CLI`, with `extension_id` in place of its `<...>`.
+
+### Use
+
+```
+uninstall_extension_line(
+	<extension_id>
+)
+```
+
+### Arguments Table
+
+#### extension_id
+
+##### Description
+
+The extension as `publisher.name`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+list[str]
+
+---
+
+## recommended_extensions_path
+
+The file under `@IDE - Recommended Extensions`, as a `@Grove - Path` without its leading `/`: the first code span under it in the `@Instance`.
+
+### Use
+
+```
+recommended_extensions_path()
+```
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## recommended_extensions_text
+
+The text of the file under `@IDE - Recommended Extensions` that lists `extension_ids`, in their order: a JSON object whose one key is the second code span under it in the `@Instance`, indented with tabs, with a final newline.
+
+### Use
+
+```
+recommended_extensions_text(
+	<extension_ids>
+)
+```
+
+### Arguments Table
+
+#### extension_ids
+
+##### Description
+
+Each extension as `publisher.name`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+list[str]
+
+### Returns
+
+#### Type
+
+str

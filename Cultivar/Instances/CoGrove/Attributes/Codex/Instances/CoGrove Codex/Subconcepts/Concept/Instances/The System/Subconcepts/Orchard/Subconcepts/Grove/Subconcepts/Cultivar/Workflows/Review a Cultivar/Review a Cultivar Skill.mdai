@@ -1,0 +1,90 @@
+# Review a Cultivar Skill
+
+---
+
+## Use
+
+```
+`@Review a Cultivar Skill`
+`@Cultivar`: <Cultivar>
+```
+
+---
+
+## Arguments Table
+
+### `@Cultivar`
+
+#### Description
+
+The `@Cultivar` to review. Every `@Concept` it holds is in scope.
+
+#### Required
+
+#### Values
+
+A `@Cultivar - Name`.
+
+---
+
+## Goal
+
+Review one `@Cultivar` from the top down, so that what it says it is, what it is for, and what it holds agree.
+
+---
+
+## Preparation
+
+### Learn the `@Cultivar`
+
+Read its `@Spec`, its `@Cultivar Charter`, its `@Cultivar - Instance Digest` and the `@Concept`s it holds, then how `@The System` uses it. Go on when you could say what the `@Cultivar` is for, and where what it holds parts ways with that.
+
+---
+
+## The Steps
+
+### Plan the Round
+
+Review each level of `@Cultivar Standard - Hierarchy` in order, from the top.
+
+Each level should be individually investigated and reported on. Problems falling outside can be combined within the closest match.
+
+#### Top
+
+`@Review a Facet for a Concept Skill` for the `@Spec`, focusing on `@Spec Digest - The Promise Is Judged as a Promise` as it relates to `@The System`.
+
+#### Secondary Authority
+
+`@Review a Cultivar Charter Skill` can be used to investigate the `@Cultivar Charter`. A `@Cultivar Brand` is read against its `@Cultivar Brand - Contract`.
+
+#### Content
+
+`@Review a Concept Structure Skill` can be used on the `@Cultivar` whole, since a `@Cultivar` is a `@Concept` itself. `@Review a Concept Skill` can be used on any `@Concept` the `@Codex` holds. 
+
+#### Derived
+
+`@Review a Digest for a Cultivar Skill` guides the `@Cultivar - Instance Digest`, and `@Review a Router for a Cultivar Skill` guides the `@Cultivar - Instance Router`. The `@Dependency` declares each `@Cultivar` the `@Codex` uses, as `@Dependency - Dependencies - Use` defines it.
+
+### Check In
+
+`@AI Chat - Report` - `@Triage Buckets`
+
+Say what you found, what you would change and why, taking `@Review a Cultivar - How Far a Review Goes` into account.
+
+### Carry It Out
+
+Do what the round agreed. You can change whatever the work needs.
+
+An `@Agent - Subagent` is sent only on work agreed at the check-in.
+
+---
+
+## Completeness Condition
+
+The `@Cultivar` is a bounded whole that keeps the promise its `@Spec` makes to `@The System`. Everything in it belongs there, and everything that belongs is in it. Each `@Concept` it holds is fully developed and does its part toward that promise.
+
+---
+
+## Returns
+
+`@AI Chat - Report`

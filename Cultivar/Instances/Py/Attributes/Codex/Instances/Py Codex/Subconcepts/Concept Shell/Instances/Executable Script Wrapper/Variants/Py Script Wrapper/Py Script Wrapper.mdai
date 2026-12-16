@@ -1,0 +1,18 @@
+# Py Script Wrapper
+
+AI-facing `pycli` contract for a `@Py Script` — instructions for using a `@Py Script`.
+
+---
+
+## Help Line
+
+`pycli` prints the `@Mdai Definition` of a `@Py Script Wrapper` as the help of its `@Py Script`, so each `@Py Script Wrapper` carries one.
+
+---
+
+## Use
+
+```
+pycli <`@Concept - Programmatic Name`>_py_script
+	--flag <value>
+```

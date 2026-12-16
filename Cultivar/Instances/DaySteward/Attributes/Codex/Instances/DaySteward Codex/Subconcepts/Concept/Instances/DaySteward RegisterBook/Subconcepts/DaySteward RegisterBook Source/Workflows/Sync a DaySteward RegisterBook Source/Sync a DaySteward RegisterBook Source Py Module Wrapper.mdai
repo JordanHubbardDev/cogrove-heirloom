@@ -1,0 +1,232 @@
+# Sync a DaySteward RegisterBook Source Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import sync_a_daysteward_registerbook_source_py_module
+```
+
+---
+
+## open_read
+
+Opens a read of one source, per `@DaySteward RegisterBook Source - Sync State`, and returns `{source, kind, record, sync_state, events}`: its name, its kind, the `@Grove - Path` of its `@Artifact`, its Sync State, and each event the calendar holds from it that is still to end, by `starts_at`.
+
+### Use
+
+```
+open_read(
+	<source>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a name no `@Artifact` of a source holds.
+
+---
+
+## check_read
+
+Checks what the open read of one source decided, as `close_read` does, and writes nothing. Returns `{source}`. `close_read` takes what it passes, while the calendar and the read file stand as they are.
+
+### Use
+
+```
+check_read(
+	<source>,
+	read=<read>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### read
+
+##### Description
+
+What the read decided, per `close_read - Read`.
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` and `DatabaseBusyError`, as `close_read` raises them.
+
+---
+
+## close_read
+
+Closes the open read of one source: checks what the read decided, writes that source's events, and notes the read in its Sync State. Returns `{source, inserted, updated, cancelled, sync_state}`, with how many events it put on the calendar, changed and cancelled.
+
+Each write is checked before the first one lands, so a read that is refused writes nothing. The writes are not one transaction. Each is keyed, so a read closed again after a failure writes the same rows.
+
+### Use
+
+```
+close_read(
+	<source>,
+	read=<read>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### read
+
+##### Description
+
+What the read decided, per `close_read - Read`.
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a name no `@Artifact` of a source holds, an `@Artifact` with no open read, a read file that `close_read - Read File` refuses, and a `read` that `close_read - Read` refuses. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+
+### Read File
+
+What the `@Py Script` of the source's kind read, as JSON at `@DaySteward RegisterBook Source Py Module Wrapper - read_file_path`: `{source, read_at, from, to, events}`, where each of `events` holds a `key` and its `title`, `starts_at`, `ends_at`, `all_day`, `location` and `cancelled`. `close_read` takes in a read file whose `read_at` is at or after the Read Began of the read, whatever `read` holds, and passes over an older one. A file of another shape, or read from another source, is refused.
+
+Each event the calendar holds from this source whose key the file holds is brought to what the file holds, through `@Update a DaySteward Event`. One the file no longer holds is cancelled, where it is not yet cancelled, is still to end, and starts from `from` and before `to`. A file that holds no event at all, where one would be cancelled this way, refuses the read, unless `close_read - Read - cancelled` names each one.
+
+### Read
+
+An object with each key optional. `{}` closes a read that decided nothing beyond its read file. Every write is to an event of this source: a key that belongs to an event another source or `@The User` made is refused.
+
+#### land
+
+Each event of the read file to put on the calendar, as `{key, batch, trouble}`. One the calendar lacks is inserted through `@Insert a DaySteward Event` with what the file holds, and lands Unapproved. One it holds takes the `batch` and `trouble` given. A key the file does not hold refuses the read, and so does `land` where no read file was written during the read.
+
+#### events
+
+Each event the `@Agent` read itself, as an object of `key`, `title`, `starts_at`, `ends_at`, `all_day`, `location`, `cancelled`, `batch` and `trouble`. Any other column is refused. One with a `key` names an event the calendar holds from this source, and changes it. One with none is keyed from the source, its `title` and its `starts_at`, so the same event written twice is one row.
+
+#### cancelled
+
+Each key of an event the calendar holds from this source, to cancel.
+
+---
+
+## fail_read
+
+Notes a failed read of one source in its Sync State, whether or not a read is open, and returns `{source, sync_state}`.
+
+### Use
+
+```
+fail_read(
+	<source>,
+	error=<error>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### error
+
+##### Description
+
+Why the read failed.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a name no `@Artifact` of a source holds, or a blank `error`.

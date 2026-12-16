@@ -1,0 +1,5 @@
+# CoGrove IDE Extension Startup
+
+Starts the extension once: its output channel and status bar, the `@CoGrove IDE Grove Root` of each folder an open file sits in, and each `@CoGrove IDE Feature`.
+
+---

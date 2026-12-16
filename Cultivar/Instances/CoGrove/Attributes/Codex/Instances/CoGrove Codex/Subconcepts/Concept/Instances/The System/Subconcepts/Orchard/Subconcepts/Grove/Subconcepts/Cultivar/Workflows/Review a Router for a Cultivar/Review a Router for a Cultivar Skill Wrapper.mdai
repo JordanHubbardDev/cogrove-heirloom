@@ -1,0 +1,40 @@
+# Review a Router for a Cultivar Skill Wrapper
+
+What a `@Cultivar` exposes, its API surface, when to reach for which part of it, and what an `@Agent` would otherwise do by itself.
+
+---
+
+## Use
+
+```
+`@Review a Router for a Cultivar Skill`
+`@Cultivar`: <Cultivar>
+```
+
+---
+
+## Arguments Table
+
+### `@Cultivar`
+
+#### Description
+
+The `@Cultivar` to route. Each route of a `@Cultivar - Instance Router` it already has will be weighed again.
+
+#### Required
+
+#### Values
+
+A `@Cultivar - Name`.
+
+---
+
+## Outcome
+
+The `@Cultivar - Instance Router` of the `@Cultivar`, or word that it needs none.
+
+---
+
+## Promise
+
+An `@Agent` working anywhere in the `@Grove` will learn what the `@Cultivar` already has, before it does the work itself.

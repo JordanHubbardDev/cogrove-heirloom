@@ -1,0 +1,11 @@
+# Update a DaySteward Reminder
+
+Change a reminder that is still to fire.
+
+---
+
+## Body
+
+The reminder is checked whole, as it would stand after the change, by the rules `@Insert a DaySteward Reminder` checks a new reminder by. A change never leaves two reminders still to fire set for the same event at the same time, so the alert fires once.
+
+A reminder that has fired stays as it fired, since a reminder fires once. A new reminder set through `@Insert a DaySteward Reminder` reminds `@The User` again.

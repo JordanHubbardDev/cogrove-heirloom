@@ -1,0 +1,45 @@
+# Py Module Wrapper File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+````mdai
+# [ `@Mdai File Title` ]
+
+[ `@Mdai Definition` ]
+
+---
+
+## Import
+
+```python
+import <`@Concept - Programmatic Name`>_py_module
+```
+
+---
+
+## function_name
+
+[ `@Executable Module Wrapper - Public Surface - Function Entry` ]
+
+---
+
+## CONSTANT_NAME
+
+[ `@Executable Module Wrapper - Public Surface - Value Entry` ]
+
+---
+
+## ClassName
+
+[ `@Executable Module Wrapper - Public Surface - Type Entry` ]
+
+---
+
+[ ... | Repeat for each export. ]
+````

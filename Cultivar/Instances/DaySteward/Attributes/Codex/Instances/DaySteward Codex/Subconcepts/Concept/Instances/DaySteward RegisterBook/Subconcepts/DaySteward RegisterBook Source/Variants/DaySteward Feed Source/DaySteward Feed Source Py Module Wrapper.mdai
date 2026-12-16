@@ -1,0 +1,86 @@
+# DaySteward Feed Source Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import daysteward_feed_source_py_module
+```
+
+---
+
+## read_feed
+
+Reads one `@DaySteward Feed Source`: fetches the feed at the address its `@Artifact` holds, expands each repeating event into its occurrences, keys each one, and writes them to a file under `.cache/`. Returns `{file, source, from, to, events, held, unreadable}`: the `@Grove - Path` of the file, the span read, and the count of occurrences read, of those the calendar already holds, and of those that could not be read.
+
+The span runs for `days` days from the midnight that opens today in `@Machine - Time`. An occurrence is read when it starts before the span's end and has not ended by its start.
+
+That address appears in no file, return value, or message.
+
+### Use
+
+```
+read_feed(
+	<source>,
+	days=<days>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### days
+
+##### Description
+
+How many days ahead to read, 1 or more.
+
+##### Type
+
+int
+
+##### Default
+
+30
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a `days` that is not a whole number of 1 or more, a name no `@Artifact` holds, an `@Artifact` with no address, an address that is not http, https, webcal or webcals, a feed that cannot be fetched or is larger than 10 MB, or an answer that is not a calendar.
+
+### File
+
+The read file of the source, at `@DaySteward RegisterBook Source Py Module Wrapper - read_file_path`, holds `{source, read_at, from, to, events, unreadable}`. Each time is ISO-8601 text to the second, in `@Machine - Time`.
+
+#### events
+
+Each occurrence, by `starts_at` and then `title`, as `{key, title, starts_at, ends_at, all_day, location, description, cancelled, repeats, held}`.
+
+`key` is made from the source's name and the event's UID. An occurrence of a repeating event adds the time its repeat gives it, so a moved occurrence keeps its key. An event with no UID is keyed from its title and that time.
+
+`starts_at`, `ends_at`, `all_day` and `cancelled` are as the `@Database Table` of `@DaySteward Event` stores them, with true and false in place of `1` and `0`. A zoned time is moved to `@Machine - Time`, and a floating time is taken as `@Machine - Time`. An event of a date with no time is all-day, and ends at the midnight that closes its last day. An event the feed gives no end has no `ends_at`.
+
+`repeats` says whether it is an occurrence of a repeating event. `held` says whether the calendar already holds the key from this source.
+
+#### unreadable
+
+Each event the read left out, as `{title, starts_at, why}`: one with no start, one whose repeat the library cannot expand, one a rule of `@DaySteward Event` refuses, or one keyed as another event of the same read is.

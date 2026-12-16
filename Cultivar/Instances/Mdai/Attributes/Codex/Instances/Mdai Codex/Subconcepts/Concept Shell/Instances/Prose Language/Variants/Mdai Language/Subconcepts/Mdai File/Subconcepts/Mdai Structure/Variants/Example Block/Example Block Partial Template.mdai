@@ -1,0 +1,35 @@
+# Example Block Partial Template
+
+---
+
+## Instructions
+
+### `@Mdai Heading` Scope
+
+Each `@Mdai Heading` under `## Format` assumes an `@Example Block` at H3. Shift every level with it.
+
+---
+
+## Format
+
+````mdai
+### [ Name | Only where several sit side by side. ] `@Example Block`
+
+[ The example itself when nothing is contrasted, in place of `Bad` and `Good`. In a contrast, the setting both share. | Optional in a contrast. ]
+
+#### Bad
+
+[ A negative instruction naming what is wrong. | Optional. ]
+
+```
+[ The wrong way. ]
+```
+
+#### Good
+
+[ What to do instead, and the action to take. | Optional. ]
+
+```
+[ The right way. | Omit when the fix is a cut. ]
+```
+````

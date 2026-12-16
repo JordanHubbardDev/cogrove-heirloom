@@ -1,0 +1,7 @@
+# Mdai Directive Standard
+
+---
+
+## Placement
+
+An `@Mdai Directive` comes first in the `@Mdai Body`, on a line of its own, ahead of the first `@Mdai Body Section`. A line written the same way anywhere else is text, and no tool heeds it.

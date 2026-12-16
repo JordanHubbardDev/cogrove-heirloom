@@ -1,0 +1,21 @@
+# Mac OS
+
+Apple's macOS.
+
+---
+
+## Amends
+
+`@Unix OS`
+
+---
+
+## Detection
+
+platform darwin
+
+---
+
+## Shell
+
+`zsh`.

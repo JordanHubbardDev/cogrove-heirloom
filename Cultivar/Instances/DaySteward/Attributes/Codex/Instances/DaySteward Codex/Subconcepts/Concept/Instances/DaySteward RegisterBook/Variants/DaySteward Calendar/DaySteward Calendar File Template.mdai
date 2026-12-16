@@ -1,0 +1,39 @@
+# DaySteward Calendar File Template
+
+---
+
+## Instructions
+
+The shape of `@DaySteward Calendar Artifact`. Each `@Mdai Body Section` holds `@The User`'s own words, which an `@Agent` reads as a rule. One they have no rule for is left out.
+
+---
+
+## Format
+
+```mdai
+# DaySteward Calendar Artifact
+
+---
+
+## What Concerns This `@Grove`
+
+[ Which events belong in this `@Grove`, and which to leave out. ]
+
+---
+
+## Planning Ahead
+
+[ How far ahead events are brought into the calendar, such as "Plan a week ahead." ]
+
+---
+
+## Approval Batches
+
+[ Which events are offered as one approval, and when, such as "Approve standups for the week on Monday." ]
+
+---
+
+## Reminders
+
+[ When to offer a reminder for an event, such as "Ten minutes before a scheduled call." ]
+```

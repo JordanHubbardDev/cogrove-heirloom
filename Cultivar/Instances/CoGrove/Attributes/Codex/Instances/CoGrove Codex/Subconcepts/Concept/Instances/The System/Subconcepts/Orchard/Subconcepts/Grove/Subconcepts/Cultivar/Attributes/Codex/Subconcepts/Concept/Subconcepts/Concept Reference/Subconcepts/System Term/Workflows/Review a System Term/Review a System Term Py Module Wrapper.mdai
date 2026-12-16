@@ -1,0 +1,149 @@
+# Review a System Term Py Module Wrapper
+
+The part of `@Review a System Term` that takes no judgment: each place a word is written, where it stands, and how the lines are cut for a pass.
+
+---
+
+## Import
+
+```python
+import review_a_system_term_py_module
+```
+
+---
+
+## list_mentions
+
+Each place a word of `term` is written in a file the `@Grove` lists, in path order. Each row holds `path`, `line`, `place`, `word`, `bucket` and `text`.
+
+The `place` of a row in an `@Mdai File` is as `@System Term Py Module Wrapper - Mention - place` has it, and `artifact` throughout an `@Artifact`. In a `@Code File` it is `comment`, `string`, `string in test` or `name`, and in any other text file it is `plain file`. In each of them a word alone in backticks is `backticks`, and one inside a longer name is `name`. Each file a program writes is left out: a `@Probe Cache` output and a package lock.
+
+A word between quote marks is listed as `quoted` where it stands in prose, an `@Mdai Heading`, a `@Comment` or a plain file. A string that holds only the word is a `string`, since those quote marks are its own. The words a `@System Term` lists in its own file are left out.
+
+### Use
+
+```
+list_mentions(
+	<term>
+)
+```
+
+### Arguments Table
+
+#### term
+
+##### Positional
+
+##### Required
+
+##### Type
+
+system_term_py_module.SystemTerm
+
+### Returns
+
+#### Type
+
+list[dict]
+
+---
+
+## review
+
+List the mentions of one `@System Term`, write them under `.cache/review-a-system-term/`, and return what `@Review a System Term Py Script Wrapper - Returns - A System Term` describes.
+
+### Use
+
+```
+review(
+	<name>,
+	places=<places>,
+	batch_target=<batch_target>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+The name of a `@System Term`, or its word. A word no `@System Term` is named for yet is listed alone, as its own `@System Term - Catch`, and stands `@System Term - Unresolved`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### places
+
+##### Description
+
+The places a batch holds. Omitted, each place.
+
+##### Type
+
+list[str] | None
+
+##### Default
+
+None
+
+#### batch_target
+
+##### Description
+
+About how many mentions a batch file holds. Omitted, no batch is cut.
+
+##### Type
+
+int | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## survey
+
+Rank each `@Concept - Name`, and each word taken from a longer name, by the lines it stands bare in. Returns what `@Review a System Term Py Script Wrapper - Returns - A Survey` describes.
+
+### Use
+
+```
+survey(
+	limit=<limit>
+)
+```
+
+### Arguments Table
+
+#### limit
+
+##### Description
+
+How many names, and how many words, are returned.
+
+##### Type
+
+int
+
+##### Default
+
+50
+
+### Returns
+
+#### Type
+
+dict

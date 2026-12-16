@@ -1,0 +1,34 @@
+# Review Facets for a Concept Skill Wrapper
+
+A rule in the wrong file, a missing file, a file named for what it is not.
+
+---
+
+## Use
+
+```
+`@Review Facets for a Concept Skill`
+`@Concept`: <Concept>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to review. Whatever the work needs may be written, in its files and outside them.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Promise
+
+The `@Concept` will have the files it should, each holding what is its own. Nothing worth saying will be lost.

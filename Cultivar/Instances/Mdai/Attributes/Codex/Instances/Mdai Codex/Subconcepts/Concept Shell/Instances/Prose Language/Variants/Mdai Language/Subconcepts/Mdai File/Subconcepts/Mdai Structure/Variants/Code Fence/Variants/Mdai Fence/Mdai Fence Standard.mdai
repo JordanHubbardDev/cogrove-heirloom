@@ -1,0 +1,19 @@
+# Mdai Fence Standard
+
+---
+
+## Whole File
+
+An `@Mdai Fence` that opens with an H1 holds a whole `@Mdai File`. Its `@Mdai File Title` names no stem, since it has no filename, and each other rule of an `@Mdai File` holds for it.
+
+---
+
+## Fragment
+
+An `@Mdai Fence` that opens with anything else holds a fragment of an `@Mdai Body`. It may open with text, or with an `@Mdai Heading` of any level, and its first `@Mdai Heading` needs no `@Mdai Separator`. It is not held to `@Mdai File Standard - Canonical Form`.
+
+---
+
+## Slot
+
+A `[ slot ]` stands for content still to be written, as `@Template File Template - Instructions - Placeholders` gives it. An `@Mdai Heading` that holds one has no settled wording, so no rule on the wording of an `@Mdai Heading` applies to it. A line that is one whole slot may stand where an H2 would, directly after a `---`.

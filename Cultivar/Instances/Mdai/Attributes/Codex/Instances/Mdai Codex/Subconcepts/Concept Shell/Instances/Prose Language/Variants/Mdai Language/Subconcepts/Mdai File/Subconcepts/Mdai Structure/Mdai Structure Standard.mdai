@@ -1,0 +1,37 @@
+# Mdai Structure Standard
+
+---
+
+## Use
+
+Content of a shape that an `@Mdai Structure` defines is written in that `@Mdai Structure`. No bullet, numbered list or pipe table stands in for one, and no bold line or label on a line of its own stands in for an `@Mdai Heading`.
+
+A key line of a `@Key Block` is no such label. Its value stands on the same line, and nothing below it is its own.
+
+---
+
+## Shapes
+
+### Parallel Items
+
+A set of items that sit side by side, in order or not, is a `@Heading List`.
+
+### Rows and Columns
+
+Items that each give a value under the same names are an `@Mdai Table`, which is a `@Heading List` whose items have columns. Its `@Mdai Heading` is titled `<Name> Table`, and stands at H2, H3 or H4 (`@Mdai Table Standard - Format`). Where the items share no names, they stay a `@Heading List`.
+
+### Settings
+
+Settings that code reads, each a value under a key that may come back, are a `@Key Block`.
+
+### Text as Written
+
+Text that is shown exactly as it is written, such as a sample of `@Code` or what another file holds, is a `@Code Fence`.
+
+### Planned Tree
+
+A tree of files that do not exist yet is a `@Folder Layout`.
+
+### Example
+
+An example, or a contrast of what to avoid with what to do, is an `@Example Block`.

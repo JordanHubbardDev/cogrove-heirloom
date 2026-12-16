@@ -1,0 +1,132 @@
+import json
+from functools import cache
+
+import pytest
+
+import daysteward_event_py_module
+import daysteward_registerbook_source_py_module
+import daysteward_reminder_py_module
+import delete_a_daysteward_registerbook_source_py_module
+import delete_a_daysteward_registerbook_source_py_script
+import insert_a_daysteward_event_py_module
+import localdb_connection_py_module
+import localdb_get_list_py_module
+import localdb_insert_py_module
+import localdb_migrate_py_module
+
+
+@cache
+def _schemas() -> dict[str, dict]:
+	every = localdb_connection_py_module.collect_database_table_metadata()
+	return {
+		database_table: every[database_table]
+		for database_table in (daysteward_event_py_module.DATABASE_TABLE, daysteward_reminder_py_module.DATABASE_TABLE)
+	}
+
+
+@pytest.fixture(autouse=True)
+def grove(tmp_path, monkeypatch):
+	schemas = _schemas()
+	monkeypatch.setattr(localdb_connection_py_module, "DEFAULT_DB_PATH", tmp_path / "localdb.db")
+	monkeypatch.setattr(localdb_connection_py_module, "collect_database_table_metadata", lambda: schemas)
+	localdb_migrate_py_module.migrate()
+	folder = tmp_path / "Artifacts" / "Team Calendar"
+	folder.mkdir(parents=True)
+	(folder / "Team Calendar.mdai").write_text("# Team Calendar\n", encoding="utf-8")
+	record = {
+		"name": "Team Calendar",
+		"kind": "DaySteward Feed Source",
+		"path": "Artifacts/Team Calendar/Team Calendar.mdai",
+	}
+	monkeypatch.setattr(delete_a_daysteward_registerbook_source_py_module, "_root", lambda: tmp_path)
+	monkeypatch.setattr(daysteward_registerbook_source_py_module, "record", lambda source: record)
+	return tmp_path
+
+
+def _event(key: str, *, source: str | None) -> dict:
+	return insert_a_daysteward_event_py_module.insert_event(
+		{"key": key, "source": source, "title": key, "starts_at": "2026-11-10T15:00:00", "attending": True}
+	)
+
+
+def _reminder(event_key: str | None, *, fired_at: str | None = None) -> None:
+	localdb_insert_py_module.insert(
+		database_table=daysteward_reminder_py_module.DATABASE_TABLE,
+		row_dict={
+			"fires_at": "2026-11-10T14:50:00",
+			"title": "Soon",
+			"event_key": event_key,
+			"fired_at": fired_at,
+		},
+	)
+
+
+def _rows(database_table: str) -> list[dict]:
+	return localdb_get_list_py_module.get_list(database_table=database_table, limit=0)
+
+
+def test_a_dropped_source_takes_its_events_and_its_record(grove) -> None:
+	_event("standup", source="Team Calendar")
+	_event("review", source="Team Calendar")
+	assert delete_a_daysteward_registerbook_source_py_module.delete_source("Team Calendar") == {
+		"source": "Team Calendar",
+		"events": 2,
+		"reminders": 0,
+		"record": "Artifacts/Team Calendar/Team Calendar.mdai",
+	}
+	assert _rows(daysteward_event_py_module.DATABASE_TABLE) == []
+	assert not (grove / "Artifacts" / "Team Calendar").exists()
+	assert (grove / "Artifacts").is_dir()
+
+
+def test_an_event_of_another_source_or_of_the_user_stays(grove) -> None:
+	_event("standup", source="Team Calendar")
+	_event("swim", source="Town Pool")
+	_event("dentist", source=None)
+	assert delete_a_daysteward_registerbook_source_py_module.delete_source("Team Calendar")["events"] == 1
+	assert sorted(row["key"] for row in _rows(daysteward_event_py_module.DATABASE_TABLE)) == ["dentist", "swim"]
+
+
+def test_each_reminder_still_to_fire_for_a_dropped_event_goes_with_it(grove) -> None:
+	_event("standup", source="Team Calendar")
+	_event("dentist", source=None)
+	_reminder("standup")
+	_reminder("standup", fired_at="2026-11-09T14:50:00")
+	_reminder("dentist")
+	_reminder(None)
+	assert delete_a_daysteward_registerbook_source_py_module.delete_source("Team Calendar")["reminders"] == 1
+	left = [(row["event_key"], row["fired_at"]) for row in _rows(daysteward_reminder_py_module.DATABASE_TABLE)]
+	assert sorted(left, key=str) == sorted(
+		[("standup", "2026-11-09T14:50:00"), ("dentist", None), (None, None)], key=str
+	)
+
+
+def test_a_source_with_no_event_is_dropped_all_the_same(grove) -> None:
+	assert delete_a_daysteward_registerbook_source_py_module.delete_source("Team Calendar")["events"] == 0
+	assert not (grove / "Artifacts" / "Team Calendar").exists()
+
+
+def test_a_record_outside_a_folder_of_its_own_is_left_with_its_events(grove, monkeypatch) -> None:
+	(grove / "Team Calendar.mdai").write_text("# Team Calendar\n", encoding="utf-8")
+	stray = {"name": "Team Calendar", "kind": "DaySteward Feed Source", "path": "Team Calendar.mdai"}
+	monkeypatch.setattr(daysteward_registerbook_source_py_module, "record", lambda source: stray)
+	_event("standup", source="Team Calendar")
+	with pytest.raises(ValueError, match="not in a `@Concept - Folder` under `Artifacts/`"):
+		delete_a_daysteward_registerbook_source_py_module.delete_source("Team Calendar")
+	assert len(_rows(daysteward_event_py_module.DATABASE_TABLE)) == 1
+	assert (grove / "Team Calendar.mdai").exists()
+
+
+def test_the_py_script_prints_what_was_removed(grove, capsys) -> None:
+	_event("standup", source="Team Calendar")
+	assert delete_a_daysteward_registerbook_source_py_script.main(["--source", "Team Calendar"]) == 0
+	assert json.loads(capsys.readouterr().out)["events"] == 1
+
+
+def test_the_py_script_exits_1_for_a_name_no_record_holds(grove, monkeypatch, capsys) -> None:
+	def _record(source: str) -> dict:
+		raise ValueError(f"No source is named {source!r}.")
+
+	monkeypatch.setattr(daysteward_registerbook_source_py_module, "record", _record)
+	assert delete_a_daysteward_registerbook_source_py_script.main(["--source", "Gym"]) == 1
+	assert "No source is named 'Gym'" in json.loads(capsys.readouterr().out)["error"]

@@ -1,0 +1,17 @@
+# Partial Template
+
+---
+
+## Contents
+
+Per `@Template File Template`. Contains the fragment that will be produced.
+
+---
+
+## Invocation
+
+A parent `@Template` can invoke a `@Partial Template` inline via:
+
+```
+[ `@<Partial Template Name>` ]
+```

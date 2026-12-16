@@ -1,0 +1,50 @@
+# Example Digest
+
+---
+
+## Functionality Over Form
+
+The current pull of AI is to copy form over functionality, and we need to actively work to offset this.
+
+### Incidental Form Threshold
+
+Is this trait of the form what is meant, or only what the `@Example` happened to be? Set the content aside, and ask it of each trait. When unsure, it is incidental.
+
+### Incidental Form `@Example Block`
+
+When writing the `@Example` for others to use, be aware of accidentally setting examples we're not intending to.
+
+When reading the `@Example` to use as a guide, be aware of putting too much stock into a coincidence when its not the point of the `@Example`.
+
+#### Bad
+
+Given a `@<Table of Contents> Example`, you intend to show structure of the file, but you also give the names of chapters.
+
+```
+# Table of Contents
+## 1. The Awakening
+## 2. The Struggle
+## 3. The Meeting
+```
+
+#### Good, Make a Variable
+
+Do not give form to something you're not intending to display.
+If the name of chapters are not in scope, do not come up with them for no reason.
+```
+# Table of Contents
+## 1. <@Chapter 1 - Name>
+## 2. <@Chapter 2 - Name>
+## 3. <@Chapter 3 - Name>
+```
+
+#### Good, Diversify
+
+If you are intending on including that in scope, give enough diversity to break any pattern.
+
+```
+# Table of Contents
+## 1. The Awakening
+## 2. Solitude
+## 3. On The Road to Wisdom
+```

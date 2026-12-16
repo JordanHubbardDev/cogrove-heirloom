@@ -1,0 +1,23 @@
+# Sync a GroveHost Machine Entry Point
+
+Bring what `@GroveHost` serves for each `@Grove` of the `@Orchard` in line with what that `@Grove` declares.
+
+---
+
+## Promises
+
+### The Whole `@Orchard` in One Run
+
+After a run, each `@Grove` of the `@Orchard` is served as it now declares, its `@GroveHost Program` with it, and a `@Grove` that is gone, or can no longer be served, has stopped answering. The run finds each `@Grove` in the `@Orchard` itself, so nothing has to be told which ones there are.
+
+### A Fault Stays Where It Is
+
+A `@Grove` that cannot be served is left out, and each other `@Grove` is served all the same. Where the `@GroveHost Machine Entry Point` would refuse what a run gives it, nothing lands, and each `@Grove` goes on being served as it was.
+
+### No Root
+
+A run takes nothing `@The User` does not hold. Once the `@GroveHost Machine Entry Point` is installed, a `@Grove` is added, changed or dropped with no root.
+
+### Says What It Found
+
+A run ends by saying where each `@Grove` opens, whether it is served and why not, and whether it answered, with the same of its `@GroveHost Program`.

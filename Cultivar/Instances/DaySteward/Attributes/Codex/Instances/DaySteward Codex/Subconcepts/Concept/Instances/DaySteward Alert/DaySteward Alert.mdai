@@ -1,0 +1,15 @@
+# DaySteward Alert
+
+An `@Operating System Notification` from the `@Grove` to `@The User`, whose links open `@AI Chat`.
+
+---
+
+## Links
+
+An alert carries links. The body opens at most one link, and each button opens its own.
+
+### `@AI Chat` Links
+
+`@AI Chat` opens through an `@AI Chat - Link` of the `@Coding Agent Harness`: in the `@IDE` where `@User Profile - Editor` says `@The User` works in it, and in a terminal otherwise.
+
+`@The User` reads the prompt and presses Enter. A link never sends one. The prompt typically names a `@Skill` to run.

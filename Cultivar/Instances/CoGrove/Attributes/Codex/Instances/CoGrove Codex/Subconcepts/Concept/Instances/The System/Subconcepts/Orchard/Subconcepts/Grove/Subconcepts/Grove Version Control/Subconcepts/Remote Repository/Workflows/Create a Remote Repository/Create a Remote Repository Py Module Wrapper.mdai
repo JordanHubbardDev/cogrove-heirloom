@@ -1,0 +1,55 @@
+# Create a Remote Repository Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import create_a_remote_repository_py_module
+```
+
+---
+
+## create_a_remote_repository
+
+Give the `@Grove` a `@Remote Repository`, per `@Create a Remote Repository`. It refuses before any call where the folder is the `@Heirloom`, where git already holds an `origin`, where the folder lacks the `@Main Branch` or the `@Staging Branch`, where the name is not one GitHub keeps, and where `gh` gives no token.
+
+It then makes a private `@Remote Repository` through `@Remote Repository Py Module Wrapper - create_repository`, adds it as `origin`, and takes each later step in order: the `@Main Branch` is pushed first and alone, then the `@Staging Branch`, then each tag, each only where the `@Remote Repository` lacks it. The merge settings are set, the token is checked for what `@Make a Landing` reads, and GitHub is asked whether it offers `@GitHub Forge - Branch Protection`. The first step that fails stops the run, and the `@Remote Repository` is left as it is.
+
+From the moment the `@Remote Repository` is made until nothing is left to do, the git config of the `@Grove` holds its address under `create-a-remote-repository.made`. A call that finds an address there makes none: it takes up that one, adds `origin` if it is still missing, and does what is left.
+
+### Use
+
+```
+create_a_remote_repository(
+	name=<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+The name of the `@Remote Repository` on GitHub. `None` gives the name of the `@Grove` in its hostname form (`@Py Lib Py Module Wrapper - url_name_from_concept`).
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+### Returns
+
+`ok`, `status`, `grove`, and each key `@Create a Remote Repository Py Script Wrapper - Returns - The Report` names for its status. `ok` is false on a refusal, which also carries `reason`, to say aloud.
+
+#### Type
+
+dict
+
+### Raises
+
+`RuntimeError` when a git step on the `@Machine` fails. What git or GitHub refuses on the remote is a status and is not raised.

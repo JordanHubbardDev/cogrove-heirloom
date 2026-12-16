@@ -1,0 +1,11 @@
+# Mdai File Part
+
+One of the regions an `@Mdai File` divides into by where its lines sit.
+
+---
+
+## Body
+
+An `@Mdai File` is its `@Mdai Preamble`, then its `@Mdai Body`. The first `@Mdai Separator` of the file is the boundary of the `@Mdai Preamble`, and every other line sits in one part or the other.
+
+Each part can be read without the other. Whatever lists files reads only the `@Mdai Preamble` of each, and an `@Amendment` reads only one part of its base.

@@ -1,0 +1,29 @@
+# Executable Usage
+
+How to document the usage of an `@Executable`.
+
+---
+
+## POSIX Utility Argument Syntax
+
+Usage follows the POSIX Utility Argument Syntax, `https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html`, where these differ.
+
+### Any Call
+
+It covers the call of a `@Function` or a `@Skill`, as well as a `@Command - Line`.
+
+### One Argument Per Line
+
+A call is shown with one argument on each line, for whoever reads it, and its host joins them however it needs to run it.
+
+---
+
+## Use
+
+The shape of a call: one argument on each line, each value a `<placeholder>` that names what goes there, spelled the way the host spells an argument, as `<Placeholder>` for a `@Skill`. What an argument means is in its `@Executable Argument` row. An `@Executable Wrapper` shows it under `Use`, once for each call it describes.
+
+---
+
+## Invocation
+
+One real call, with a value in each place that takes one, and when you would make it. It names what it calls by its real name, so a rename reaches it too. Where several sit side by side, each is titled with a name of its own.

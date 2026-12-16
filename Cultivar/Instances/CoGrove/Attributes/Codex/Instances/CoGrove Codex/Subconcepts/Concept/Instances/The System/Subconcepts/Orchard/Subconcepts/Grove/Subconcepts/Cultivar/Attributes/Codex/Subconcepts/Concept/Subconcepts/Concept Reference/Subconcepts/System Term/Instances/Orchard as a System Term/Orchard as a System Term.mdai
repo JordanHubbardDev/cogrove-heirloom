@@ -1,0 +1,22 @@
+# Orchard as a System Term
+
+---
+
+## Catch
+
+"orchard"
+
+---
+
+## `@Concept`s
+
+`@Orchard`, the `@Folder` that holds the `@Heirloom` and each other `@Grove`.
+`@Orchard - Place`, where it is the answer to where a `@Grove` sits.
+`@Orchard - Repository`, where it is what the git of the `@Orchard` tracks.
+`@Orchard Groves`, where it is the `Groves/` folder.
+
+---
+
+## Forbids
+
+"orchard", "cogrove orchard"

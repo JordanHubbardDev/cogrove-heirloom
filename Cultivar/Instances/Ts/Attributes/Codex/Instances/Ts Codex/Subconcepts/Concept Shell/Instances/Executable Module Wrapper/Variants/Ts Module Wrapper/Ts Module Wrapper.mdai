@@ -1,0 +1,16 @@
+# Ts Module Wrapper
+
+The AI-facing access surface for importing a `@Ts Module`.
+
+---
+
+## Use
+
+```
+functionName(
+	<subject>,
+	{
+		name: <value>
+	}
+)
+```

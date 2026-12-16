@@ -1,0 +1,69 @@
+# GroveHost Site
+
+How a `@Grove` releases what it makes to the web, so it is accessible without opening the `@Grove` itself.
+
+---
+
+## Promises
+
+### A Folder Is Enough
+
+A `@Grove` puts files on the web by naming the folder they are in. A browser at its `## Hostname` gets those files as they stand, and nothing has to be built or run for them.
+
+### Contained
+
+A `@GroveHost Site` shows what is inside the folder its `@Grove` declares. Nothing outside that folder is reached through it, whatever the folder holds or links to.
+
+### The `@Grove` Says Who Sees It
+
+A `@GroveHost Site` is open to anyone, unless its `@Grove` closes it. Where it is closed, nothing at its `## Hostname` answers anyone who was not let in, whatever sits behind it.
+
+### Each Address for the Asking
+
+Another `@Cultivar` can read where each `@Grove` of the `@Orchard` opens without a sync, and reading it changes nothing.
+
+---
+
+## Hostname
+
+The name a `@GroveHost Site` answers at, made from the name of its `@Grove` and the `@GroveHost Machine Entry Point - Address`.
+
+---
+
+## Folder
+
+The `@Folder` of its `@Grove` that a `@GroveHost Site` shows, which `@GroveHost Site Artifact` names. A `@Grove` that names none shows the `@GroveHost Site - Assets Table - Placeholder Page`.
+
+---
+
+## Password
+
+What a `@Visitor` gives to be let into a `@GroveHost Site` its `@Grove` has closed. `@The User` writes it in the `@Env File` of the `@Grove`, and `@GroveHost Site Artifact` says only that one is asked.
+
+---
+
+## Relies on the Name of Its `@Grove`
+
+The `## Hostname` is made from the name of the `@Grove`, so its address changes with it, and the old one stops answering.
+
+### Before the Rename
+
+Tell `@The User` which address stops, since somebody may have kept it.
+
+### After the Rename
+
+Where the `@Orchard` has an entry point (`@GroveHost Machine Entry Point - In Place`), `@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper` in the `@Heirloom`. It serves the new address, drops the old one, and moves the `@GroveHost Program` along. Give `@The User` the new address.
+
+---
+
+## Assets Table
+
+### Placeholder Page
+
+#### Path
+
+`Assets/index.html`
+
+#### Description
+
+The one page `@GroveHost` ships, which a `@Grove` shows until it declares a folder of its own.

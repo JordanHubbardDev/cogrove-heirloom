@@ -1,0 +1,582 @@
+# Remote Repository Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import remote_repository_py_module
+```
+
+---
+
+## open_remote
+
+The `@Remote Repository` of the `@Grove` as GitHub knows it, with the token that signs in to it. Its owner and its name are read from the address git holds for `origin`, as it is written. The token is the one `gh auth token` gives for `github.com`, as `@Remote Repository - The Token` has it. It reads this `@Machine` alone and sends nothing.
+
+### Use
+
+```
+open_remote()
+```
+
+### Returns
+
+#### Type
+
+github_forge_py_module.Remote
+
+### Raises
+
+`NotGitHub` when `origin`'s address is not one on `github.com`. `NoToken` when `gh` is not on PATH, or gives no single token for `github.com`, as where it is logged out. Its message names `LOGIN_LINE`.
+
+---
+
+## signed_in
+
+Whether `gh auth status` passes for `github.com`. `gh` asks GitHub as well, so a login GitHub no longer takes is not signed in, and neither is a `gh` that is not on PATH or gives no answer in 20 seconds. It prints nothing.
+
+### Use
+
+```
+signed_in()
+```
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## create_repository
+
+Make a private `@Remote Repository` named `name` on the account that the token of the `@Grove` belongs to, and return it as a `@GitHub Forge Py Module Wrapper - Remote`. The owner is read from GitHub's answer, since the account is the token's own. It is asked for as private, and one that GitHub's answer does not call private is refused. The git of the `@Grove` is not touched: nothing is added as `origin`, and nothing is pushed.
+
+### Use
+
+```
+create_repository(
+	name=<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+A name `@GitHub Forge Py Module Wrapper - is_repository_name` takes.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+github_forge_py_module.Remote
+
+### Raises
+
+`NoToken`, before anything is sent. `@GitHub Forge Py Module Wrapper - NameTaken` when the account already holds a `@Version Control Repository` of that name. `@GitHub Forge Py Module Wrapper - Refused` for any other. Where GitHub answered that it made the `@Remote Repository`, and the answer did not say whose it is or did not call it private, the refusal says that one was made and is left as it is.
+
+---
+
+## set_merge_settings
+
+Give the `@Remote Repository` what `@Remote Repository - How It Is Set` asks: the merge commit allowed, the squash merge and the rebase merge turned off, and the `@Staging Changeset - Branch` deleted once its `@Staging Pull Request` is merged. It is read first, and nothing is sent where it is already set that way. After a change, the settings are read back from GitHub's answer.
+
+### Use
+
+```
+set_merge_settings(
+	<remote>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+### Returns
+
+True when a change was sent, and false when the `@Remote Repository` was already set.
+
+#### Type
+
+bool
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused`, also when GitHub takes the change and its answer does not read as the settings it was sent.
+
+---
+
+## check_make_a_landing_access
+
+Ask the remote for each thing `@Make a Landing` reads there, any `@Staging Pull Request` and the runs of the `@Remote Quality Gate`, and say for each whether GitHub let the token read it. Both are reads and change nothing. A write is not tried, so whether the token may open and merge a `@Staging Pull Request` is not shown by this.
+
+### Use
+
+```
+check_make_a_landing_access(
+	<remote>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+### Returns
+
+One entry for each read, as `reads`, `ok`, `said` and `permission`. `reads` is "any `@Staging Pull Request`" or "the runs of the `@Remote Quality Gate`". Where `ok` is false, `said` is the refusal's message and `permission` the permission GitHub named for the call, and each is null otherwise. A GitHub that could not be reached is an entry with `ok` false as well.
+
+#### Type
+
+list[dict]
+
+---
+
+## push_staging_changeset
+
+Push `commit` to the `@Remote Repository` as the `@Staging Changeset - Branch` named `name`, in one step, so the `@Grove` stays on the `@Version Control Branch` it is on. Nothing is forced, so a name the `@Remote Repository` already holds with other commits is refused. Git is signed in as `@GitHub Forge Py Module Wrapper - push` has it.
+
+### Use
+
+```
+push_staging_changeset(
+	<remote>,
+	commit=<commit>,
+	name=<name>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+#### commit
+
+##### Description
+
+The commit id the `@Staging Changeset - Branch` is to hold.
+
+##### Required
+
+##### Type
+
+str
+
+#### name
+
+##### Description
+
+The name of the `@Staging Changeset`, which becomes that of the `@Staging Changeset - Branch`.
+
+##### Required
+
+##### Type
+
+str
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused` with git's own reason when the push fails, or when git gives no answer in 120 seconds.
+
+---
+
+## push_refs
+
+Push each of `refs` to the `@Remote Repository` under its own name, signed in as `push_staging_changeset` is. Nothing is forced, so a ref the `@Remote Repository` holds with other commits is refused. It is how a new `@Remote Repository` is given the `@Main Branch`, the `@Staging Branch` and its tags, and it is given up to 10 minutes, since the first push of a `@Grove` carries its whole history. A `@Staging Changeset` is pushed by `push_staging_changeset`, and never by this.
+
+### Use
+
+```
+push_refs(
+	<remote>,
+	refs=<refs>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+#### refs
+
+##### Description
+
+Full ref names, such as `refs/heads/main` and `refs/tags/v0`.
+
+##### Required
+
+##### Type
+
+list[str]
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused` with git's own reason. Where git says the token may not create or update a workflow, as it does for a push that carries a file under `.github/workflows/`, the refusal names Workflows at write as its `permission`. `push_staging_changeset` raises the same.
+
+---
+
+## follow_staging_branch
+
+Carry out `@Staging Branch - Fetch` on this `@Machine`, signed in as `push_staging_changeset` is. The `@Staging Branch` moves only forward, and not while a folder has it open.
+
+### Use
+
+```
+follow_staging_branch(
+	<remote>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused` with git's own reason when the fetch fails.
+
+---
+
+## follow_release
+
+`@Version Control - Fetch` the `@Main Branch` and one `@Version Control - Tag`, signed in as `push_staging_changeset` is. Neither is forced: the `@Main Branch` moves only forward, and not while a folder has it open, and the `@Version Control - Tag` is taken only where this `@Machine` holds none of that name.
+
+### Use
+
+```
+follow_release(
+	<remote>,
+	tag=<tag>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+#### tag
+
+##### Description
+
+The tag's name, such as `v1`.
+
+##### Required
+
+##### Type
+
+str
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused` with git's own reason when the fetch fails.
+
+---
+
+## behind_by
+
+How many commits of the `@Staging Branch` of the `@Remote Repository` the commit lacks, as GitHub counts them. `0` means it lacks none. The commit has to be on the `@Remote Repository` already.
+
+### Use
+
+```
+behind_by(
+	<remote>,
+	commit=<commit>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+#### commit
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+int
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused`.
+
+---
+
+## open_staging_pull_request
+
+The open `@Staging Pull Request` of the `@Staging Changeset - Branch` named `name`, opened when the `@Remote Repository` holds none. Its title is `title`, and its body is `summary`. One already open for that `@Staging Changeset - Branch` is used again, with its title and body brought up to date.
+
+### Use
+
+```
+open_staging_pull_request(
+	<remote>,
+	name=<name>,
+	title=<title>,
+	summary=<summary>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+#### name
+
+##### Required
+
+##### Type
+
+str
+
+#### title
+
+##### Required
+
+##### Type
+
+str
+
+#### summary
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+`number`, and `address`, its address on GitHub.
+
+#### Type
+
+dict
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused`.
+
+---
+
+## read_remote_quality_gate
+
+How the `@Remote Quality Gate` stands on a commit that the `@Staging Branch` holds, read once and never waited for. Its state is read from the run that the push to the `@Staging Branch` started for that commit, where `wait_for_remote_quality_gate` reads the run a `@Staging Pull Request` started for a `@Staging Changeset`.
+
+### Use
+
+```
+read_remote_quality_gate(
+	<remote>,
+	commit=<commit>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+#### commit
+
+##### Description
+
+A commit the `@Staging Branch` of the `@Remote Repository` holds or held.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+`state`, `run`, `conclusion` and `failed_steps`, each as `wait_for_remote_quality_gate` gives it, with two differences. `state` is `missing` when the remote holds no run for the commit, and `running` whenever its run has not ended.
+
+#### Type
+
+dict
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused`. A log that cannot be read is reported in `log_error` and not raised.
+
+---
+
+## wait_for_remote_quality_gate
+
+Wait for the `@Remote Quality Gate` on `commit` to end, and say how it ended. Its state is read from its own run for that commit, every 10 seconds. When no run has come after 60 seconds, the `@Staging Pull Request` is closed and reopened once, and the wait gives up 120 seconds after that if there is still none. It never waits longer than the `@Remote Quality Gate` itself is given (`@Remote Quality Gate - When It Runs`). One line goes to stderr when the wait begins, when the run appears, and when the `@Staging Pull Request` is reopened.
+
+### Use
+
+```
+wait_for_remote_quality_gate(
+	<remote>,
+	staging_pull_request=<staging_pull_request>,
+	commit=<commit>
+)
+```
+
+### Arguments Table
+
+#### remote
+
+##### Positional
+
+##### Required
+
+##### Type
+
+github_forge_py_module.Remote
+
+#### staging_pull_request
+
+##### Description
+
+What `open_staging_pull_request` returned.
+
+##### Required
+
+##### Type
+
+dict
+
+#### commit
+
+##### Description
+
+The commit that the `@Staging Changeset - Branch` holds on the `@Remote Repository`.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+`state`, `reopened`, `run`, `conclusion` and `failed_steps`.
+
+`state` is `green` when the run ended in success, `red` when it ended in anything else, `not_started` when no run came, and `running` when a run was still going when the wait ended. `reopened` says whether the `@Staging Pull Request` was closed and reopened. `run` is the run's address on GitHub and `conclusion` is GitHub's own word for how it ended, each null when there is none.
+
+`failed_steps` is filled on `red`: one entry for each step that failed, with `job`, `step` and `lines`, the last 80 lines the job's log holds for that step. A failed job that GitHub lists no failed step for has one entry whose `step` is null. An entry whose log could not be read has empty `lines` and a `log_error` that says why. The lines are the log's own text, with the token scrubbed from them.
+
+#### Type
+
+dict
+
+### Raises
+
+`@GitHub Forge Py Module Wrapper - Refused`. A log that cannot be read is reported in `log_error` and not raised.
+
+---
+
+## NoToken
+
+A `@GitHub Forge Py Module Wrapper - Refused`: `gh` on this `@Machine` gives no token to sign in with.
+
+---
+
+## LOGIN_LINE
+
+The `@Command - Line` that logs `gh` in, `gh auth login --scopes workflow`.
+
+### Type
+
+str
+
+---
+
+## NotGitHub
+
+A `@GitHub Forge Py Module Wrapper - Refused`: the `origin` of the `@Grove` is not an address on GitHub.

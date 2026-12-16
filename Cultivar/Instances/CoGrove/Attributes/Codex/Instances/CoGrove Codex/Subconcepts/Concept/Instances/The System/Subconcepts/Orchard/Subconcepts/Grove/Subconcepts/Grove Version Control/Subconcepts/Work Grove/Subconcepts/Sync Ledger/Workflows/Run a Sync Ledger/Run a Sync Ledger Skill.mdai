@@ -1,0 +1,64 @@
+# Run a Sync Ledger Skill
+
+---
+
+## Use
+
+```
+`@Run a Sync Ledger Skill`
+`@Work Grove`: <Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Work Grove`
+
+#### Description
+
+The name of the `@Work Grove` to sync. Its `@Folder` is `.worktrees/<name>/` in the `@Grove - Primary` `@Folder`.
+
+---
+
+## Goal
+
+Bring into the `@Grove - Primary` what the landed `@Work Grove` changed that is `@Grove Version Control Standard - Left Undone by a Merge`, as it was meant, with every change already in the `@Grove - Primary` kept, so that retiring the `@Work Grove` loses nothing.
+
+---
+
+## Preparation
+
+### Two `@Grove`s at Once
+
+`@Land a Work Grove` has made the `@Landing` of the `@Work Grove`. This `@Workflow` reads the `@Work Grove` and writes the `@Grove - Primary`, so each read, write and `@Command - Line` names the `@Folder` of the one it means, and reaches the `@Work Grove` as `@Work Grove Standard - Working Inside` says.
+
+---
+
+## The Steps
+
+### Carry Out Each Note
+
+The `@Sync Ledger Artifact` of the `@Work Grove`, at the same `@Grove - Path` as the one in the `@Grove - Primary`, holds each note to carry out in the `@Grove - Primary`, and `@Run a Sync Ledger - Works From the Notes` says how one is carried out.
+
+What cannot be done until the `@Dev Branch` holds the `@Landing` is left as a note under `@Sync Ledger - Waiting Here` in the `@Sync Ledger Artifact` of the `@Grove - Primary`, in the shape of `@Sync Ledger File Template`. While another `@Work Grove` is open beside this one, each action taken in the `@Grove - Primary` is noted under `@Sync Ledger - Made Here` there.
+
+### Settle Each Difference
+
+`pycli -C <primary grove path> retire_a_work_grove_py_script <name> --list` lists each `@Artifact` that differs between the two. Read both copies of each, and account for it.
+
+Where the side of the `@Grove - Primary` holds the work, it is settled already: an edit made there, an `@Artifact` filed there while the piece of work was under way, or one the plant left behind because the `@Staging Branch` lacked its `@Concept`. Where the side of the `@Work Grove` holds work that no note names, it is a missed note, carried out as any other. Where neither is clear, `@The User` says which copy holds the work.
+
+List again once each difference is accounted for, until a listing holds nothing new.
+
+---
+
+## Completeness Condition
+
+Each note is carried out in the `@Grove - Primary` as it was meant, or waits there under `@Sync Ledger - Waiting Here` naming what it waits on. Each difference the last listing holds is accounted for, so that nothing the piece of work made is lost when the `@Work Grove` is removed, and nothing in the `@Grove - Primary` that no note named was touched. Whoever retires the `@Work Grove` has each difference and how it was settled, and the `settled` token of that last listing, which `@Retire a Work Grove` takes as `--settled`.
+
+---
+
+## Returns
+
+`@AI Chat - Hand Off`

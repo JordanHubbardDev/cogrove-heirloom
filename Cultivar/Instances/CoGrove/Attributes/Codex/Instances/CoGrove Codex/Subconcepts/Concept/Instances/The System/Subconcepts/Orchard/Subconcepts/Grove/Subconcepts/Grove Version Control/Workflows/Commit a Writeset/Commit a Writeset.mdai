@@ -1,0 +1,75 @@
+# Commit a Writeset
+
+Commit exactly the files their author wrote, and nothing else the folder holds.
+
+---
+
+## The Writeset
+
+"I commit what I wrote; I leave what others have yet to commit."
+
+A commit carries exactly the writeset it is given: the paths its author wrote, and nothing else that the folder holds. Whatever another actor has put in `@Version Control - Add` or left `@Version Control - Uncommitted` stays as it was, so several actors can commit from one folder without one of them carrying another's unfinished work into history. Naming each file also helps to keep a private file from being committed by accident.
+
+### Mechanical `@Py Script`
+
+A mechanical `@Py Script` commits exactly the paths it wrote, under a templated message that names the operation and what it acted on.
+
+### Artifacts
+
+A writeset commits each `@Artifact` path it names to `@Artifact History`, under the same message, and commits the rest to the `@Grove`. The commit to the `@Grove` comes first and stands. The `HEAD` of the `@Grove` does not move for an `@Artifact`, so the output says what became of each one. A commit to `@Artifact History` that fails is told there and on stderr, and the next `@Start a Session` sweeps the `@Artifact` in.
+
+---
+
+## The Message
+
+The message is written in the `@House Voice`, for someone reading down the history who has not opened the files.
+
+### Title
+
+The first line is the title. It says what changed, opening with a verb such as "Add", "Move" or "Cut", in 72 characters at most, since GitHub cuts a longer one off. Most commits need nothing more.
+
+### Body
+
+Where the title leaves a reader asking why, a blank line and a few sentences answer that.
+
+One prohibition: the body does not retell what the files now say.
+
+### `@Example Block`
+
+#### Bad
+
+Do not restate the file. A reader learns what the `@<Loan Standard>` says, and not what changed in it.
+
+```
+A `@<Loan>` promises that a `@<Reader>` has three weeks with a `@<Book>`, and that nobody loses time by renewing early. What the `@<Front Desk>` stamps is a rule, and moves to the `@<Loan Standard>`.
+```
+
+#### Good
+
+Name the change, and then the reason where it is not plain.
+
+```
+Move the due date stamp from Loan to Loan Standard
+
+It is a rule for the Front Desk, and Loan holds only what a Reader is promised.
+```
+
+---
+
+## Turn by Turn
+
+A turn that wrote files commits them before it ends. A commit is a trace of one change, and not a promise that the folder as a whole is coherent, so work that spans several turns is committed turn by turn instead of waiting until it is finished.
+
+---
+
+## Another's Change Is Left
+
+A change that someone else has not committed yet is expected in a shared folder. It is left as it is, neither committed for them nor reverted, though an `@Agent - Live` may offer to tidy a small one that looks forgotten (`@Agent Standard - Spirit Over Letter`). Where another's writes land on top of the unfinished work of an `@Agent`, that `@Agent` stops and gives an `@AI Chat - Report` instead of repairing the damage (`@Agent Standard - Async Catastrophic Shift`).
+
+Once committed, a change is the `@Grove`'s, and no longer its author's. Any actor revises it where its own work calls for that, as `@Agent Standard - Decide Over Defer - What The User Wrote` says of a change `@The User` made.
+
+---
+
+## While a Merge Is Open
+
+While a `@Version Control - Merge` is open in the `@Grove`, a commit is refused before `@Version Control - Add` takes anything, so that aborting the `@Version Control - Merge` loses no edit.

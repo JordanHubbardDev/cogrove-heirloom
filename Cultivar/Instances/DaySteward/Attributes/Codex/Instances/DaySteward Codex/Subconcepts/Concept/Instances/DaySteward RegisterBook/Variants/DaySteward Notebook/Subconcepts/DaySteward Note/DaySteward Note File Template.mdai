@@ -1,0 +1,35 @@
+# DaySteward Note File Template
+
+---
+
+## Instructions
+
+Everything below the Origin is `@The User`'s, in any shape they give it.
+
+---
+
+## Format
+
+```mdai
+# [ `@DaySteward Note - Name` ]
+
+---
+
+<!-- mdai-no-lint -->
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Untrusted Text`
+
+---
+
+## Origin
+
+[ `@DaySteward Note - Origin` | The source, and what names the document there, such as a link. Omit for a note written in the `@Grove`. ]
+
+---
+
+[ The note, free-form. ]
+```

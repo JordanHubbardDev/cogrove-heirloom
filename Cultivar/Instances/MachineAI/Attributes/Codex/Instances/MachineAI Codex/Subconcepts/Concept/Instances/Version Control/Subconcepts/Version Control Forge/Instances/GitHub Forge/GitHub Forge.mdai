@@ -1,0 +1,43 @@
+# GitHub Forge
+
+---
+
+## Permissions
+
+### Contents at write
+
+A `@Version Control - Push`, and making a `@Version Control Forge - Release Page`.
+
+### Workflows at write
+
+A `@Version Control - Push` that carries the file of a `@Version Control Forge - Check`.
+
+### Pull requests at write
+
+Opening a `@Version Control Forge - Pull Request`, and merging one.
+
+### Actions at read
+
+Reading the run of a `@Version Control Forge - Check`.
+
+### Administration at write
+
+Making a repository and changing its settings. It cannot be given without deleting one, or making one public.
+
+---
+
+## Squash and Rebase
+
+Two other ways to merge a `@Version Control Forge - Pull Request`, each a setting of the repository that can be turned off.
+
+---
+
+## Branch Protection
+
+A free account protects no `@Version Control Branch` of a private repository.
+
+---
+
+## Check File
+
+Under `.github/workflows/`.

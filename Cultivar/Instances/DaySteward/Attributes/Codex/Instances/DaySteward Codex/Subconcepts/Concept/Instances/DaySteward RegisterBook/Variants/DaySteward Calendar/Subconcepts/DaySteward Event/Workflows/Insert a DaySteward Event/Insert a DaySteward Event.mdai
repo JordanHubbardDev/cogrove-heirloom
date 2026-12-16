@@ -1,0 +1,11 @@
+# Insert a DaySteward Event
+
+Put an event on the native calendar.
+
+---
+
+## Body
+
+The event is checked whole before it is written, so nothing a `@DaySteward Event` rule refuses reaches the `@Database Table`.
+
+It lands Unapproved unless its values say where it stands. An event `@The User` adds themselves is Attending.

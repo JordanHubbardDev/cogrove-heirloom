@@ -1,0 +1,684 @@
+# Concept Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import concept_py_module
+```
+
+---
+
+## folder_ancestry
+
+Trailing `Variants/` is-a ancestry of a folder. Breaks at the first non-`Variants/` hop. A run that starts at a `@Concept Shell` goes on from the `@Concept - Folder` it resolves to, so the ancestry reaches its root across each `@Codex`.
+
+### Use
+
+```
+folder_ancestry(
+	<folder>
+)
+```
+
+### Arguments Table
+
+#### folder
+
+##### Description
+
+The folder's path as its components, the folder's own name last.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+tuple[str, ...]
+
+### Returns
+
+#### Type
+
+tuple[str, ...]
+
+---
+
+## concept_chains
+
+The is-a graph across the `@Cultivar - Ecosystem`: every `Variants/` hop is a node whose value is its full ancestry, root included, each name a `@Concept - Programmatic Name`. Validates every declaration against its `@Spec` home — raises `RuntimeError` on a declaration with no home, two homes for one name, or a `@Concept` declared again outside a `@Concept Shell`. Built from git on first call and cached for the process; importing `@Concept Py Module` walks nothing.
+
+### Use
+
+```
+concept_chains()
+```
+
+### Returns
+
+#### Type
+
+dict[str, list[str]]
+
+---
+
+## concept_graph_problems
+
+The problems `concept_chains` would raise, one per incoherent name, without raising.
+
+### Use
+
+```
+concept_graph_problems()
+```
+
+### Returns
+
+#### sentence
+
+The message `concept_chains` raises.
+
+#### paths
+
+The files the problem is shown on, each as a `@Grove - Path`: each `@Spec` of the name, or the nearest `@Spec` above each declaration of a name that has none.
+
+#### Type
+
+tuple[dict, ...]
+
+---
+
+## forget_ecosystem
+
+Drops everything `@Concept Py Module` has read off the `@Cultivar - Ecosystem`, so the next call reads the tree as it now is.
+
+### Use
+
+```
+forget_ecosystem()
+```
+
+---
+
+## facet_chains
+
+The view of the is-a graph rooted at `@Facet`: suffix (`" Py Script"`) → full chain for every graph node whose chain roots at `facet`. `@Spec` / `@Asset` contribute no suffix. Lenient where `concept_chains` is strict: an incoherent name (see `concept_graph_problems`) is left out instead of raising, so one bad folder breaks no read of the `@Cultivar - Ecosystem`. Cached; raises only when the `@Cultivar - Ecosystem` has no chain rooted at `@Facet`.
+
+### Use
+
+```
+facet_chains()
+```
+
+### Returns
+
+#### Type
+
+dict[str, list[str]]
+
+---
+
+## Concept
+
+Resolved identity for a `@Concept` + `@Facet`. Equality is `name` + `facet`; `path` is derived state. Each `to_*` member reads stored state, with no second git hit.
+
+### parse
+
+Resolve a `@Concept`, or one `@Facet` of it, from any form it is written in. It always resolves against the on-disk / listed hit at construction — missing stems raise. The `@Facet` split uses the `@Facet` vocabulary of the `@Cultivar - Ecosystem` (longest suffix); existence is the tie-break; residual ambiguity raises. `@Spec` is the default `@Facet`, not "no `@Facet`."
+
+#### Use
+
+```
+Concept.parse(
+	<value>,
+	facet=<facet>
+)
+```
+
+#### Arguments Table
+
+##### value
+
+###### Description
+
+A `@Concept`, or one `@Facet` of it, in any form: a `@Concept Reference` (`` `@<X>` `` or `@<X>`), a name, a `@Concept - Programmatic Name`, a file name, or the path of its file or folder. A `@Concept Reference Standard - Format - Heading Path` strips to its stem, and no `@Mdai Heading` in it is ever checked. A relative path is read from `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str | Path
+
+##### facet
+
+###### Description
+
+The `@Facet` to resolve, by name (`Py Module`), `@Concept - Programmatic Name` (`py_module`), `@Concept Reference`, or file name. It replaces whatever `@Facet` `value` names: a `value` that names one file of a `@Concept` resolves to the `@Facet` asked for.
+
+###### Type
+
+str | None
+
+###### Default
+
+None
+
+#### Returns
+
+##### Type
+
+Concept
+
+### to_string
+
+The name, followed by the `@Facet` unless it is the `@Spec`.
+
+#### Use
+
+```
+<concept>.to_string()
+```
+
+#### Returns
+
+##### Type
+
+str
+
+### to_concept_reference
+
+`to_string()` as a `@Concept Reference`.
+
+#### Use
+
+```
+<concept>.to_concept_reference()
+```
+
+#### Returns
+
+##### Type
+
+str
+
+### to_programmatic
+
+`to_string()` through `identifier_from_concept`.
+
+#### Use
+
+```
+<concept>.to_programmatic()
+```
+
+#### Returns
+
+##### Type
+
+str
+
+### to_file_name
+
+The file's name, extension included.
+
+#### Use
+
+```
+<concept>.to_file_name()
+```
+
+#### Returns
+
+##### Type
+
+str
+
+### to_file_path
+
+The file's path.
+
+#### Use
+
+```
+<concept>.to_file_path()
+```
+
+#### Returns
+
+##### Type
+
+Path
+
+### to_folder_path
+
+The folder holding the file.
+
+#### Use
+
+```
+<concept>.to_folder_path()
+```
+
+#### Returns
+
+##### Type
+
+Path
+
+### collector
+
+The path of a known `@Collector` under the `@Concept - Folder`.
+
+#### Use
+
+```
+<concept>.collector(
+	<collector_name>
+)
+```
+
+#### Arguments Table
+
+##### collector_name
+
+###### Description
+
+One of `cultivar_py_module.COLLECTOR_NAMES`, such as `Instances`.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+Path
+
+#### Raises
+
+`RuntimeError` when `collector_name` is not a known `@Collector`.
+
+### sibling
+
+Another `@Facet` of the same `@Concept`, resolved as a `Concept`.
+
+#### Use
+
+```
+<concept>.sibling(
+	<facet>
+)
+```
+
+#### Arguments Table
+
+##### facet
+
+###### Description
+
+The `@Facet` to resolve, by name (`Py Module`), `@Concept - Programmatic Name` (`py_module`), `@Concept Reference`, or file name.
+
+###### Positional
+
+###### Required
+
+###### Type
+
+str
+
+#### Returns
+
+##### Type
+
+Concept
+
+#### Raises
+
+`RuntimeError` when no such file exists.
+
+---
+
+## path_to_file
+
+Resolve any unique file stem — of a `@Spec`, another `@Facet`, or an `@Executable` — without pinning the extension to `.mdai`.
+
+### Use
+
+```
+path_to_file(
+	<stem>
+)
+```
+
+### Arguments Table
+
+#### stem
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+Path
+
+### Raises
+
+`RuntimeError` when no file has the stem, or more than one does.
+
+---
+
+## path_to_concept
+
+Resolve a `@Concept - Name` to the `@Concept - Folder` that carries it.
+
+Resolves against `@Py Lib Py Module Wrapper - git_listed_paths`.
+
+### Use
+
+```
+path_to_concept(
+	<stem>
+)
+```
+
+### Arguments Table
+
+#### stem
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+The path of the `@Concept - Folder`.
+
+#### Type
+
+Path
+
+### Raises
+
+`RuntimeError` when no `@Concept` has the stem, or more than one does.
+
+---
+
+## validate_concept_target
+
+Validate that `old_abs` names a renameable `@Concept`: it must exist, sit below the `@Folder` of a `@Cultivar`, and not be that `@Folder` itself. It must be the `@Concept - Folder`. A file is refused: the `@Spec` or another `@Facet` inside a `@Concept - Folder`, and a file sitting bare in a `@Collector`.
+
+### Use
+
+```
+validate_concept_target(
+	<old_abs>
+)
+```
+
+### Arguments Table
+
+#### old_abs
+
+##### Description
+
+The `@Concept - Folder`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+An error string on the first failed check, or `None` when the target is valid.
+
+#### Type
+
+str | None
+
+---
+
+## iter_subtree_concepts
+
+Recursively yield the `@Concept - Folder` of each `@Concept` nested beneath `concept_folder`, descending only through `@Collector` subfolders (`cultivar_py_module.COLLECTOR_NAMES`): each folder is yielded and recursed into.
+
+### Use
+
+```
+iter_subtree_concepts(
+	<concept_folder>
+)
+```
+
+### Arguments Table
+
+#### concept_folder
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+Iterator[Path]
+
+---
+
+## compute_body_renames
+
+Derive the `@Concept` stem rename dict from a path mapping.
+
+Considers a file when its suffix is in the `@Cultivar` walk scope (`.mdai`, `.json`, `.py`, `.ts`, `.tsx`, `.js`). Ignores underscore-prefixed stems and same-stem entries.
+
+### Use
+
+```
+compute_body_renames(
+	<mapping>
+)
+```
+
+### Arguments Table
+
+#### mapping
+
+##### Description
+
+Old path to new path, an entry per moved file. A folder's own entry yields no rename.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict[str, str]
+
+### Returns
+
+#### Type
+
+dict[str, str]
+
+---
+
+## body_rename
+
+Rewrite `@Mdai`-domain rename surfaces in `text`: each `@Concept Reference` per `renames`, plus the H1 when `h1_old_stem`/`h1_new_stem` are provided.
+
+### Use
+
+```
+body_rename(
+	<text>,
+	renames=<renames>,
+	h1_old_stem=<h1_old_stem>,
+	h1_new_stem=<h1_new_stem>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### renames
+
+##### Description
+
+Old stem to new stem, as `compute_body_renames` returns.
+
+##### Required
+
+##### Type
+
+dict[str, str]
+
+#### h1_old_stem
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### h1_new_stem
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+### Returns
+
+`(new_text, concept_reference_count, h1_rewritten)`.
+
+#### Type
+
+tuple[str, int, bool]
+
+---
+
+## compute_programmatic_renames
+
+Derive the programmatic-name rename dict from a path mapping: the `@Concept - Programmatic Name` each moved `@Facet` of code is named by, old to new.
+
+Considers a file when both paths end in `.py`, or both in `.ts`, and both stems hold a space. A plain file is not followed, and neither is a file whose `@Concept - Programmatic Name` the move leaves as it was.
+
+### Use
+
+```
+compute_programmatic_renames(
+	<mapping>
+)
+```
+
+### Arguments Table
+
+#### mapping
+
+##### Description
+
+Old path to new path, an entry per moved file. A moved folder is listed file by file.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict[str, str]
+
+### Returns
+
+#### Type
+
+dict[str, str]
+
+---
+
+## programmatic_rename
+
+Rewrite each `@Concept - Programmatic Name` in `text` per `renames`, wherever it is written: an import, a `pycli` call, a line of prose. A name is matched whole, so a longer name that holds one is left.
+
+### Use
+
+```
+programmatic_rename(
+	<text>,
+	renames=<renames>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### renames
+
+##### Description
+
+Old name to new name, as `compute_programmatic_renames` returns.
+
+##### Required
+
+##### Type
+
+dict[str, str]
+
+### Returns
+
+`(new_text, rewrite_count)`.
+
+#### Type
+
+tuple[str, int]

@@ -1,0 +1,569 @@
+# Py Lib Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import py_lib_py_module
+```
+
+---
+
+## configure_utf8_stdout
+
+Force stdout to UTF-8 so JSON emission can carry non-ASCII text. Call once at `main` entry; no-ops when the stream cannot be reconfigured.
+
+### Use
+
+```
+configure_utf8_stdout()
+```
+
+---
+
+## configure_line_buffered_stderr
+
+Flush stderr at every newline, so progress lines show as they are written. No-ops when the stream cannot be reconfigured.
+
+### Use
+
+```
+configure_line_buffered_stderr()
+```
+
+---
+
+## emit_json
+
+Print `payload` as indented JSON to stdout — the canonical machine-readable emission point.
+
+### Use
+
+```
+emit_json(
+	<payload>
+)
+```
+
+### Arguments Table
+
+#### payload
+
+##### Description
+
+`None` emits `{}`, the empty success of a `@Py Module` that returned no row or result.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Any
+
+---
+
+## emit_error
+
+Print `{"error": message}` JSON to stdout. Caller pairs with `return 1` per `@Executable Script - CLI-Tool-First Contract`.
+
+### Use
+
+```
+emit_error(
+	<message>
+)
+```
+
+### Arguments Table
+
+#### message
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+---
+
+## run_main
+
+Call `main()` and return its exit code (`None` counts as `0`). Any `Exception` it raises prints its traceback to stderr, emits `{"error": str(exc)}`, and returns `1`, per `@Executable Script - CLI-Tool-First Contract`. `@Py File Standard - Entry point` says which file ends on it. `SystemExit` and `KeyboardInterrupt` pass through.
+
+### Use
+
+```
+run_main(
+	<main>
+)
+```
+
+### Arguments Table
+
+#### main
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Callable[[], int | None]
+
+### Returns
+
+#### Type
+
+int
+
+---
+
+## grove_path
+
+Return `path` as a `@Grove - Path`: relative to `py_bootstrap.GROVE_FOLDER_ROOT`, in forward-slash (POSIX) form. Raises `ValueError` when `path` is not under it.
+
+### Use
+
+```
+grove_path(
+	<path>
+)
+```
+
+### Arguments Table
+
+#### path
+
+##### Description
+
+An absolute path. A relative one counts as outside the `@Grove` and raises.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## CLOSED_MODE
+
+The mode of a file that holds a secret value: `0o600`, so only its owner reads it.
+
+### Type
+
+int
+
+---
+
+## write_closed
+
+Writes `content` to `path` at `CLOSED_MODE`, whatever the umask. The file is created at that mode, or set to it before a byte is written, so no value sits in a file another user reads.
+
+### Use
+
+```
+write_closed(
+	<path>,
+	content=<content>
+)
+```
+
+### Arguments Table
+
+#### path
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+#### content
+
+##### Required
+
+##### Type
+
+bytes
+
+---
+
+## primary_grove_folder
+
+The `@Grove - Primary` `@Folder` of the `@Grove` at `root`: `root` itself, or the one a `@Work Grove` belongs to. Raises `RuntimeError` outside a `@Version Control Repository`.
+
+### Use
+
+```
+primary_grove_folder(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+A `@Folder` anywhere in the `@Grove - Primary` or in a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
+## is_work_grove
+
+Whether the `@Grove` at `root` is a `@Work Grove` rather than a `@Grove - Primary`. Raises `RuntimeError` outside a `@Version Control Repository`.
+
+### Use
+
+```
+is_work_grove(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+A `@Folder` anywhere in the `@Grove - Primary` or in a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## ARTIFACTS_COLLECTOR
+
+The folder name of the `@Collector` that holds each `@Artifact`.
+
+### Type
+
+str
+
+---
+
+## is_artifact_path
+
+Whether a `@Grove - Path` is an `Artifacts/` `@Collector` in the `@Cultivar - Ecosystem`, or sits under one.
+
+### Use
+
+```
+is_artifact_path(
+	<rel>
+)
+```
+
+### Arguments Table
+
+#### rel
+
+##### Description
+
+Forward-slash form, as `grove_path` returns it. A path written with backslashes is never recognized.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## git_listed_paths
+
+The one listing every tool reads: tracked files, untracked files, and each `@Artifact`, each as its `@Grove - Path` in POSIX form, named once. Every other gitignored file stays out. Raises `RuntimeError` on git failure.
+
+### Use
+
+```
+git_listed_paths(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+A file name, which may hold wildcards, such as `Grove.*`. The listing narrows to files of that name at any depth.
+
+##### Positional
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[str]
+
+---
+
+## git_listed_files
+
+`git_listed_paths()` as absolute `Path`s.
+
+### Use
+
+```
+git_listed_files()
+```
+
+### Returns
+
+#### Type
+
+list[Path]
+
+---
+
+## git_listed_set
+
+`git_listed_files()` as a set of resolved absolute `Path`s — the membership-test form for git allow-lists.
+
+### Use
+
+```
+git_listed_set()
+```
+
+### Returns
+
+#### Type
+
+set[Path]
+
+---
+
+## identifier_from_concept
+
+The `@Concept - Programmatic Name` of a name, made by `@Concept Standard - Programmatic Name`. A caller appends the suffix of its own `@Facet` (`+ "_py_script"`, `+ "_py_module"`, ...).
+
+### Use
+
+```
+identifier_from_concept(
+	<concept>
+)
+```
+
+### Arguments Table
+
+#### concept
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## url_name_from_concept
+
+The `@Concept - Url Name` of a name, made by `@Concept Standard - Url Name`.
+
+### Use
+
+```
+url_name_from_concept(
+	<concept>
+)
+```
+
+### Arguments Table
+
+#### concept
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## is_hostname_label
+
+Whether `label` is one label of a hostname: 1 to 63 characters, none but ASCII letters, digits and hyphens, and a hyphen at neither end.
+
+### Use
+
+```
+is_hostname_label(
+	<label>
+)
+```
+
+### Arguments Table
+
+#### label
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## run_command_line
+
+Run one `@Command - Line` on the `@Machine` and return the `@Command - Run` finished, with what it printed. A `@Command - Run` whose `@Command` is not found, or that has not ended within a minute, comes back as one that failed, with exit 127.
+
+### Use
+
+```
+run_command_line(
+	<argv>,
+	stdin=<stdin>
+)
+```
+
+### Arguments Table
+
+#### argv
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Sequence[str]
+
+#### stdin
+
+##### Description
+
+What the `@Command - Run` reads on its standard input. `None` gives it nothing to read, so it never waits on a terminal.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+subprocess.CompletedProcess[str]
+
+---
+
+## last_line
+
+The last line a finished `@Command - Run` said, on its standard error or else its standard output, to give back in a refusal. `exit <code>` where it said nothing.
+
+### Use
+
+```
+last_line(
+	<result>
+)
+```
+
+### Arguments Table
+
+#### result
+
+##### Positional
+
+##### Required
+
+##### Type
+
+subprocess.CompletedProcess[str]
+
+### Returns
+
+#### Type
+
+str

@@ -1,0 +1,29 @@
+# AI Risk Acceptance File Template
+
+---
+
+## Instructions
+
+The shape of the `@Artifact` of each `@Variant` of `@AI Risk Acceptance`, filled with `@The User` once they have answered. It goes at `<Permission>/Artifacts/<Permission> Artifact/<Permission> Artifact.mdai`.
+
+---
+
+## Format
+
+```mdai
+# [ Permission ] Artifact
+
+[ One line: what `@The User` agreed an `@Agent` may do. ]
+
+---
+
+## Reach
+
+[ `@AI Risk Acceptance - Acceptance - Reach` ]
+
+---
+
+## Consent
+
+[ `@AI Risk Acceptance - Acceptance - Consent` ]
+```

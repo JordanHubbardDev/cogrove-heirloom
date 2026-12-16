@@ -1,0 +1,35 @@
+# Concept Reference
+
+The way to name a `@Concept` in a file. Reliable resolution to a file (or an `@Mdai Heading` of a file). Unique, and raises a warning when broken.
+
+---
+
+## Programmatic Name
+
+---
+
+## Qualities
+
+To get the most of out a `@Concept Reference`, whatever shape it takes, it should hold these qualities:
+
+### Readability
+
+A `@Concept Reference` should be readable, in line with the text. 
+
+### Replaceability 
+
+A `@Concept Reference` should be easy to mass replace when changing a `@Concept - Name`. 
+
+If I have a "Blue Widget", I should have certainty it's not called or written in other ways, so that it's an easy and valid to quickly find and replace "Blue Widget", without:
+
+#### Leaving Breadcrumbs 
+
+Every usage is full and exact, and not "Blue Gadget", "blue widget", "widget", or any other loose naming. 
+
+#### Overwriting
+
+"Blue Widget 2" gets left alone.
+
+#### Conflating
+
+A `@Concept Reference` should distinguish the casual usage of a word from its in-system formal usage.

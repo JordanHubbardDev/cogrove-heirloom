@@ -1,0 +1,116 @@
+# Create a Cultivar Skill
+
+---
+
+## Use
+
+```
+`@Create a Cultivar Skill`
+Existing `@Instance`: <Existing Instance>
+Name: <Name>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Existing `@Instance`
+
+#### Description
+
+The `@New Cultivar Form` of a `@Cultivar` already begun. It shows how far the work got, and you go on from there.
+
+#### Values
+
+Any `@Instance` of `@New Cultivar Form`.
+
+#### Default
+
+A new `@New Cultivar Form`.
+
+### Name
+
+#### Description
+
+A working name. It names the `@New Cultivar Form` until `### Lock in the Name` settles it.
+
+#### Values
+
+A name that keeps `@Cultivar Standard - Naming Convention`, which becomes the `@Cultivar - Name`.
+
+### Notes
+
+#### Description
+
+The idea and what it is for, with whatever exists of it already: draft folders, and each `@Concept` or `@Workflow` already named. It is where `@The User` starts, and each part of it is placed in the form or cut with them.
+
+#### Values
+
+Prose.
+
+---
+
+## Goal
+
+With `@The User`, turn an idea into a built `@Cultivar` that does what they mean it for, testing it while it is still cheap to change, and building only what is worth building.
+
+---
+
+## Preparation
+
+### Learn What a `@Cultivar` Asks
+
+Read `@Cultivar`, `@Cultivar Standard`, `@Cultivar Filesystem Template`, `@Cultivar Charter`, `@Horizon` and `@Horizon Standard`. Read `@New Cultivar Form`, `@New Cultivar Form Standard` and `@New Cultivar Form File Template`. Go on when you could say what earns a `@Cultivar` its place, and where each part of a form lands once it is built.
+
+### Learn Where It Stands
+
+Read the Existing `@Instance` where there is one, and what Notes point to. An earlier `@AI Session` committed the form after each pass, so it holds all that was settled.
+
+---
+
+## The Steps
+
+### Test the Idea
+
+Gather each `@New Cultivar Form - Use Case`, then the products, libraries and services outside the `@Grove` that already serve them, and answer `@Cultivar Standard - New Cultivar Threshold` against both. Where the idea belongs to a `@Cultivar` that stands, say so, and make nothing. Where it is too big to build at once, `@Grove Narrative - Stories - A Big Idea` shows how to say that.
+
+The four `@Horizon` altitudes come from what `@The User` wants the `@Cultivar` for. Their notes and draft folders are where each one starts. Put it into words, and settle it with them.
+
+### Plan It
+
+Once a working name exists, open the `@New Cultivar Form` per `@New Cultivar Form - Name`, and fill it in passes, each held to `@New Cultivar Form Standard`. `@Commit a Writeset` after each pass, so that an `@AI Session` can end at any of them.
+
+Walk each `@New Cultivar Form - User Story` through the Folder Layout and the Design. Test each outside system as `@New Cultivar Form Standard - Outside Interfaces` asks.
+
+Planning is done when a review of the whole form as `@The Architect`, against `@The System` and the code, changes nothing, and Open Questions is empty. Cut as readily as you add (`@New Cultivar Form - Scope`).
+
+### Lock in the Name
+
+`@Review a Concept Name Skill` tests each name before you propose it, and `@The User` settles it. Move the form with `@Move Files` where it differs from the working name.
+
+### Land the Prerequisites
+
+Land each `@New Cultivar Form - Prerequisite` in the `@Cultivar` it changes, through its Work, until its Checks pass.
+
+### Build It
+
+Review the whole form as `@The Architect` once more, against `@The System` as the Prerequisites left it, held to the bar of the planning review.
+
+Scaffold the `@Cultivar` per `@Cultivar Filesystem Template`. `@Cultivar Probe Cache Output` lists it once `@Sync Probe Caches` has run, and nothing else has to name it. Land each section of the form where its slot in `@New Cultivar Form File Template` says. Build first what `@Horizon - Minimum Working State` needs. Each `@Concept` built is a place an `@AI Session` can end.
+
+Once every section has landed, delete the form, and run `@Run a Quality Gate Pass Skill`.
+
+---
+
+## Completeness Condition
+
+The `@Cultivar` stands in the `@Cultivar - Ecosystem`, with a `@Cultivar Charter` that says in the words of `@The User` what it is for. Each `@Concept` that `@Horizon - Minimum Working State` needs is built and works, and each outside system it relies on was tested before anything depended on it. Each Prerequisite landed in the `@Cultivar` it changed. Nothing was built that could be adopted from outside the `@Grove`, and nothing was built that the planning review would cut.
+
+The form is gone, and each thing it held landed where its slot says, went to a `@Backlog Item`, or was cut with `@The User`. The `@Quality Gate` passes, and the `@AI Chat - Response` names each `@Backlog Item` the form left. Where the work stopped early, the committed form holds everything settled so far.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

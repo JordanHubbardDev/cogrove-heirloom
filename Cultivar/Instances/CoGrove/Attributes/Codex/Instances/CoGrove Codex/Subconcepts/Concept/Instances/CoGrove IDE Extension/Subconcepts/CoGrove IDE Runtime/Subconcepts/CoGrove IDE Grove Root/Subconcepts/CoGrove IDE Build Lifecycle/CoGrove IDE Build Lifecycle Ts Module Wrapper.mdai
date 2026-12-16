@@ -1,0 +1,141 @@
+# CoGrove IDE Build Lifecycle Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_build_lifecycle_ts_module";
+```
+
+---
+
+## BuildLifecycle
+
+Zero `vscode.*` — duck-type disposable (`dispose()`), so it drops into `context.subscriptions.push(...)` without implementing the interface.
+
+### constructor
+
+#### Use
+
+```
+new BuildLifecycle(
+	<options>
+)
+```
+
+#### Arguments Table
+
+##### options
+
+###### Positional
+
+###### Required
+
+###### Type
+
+BuildLifecycleOptions<T>
+
+### requestBuild
+
+Starts a build. A call while a build is in flight marks the run dirty and triggers exactly one more build on completion, rather than starting a second overlapping run or dropping the request.
+
+#### Use
+
+```
+<buildLifecycle>.requestBuild()
+```
+
+### building
+
+`true` while a build runs.
+
+#### Type
+
+boolean
+
+### ready
+
+`true` once the first build finishes, whether it passed or failed.
+
+#### Type
+
+boolean
+
+### result
+
+The last successful build's result. A failed build keeps the previous one.
+
+#### Type
+
+T | undefined
+
+### lastBuild
+
+When the last successful build finished.
+
+#### Type
+
+Date | undefined
+
+### lastBuildError
+
+The last build's error message, cleared by the next successful build.
+
+#### Type
+
+string | undefined
+
+### onReady
+
+Subscribes a listener that fires once, after the first build.
+
+#### Type
+
+(listener: (value: void) => void) => { dispose(): void }
+
+### onDidBuild
+
+Subscribes a listener that fires after every build.
+
+#### Type
+
+(listener: (value: void) => void) => { dispose(): void }
+
+### dispose
+
+Drops every listener.
+
+#### Use
+
+```
+<buildLifecycle>.dispose()
+```
+
+---
+
+## BuildLifecycleOptions
+
+### build
+
+The extension's own build step. Thrown errors are caught and reported through `lastBuildError`.
+
+#### Type
+
+() => Promise<T>
+
+### logger
+
+`@CoGrove IDE Logger`.
+
+#### Type
+
+IdeExtensionLogger
+
+### label
+
+Short tag prefixing default log lines, e.g. `"index"` → `[index] built in 42ms`.
+
+#### Type
+
+string

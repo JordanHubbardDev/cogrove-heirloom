@@ -1,0 +1,332 @@
+# Install What Arrived Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import install_what_arrived_py_module
+```
+
+---
+
+## DONE
+
+The state of a step that was taken.
+
+### Type
+
+str
+
+---
+
+## NOT_NEEDED
+
+The state of a step that the work that arrived does not call for.
+
+### Type
+
+str
+
+---
+
+## FAILED
+
+The state of a step that was tried and did not finish.
+
+### Type
+
+str
+
+---
+
+## HELD
+
+The state of a step that was not tried: an `@Agent` has to judge it, or it rests on a step that failed.
+
+### Type
+
+str
+
+---
+
+## step
+
+One step as a report holds it: `step`, its name, `state`, `command_line`, `reason` where one is given, and whatever else the caller adds.
+
+### Use
+
+```
+step(
+	<name>,
+	command_line=<command_line>,
+	state=<state>,
+	reason=<reason>,
+	extra=<extra>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### command_line
+
+##### Description
+
+The `@Py CLI - Command - Line` that takes the step.
+
+##### Required
+
+##### Type
+
+str
+
+#### state
+
+##### Description
+
+`DONE`, `NOT_NEEDED`, `FAILED` or `HELD`.
+
+##### Required
+
+##### Type
+
+str
+
+#### reason
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### extra
+
+##### Description
+
+Any other key the step carries.
+
+##### Repeatable
+
+##### Type
+
+object
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## said
+
+What an exception says, in one line of at most 400 characters and a mark where it was cut.
+
+### Use
+
+```
+said(
+	<exc>
+)
+```
+
+### Arguments Table
+
+#### exc
+
+##### Positional
+
+##### Required
+
+##### Type
+
+BaseException
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## install_cultivars
+
+Run `install()` of the `@Py Module` of each filed `@Instance` of `@Grove Arrival Cultivar Hook`, in the order of their names, and return every step they give. One that raises gives one `FAILED` step, and the others still run. It acts on the `@Grove` whose code is running.
+
+### Use
+
+```
+install_cultivars()
+```
+
+### Returns
+
+#### Type
+
+list[dict]
+
+---
+
+## install_what_arrived
+
+Take each step of `@Install What Arrived` in the `@Grove` at `root`, each through the `@Grove`'s own `py_entry.py` in a process of its own. Where the install fails, the steps of each `@Cultivar` are held as one.
+
+### Use
+
+```
+install_what_arrived(
+	root=<root>,
+	run_in_grove=<run_in_grove>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+A `@Grove` `@Folder - Root`. Defaults to that of the `@Grove` whose code is running.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+#### run_in_grove
+
+##### Description
+
+What runs a `@Py Script` of a `@Grove` in its folder, called as `run_in_grove(<name>, root=<folder>, args=<words>)`. Defaults to `@Create a Grove Py Module Wrapper - run_py_script`.
+
+##### Type
+
+Callable[..., dict] | None
+
+##### Default
+
+None
+
+### Returns
+
+As `@Install What Arrived Py Script Wrapper - Returns` gives it.
+
+#### Type
+
+dict
+
+---
+
+## verdict
+
+`ok` and `steps` of a list of steps, with `reason` where one is `FAILED` or `HELD`.
+
+### Use
+
+```
+verdict(
+	<steps>
+)
+```
+
+### Arguments Table
+
+#### steps
+
+##### Positional
+
+##### Required
+
+##### Type
+
+list[dict]
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## install_after_merge
+
+Take each step of `@Install What Arrived` once a merge has brought work in, and return the result of the merge with `steps`, `findings` and `left_changed` added. `left_changed` is each `@Grove - Path` a step left `@Version Control - Uncommitted` that was not before it. Where a step is left, `ok` is false, `status` is `unfinished`, and `reason` says which. A result whose `status` is not `brought_in` is returned as it is.
+
+### Use
+
+```
+install_after_merge(
+	<result>,
+	root=<root>,
+	run_in_grove=<run_in_grove>
+)
+```
+
+### Arguments Table
+
+#### result
+
+##### Description
+
+What `@Grove Version Control Py Module Wrapper - merge_in` or `@Grove Version Control Py Module Wrapper - conclude_merge_in` returned.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### root
+
+##### Description
+
+As `install_what_arrived` takes it.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+#### run_in_grove
+
+##### Description
+
+As `install_what_arrived` takes it.
+
+##### Type
+
+Callable[..., dict] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict

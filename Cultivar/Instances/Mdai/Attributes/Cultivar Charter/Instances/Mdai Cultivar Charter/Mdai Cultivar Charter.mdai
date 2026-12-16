@@ -1,0 +1,27 @@
+# Mdai Cultivar Charter
+
+---
+
+## Framing
+
+Plain markdown wasn't built for an `@Agent` to read at scale. The `@Agent` re-derives structure from prose in every `@AI Session`, and authors re-explain what shape each file has.
+
+`@Mdai` extends markdown so authored work carries its own shape — the `@Agent` follows each `@Concept Reference` instead of re-parsing.
+
+---
+
+## Minimum Working State
+
+A `@Cultivar` can be authored in `@Mdai` so an `@Agent` navigates it by name.
+
+---
+
+## Production
+
+A suite of language tools makes `@Mdai` a fully supported structured markup language. Markdown authoring is as structurally sound as code.
+
+---
+
+## Dream
+
+`@Mdai` is the lingua franca of structured AI work: rich prompt systems gain the named, lintable structure of software without losing the directness of Markdown. However large the corpus grows, an `@Agent` can enter through any name and know where it stands.

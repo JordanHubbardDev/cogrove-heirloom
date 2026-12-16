@@ -1,0 +1,40 @@
+# Ts Gate Py Script Wrapper
+
+Run each `@Quality Gate - Check` of `@Ts Gate` alone, and give its verdict with each `@Quality Gate - Finding`.
+
+---
+
+## Use
+
+```
+pycli ts_gate_py_script
+	[--tier <tier>]
+```
+
+---
+
+## Arguments Table
+
+### tier
+
+#### Description
+
+The `@Quality Gate - Tier` to run.
+
+#### Type
+
+str
+
+#### Default
+
+"full"
+
+#### Values
+
+`fast`, `full`
+
+---
+
+## Returns
+
+The payload of `@Quality Gate Py Module Wrapper - run` for `@Ts Gate` alone, as `@Quality Gate Py Script Wrapper - Returns` gives it.

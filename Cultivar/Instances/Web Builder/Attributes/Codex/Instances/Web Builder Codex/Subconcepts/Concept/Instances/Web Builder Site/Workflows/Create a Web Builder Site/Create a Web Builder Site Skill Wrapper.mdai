@@ -1,0 +1,51 @@
+# Create a Web Builder Site Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Create a Web Builder Site Skill`
+Existing `@Instance`: <Existing Instance>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Existing `@Instance`
+
+#### Description
+
+The `@Web Builder Site` to change.
+
+#### Values
+
+Any `@Instance` of `@Web Builder Site`.
+
+#### Default
+
+The `@Web Builder Site` of its own that the `@Grove` already holds, or a new one where it holds none.
+
+### Notes
+
+#### Description
+
+What the `@Web Builder Site` is for, or what changes.
+
+#### Values
+
+Prose.
+
+---
+
+## Outcome
+
+The `@Instance` of the `@Web Builder Site`, its pages, and its routes.
+
+---
+
+## Promise
+
+A working `@Web Builder Site` will be provided, distinctly `@The User`'s own.

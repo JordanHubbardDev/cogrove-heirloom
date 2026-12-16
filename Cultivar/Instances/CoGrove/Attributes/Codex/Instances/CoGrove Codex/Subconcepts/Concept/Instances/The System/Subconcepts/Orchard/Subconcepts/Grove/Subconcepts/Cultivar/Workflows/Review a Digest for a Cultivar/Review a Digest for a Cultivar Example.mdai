@@ -1,0 +1,84 @@
+# Review a Digest for a Cultivar Example
+
+A run on `@<City Library>`, and the `@Cultivar - Instance Digest` it writes.
+
+---
+
+## Use
+
+```
+`@Review a Digest for a Cultivar Skill`
+`@Cultivar`: `@<City Library>`
+```
+
+---
+
+## Instantiation
+
+### Imitate
+
+#### Each `@Mdai Heading` Names a `@Concept`, or How It Relates
+
+Each `@Mdai Heading` is a bare `@Concept`, a plain word that gathers a few, or a short line saying how one relates to the rest. Each sits under what it relates to.
+
+#### One Fruit, Found
+
+The split of `@<Book>` and `@<Copy>` is what someone new to `@<City Library>` would get wrong, and the rest leans on it. Each `@Cultivar` has its own.
+
+#### Left to Its `@Concept`
+
+How long a `@<Loan>` lasts, whose turn a `@<Hold>` comes to, and what happens to a `@<Copy>` that never comes back are all settled somewhere in `@<City Library>`. The `@Digest` answers none of them, and a reader who needs one knows which `@Concept` to open.
+
+### Do Not Imitate
+
+#### Wording
+
+Of any `@Mdai Heading` or sentence. Each `@Cultivar` calls for its own.
+
+#### Length
+
+Of any section, or the text as a whole. It should be as long or short as it needs to be.
+
+#### Depth
+
+How deep any part of the outline goes, and which sections have any below them.
+
+---
+
+## What It Writes
+
+```
+# City Library Digest
+
+---
+
+## `@<City Library>`
+
+`@<City Library>` lends what the town owns to whoever lives in it.
+
+`@<City Library>` is made for what people can wait for, and is no help to anyone who needs a `@<Book>` by Friday.
+
+### `@<Book>` and `@<Copy>`
+
+A `@<Book>` is a title, and a `@<Copy>` is one you can hold. A `@<Patron>` asks for the first and takes home the second, and most of `@<City Library>` is the work of getting from one to the other.
+
+#### `@<Catalog>`
+
+Every `@<Book>` the town owns is in the `@<Catalog>`, where a film or a garden tool counts as a `@<Book>` too.
+
+### A `@<Loan>` Ties a `@<Copy>` to a `@<Patron>`
+
+While a `@<Copy>` is out, the rest of `@<City Library>` goes by its `@<Loan>`.
+
+#### `@<Hold>`
+
+A `@<Patron>` who wants a `@<Book>` that is out places a `@<Hold>` on it, and waits their turn.
+
+### No `@<Branch>` Owns Anything
+
+A `@<Copy>` can go back to any `@<Branch>`, and belongs to none of them. Left alone, every popular `@<Copy>` would end up at the same `@<Branch>`, which is why there is `@<Rebalance Shelves>`.
+
+### Notices
+
+A `@<Patron>` is not expected to keep track. `@<City Library>` writes to them when a `@<Copy>` is late, and when a `@<Hold>` is ready.
+```

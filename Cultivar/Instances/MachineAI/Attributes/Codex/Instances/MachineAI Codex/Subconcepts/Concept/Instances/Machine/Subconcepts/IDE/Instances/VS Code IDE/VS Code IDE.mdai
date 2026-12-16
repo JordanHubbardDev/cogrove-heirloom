@@ -1,0 +1,67 @@
+# VS Code IDE
+
+Microsoft's Visual Studio Code, the one `@IDE` `@The System` answers for.
+
+---
+
+## CLI
+
+`code`.
+
+---
+
+## URL Scheme
+
+`vscode`.
+
+---
+
+## Ignore Files
+
+`.gitignore` and `.ignore`, while the setting `search.useIgnoreFiles` holds its default, `true`.
+
+---
+
+## Extensions
+
+`code --install-extension <path to .vsix, or publisher.extension> --force` installs from a packaged file, or from the Marketplace by ID, and `--force` keeps it from asking. `code --list-extensions` lists each extension installed. `code --uninstall-extension <publisher.extension>` removes one.
+
+---
+
+## Workspace Settings
+
+`.vscode/settings.json` holds the settings of the `@Grove`.
+
+---
+
+## Recommended Extensions
+
+`.vscode/extensions.json`, whose `recommendations` lists each extension by ID. On opening the `@Grove`, VS Code offers to install each one not yet installed.
+
+---
+
+## Quirks
+
+### An Extension Installs Once on Each Side of WSL
+
+A window opened in WSL runs each extension either on Windows or in WSL, and most run in WSL. An extension installed on Windows alone shows dimmed and disabled in that window, and is installed again in WSL.
+
+### A Restored Terminal in WSL Loses Its Window
+
+A terminal inside a window opened in WSL reaches the window through a socket named in `VSCODE_IPC_HOOK_CLI`. When the window reloads, as it does after an extension installs, it restores each open terminal with the old socket's name, and that socket is gone. `code` then fails there with `Unable to connect to VS Code server` and `ENOENT` on a `vscode-ipc` socket. A new terminal in the same window has the live one.
+
+---
+
+## Assets Table
+
+### Settings
+
+#### Path
+
+`/.vscode/settings.json`
+
+### Recommended Extensions
+
+#### Path
+
+`/.vscode/extensions.json`

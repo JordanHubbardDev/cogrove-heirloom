@@ -1,0 +1,60 @@
+# Category Buckets Standard
+
+---
+
+## Continuous, Clear Numbering, Nothing Unnamed
+
+The `@Agent` and `@The User` need a way to communicate specifically about each item.
+
+### Continuous Numbering Example Block
+
+Each item should have a number. Sub-questions can get a letter.
+
+#### Good
+
+```
+## Bucket 1
+1. 
+2. 
+3. 
+
+## Bucket 2
+4a.
+4b. 
+5. 
+6. 
+```
+
+### Clear Numbering `@Example Block`
+
+#### Bad, Last Items
+
+Do not attach "last things" on at the end.
+
+```
+10. [ The last item to look at. ]
+
+Those are 10 items. Oh, and did you want to look at [ another, related, but different item ]? This last thing is an issue, too.
+```
+
+#### Bad, Combined Items
+
+Do not combine items into one, even if its small. They are a whole list, one bounded decision, or start a letter.
+
+```
+9. [ This is an item to look at. ] [ There is also this issue, too. ]
+10. [ The last item to look at. ]
+```
+
+#### Good
+
+```
+9a. [ This is an item to look at. ] 
+9b. [ There is also this issue, too. ]
+10. [ The last item to look at. ]
+
+Those are 10 items. While I was looking, #11 arose:
+11. [ another, related, but different item ]
+
+Did you want to look at that, too?
+```

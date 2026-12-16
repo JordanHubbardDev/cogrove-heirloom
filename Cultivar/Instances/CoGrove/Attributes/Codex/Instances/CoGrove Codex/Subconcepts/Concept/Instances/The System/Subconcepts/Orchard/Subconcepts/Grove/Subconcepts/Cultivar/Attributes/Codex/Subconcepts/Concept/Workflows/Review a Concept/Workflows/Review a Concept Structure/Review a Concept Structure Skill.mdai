@@ -1,0 +1,76 @@
+# Review a Concept Structure Skill
+
+---
+
+## Use
+
+```
+`@Review a Concept Structure Skill`
+`@Concept`: <Concept>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to review. Each `@Concept` filed under it is in scope, and so is where it sits itself.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Goal
+
+Make where each `@Concept` sits tell the truth about what it is, from one `@Concept` down through everything filed under it, and up to where it sits itself.
+
+---
+
+## Preparation
+
+### Learn What a Place Says
+
+Where a `@Concept` sits is a claim about it (`@Information Through Context`). `@Concept Standard - Earns Its Place` says when an idea is named and when it has a `@Concept - Folder` of its own, and each `@Concept Kind` says what a `@Concept` is to the one above it. `@Review a Concept Structure Digest` has what is easy to get wrong. Go on when you could read a tree of names alone and say what it claims.
+
+### Learn What Is There
+
+Read the `@Concept` and each one filed under it, code included, then what the rest of `@The System` leans on each for. Go on when you could draw the tree from what each one is and does, without looking at where it was filed.
+
+---
+
+## The Steps
+
+### Hold the Tree to What Is There
+
+Compare the tree you would draw with the tree on disk. Each place they differ is a finding. Read upward the same way: the `@Concept` itself, against the one it sits under and the ones beside it.
+
+#### Check In
+
+`@AI Chat - Report` - `@Triage Buckets`
+
+Say what you found, what you would change and why. Nothing is moved before `@The User` agrees.
+
+### Carry It Out
+
+Do what the check-in agreed. `@Move Files` moves a `@Concept`, `@Rename a Concept Skill` renames one, `@Create a Concept Skill` gives one a `@Concept - Folder` of its own, and `@Consolidate a Concept Skill` brings one that is too slight home into the one above it.
+
+A move changes the path of each file git does not track, in every `@Grove` that holds the `@Concept` (`@Bring Staging In - An Artifact Stays Behind`).
+
+---
+
+## Completeness Condition
+
+Each `@Concept` has clear boundaries of its own, and the tree they are filed in shows truly how they connect.
+
+---
+
+## Returns
+
+`@AI Chat - Report` - `@Triage Buckets`

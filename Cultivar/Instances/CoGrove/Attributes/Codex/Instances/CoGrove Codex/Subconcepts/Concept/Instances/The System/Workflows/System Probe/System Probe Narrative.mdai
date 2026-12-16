@@ -1,0 +1,107 @@
+# System Probe Narrative
+
+Search and list each file of `@The System` in your `@Grove`.
+
+---
+
+## Scenario
+
+A shop makes and sells Fancy Gadgets, and relies on a Backroom Widget to keep things moving. The `@Grove` has one custom `@Cultivar`, Gadget Shop.
+
+Fancy Gadget is what the shop sells.
+A `@Ts Module` shows it on the shop's storefront.
+A `@Workflow`, Build a Fancy Gadget, holds the instructions.
+
+Backroom Widget keeps track of inventory, in a `@Py Module`.
+
+Customer Complaints sits incorrectly, since nobody knew where else to put it.
+
+---
+
+## Stories
+
+### Base Case
+
+We can probe `@The System` to see the full list of its files, across every `@Cultivar`.
+
+### Structural Validation
+
+We probe `@The System` to see full stats - how many files are in accordance with `@The System`, and how many break it.
+
+Each file that breaks it says why.
+
+### Searching
+
+#### Filter Validation
+
+We see a validation of the filters we used to search, when we use them. 
+
+If we name a filter the probe does not have, it says so.
+
+#### `@Cultivar` Search
+
+We can search by `@Cultivar`, to see only the files in our custom `@Cultivar`.
+
+##### Multi `@Cultivar`
+
+And by several, to see the shop's files beside those of Py, a `@Cultivar` the `@Grove` was planted with.
+
+##### `@Cultivar` Not Found
+
+If no `@Cultivar` has that name, the probe says so.
+
+#### `@Facet` Search
+
+We can search by `@Facet`, to see a list of each `@Py Module` we're using.
+
+##### Multi `@Facet`
+
+And by several, to see each `@Py Module` and each `@Ts Module`.
+
+##### `@Facet` Not Found
+
+If no `@Facet` has that name, the probe says so.
+
+#### `@Concept Kind` Search
+
+We can search by `@Concept Kind`, to see each `@Workflow` in the `@Grove`.
+
+##### Multi Kind
+
+And by several, to see each `@Artifact` and each `@Instance`.
+
+##### Kind Not Found
+
+If no kind has that name, the probe says so.
+
+#### Parent Search
+
+We can search by parent, to see everything filed under the Fancy Gadget.
+
+##### Multi Parent
+
+And by several, to see everything filed under the Fancy Gadget and the Backroom Widget.
+
+##### Parent Not Found
+
+If no `@Concept` has that name, the probe says so.
+
+#### Name Search
+
+We can search by name, to see every file named for the Fancy Gadget.
+
+##### Multi Name
+
+And by several, to see every file named for any Gadget.
+
+##### Name Not Found
+
+If no file has that name, the probe says so.
+
+#### File Type Search
+
+We can search by file type, to see every TypeScript file in the `@Grove`, whatever its `@Facet`.
+
+#### Multi Search
+
+We can search several ways at once, to see only each `@Workflow` filed under the Fancy Gadget.

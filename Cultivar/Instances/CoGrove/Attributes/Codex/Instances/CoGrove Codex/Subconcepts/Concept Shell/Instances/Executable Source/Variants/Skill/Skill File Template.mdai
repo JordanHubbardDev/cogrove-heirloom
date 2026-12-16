@@ -1,0 +1,53 @@
+# Skill File Template
+
+---
+
+## Instructions
+
+`@Skill Standard` throughout. Each `@Executable Argument - Description` takes the `Actor` lens — how to interpret each value once inside the work.
+
+`@Skill Digest` has what to look at when a `@Skill` is hard to get right.
+
+---
+
+## Format
+
+````mdai
+# [ `@Mdai File Title` ]
+
+---
+
+[ `@Executable Contract Partial Template` | Its Use and Arguments Table alone. ]
+
+---
+
+## Goal
+
+[ `@Skill - Goal` ]
+
+---
+
+## Preparation
+
+[ `@Skill - Preparation` ]
+
+---
+
+## The Steps
+
+### [ Step | Repeat for each, without numbers. ]
+
+[ `@Skill Standard - The Steps - What a Step Does` ]
+
+---
+
+## Completeness Condition
+
+[ `@Skill - Completeness Condition` ]
+
+---
+
+## Returns
+
+[ `@Skill - Returns` ]
+````

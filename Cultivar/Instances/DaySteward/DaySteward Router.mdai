@@ -1,0 +1,25 @@
+# DaySteward Router
+
+---
+
+## Telling `@The User` Something From Code
+
+A `@DaySteward Alert` tells `@The User` on their desktop, and a click on it can open `@AI Chat` with a prompt already filled in.
+
+---
+
+## Reminding `@The User` Later
+
+`@Insert a DaySteward Reminder` sets a `@DaySteward Alert` for later, which fires whether or not the `@AI Session` is still open.
+
+---
+
+## Coming Across a Date `@The User` Should Keep
+
+`@Insert a DaySteward Event` puts the date on `@DaySteward Calendar`, which also keeps whether `@The User` is going.
+
+---
+
+## A `@Cultivar` That Brings In Messages or Events of Its Own
+
+A `@DaySteward Cultivar Source` puts them beside what reaches `@The User` from everywhere else.

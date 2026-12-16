@@ -1,0 +1,72 @@
+# Py Script Wrapper Example
+
+Note a person's age and the cities they like.
+
+---
+
+## Use
+
+```
+pycli person_py_script
+	--name <name>
+	--age <age>
+	--city <city>
+```
+
+---
+
+## Arguments Table
+
+### name
+
+#### Description
+
+Who it is run for.
+
+#### Required
+
+#### Type
+
+str
+
+### age
+
+#### Type
+
+int
+
+### city
+
+#### Description
+
+A city that person likes. Pass once per city.
+
+#### Repeatable
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+Takes in the arguments, does the work, and returns a success message.
+
+---
+
+## Basic Invocation
+
+Calls by name alone:
+```
+pycli person_py_script --name "Robin"
+```
+
+---
+
+## Multi-City Invocation
+
+Does a multi-city call:
+```
+pycli person_py_script --name "Robin" --age 100 --city "Riverton" --city "Lakeside" --city "Hilltop"
+```

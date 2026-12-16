@@ -1,0 +1,9 @@
+# Concept Kind
+
+How a `@Concept` relates to the `@Concept` it sits under.
+
+---
+
+## Record
+
+One thing of the kind its parent `@Concept` defines, held in the shape the parent gives it. Each `@Instance` and each `@Artifact` is one.

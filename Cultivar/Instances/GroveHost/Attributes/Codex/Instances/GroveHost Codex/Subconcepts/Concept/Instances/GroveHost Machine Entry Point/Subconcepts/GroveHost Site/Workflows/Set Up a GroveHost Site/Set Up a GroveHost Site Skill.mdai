@@ -1,0 +1,82 @@
+# Set Up a GroveHost Site Skill
+
+---
+
+## Use
+
+```
+`@Set Up a GroveHost Site Skill`
+Folder: <Folder>
+```
+
+---
+
+## Arguments Table
+
+### Folder
+
+#### Description
+
+The folder the `@Grove` is to show, where whoever called has settled it already. Hold it to `@GroveHost Site Standard - Declared Folder` as you would one `@The User` names, and ask them only what is still open.
+
+#### Values
+
+A `@Grove - Path`.
+
+#### Default
+
+Ask `@The User`.
+
+---
+
+## Goal
+
+With `@The User`, settle what this `@Grove` shows at its hostname and who sees it, and leave it served that way.
+
+---
+
+## Preparation
+
+### Learn What It Shows Now
+
+Read `@GroveHost Site` and `@GroveHost Site Standard`, then the `@GroveHost Site Artifact` of the `@Grove` where one stands. Go on when you could tell `@The User` what the `@Grove` shows now, and whether a folder they name would be served.
+
+---
+
+## The Steps
+
+### Settle the Declaration
+
+Settle with `@The User` which folder of the `@Grove` it shows, and whether a `@Visitor` is asked for a password. Write what they settle as `@GroveHost Site Artifact`, per `@GroveHost Site File Template`.
+
+A folder that breaks `@GroveHost Site Standard - Declared Folder` is not served, so say which rule it breaks before it is written. Where they have nothing to show yet, the `@Grove` shows the `@GroveHost Site - Assets Table - Placeholder Page`.
+
+#### A Password
+
+Give `@The User` the line `@GroveHost Site Standard - Password` holds, as `@Env File Standard - Writing a Value` says.
+
+A `@Grove` that asks for a password is not served until one is written, so wait for their word that it is. Where the run ends before they write it, tell them that the `@Grove` stops answering at the next sync, whoever runs it, until the password is written.
+
+### Serve It
+
+`@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/` it refuses, and gives the `@Py CLI - Command - Line` that runs it in the `@Heirloom`: run that one.
+
+Where it refuses because the `@Orchard` has no `@GroveHost Machine Entry Point`, the declaration stands, and the `@Grove` is served once `@Install a GroveHost Machine Entry Point` has run in the `@Heirloom`.
+
+Where the `@GroveHost Machine Entry Point - Address` is a domain, a `@Grove` just added may not answer until its certificate arrives.
+
+---
+
+## Completeness Condition
+
+Whoever opens the address of the `@Grove` finds what `@The User` meant it to show, and is asked for a password only where they meant one asked. `@GroveHost Site Artifact` says what they settled and nothing else. A password they asked for is in the `.env` of the `@Grove`, written by them, and its value never passed through `@AI Chat`. They know the name a browser asks for beside it (`@GroveHost Site Standard - Password`).
+
+`@The User` has the address of the `@Grove`, and knows that the sync landed and serves the folder and the password they settled. They know whether the address answered, and where the `@Grove` declares a `@GroveHost Program`, whether that runs and answered, or why it is not run. They know each other `@Grove` the sync gave as not served.
+
+Where the `@Grove` is not served yet, the declaration stands, and they know why, and what it waits on.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

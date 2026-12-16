@@ -1,0 +1,17 @@
+# Review a Digest for a Cultivar Digest
+
+---
+
+## Fruit Threshold
+
+Picture the `@Cultivar` as a tree, and its outline as the limbs. At the end of each limb hangs either a fruit or a leaf, and how deep it hangs does not decide which. Is it a fruit: the point, what is exposed, what is valuable, different or developed? A Fruit can stay, if it `@Earns Its Place`. Drop each leaf: the detail, the list, whatever silently holds itself up. When unsure, it is a leaf.
+
+---
+
+## Introduce, Don't Explain
+
+A reader needs to know that a thing exists, and what it is for. It is not documentation, you should not include specifics on how to use it.
+
+### No Hardcoded Values
+
+No `@Command`s, folders, paths, variables or values.

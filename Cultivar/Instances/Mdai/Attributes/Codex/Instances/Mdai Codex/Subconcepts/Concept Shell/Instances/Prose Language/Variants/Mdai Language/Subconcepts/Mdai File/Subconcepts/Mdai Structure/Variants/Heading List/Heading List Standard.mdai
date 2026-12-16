@@ -1,0 +1,42 @@
+# Heading List Standard
+
+---
+
+## Item
+
+Each item is an `@Mdai Heading` named for it, and its `@Mdai Heading - Body` is what is said of that item.
+
+### `@Example Block`
+
+#### Bad
+
+Do not draw the items as a Markdown list.
+
+```
+Each shelf holds one kind of book:
+
+- **fiction** — the novels, by author.
+- **cooking** — the cookbooks, by cuisine.
+```
+
+#### Good
+
+Give each item an `@Mdai Heading` of its own.
+
+```
+Each shelf holds one kind of book.
+
+### fiction
+
+The novels, by author.
+
+### cooking
+
+The cookbooks, by cuisine.
+```
+
+---
+
+## Order
+
+The order of the items is the order their `@Mdai Heading`s sit in. No `@Mdai Heading` carries a number, since a number is one more thing to update.

@@ -1,0 +1,51 @@
+# DaySteward Correspondence Matter File Template
+
+---
+
+## Instructions
+
+Each matter keeps each `@Mdai Body Section - Title` below exactly as it is, since code finds a matter's suggestions by their `@Mdai Body Section - Title`.
+
+---
+
+## Format
+
+```mdai
+# [ `@DaySteward Correspondence Matter - Name` ]
+
+---
+
+<!-- mdai-no-lint -->
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Untrusted Text`
+
+---
+
+## Summary
+
+[ What the conversation is about, who is in it, and where it stands. ]
+
+[ `@DaySteward Correspondence Matter - Review - Confirm` | Omit until a review confirms the matter. ]
+
+---
+
+## Suggested User Actions
+
+[ `@DaySteward Correspondence Matter - Suggested User Actions` | Each suggestion with what it answers. Empty while nothing waits on `@The User`. ]
+
+---
+
+## Threads
+
+[ Each thread the matter compiles: its source, and what names the thread there, such as a link. ]
+
+---
+
+## Correspondence
+
+[ Each message, oldest first: who sent it, when, and what it said. ]
+```

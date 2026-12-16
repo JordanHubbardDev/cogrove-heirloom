@@ -1,0 +1,9 @@
+# Ts File
+
+What each TypeScript file of a `@Grove` has in common, whatever `@Facet` it is, or none.
+
+---
+
+## Contract
+
+A search for a name a file exports finds each file that imports it.

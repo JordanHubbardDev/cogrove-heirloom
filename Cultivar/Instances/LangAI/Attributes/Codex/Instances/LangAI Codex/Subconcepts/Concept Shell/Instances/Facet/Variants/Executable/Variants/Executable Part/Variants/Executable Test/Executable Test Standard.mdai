@@ -1,0 +1,55 @@
+# Executable Test Standard
+
+---
+
+## Story First
+
+Tests double as the description of the behavior they hold. A test file reads like a tutorial or a demonstration, so `@The User` or an `@Agent` learns the bounds and expectations of the code from it.
+
+A test is written from its story (`@Executable Test - Scenario and Stories`), and the story is never written from the tests. Data picked backwards from the tests gives a reader nothing to hold, and it leads to testing things that can't happen.
+
+---
+
+## Completeness
+
+Each stated requirement maps to a test. One question is asked of the tests of a `@Concept` against its `@Spec`: do these tests cover all realistic use cases relating to the `@Concept`?
+
+---
+
+## Case Threshold
+
+Does a case get a test? Is it reasonable for this to happen? A case nobody can tell a story for gets none.
+
+### `@Example Block`
+
+A case found by reading the code, with no story behind it yet.
+
+#### Bad
+
+Do not test a case because the code can reach it.
+
+```
+Someone takes out an old Mac and installs a grove from it.
+```
+
+#### Good
+
+Tell the story, and the case joins it.
+
+```
+Someone drops a script, `ledger.py`, into a folder, and renames it `Ledger Py Module.py` to bring it into `@The System`.
+```
+
+---
+
+## Against Convention
+
+Convention is what `@The System` says in each `@Spec` and `@Standard`. A form it rules out gets no test. The sign is that nothing in the `@Grove` is written that way, and the `@Grove` holds occurrences of the contrary.
+
+A form in doubt is decided either way: the `@Spec` or `@Standard` it falls under is sharpened and then relied on, or the form is tested.
+
+---
+
+## Unreachable Code
+
+Code no input reaches gets no test and is cut, per `@Function Standard - Defensive Dead Branch`.

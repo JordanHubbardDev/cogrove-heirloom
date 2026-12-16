@@ -1,0 +1,49 @@
+# Insert a DaySteward Event Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import insert_a_daysteward_event_py_module
+```
+
+---
+
+## insert_event
+
+Puts one event on the native calendar, and returns its row as stored.
+
+### Use
+
+```
+insert_event(
+	<event>
+)
+```
+
+### Arguments Table
+
+#### event
+
+##### Description
+
+The event's values by column of `@DaySteward Event LocalDb Table`. It holds a `title` and `starts_at`. A time is ISO-8601 text, and an all-day event takes a bare date. An event given no `key` takes one of its own, and one given no `attending` lands Unapproved.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError`, as `@DaySteward Event Py Module Wrapper - checked_event` raises it, and for a `key` another event holds, or a column the `@Database Table` lacks. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.

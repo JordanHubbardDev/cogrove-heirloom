@@ -1,0 +1,11 @@
+# Dispatch an Agent
+
+How an `@Agent` is dispatched by a `@Py Script`.
+
+---
+
+## Body
+
+Dispatches a tested `@Skill` plus an opaque arguments object — never freeform instructions.
+
+The caller names a tier of `@Coding Agent Harness - AI Model Tiers`, never a model, and `@Coding Agent Harness` gives the `@Command - Line` and reads the reply.

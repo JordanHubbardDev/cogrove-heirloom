@@ -1,0 +1,19 @@
+# Mdai File File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+```mdai
+# [ `@Mdai File Title` ]
+
+[ `@Mdai Definition` | Optional. ]
+
+---
+
+[ `@Mdai Body Section` | Optional. Repeat for each, with an `@Mdai Separator` between one and the next. ]
+```

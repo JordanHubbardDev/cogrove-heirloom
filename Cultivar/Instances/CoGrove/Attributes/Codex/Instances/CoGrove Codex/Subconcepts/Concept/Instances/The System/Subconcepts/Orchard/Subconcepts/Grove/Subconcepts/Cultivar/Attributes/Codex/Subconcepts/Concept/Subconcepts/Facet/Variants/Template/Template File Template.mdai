@@ -1,0 +1,56 @@
+# Template File Template
+
+---
+
+## Instructions
+
+The Format block uses triple backticks; if it must contain triple-backtick code internally, wrap with quad-backticks.
+
+### Placeholders
+
+Placeholders inside `## Format` use `[` and `]` 
+Inner whitespace required.
+
+#### Freeform
+
+`[ freeform prose describing instructions for the slot ]`
+
+#### `@Concept Reference`
+
+A valid `@Concept Reference`; the file it names defines the slot's semantics.
+``[ `@<Stem>` ]`` or ``[ `@<Stem> - <Heading>` ]``
+
+#### Additional Instructions
+
+Use the `|` operator to describe additional instructions or constraints for the slot.
+``[ `@<Stem>` | Repeat for each one. ]``
+``[ `@<Stem>` | Optional. ]``
+
+#### Name
+
+A name inside literal text, such as a filename, is written `<Name>`.
+`<Cultivar Name> Gate.mdai`
+
+---
+
+## Format
+
+````mdai
+# [ `@Mdai File Title` ]
+
+[ `@Mdai Definition` ]
+
+---
+
+## Instructions
+
+[ Rules and instructions that govern the fill. ]
+
+---
+
+## Format
+
+```
+[ Literal shape to reproduce, with placeholders per the three `[ ]` flavors. ]
+```
+````

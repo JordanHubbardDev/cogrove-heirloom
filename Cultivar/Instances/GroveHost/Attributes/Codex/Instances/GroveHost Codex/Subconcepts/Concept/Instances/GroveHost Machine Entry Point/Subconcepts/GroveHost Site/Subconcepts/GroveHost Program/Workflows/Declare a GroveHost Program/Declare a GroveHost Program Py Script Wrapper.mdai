@@ -1,0 +1,69 @@
+# Declare a GroveHost Program Py Script Wrapper
+
+Write the `@GroveHost Program Artifact` of one `@Grove`: the service it runs, each argument, and a port no other `@Grove` of the `@Orchard` holds.
+
+---
+
+## Use
+
+```
+pycli declare_a_grovehost_program_py_script
+	--primary-grove <primary-grove>
+	--service <service>
+	[--arguments <JSON array of the words the service is started with>]
+```
+
+---
+
+## Arguments Table
+
+### primary-grove
+
+#### Description
+
+The folder name of the `@Grove`, as `Heirloom` or a folder inside `Groves/`.
+
+#### Required
+
+#### Type
+
+str
+
+### service
+
+#### Description
+
+The `@Py Service` the `@Grove` runs, by its name on `pycli`.
+
+#### Required
+
+#### Type
+
+str
+
+### arguments
+
+#### Description
+
+JSON array of the words the service is started with, in order, so a flag and its value are two. The port is left out: the sync ends the words in `--port` and the port of the `@Grove`.
+
+#### Type
+
+json.loads
+
+---
+
+## Returns
+
+JSON. Exit 0: `primary_grove`, `declaration` (the file written), `service`, `arguments` and `port`. Nothing is started: `@Sync a GroveHost Machine Entry Point Py Script` runs what a `@Grove` declares.
+
+Exit 1: `{ "error": "<message>" }`. It refuses in a `@Grove` inside `Groves/` and in a `@Work Grove`, giving the `@Py CLI - Command - Line` that runs it in the right folder, and outside an `@Orchard`. It refuses a `@Grove` the `@Orchard` does not hold, a service not named as `pycli` names one, `<name>_py_service`, and an argument that holds a line break (`@GroveHost Program Standard - Declaration`). It refuses where no port from 18100 up is free. Whether the `@Grove - Primary` holds a service of that name is not checked. A refusal writes nothing.
+
+---
+
+## Basic Invocation
+
+A service that takes one flag:
+```
+pycli declare_a_grovehost_program_py_script --primary-grove "Guest Book" --service serve_guest_book_py_service --arguments '["--book", "Guest Book"]'
+```

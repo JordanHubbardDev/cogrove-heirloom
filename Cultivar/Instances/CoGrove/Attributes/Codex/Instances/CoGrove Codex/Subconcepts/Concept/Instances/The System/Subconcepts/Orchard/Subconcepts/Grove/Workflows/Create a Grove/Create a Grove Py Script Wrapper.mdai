@@ -1,0 +1,75 @@
+# Create a Grove Py Script Wrapper
+
+Plant a new `@Grove` from another: start a new folder from the commit its source holds, and run the install of the new `@Grove`.
+
+---
+
+## Use
+
+```
+pycli create_a_grove_py_script <destination>
+	[--source <folder or link>]
+	[--no-move-test]
+```
+
+---
+
+## Arguments Table
+
+### destination
+
+#### Description
+
+Folder to plant the `@Grove` in, relative to the current directory. Its name is the name of the `@Grove`.
+
+#### Positional
+
+#### Required
+
+#### Type
+
+str
+
+### source
+
+#### Description
+
+The `@Grove` to plant from: its folder, relative to the current directory, or the link to its repository, such as its page on GitHub. Defaults to this `@Grove`.
+
+#### Type
+
+str
+
+### no-move-test
+
+#### Description
+
+Skip the rename-and-rerun check at the end.
+
+#### Type
+
+bool
+
+---
+
+## Returns
+
+JSON. Exit 0: `name`, `destination`, `source`, `install_dependencies`, `commit` (the commit the new `@Grove` starts from, which is the one its source held), `probe_cache`, `move_test` (`ok`, `command_line`, `launcher`, and `error` on failure; or `skipped`), `cultivars` (as `pycli install_what_arrived_py_script --cultivars` gives it), and `next`, which names `@Install a Grove`, then `@Set Up a Grove`. Exit 1: `{ "error": "<message>" }`. Progress goes to stderr.
+
+---
+
+## Invocation
+
+From the `@Heirloom`, into `@Orchard Groves`.
+
+```
+pycli create_a_grove_py_script ../Groves/Sandbox
+```
+
+---
+
+## Invocation With a Link
+
+```
+pycli create_a_grove_py_script ../Groves/Sandbox --source https://github.com/<owner>/<repository>
+```

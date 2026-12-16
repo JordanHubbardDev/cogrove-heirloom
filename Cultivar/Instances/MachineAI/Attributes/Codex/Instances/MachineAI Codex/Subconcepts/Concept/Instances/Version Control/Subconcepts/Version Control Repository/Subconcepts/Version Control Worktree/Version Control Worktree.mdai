@@ -1,0 +1,5 @@
+# Version Control Worktree
+
+A `@Folder` where the files of a `@Version Control Repository` are worked on. One `@Version Control Repository` can have several, which share its history, and each has a `@Version Control Branch` of its own open there or has none.
+
+---

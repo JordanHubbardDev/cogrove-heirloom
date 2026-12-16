@@ -1,0 +1,57 @@
+# Mdai Table Standard
+
+---
+
+## Format
+
+An `@Mdai Heading` is an `@Mdai Table` when the last word of its title is "Table", as in `<Name> Table` or "Table" alone. Words are split at spaces, so a title in camel case that ends in the same letters, as `MdaiTable` does, is not an `@Mdai Table`.
+
+An `@Mdai Table` is its `@Mdai Heading`, a row for each `@Mdai Heading` one level below it, and a column for each `@Mdai Heading` one level below a row. Nothing else sits in it, and no `@Mdai Heading` in it is an `@Mdai Table` of its own, however it is titled.
+
+An `@Mdai Table` stands at H2, H3 or H4. At H2 it takes a whole `@Mdai Body Section`, and deeper it sits under the `@Mdai Heading` it belongs to. Its columns sit two levels below it, and nothing sits below H6, so an H5 or H6 titled as an `@Mdai Table` is an error of the format.
+
+---
+
+## Row
+
+Each `@Mdai Heading` one level below the `@Mdai Table` is one row, and its title is the id of the row. No id is blank, and no two ids in one `@Mdai Table` are the same, whatever their case. A row that breaks this is an error of the format, and is still read where it sits, so that it can be repaired.
+
+---
+
+## Column
+
+Each `@Mdai Heading` one level below a row is one column of that row, and its title is the name of the column. No name is blank, and no two names in one row are the same, whatever their case. A column that breaks this is an error of the format.
+
+### Value
+
+The value of a cell is the `@Mdai Heading - Body - Text` under its column. It runs to the next `@Mdai Heading` or `---`, without the blank lines at either end.
+
+### Boolean
+
+A column with no text under it is a boolean, and reads as true in its row. A row without that column reads as false.
+
+---
+
+## Malformed Child Shape
+
+Each shape below is an error of the format. It is reported where it sits, rather than only at the `@Mdai Table`, and the rows and columns beside it are still read.
+
+### Stray Text
+
+Text directly under the `@Mdai Table`, or directly under a row, outside any cell.
+
+### Skipped Level
+
+An `@Mdai Heading` more than one level below its parent, as an H4 directly under an `@Mdai Table` at H2, or an H5 directly under its row.
+
+### Nested Cell Content
+
+An `@Mdai Heading` below a column. A cell is text alone, so there is nowhere for it to sit.
+
+---
+
+## Column Order
+
+The columns of an `@Mdai Table` keep one order across its rows. Wherever two rows both hold the same two columns, the two come in the same order in each, or that is an error of the format.
+
+A column may be absent from any row, so no row need hold every column. The order of the `@Mdai Table` is each column in the order it first appears, reading the rows from the top.

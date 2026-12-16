@@ -1,0 +1,33 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "scopeName": "mdai.injection",
+    "injectionSelector": "L:text.html.markdown.mdai",
+    "patterns": [
+        { "include": "#concept-ref-backticked-headed" },
+        { "include": "#concept-ref-backticked" }
+    ],
+    "repository": {
+        "concept-ref-backticked-headed": {
+            "comment": "A backticked `@Concept Reference Standard - Format - Heading Path`.",
+            "match": "(`)(@)([A-Z][\\w]*(?:[ \\t]+[A-Z][\\w]*)*)(\\s+-\\s+)([^`]+?)(`)",
+            "captures": {
+                "1": { "name": "punctuation.definition.concept-ref.begin.mdai" },
+                "2": { "name": "punctuation.definition.concept-ref.sigil.mdai" },
+                "3": { "name": "entity.name.tag.concept-ref.mdai" },
+                "4": { "name": "punctuation.separator.heading-ref.mdai" },
+                "5": { "name": "entity.other.attribute-name.heading-ref.mdai" },
+                "6": { "name": "punctuation.definition.concept-ref.end.mdai" }
+            }
+        },
+        "concept-ref-backticked": {
+            "comment": "A bare backticked `@Concept Reference`, as `@Concept` or `@Concept Workflow`.",
+            "match": "(`)(@)([^`]+)(`)",
+            "captures": {
+                "1": { "name": "punctuation.definition.concept-ref.begin.mdai" },
+                "2": { "name": "punctuation.definition.concept-ref.sigil.mdai" },
+                "3": { "name": "entity.name.tag.concept-ref.mdai" },
+                "4": { "name": "punctuation.definition.concept-ref.end.mdai" }
+            }
+        }
+    }
+}

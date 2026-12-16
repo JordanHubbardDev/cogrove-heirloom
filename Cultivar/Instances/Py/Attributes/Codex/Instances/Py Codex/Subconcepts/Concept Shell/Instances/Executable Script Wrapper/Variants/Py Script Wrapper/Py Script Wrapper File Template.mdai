@@ -1,0 +1,19 @@
+# Py Script Wrapper File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+````mdai
+# [ `@Mdai File Title` ]
+
+[ `@Executable Script Wrapper - Definition` | Required, per `@Py Script Wrapper - Help Line`. ]
+
+---
+
+[ `@Executable Contract Partial Template` ]
+````

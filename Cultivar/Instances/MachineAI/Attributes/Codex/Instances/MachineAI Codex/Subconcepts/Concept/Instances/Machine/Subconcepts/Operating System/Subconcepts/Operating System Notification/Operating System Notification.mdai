@@ -1,0 +1,27 @@
+# Operating System Notification
+
+A message the `@Operating System` puts on the screen of `@The User`, over whatever they are doing, from a process they are not looking at.
+
+---
+
+## Promises
+
+### One Way to Ask
+
+Whoever shows a notification gives it the same parts on every `@Operating System`, and names none.
+
+### Says When It Did Not Show
+
+A notification the `@Operating System` has no way to show, or holds back, is answered with the reason, and stops nothing.
+
+---
+
+## App
+
+The name a notification shows as its sender, and the one `@The User` finds in the settings of the `@Operating System` to turn its notifications off.
+
+---
+
+## Links
+
+A notification carries links: at most one that a click on its body opens, and one for each of its buttons. The `@Operating System` opens the link, whether or not the process that showed the notification is still there.

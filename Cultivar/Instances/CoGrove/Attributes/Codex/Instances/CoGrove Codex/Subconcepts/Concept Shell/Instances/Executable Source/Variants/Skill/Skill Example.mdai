@@ -1,0 +1,92 @@
+# Skill Example
+
+---
+
+## Use
+
+```
+`@<Print a Book> Skill`
+Manuscript: <Manuscript>
+Copies: <Count>
+Binding: <Bindings>
+```
+
+---
+
+## Arguments Table
+
+### Manuscript
+
+#### Description
+
+The text to set. Set it as it is written, its spelling included.
+
+#### Required
+
+### Copies
+
+#### Description
+
+How many to print, across every binding together.
+
+#### Default
+
+One.
+
+### Binding
+
+#### Description
+
+What to bind the copies in. Divide them evenly, and give any left over to the first one named.
+
+#### Repeatable
+
+#### Default
+
+Paperback.
+
+---
+
+## Goal
+
+Give the customer every copy they ordered, each one fit for a new reader.
+
+---
+
+## Preparation
+
+### Proof
+
+Print one copy, and check it for any printing errors, how it translates to paper. Note any issues that cannot be mechanically fixed as a `@<Printing Order> - Status - Rejected`.
+
+Proof it as many times as it takes until there's no errors.
+
+### Check Materials
+
+Before starting to print any copies, make sure the house has enough of each binding material to last the duration of the procedure, including room for mistakes and errors. Otherwise, create a `@<Printing Order> - Status - Backorder`.
+
+---
+
+## The Steps
+
+### Print and Bind Them
+
+#### Dry Time
+
+When a copy is printed, it needs an hour to dry from the time it comes out.
+
+#### Binding Procedure
+
+`@<Bind a Book> Skill` has the procedure for binding each copy.
+
+---
+
+## Completeness Condition
+
+All books are gathered in one location, ready to meet the customer's expectations, and each one meets the `@<Book - Status - New Reader Guarantee>`.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

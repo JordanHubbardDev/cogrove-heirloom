@@ -1,0 +1,41 @@
+# DaySteward Connector Source File Template
+
+---
+
+## Instructions
+
+The shape of the `@Artifact` of one account, under the name `@The User` gives the account. It holds the preferences `@Mdai Body Section` of the one `@DaySteward RegisterBook` the account feeds, and leaves out the others. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+
+---
+
+## Format
+
+```mdai
+# [ The name `@The User` gives the account. ]
+
+[ What the account is, in a line. ]
+
+---
+
+## Connector
+
+[ The `@Coding Agent Harness - Connectors - Neutral Name` of the connector the account is read through. Where the account is read through more than one, the name of each, with what it is for. ]
+
+---
+
+## DaySteward Inbox Preferences
+
+[ Which messages to take in and which to leave out, and where a first read starts: with the account's history, or fresh from now. ]
+
+---
+
+## DaySteward Calendar Preferences
+
+[ What `@The User` follows from this account's calendar and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+
+---
+
+## DaySteward Notebook Preferences
+
+[ Which sorts of notes to pull in. ]
+```

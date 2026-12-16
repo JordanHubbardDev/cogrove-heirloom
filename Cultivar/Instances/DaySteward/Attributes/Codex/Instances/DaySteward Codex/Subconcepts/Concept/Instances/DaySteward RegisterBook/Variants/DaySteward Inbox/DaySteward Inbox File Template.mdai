@@ -1,0 +1,27 @@
+# DaySteward Inbox File Template
+
+---
+
+## Instructions
+
+The shape of `@DaySteward Inbox Artifact`. Each `@Mdai Body Section` holds `@The User`'s own words, which an `@Agent` reads as a rule. One they have no rule for is left out.
+
+---
+
+## Format
+
+```mdai
+# DaySteward Inbox Artifact
+
+---
+
+## What Concerns This `@Grove`
+
+[ Which messages belong in this `@Grove`, and which to leave out, such as "Anything relating to actions I need to take." ]
+
+---
+
+## Matter Review Age
+
+[ How long a matter goes unedited before it is reviewed, per `@DaySteward Correspondence Matter - Review`. ]
+```

@@ -1,0 +1,321 @@
+# Prose Digest
+
+---
+
+## Prose and Truth
+
+A prose pass is not the place to close a gap between a `@Spec`, its `@Executable Wrapper` and the code. Gaps are expected.
+
+---
+
+## Default Mode
+
+LOOK FOR a statement whose existence you cannot make a strong, positive argument for. Maps to `@Prose Standard - No Inert Truth`.
+
+Cut the whole statement, and leave the ones around it at their full length.
+
+---
+
+## Implicit filler
+
+LOOK FOR a statement that is completely obvious from the context around it. Maps to `@Prose Standard - No Inert Truth`.
+
+Always cut the whole statement.
+
+### Obvious Negatives `@Example Block`
+
+#### Bad
+
+Do not state the obvious default case.
+```
+If there's no file there, do nothing.
+If no changes were made, don't commit anything.
+```
+
+#### Good
+
+Cut the statement.
+
+### Residual Negatives `@Example Block`
+
+#### Bad
+
+Do not leave specific remnants from a previous discussion that are not a real worry. Often non-sequitur.
+```
+Don't rename the file with a version number, just use the original name.
+```
+
+#### Good
+
+Cut the statement.
+
+---
+
+## Mechanics Restatement
+
+LOOK FOR generic mechanics restated when the surrounding structure or child files already carry them. Maps to `@Prose Standard - No Inert Truth - What the Structure Says`.
+
+Cut the statement unless it changes a local decision or contract.
+
+### `@Example Block`
+
+#### Bad
+
+```
+A cache writes vectors and a search reads them.
+```
+
+#### Good
+
+Cut.
+
+---
+
+## Sibling Contrast Narration
+
+LOOK FOR a contrast between siblings that gives no actionable boundary for routing, ownership, or edit placement. Maps to `@Prose Standard - No Inert Truth - A Contrast With a Sibling`.
+
+Cut it unless the contrast changes where work belongs.
+
+### `@Example Block`
+
+#### Bad
+
+```
+Sibling A does X while Sibling B does Y.
+```
+
+#### Good
+
+Cut, or keep the half that stands without mentioning B.
+```
+Sibling A does X
+```
+
+---
+
+## Inert Truth
+
+LOOK FOR a statement that is true but does not change any action, boundary, or decision in the file. Maps to `@Prose Standard - No Inert Truth`.
+
+Cut the whole statement, even when it is well written.
+
+### `@Example Block`
+
+#### Bad
+
+```
+This is true in `@The System`, but does not affect use here.
+```
+
+#### Good
+
+Cut.
+
+---
+
+## Naming a `@Concept`
+
+LOOK FOR a `@Concept` left as its plain word, a short form of its name, a plural or a possessive. Maps to `@Prose Standard - Naming a Concept`.
+
+### Singular `@Example Block`
+
+#### Bad
+
+Do not pluralize a `@Concept Reference`. Pluralization is not a mechanical change. Different words can have different plural suffixes, even plural roots. Relying on pluralization makes it difficult to replace.
+
+```
+Number all `@<Chapter>`s of the `@<Book>`.
+Number all `@<Appendix>`s of the `@<Book>`.
+```
+
+#### Good
+
+Reword to the singular.
+
+```
+Number each `@<Chapter>` of the `@<Book>`.
+Number each `@<Appendix>` of the `@<Book>`.
+```
+
+### Possessive `@Example Block`
+
+#### Bad
+
+Do not hang a possessive on a `@Concept Reference`.
+
+```
+A `@<Book>`'s title fits on one line.
+It goes to print only on the `@<Editor>`'s word.
+```
+
+#### Good
+
+Reword so the `@Concept Reference` ends the phrase.
+
+```
+The title of a `@<Book>` fits on one line.
+It goes to print only on the word of the `@<Editor>`.
+```
+
+### Plain Word `@Example Block`
+
+#### Bad
+
+Do not leave a `@Concept` as its plain word, as a short form of its name, or as the `@Concept Reference` of a shorter name with the rest in plain words.
+
+```
+Each chapter opens on a new page.
+A `@<Book Publisher>` sets the price. A book with no publisher carries none.
+The price is printed where the `@<Book>` publisher chooses.
+```
+
+#### Good
+
+Name it by its `@Concept Reference`.
+
+```
+Each `@<Chapter>` opens on a new page.
+A `@<Book Publisher>` sets the price. A `@<Book>` with no `@<Book Publisher>` carries none.
+The price is printed where the `@<Book Publisher>` chooses.
+```
+
+### Each Time `@Example Block`
+
+This stood in `@<Book> Standard`. Many plain words are many to change, and no reason to leave them.
+
+#### Bad
+
+Do not leave the plain word because the file belongs to that `@Concept`, or because the word comes up often.
+
+```
+The title of a book is written on the spine of the book. A book printed in multiple volumes has the whole title of the book on each volume. Nothing else is printed on the spine of a book.
+```
+
+#### Good
+
+Name it each time. A pronoun can be used within the same sentence, when clear. Repetition can be cut if another `@Concept` makes it unambiguous.
+
+```
+The title of a `@<Book>` is written on its `@<Spine>`. A `@<Book>` printed in multiple volumes has the whole title on each volume. Nothing else is printed on the `@<Spine>`.
+```
+
+---
+
+## Part of the Sentence
+
+LOOK FOR a `@Concept Reference` tacked on to a sentence that is already whole. Maps to `@Prose Standard - Naming a Concept - Part of the Sentence`.
+
+### Good Use `@Example Block`
+
+Each of these stands where the plain words for its target would have stood, and is left as it is.
+
+```
+A `@<Book>` is bound by `@<Book Publisher> - <Binding>`.
+Run `@<Print a Book>` once the `@<Editor>` has signed the proofs.
+# Trim the title to the width `@<Book> Standard - <Spine>` allows.
+```
+
+A `@Concept Reference Standard - Format - Heading Path` sits in a sentence the way a name does.
+
+```
+A `@<Book>` that passes `@<Book> Standard - <Proofs>` goes to print.
+`@<Print a Book> - <Paper>` sets the weight of each page.
+Fill `@<Book> File Template - Format - <Cover>` before the first `@<Chapter>` is written.
+Where `@<Book Publisher> - <Binding>` and `@<Book> Standard - <Spine>` disagree, the `@<Editor>` decides.
+```
+
+### Prose Test `@Example Block`
+
+The joining word says how a citation was written, and not whether it is needed.
+
+#### Bad
+
+Do not trade the parenthesis for `per` or `see`, at the end of a sentence or in the middle of one. The `@Concept Reference` is as tacked on as it was.
+
+```
+A `@<Book>` is sewn, then glued, per `@<Book Publisher> - <Binding>`.
+The binding, per `@<Book Publisher> - <Binding>`: sewn, then glued.
+```
+
+#### Good
+
+Weigh it as the citation it is, by one of the calls below.
+
+### Cut a Citation `@Example Block`
+
+The sentence says a thing of its own, and the target is only a related place.
+
+#### Bad
+
+Do not tack on a `@Concept Reference` the sentence reads the same without.
+
+```
+A `@<Book>` numbers each `@<Chapter>`. (`@<Magazine> - <Issue Numbers>`)
+```
+
+#### Good
+
+Cut it. The sentence stays as it is.
+
+### Incorporate a Citation `@Example Block`
+
+The sentence names a thing that its target defines.
+
+#### Bad
+
+Do not name the thing in plain words and tack its `@Concept Reference` on after.
+
+```
+A `@<Book>` is bound by the publisher's rules for binding (`@<Book Publisher> - <Binding>`).
+True when `title` has the shape of a book title, per `@<Book> Standard - <Title>`.
+```
+
+#### Good
+
+Reword so the `@Concept Reference` takes the place of the plain words.
+
+```
+A `@<Book>` is bound by `@<Book Publisher> - <Binding>`.
+True when `title` fits `@<Book> Standard - <Title>`.
+```
+
+### `@Concept Reference` Only `@Example Block`
+
+The text lists again what its target lists, and the place needs the list.
+
+#### Bad
+
+Do not list again what the target lists.
+
+```
+## Binding
+
+A `@<Book>` is sewn, then glued, then trimmed, per `@<Book Publisher> - <Binding>`.
+```
+
+#### Good
+
+Let the `@Concept Reference` stand as the whole of the `@Mdai Heading - Body`.
+
+```
+## Binding
+
+`@<Book Publisher> - <Binding>`
+```
+
+### Cut a Restatement `@Example Block`
+
+The text restates its target, and the target already covers the place.
+
+#### Bad
+
+Do not say "this too" of a rule that already covers the place.
+
+```
+An `@<Atlas>` numbers each `@<Chapter>`, as each `@<Book>` does. `@<Book> Standard - <Chapters>`
+```
+
+#### Good
+
+Cut the restatement and its `@Concept Reference`.

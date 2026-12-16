@@ -1,0 +1,53 @@
+# Executable Script
+
+An entry point its host runs once, for one outcome.
+
+---
+
+## Role
+
+An `@Executable Script` gives outside access to what a `@Concept` does. Its host is its caller: the command line interface, or an editor's extension host.
+
+---
+
+## CLI-Tool-First Contract
+
+When the host is the command line interface, what an `@Executable Script` takes and answers there is its primary contract, for a caller outside the `@Grove` and for an `@Agent`.
+
+### One Invocation, One Outcome
+
+A run is synchronous, and ends on one outcome.
+
+### JSON on Stdout, Exit 0 or 1
+
+One JSON document on stdout. Exit 0: the run completed, and any deferred work or warning rides in-band on the JSON. Exit 1: the `@Executable Script` refused or hit an error, and the JSON carries the diagnostic in `error`. An `@Executable Script` catches the errors it expects and words them itself, and one it did not expect still ends in this shape, never as a bare stack trace.
+
+### The Entry `@Function` Is the Boundary
+
+The contract is kept at the entry `@Function` that the command line interface calls, and the `@Executable Script Wrapper` states it.
+
+### Arguments Come From the `@Executable Script Wrapper`
+
+The parser is built from the `@Executable Contract - Arguments` of the `@Executable Script Wrapper`, so the `@Executable Script Wrapper` documents exactly what the `@Executable Script` accepts.
+
+### Long Flags Only
+
+Each flag is written in full, so an invocation reads on its own wherever it is written down. An `@Executable Script` with two modes takes a switch flag in place of a subcommand.
+
+### Every `@Cultivar` by Default
+
+An `@Executable Script` that walks the `@Cultivar - Ecosystem` walks all of it on a bare invocation, and each filter narrows it.
+
+---
+
+## Thin Shim
+
+An `@Executable Script` is a thin shim over the main `@Function` of the `@Executable Module` of its `@Concept`, which `@Code Standard - No Redirects` allows. The shim is the `@Executable Script` as a whole, and its file can hold more than the one call.
+
+Code in the `@Grove` in the same language imports that `@Function` in place of running the `@Executable Script`, whose command line interface is for a caller in another language or outside the `@Grove`.
+
+---
+
+## Public Surface
+
+An `@Executable Script` exposes each entry `@Function`, and each other `@Function` its siblings call. Everything else is private, and each language marks a private name its own way.

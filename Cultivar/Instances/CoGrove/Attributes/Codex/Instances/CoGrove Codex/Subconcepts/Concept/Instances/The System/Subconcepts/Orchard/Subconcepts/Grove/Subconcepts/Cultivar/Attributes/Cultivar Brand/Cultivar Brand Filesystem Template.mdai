@@ -1,0 +1,21 @@
+# Cultivar Brand Filesystem Template
+
+---
+
+## Instructions
+
+When scaffolding, add the `Assets/` folder with a plain `.gitkeep` file.
+
+---
+
+## Format
+
+Given `<Cultivar Name>/Attributes/`:
+
+```
+Cultivar Brand/
+└── Instances/
+	└── <Cultivar Name> Cultivar Brand/
+		├── <Cultivar Name> Cultivar Brand.mdai
+		└── Assets/		  ← Scaffold with .gitkeep
+```

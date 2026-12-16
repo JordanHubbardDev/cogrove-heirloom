@@ -1,0 +1,44 @@
+[project]
+name = "py-cli"
+version = "0.1.0"
+description = "Chartered AI-CLI dispatcher for the CoGrove lineage."
+requires-python = ">=3.14"
+dependencies = []
+
+# `pip install --user .` — non-editable on purpose. The launcher is the only
+# file copied into site-packages; it keeps no path of a `@Grove` and finds the `@Grove`
+# from the current directory on every run. `py_entry.py` and `py_bootstrap.py`
+# stay in the `@Grove` and are never installed. `-e` would tie `pycli` to this
+# one folder again.
+[project.scripts]
+pycli = "pycli_launcher:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["pycli_launcher"]
+
+[tool.pytest.ini_options]
+testpaths = ["Cultivar/Instances"]
+python_files = ["* Test.py"]
+python_functions = ["test_*"]
+addopts = ["--import-mode=importlib"]
+# The `@Grove` `@Folder - Root` on sys.path so `conftest.py` and tests import the root loaders
+# without any installed copy of them.
+pythonpath = ["."]
+cache_dir = ".cache/pytest"
+# The `/tmp` of WSL is a tmpfs with a fixed number of inodes, and a copy of the `@Grove` per test fills
+# it within a few runs. A passing test leaves no folder, and only the last failing run is kept.
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1
+
+# `@Py Gate` ruff invariant — default rule set only (E4/E7/E9 + F).
+[tool.ruff]
+src = ["Cultivar/Instances", "py_entry.py", "py_bootstrap.py", "pycli_launcher.py", "conftest.py"]
+cache-dir = ".cache/ruff"
+
+[tool.ruff.lint]
+# Explicit default set so a future broader enable is a deliberate diff.
+select = ["E4", "E7", "E9", "F"]

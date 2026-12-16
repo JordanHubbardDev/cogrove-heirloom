@@ -1,0 +1,19 @@
+# Mdai Router
+
+---
+
+## Reading or Writing an `@Mdai File` From Code
+
+`@Mdai File Py Module Wrapper` finds any part of the file by its `@Mdai Heading`, and writes a change back in `@Mdai File Standard - Canonical Form`, with no parsing to write. In TypeScript, `@Mdai Heading Ts Module Wrapper` finds the parts.
+
+---
+
+## A File That Would Repeat Most of Another
+
+An `@Amendment` holds only what differs, and a later change to the file it stands on reaches it too.
+
+---
+
+## Rewording an `@Mdai Heading`
+
+`@Mdai Linter` gives the file and line of each `@Concept Reference` that still has the old wording.

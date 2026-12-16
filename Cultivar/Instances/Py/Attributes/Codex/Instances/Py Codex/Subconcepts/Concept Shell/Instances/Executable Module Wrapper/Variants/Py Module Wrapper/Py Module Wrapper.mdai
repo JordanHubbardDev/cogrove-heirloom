@@ -1,0 +1,20 @@
+# Py Module Wrapper
+
+Import contract for a `@Py Module` — what callers may import.
+
+---
+
+## Private Names
+
+Outside an `@Executable Test`, no code reaches an underscore name of another `@Py Module`.
+
+---
+
+## Use
+
+```
+function_name(
+	<subject>,
+	name=<value>
+)
+```

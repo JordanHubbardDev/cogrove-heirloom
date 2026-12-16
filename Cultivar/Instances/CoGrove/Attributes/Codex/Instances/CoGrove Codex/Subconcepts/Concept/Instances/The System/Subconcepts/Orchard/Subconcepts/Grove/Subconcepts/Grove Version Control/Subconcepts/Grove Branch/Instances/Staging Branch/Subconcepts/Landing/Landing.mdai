@@ -1,0 +1,15 @@
+# Landing
+
+The one merge commit the `@Staging Branch` holds for a `@Staging Changeset`.
+
+---
+
+## Local `@Landing`
+
+Made on the `@Machine`, once the `@Quality Gate` passes.
+
+---
+
+## Remote `@Landing`
+
+Made on the `@Remote Repository`, through a `@Staging Pull Request`, once the `@Remote Quality Gate` passes as well.

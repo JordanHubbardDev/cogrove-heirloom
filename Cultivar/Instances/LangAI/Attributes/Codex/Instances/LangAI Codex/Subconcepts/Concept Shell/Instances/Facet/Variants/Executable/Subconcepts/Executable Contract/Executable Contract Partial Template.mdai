@@ -1,0 +1,64 @@
+# Executable Contract Partial Template
+
+---
+
+## Instructions
+
+### Optional Fields
+
+Many fields are optional. Leave out what a name already says, and write the rest in full.
+
+### `@Mdai Heading` Scope
+
+Each `@Mdai Heading` here assumes top-level scope (one `@Executable Contract` per file). If you are using an `@Executable Contract` within an H2 scope, increase the level of each accordingly.
+
+---
+
+## Format
+
+````mdai
+
+## Use
+```
+[ `@Executable Usage - Use` ]
+```
+
+---
+
+## Arguments Table
+
+### [ `@Executable Argument Partial Template` | For each `@Executable Argument`, in call order. ]
+
+---
+
+## Returns
+[ `@Executable Contract - Returns` | Omit when nothing is returned. ]
+
+### Type
+[ `@Executable Contract - Returns - Type` | Omit when the code declares none. ]
+
+---
+
+## Status Table
+
+### [ `@Executable Contract - Status` | For each `status`. Omit the `@Mdai Table` when the result carries none. ]
+
+#### Ok [ Only include if it is. ]
+
+#### Means
+[ `@Executable Contract - Status - Means` ]
+
+#### Keys
+[ `@Executable Contract - Status - Keys` | Omit when there is none. ]
+
+---
+
+## Raises
+[ `@Executable Contract - Raises` | Omit when there is none. ]
+
+---
+
+## [ Name | Only where several sit side by side. ] Invocation
+[ `@Executable Usage - Invocation` | When you would make it, then the call, fenced. Show exactly one; add another only for a use case that is useful and non-intuitive. ]
+
+````

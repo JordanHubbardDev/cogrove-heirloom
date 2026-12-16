@@ -1,0 +1,46 @@
+# Sync DaySteward RegisterBooks Py Script Wrapper
+
+Dispatch the sync of each `@DaySteward RegisterBook` to one `@Agent`, or list each source.
+
+---
+
+## Use
+
+```
+pycli sync_daysteward_registerbooks_py_script
+	[--list]
+```
+
+---
+
+## Arguments Table
+
+### list
+
+#### Description
+
+List each source with the `@DaySteward RegisterBook` it feeds and its Sync State, and dispatch nothing.
+
+#### Type
+
+bool
+
+---
+
+## Returns
+
+### Dispatch
+
+`{"dispatched", "ok", "text"}` once the `@Agent` ends its sync, with its reply. A `@Grove` with no source answers `{"dispatched": false, "ok": true, "why"}`. A dispatch that fails answers `{"dispatched": true, "ok": false, "why", "alert"}`, with what `@DaySteward Alert Py Module Wrapper - fire_alert` returned, and exits 1.
+
+### List
+
+`{"sources": [{name, kind, path, registerbook, sync_state}, ...]}`, each with the `@DaySteward RegisterBook` it feeds and its `@DaySteward RegisterBook Source - Sync State`. A source whose `@Artifact` cannot be read lists with a null `registerbook` and `sync_state`.
+
+---
+
+## List Invocation
+
+```
+pycli sync_daysteward_registerbooks_py_script --list
+```

@@ -1,0 +1,58 @@
+# Web Builder Route Server Py Service Wrapper
+
+Answer each request under `/api/` with a route of one `@Web Builder Site`, on a port of this `@Machine` alone.
+
+---
+
+## Use
+
+```
+pycli web_builder_route_server_py_service
+	--web-builder-site <web-builder-site>
+	--port <port>
+```
+
+---
+
+## Arguments Table
+
+### web-builder-site
+
+#### Description
+
+The name of the `@Web Builder Site`, as its folder is named.
+
+#### Required
+
+#### Type
+
+str
+
+### port
+
+#### Description
+
+The port of `127.0.0.1` it listens on.
+
+#### Required
+
+#### Type
+
+int
+
+---
+
+## Returns
+
+It prints a log line for each request while it runs, which holds no header, and ends where its host stops it.
+
+Exit 1: `{ "error": "<message>" }`, before anything is served, where the `@Grove` holds no `@Web Builder Site` of that name that carries a `@Py Module`.
+
+---
+
+## Basic Invocation
+
+`@Web Builder Route Server` for a `@Web Builder Site`, on a port its host gave it:
+```
+pycli web_builder_route_server_py_service --web-builder-site "Guest Book Web Builder Site" --port 18100
+```

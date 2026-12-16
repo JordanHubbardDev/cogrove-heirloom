@@ -1,0 +1,19 @@
+# Fire DaySteward Reminders Py Script Wrapper
+
+Fire each reminder that has come due, as an alert, and mark it as fired.
+
+---
+
+## Use
+
+```
+pycli fire_daysteward_reminders_py_script
+```
+
+No arguments.
+
+---
+
+## Returns
+
+`{"due", "shown", "reminders"}`: how many reminders had come due, how many showed as an alert, and each one as `{id, title, fires_at, event_key, shown, why}`. The `title` of a reminder of an event that holds none is the event's title as it stands at the tick. `why` says why one showed no alert.

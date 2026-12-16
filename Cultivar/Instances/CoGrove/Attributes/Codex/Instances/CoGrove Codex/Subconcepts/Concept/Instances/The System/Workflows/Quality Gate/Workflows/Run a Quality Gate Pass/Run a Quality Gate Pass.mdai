@@ -1,0 +1,5 @@
+# Run a Quality Gate Pass
+
+Works through what the `@Quality Gate` finds, until each failure is solved or settled with `@The User`.
+
+---

@@ -1,0 +1,19 @@
+# Check a GroveHost Machine Entry Point Py Script Wrapper
+
+Give the main config that `@GroveHost Machine Entry Point Artifact` calls for in this `@Orchard`, and each file the install writes beside it, and report what the `@Machine` still lacks of its `@GroveHost Machine Entry Point`. It reads, and changes nothing.
+
+---
+
+## Use
+
+```
+pycli check_a_grovehost_machine_entry_point_py_script
+```
+
+---
+
+## Returns
+
+JSON. Exit 0: `ok` (no check lacking), `orchard`, `address`, `main_config`, the whole text of the file at `main_config_path`, `grovehost_machine_entry_point_site_config_folder`, `machine_files`, a list of `{ "name", "path", "text" }` for each file the install writes beside Caddy's config, and `checks`, a list of `{ "name", "status", "detail" }` with `status` one of `ok`, `lacking`.
+
+Exit 1: `{ "error": "<message>" }`. It refuses in a `@Grove` inside `Groves/` and in a `@Work Grove`, where it gives the `@Py CLI - Command - Line` that runs it in the right folder. It refuses outside an `@Orchard`. And it refuses where `@GroveHost Machine Entry Point Artifact` is unfilled or holds no address.

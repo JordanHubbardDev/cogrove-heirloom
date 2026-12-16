@@ -1,0 +1,51 @@
+# Review a Concept Name Skill Wrapper
+
+A name that misleads, a name already taken, what to call something new.
+
+---
+
+## Use
+
+```
+`@Review a Concept Name Skill`
+Name: <Name>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Name
+
+#### Description
+
+The name to test. One not yet in use will be tested against what Notes say it is to stand for. Where several are given, they will be compared.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`, or one or more bare stems.
+
+### Notes
+
+#### Description
+
+What the name is to stand for, where no `@Concept` bears it yet, and anything already known about it.
+
+#### Values
+
+Prose.
+
+---
+
+## Outcome
+
+A verdict on each name, and a recommendation, as an `@AI Chat - Report`.
+
+---
+
+## Promise
+
+Each name will be judged by what it tells someone meeting it for the first time, across everything it stands for. The `@Concept - Name` will be left to `@The User`.

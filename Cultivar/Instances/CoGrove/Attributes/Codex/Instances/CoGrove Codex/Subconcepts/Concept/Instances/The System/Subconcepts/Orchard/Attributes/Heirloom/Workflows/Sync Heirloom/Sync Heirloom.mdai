@@ -1,0 +1,91 @@
+# Sync Heirloom
+
+Bring an `@Heirloom` in line with what the official remote holds for its `@Heirloom - Channel`, and tell `@The User` what arrived.
+
+---
+
+## An `@Heirloom` and Nowhere Else
+
+It runs in an `@Heirloom`'s own folder (`@Orchard - Place`). Anywhere else it refuses and says why in a plain sentence: in a `@Grove` inside `Groves/`, in a folder that sits in no `@Orchard`, and in a `@Work Grove`. A `@Grove` in `@Orchard Groves` takes in its own work through `@Bring Staging In`.
+
+---
+
+## The `@Version Control Branch` It Is On
+
+An `@Heirloom` follows its `@Heirloom - Channel`, the `@Main Branch` or the `@Staging Branch`. The sync asks the official remote, the one the `@Heirloom` was cloned from, what it holds for the `@Heirloom - Channel`, and moves the `@Heirloom - Channel` forward onto it. It never changes which one that is, which is `@Install a Grove`'s to set, and an `@Heirloom` on any other `@Version Control Branch` has no `@Heirloom - Channel` and is refused.
+
+It only ever fast-forwards. It makes no merge and no commit, rebases nothing and forces nothing, so an `@Heirloom` that was synced holds exactly the commits the remote holds.
+
+The fetch is signed in as git itself is on the `@Machine`, as `@Bring Staging In - The Remote Comes First` has it. An `@Heirloom` holds no token.
+
+---
+
+## Only an `@Heirloom` Left as Cloned
+
+`@The User` leaves their `@Heirloom` as cloned. One whose `@Heirloom - Channel` holds a commit the remote lacks, or in which a file git tracks has been changed, was not left that way. The sync then moves nothing and reports exactly what is in the way: each such commit, and each such file. What was made there is `@The User`'s to carry into a `@Grove` or to drop, and the sync settles neither.
+
+---
+
+## What Git Does Not Track Is Never Touched
+
+A file git does not track is left as it is, whether or not git ignores it, and each `@Artifact` above all. Where the newer `@Heirloom` tracks a file at a path that already holds one git does not track, the sync names each such path and moves nothing, because git on its own would write over an ignored file without a word.
+
+---
+
+## The `@Version Control Branch` Moves Under the Folder
+
+A `@Version Control Branch` does not otherwise move under a folder, since that changes the files under every `@Agent` at work in it (`@Grove Version Control Standard - Access Control - Protected - A Folder in Use`). An `@Heirloom` is the one `@Grove` where no work is made, so a move loses nothing there, and this `@Workflow` is the one way the `@Heirloom - Channel` moves.
+
+---
+
+## Left Undone by a Merge
+
+Once the `@Heirloom - Channel` has moved, whatever the move changed, `@Install What Arrived` brings the `@Heirloom` in line with it.
+
+A generated file that git tracks arrives with the `@Heirloom - Channel`, as a lock file and each `@Probe Cache` output do, and is never written in an `@Heirloom`, since that would change a file it tracks.
+
+### What Is Left
+
+A step that fails is reported with the `@Command - Line` that does it, and a step that rests on it is held and reported the same way. By then the `@Heirloom - Channel` has moved, and it stays moved: nothing is taken back.
+
+The sync also asks the folder what it lacks before the `@Heirloom - Channel` moves, through `@Check a Grove`, as `@Install What Arrived` asks it after. What it lacks only afterward is what the newer `@Heirloom` asks of the `@Machine`, such as a newer launcher or one of `@Operating System - Package Manager - Packages`, and is reported so that it can be cleared the way `@Install a Grove` clears it. What the folder already lacked is `@The User`'s as it was, and is not reported again.
+
+---
+
+## What Arrived
+
+A sync that moved the `@Heirloom - Channel` reports what arrived, for `@The User` asking what is new.
+
+### `@Landing`
+
+Each `@Landing`, by its title (`@Staging Changeset - Its Title and Summary`).
+
+### Versions
+
+Each `@Release` the `@Heirloom - Channel` passed, by its tag.
+
+### Artifacts Left Behind
+
+Each `Artifacts/` folder left at a path the move emptied of tracked files, as `@Bring Staging In - An Artifact Stays Behind` names them. None is moved.
+
+### Artifacts Wanted
+
+Each `@Artifact` `@The System` names (`@Stub Artifacts - The List Is Read`) that the folder lacks once the `@Heirloom - Channel` has moved.
+
+---
+
+## Each `@Grove` Is Offered
+
+A sync of the `@Heirloom` changes no `@Grove`. Once the `@Heirloom` is up to date, `@The User` is offered `@Sync a Grove` for each `@Grove` inside `Groves/` that descends from it and does not yet hold what it holds, whatever its `upstream`, and each is synced only on their yes. A `@Grove` that was cloned takes its work from its own remote and is left out (`@Sync a Grove - Where It Refuses - In a Grove That Was Cloned`). The offer is the `@Skill`'s to make, since it is made to `@The User`, and the `@Py Script` syncs no `@Grove`.
+
+---
+
+## Nothing New
+
+An `@Heirloom` that already holds what the remote holds is told so, and that is a clean result. Nothing is installed and nothing is restarted.
+
+---
+
+## Out of Reach
+
+A `@Machine` that cannot reach the remote says so in git's own words, and changes nothing.

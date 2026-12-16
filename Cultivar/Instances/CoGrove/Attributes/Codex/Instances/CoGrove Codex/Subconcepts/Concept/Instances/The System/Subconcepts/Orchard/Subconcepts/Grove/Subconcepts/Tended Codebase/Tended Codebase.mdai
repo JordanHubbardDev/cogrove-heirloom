@@ -1,0 +1,21 @@
+# Tended Codebase
+
+A codebase that the `@Grove` tends but does not own. It is a `@Version Control Repository` of its own, kept in one `@Folder` under `Tended Codebases/` at the `@Grove` `@Folder - Root`.
+
+---
+
+## Beside the Codex
+
+A `@Codex` is tracked by the git of the `@Grove`. A Tended Codebase is code the `@Grove` works on and never tracks. The gates never collect it; search still reaches it.
+
+---
+
+## Its Own Rules
+
+A Tended Codebase keeps its own rules: its git conventions, its gates, its instructions for an `@Agent`. The rules of the `@Grove` stop at its folder, and an `@Agent` commits there only when asked.
+
+---
+
+## Documenting
+
+A `@Grove` `@Concept` can describe a Tended Codebase, naming its code in plain backticks. A `@Concept Reference` never resolves into a Tended Codebase.

@@ -1,0 +1,33 @@
+# Sync DaySteward RegisterBooks
+
+Bring each `@DaySteward RegisterBook` up to date from its sources, and the Brief of `@The User` with them.
+
+---
+
+## Cadence
+
+Its `@Cron Schedule` fires every four hours, a cadence `@The User` changes in their own `@Grove`.
+
+`@The User` can also ask for a sync in `@AI Chat`, and the `@Agent` there runs the same `@Skill`.
+
+---
+
+## One `@Agent`
+
+The schedule fires `@Sync DaySteward RegisterBooks Py Script`, whose whole job is to dispatch the `@Skill` to one `@Agent` through `@Dispatch an Agent`. That `@Agent` dispatches `@Sync a DaySteward RegisterBook Source` to an `@Agent - Subagent` for each source, the same way. It writes the matters from the `@AI Chat - Response` of each, since a matter can extend between sources, and then closes each read with what its `@Agent - Subagent` decided for the calendar. It reviews old matters, and builds the Brief.
+
+A `@Grove` with no source dispatches nothing. Each `@Grove` ships its schedule on, so this is how a `@Grove` that has not set up runs.
+
+---
+
+## Timeouts
+
+`@Local Cron Tick Standard - Firing Policy - Timeout` kills a job after an hour, so `@Sync DaySteward RegisterBooks Py Script` gives the whole sync less. The one `@Agent` gives each `@Agent - Subagent` less than its harness gives one `@Command - Run`, so a read that runs long ends as a failed read, and not as a `@Command - Run` cut off around it.
+
+---
+
+## Failure
+
+A dispatch that fails fires an alert from `@Sync DaySteward RegisterBooks Py Script`, the only part still running then.
+
+A read whose dispatch fails, or that is still open once the one `@Agent` has closed each read it could, is a failed read. The one `@Agent` notes it as that source's error, and the next sync reads the source again.

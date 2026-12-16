@@ -1,0 +1,40 @@
+# CoGrove Gate Py Script Wrapper
+
+Run each `@Quality Gate - Check` of `@CoGrove Gate` alone, and give its verdict with each `@Quality Gate - Finding`.
+
+---
+
+## Use
+
+```
+pycli cogrove_gate_py_script
+	[--tier <tier>]
+```
+
+---
+
+## Arguments Table
+
+### tier
+
+#### Description
+
+The `@Quality Gate - Tier` to run.
+
+#### Type
+
+str
+
+#### Default
+
+"full"
+
+#### Values
+
+`fast`, `full`
+
+---
+
+## Returns
+
+The payload of `@Quality Gate Py Module Wrapper - run` for `@CoGrove Gate` alone, as `@Quality Gate Py Script Wrapper - Returns` gives it.

@@ -1,0 +1,81 @@
+# Insert a DaySteward Reminder Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import insert_a_daysteward_reminder_py_module
+```
+
+---
+
+## insert_reminder
+
+Sets one reminder, and returns its row as stored, with a `title` and a `body` only where the reminder was given them. A reminder already set for the same event at the same time, and still to fire, is returned as it stands, and nothing is written.
+
+### Use
+
+```
+insert_reminder(
+	<reminder>
+)
+```
+
+### Arguments Table
+
+#### reminder
+
+##### Description
+
+The reminder, per `insert_reminder - Reminder`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a `reminder` that `insert_reminder - Reminder` refuses, and as `@DaySteward Alert Py Module Wrapper - checked_alert` raises it for its alert. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+
+### Reminder
+
+An object. Any key not named below is refused.
+
+#### event_key
+
+The key of the `@DaySteward Event` the reminder is for. The event is Attending and still to end, or the reminder is refused. A reminder with none is one with no event.
+
+#### minutes_before
+
+How many minutes before the event's start the reminder fires, 0 or more. It comes with `event_key`.
+
+#### fires_at
+
+A time of the reminder's own, as ISO-8601 text. A zoned time moves to `@Machine - Time`. A reminder with no event needs it. A reminder of an event takes it in place of `minutes_before`, and it falls no later than the event's end.
+
+#### title
+
+The title of its alert. A reminder with no event needs one. A reminder of an event that gives none shows the event's title as it stands when the reminder fires.
+
+#### body
+
+The body of its alert. A reminder of an event that gives none says when the event starts, and where, as the event stands when the reminder fires.
+
+#### opens
+
+The link the body of its alert opens, as `checked_alert` takes it.
+
+#### buttons
+
+Each button of its alert, as `checked_alert` takes it.

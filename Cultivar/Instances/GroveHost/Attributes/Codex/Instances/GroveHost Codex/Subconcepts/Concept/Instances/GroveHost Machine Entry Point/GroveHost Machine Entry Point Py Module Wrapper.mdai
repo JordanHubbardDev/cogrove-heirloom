@@ -1,0 +1,288 @@
+# GroveHost Machine Entry Point Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import grovehost_machine_entry_point_py_module
+```
+
+---
+
+## heirloom_orchard
+
+The `@Folder - Root` of the `@Orchard` whose `@Heirloom` is the `@Grove` at `root`, which is the one place a `@Py Script` of `@GroveHost` acts (`@GroveHost Machine Entry Point Standard - Operates from Heirloom`).
+
+### Use
+
+```
+heirloom_orchard(
+	py_cli_command=<py_cli_command>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### py_cli_command
+
+##### Description
+
+The `@Py CLI - Command` of the `@Py Script` or `@Py Service` that asks, with each argument it was given, as a refusal gives it back.
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Grove - Primary` `@Folder` or the `@Folder` of a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+Path
+
+### Raises
+
+`ValueError` in a `@Grove` in `@Orchard Groves`, giving `py_cli_command` as it runs in the `@Heirloom` through `pycli -C`; in a `@Work Grove` of the `@Heirloom`, giving it as it runs in the `@Grove` it sits in; and outside an `@Orchard`, saying there is no entry point. `RuntimeError` outside a `@Version Control Repository`.
+
+---
+
+## orchard_address
+
+Where the `@Orchard` is served, as `@GroveHost Machine Entry Point Artifact` of the `@Grove` at `root` holds it: `localhost`, or a domain.
+
+### Use
+
+```
+orchard_address(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder - Root`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+str
+
+### Raises
+
+`ValueError` where `@GroveHost Machine Entry Point Artifact` is missing, is a stub, or holds nothing under `Address`, naming `@GroveHost Machine Entry Point File Template`; and where what it holds is neither `localhost` nor a domain of two labels or more.
+
+---
+
+## main_config
+
+The whole text of Caddy's main config for an `@Orchard` served at `address`, per `@GroveHost Machine Entry Point Standard - Main Config`: the one for `localhost`, and for any other `address`, the one for a domain.
+
+### Use
+
+```
+main_config(
+	<address>
+)
+```
+
+### Arguments Table
+
+#### address
+
+##### Description
+
+Where the `@Orchard` is served, as `orchard_address` returns it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## main_config_path
+
+The path of the `@GroveHost Machine Entry Point - Main Config`: `Caddyfile` in `config_folder`.
+
+### Use
+
+```
+main_config_path(
+	config_folder=<config_folder>
+)
+```
+
+### Arguments Table
+
+#### config_folder
+
+##### Description
+
+The folder Caddy's config sits in. Defaults to `/etc/caddy`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
+## site_config_folder
+
+The path of the `@GroveHost Machine Entry Point - Site Config - Folder`: `sites` in `config_folder`.
+
+### Use
+
+```
+site_config_folder(
+	config_folder=<config_folder>
+)
+```
+
+### Arguments Table
+
+#### config_folder
+
+##### Description
+
+The folder Caddy's config sits in. Defaults to `/etc/caddy`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
+## machine_files
+
+Each file the install writes beside Caddy's config, as `{ "name", "path", "text" }`: what `@Operating System Service Py Module Wrapper - view_file` gives for the service of Caddy, which sees `orchard` and only reads it, then each that `@Operating System Service Py Module Wrapper - install_files` gives for `@GroveHost Program Py Module Wrapper - service_kind`.
+
+### Use
+
+```
+machine_files(
+	<orchard>,
+	user=<user>,
+	system_folder=<system_folder>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `heirloom_orchard` returns it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+#### user
+
+##### Description
+
+The name of the account of `@The User`.
+
+##### Required
+
+##### Type
+
+str
+
+#### system_folder
+
+##### Description
+
+The folder that stands for `/`. Defaults to `/`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[dict]
+
+### Raises
+
+As `@Operating System Service Py Module Wrapper - install_files` raises.
+
+---
+
+## CADDY_SERVICE
+
+The name the package of Caddy gives its service.
+
+### Type
+
+str

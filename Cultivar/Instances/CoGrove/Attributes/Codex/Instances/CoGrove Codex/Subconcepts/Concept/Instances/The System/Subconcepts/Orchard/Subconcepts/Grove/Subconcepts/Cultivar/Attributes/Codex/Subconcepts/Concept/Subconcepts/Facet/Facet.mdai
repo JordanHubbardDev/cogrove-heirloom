@@ -1,0 +1,35 @@
+# Facet
+
+The role a file plays for the `@Concept` that carries it.
+
+---
+
+## Body
+
+Any `@Concept` can carry any `@Facet`.
+
+Each file of a `@Concept` plays one `@Facet`.
+
+---
+
+## Family
+
+One `@Facet` can be a `@Variant` of another, which makes a `@Variant - Family`. A `@Facet - Record` is then one of each `@Facet - Schema` above it as well.
+
+---
+
+## Authority Flow
+
+Authority flows in a `@Concept` from one `@Facet` to another according to `@Intent Over Implementation`; from intent to implementation.
+
+---
+
+## Schema
+
+The `@Concept - Folder` of the `@Facet` itself, where it defines itself.
+
+---
+
+## Record
+
+A file that plays the `@Facet` for some `@Concept`, in the `@Concept - Folder` of that `@Concept`.

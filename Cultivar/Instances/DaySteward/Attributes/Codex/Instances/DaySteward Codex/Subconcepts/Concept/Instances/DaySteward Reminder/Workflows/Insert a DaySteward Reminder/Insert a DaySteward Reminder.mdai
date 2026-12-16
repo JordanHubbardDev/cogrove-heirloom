@@ -1,0 +1,13 @@
+# Insert a DaySteward Reminder
+
+Set a reminder: a time, and the alert to fire at it.
+
+---
+
+## Body
+
+A `@Cultivar` imports `@Insert a DaySteward Reminder Py Module`, and an `@Agent` calls `@Insert a DaySteward Reminder Py Script Wrapper`.
+
+The reminder is checked whole before it is written: its event is Attending and still to end, and its alert is one `@DaySteward Alert` can show.
+
+Code works out the time of a reminder given in minutes before its event's start. The same reminder set twice for an event is one row, so it fires once.

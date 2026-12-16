@@ -1,0 +1,59 @@
+# DaySteward Feed Source Py Script Wrapper
+
+Read a calendar feed into a file: each occurrence in the days ahead, keyed, with its time.
+
+---
+
+## Use
+
+```
+pycli daysteward_feed_source_py_script
+	--source <The feed's name>
+	[--days <Days ahead to read>]
+```
+
+---
+
+## Arguments Table
+
+### source
+
+#### Description
+
+The name of the `@Artifact` of the `@DaySteward Feed Source` to read.
+
+#### Required
+
+#### Type
+
+str
+
+### days
+
+#### Description
+
+How many days ahead to read, counted from today's midnight, 1 or more.
+
+#### Type
+
+int
+
+#### Default
+
+30
+
+---
+
+## Returns
+
+`{"file", "source", "from", "to", "events", "held", "unreadable"}`: the `@Grove - Path` of the file the read is written to, the span it covers, and how many occurrences it holds, how many of those the calendar already holds, and how many could not be read. `@DaySteward Feed Source Py Module Wrapper - read_feed - File` gives the file's shape.
+
+---
+
+## Invocation
+
+Two weeks of a feed.
+
+```
+pycli daysteward_feed_source_py_script --source "Team Calendar" --days 14
+```

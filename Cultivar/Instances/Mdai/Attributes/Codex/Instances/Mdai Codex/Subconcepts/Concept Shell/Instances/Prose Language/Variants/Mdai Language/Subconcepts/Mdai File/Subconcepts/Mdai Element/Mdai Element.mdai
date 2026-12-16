@@ -1,0 +1,11 @@
+# Mdai Element
+
+Sets the meta information in an `@Mdai File` apart from its content, so that any tool can parse it.
+
+---
+
+## Line
+
+Each line of an `@Mdai File` is an `@Mdai Element` or is content, and a reader can tell which by syntax alone.
+
+An `@Mdai Element` is always a whole line. What is written within a line, such as a `@Concept Reference`, is part of whatever that line is.

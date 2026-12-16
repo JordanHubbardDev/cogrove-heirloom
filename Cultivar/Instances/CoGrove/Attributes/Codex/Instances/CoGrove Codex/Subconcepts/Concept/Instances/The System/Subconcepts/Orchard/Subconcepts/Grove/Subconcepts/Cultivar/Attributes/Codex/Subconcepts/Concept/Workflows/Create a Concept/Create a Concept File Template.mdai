@@ -1,0 +1,21 @@
+# Create a Concept File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+```mdai
+# [ `@Mdai File Title` ]
+
+[ `@Mdai Definition` ]
+
+---
+
+## Folder Layout Construction
+
+[ `@Folder Layout Partial Template` ]
+```

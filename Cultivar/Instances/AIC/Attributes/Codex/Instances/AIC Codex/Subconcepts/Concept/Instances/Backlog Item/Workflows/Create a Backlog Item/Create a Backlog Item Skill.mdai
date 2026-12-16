@@ -1,0 +1,120 @@
+# Create a Backlog Item Skill
+
+---
+
+## Use
+
+```
+`@Create a Backlog Item Skill`
+Capture: <Capture>
+Name: <Name>
+Category: <Category>
+Readiness: <Readiness>
+Body: <Body>
+```
+
+---
+
+## Arguments Table
+
+### Capture
+
+#### Description
+
+The work to capture, whether `@The User` raised it or a review offered it.
+
+#### Required
+
+#### Values
+
+Prose.
+
+### Name
+
+#### Description
+
+The label of the card, saying the goal of the work. Its Category letter is not part of it.
+
+#### Default
+
+Proposed from Capture, and ratified with whoever captured it.
+
+### Category
+
+#### Description
+
+Where the card stands on the backlog (`@Backlog Item - Category`).
+
+#### Values
+
+The letter of `@Backlog Item - Category`.
+
+#### Default
+
+Proposed from Capture, and ratified with whoever captured it.
+
+### Readiness
+
+#### Description
+
+Whether the work can start as the card leaves it (`@Backlog Item - Readiness`).
+
+#### Values
+
+A rung of `@Backlog Item - Readiness`.
+
+#### Default
+
+Proposed from Capture, and ratified with whoever captured it.
+
+### Body
+
+#### Description
+
+What the card says of the work, beyond its attributes.
+
+#### Values
+
+Prose.
+
+#### Default
+
+Derived from Capture, with the reasoning that came with it.
+
+---
+
+## Goal
+
+Keep work that is not being done now on a `@Backlog Item` of its own, as it was meant, so that whoever takes it up later can start from the card.
+
+---
+
+## Preparation
+
+### Learn the Work
+
+Read the Capture, and what it touches in `@The System`. Go on when you could tell the work, as it was meant, to someone who was not there when it came up.
+
+---
+
+## The Steps
+
+### Settle It With Whoever Captured It
+
+Whoever captured the work knows what they meant by it. Propose the card to them, and settle it before it is filed, since its Category letter and Name name its folder and its file. Where nobody is there to ask, the call is yours.
+
+### Write the Card
+
+The card is an `@Artifact` of `@Backlog Item`, in the shape of `@Backlog Item File Template`. Its `@Concept - Name` is its Category letter, a space, and its Name.
+
+---
+
+## Completeness Condition
+
+The card is filed, and whoever captured the work would say it holds what they meant. Someone who takes it up later, cold, with only the card and `@The System`, understands the work as it was meant, and starts from everything already known of it, with none of it to work out again. The card holds no more than that takes.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

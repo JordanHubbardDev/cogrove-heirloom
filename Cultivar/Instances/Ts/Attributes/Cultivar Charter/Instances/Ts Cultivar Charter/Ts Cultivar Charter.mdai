@@ -1,0 +1,27 @@
+# Ts Cultivar Charter
+
+---
+
+## Framing
+
+Much of the value of a `@Cultivar` is made real where people and other systems encounter it. The web's native ground is JavaScript; a `@Cultivar` needs a durable way to manage that as a `@Grove`'s surface grows.
+
+`@Ts` gives an AI-managed `@Cultivar` a shared TypeScript floor to inherit, so its language layer begins as known ground rather than another design problem.
+
+---
+
+## Minimum Working State
+
+A `@Cultivar` can inherit a working TypeScript layer.
+
+---
+
+## Production
+
+`@Ts` is an adaptable foundation for building and shipping TypeScript across the `@Grove`. Its libraries and tooling map cleanly onto each implementation's technical environment, carrying common concerns without taking ownership of the application.
+
+---
+
+## Dream
+
+`@Ts` is a library of implementation-independent TypeScript capabilities. A component, layout, or `@Function` is authored once and maps naturally into whatever technical environment needs it.

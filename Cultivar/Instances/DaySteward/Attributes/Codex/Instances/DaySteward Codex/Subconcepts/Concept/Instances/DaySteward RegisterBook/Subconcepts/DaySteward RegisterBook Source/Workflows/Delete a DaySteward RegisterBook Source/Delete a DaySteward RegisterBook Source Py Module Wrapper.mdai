@@ -1,0 +1,51 @@
+# Delete a DaySteward RegisterBook Source Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import delete_a_daysteward_registerbook_source_py_module
+```
+
+---
+
+## delete_source
+
+Drops one source, per `@Delete a DaySteward RegisterBook Source`: removes each event the calendar holds from it, with each unfired reminder of one, then the folder of its `@Artifact`. Returns `{source, events, reminders, record}`, with the count of events and of reminders removed, and the path the `@Artifact` had.
+
+The `@Artifact` goes last, so a source whose drop fails partway can be dropped again.
+
+### Use
+
+```
+delete_source(
+	<source>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a name no `@Artifact` of a source holds, and for an `@Artifact` that is not in a `@Concept - Folder` under an `Artifacts/` collector.

@@ -1,0 +1,15 @@
+# DaySteward Notebook
+
+The `@DaySteward RegisterBook` for notes: the native notebook, which holds `@The User`'s own writing beside each note pulled in from outside.
+
+---
+
+## Native Notebook
+
+Each note is a `@DaySteward Note`. A note kept in an outside notes system is pulled in as a copy, so the notes of `@The User` sit in one place for each `@Agent` of theirs to manage.
+
+---
+
+## Pulled Once
+
+A notes source is scanned once, at its first sync, which takes in each note that `@DaySteward RegisterBook - General Rules` and `@DaySteward RegisterBook Source - Preferences` name. After that no sync reads it, and a note is pulled or pushed only when `@The User` asks.

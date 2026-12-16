@@ -1,0 +1,103 @@
+# Declare a GroveHost Program Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import declare_a_grovehost_program_py_module
+```
+
+---
+
+## declare_grovehost_program
+
+Give the `@Grove` named `primary_grove` its port and write its declaration. The port is the one it already declares where no other `@Grove` declares it too, and otherwise the lowest from 18100 that no other `@Grove` of `orchard` declares and `listening` answers no for. Returns `primary_grove`, `declaration`, `service`, `arguments` and `port`. It starts nothing.
+
+### Use
+
+```
+declare_grovehost_program(
+	orchard=<orchard>,
+	primary_grove=<primary_grove>,
+	service=<service>,
+	arguments=<arguments>,
+	listening=<listening>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+
+##### Required
+
+##### Type
+
+Path
+
+#### primary_grove
+
+##### Description
+
+The folder name of the `@Grove`.
+
+##### Required
+
+##### Type
+
+str
+
+#### service
+
+##### Description
+
+The `@Py Service` it runs, by its name on `pycli`.
+
+##### Required
+
+##### Type
+
+str
+
+#### arguments
+
+##### Description
+
+Each word the service is started with, in order. The port is left out.
+
+##### Type
+
+Sequence[str]
+
+##### Default
+
+()
+
+#### listening
+
+##### Description
+
+Whether something on the `@Machine` listens on a port, called as `listening(<port>)`. Defaults to trying the port on `127.0.0.1`.
+
+##### Type
+
+Callable[[int], bool] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` where `orchard` holds no `@Grove` of that name, where `@GroveHost Program Py Module Wrapper - write_declaration` would turn the service or an argument back, and where no port is free. Nothing is written first.

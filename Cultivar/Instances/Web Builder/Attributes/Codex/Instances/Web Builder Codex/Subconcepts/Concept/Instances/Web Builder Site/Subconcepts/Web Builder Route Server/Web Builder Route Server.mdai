@@ -1,0 +1,45 @@
+# Web Builder Route Server
+
+Answers every request that a `@Web Builder Site` receives under `/api/`, with the matching route from the `@Py Module` of that `@Web Builder Site`.
+
+---
+
+## One Router
+
+`@Web Builder Route Server` is a router, written once and shared by every `@Web Builder Site`. Each one writes only its own `@Web Builder Site - Routes`.
+
+---
+
+## A Route Runs as the `@Grove` Stands
+
+Every route runs separately from `@Web Builder Route Server`, using the code of the `@Web Builder Site` and the `@Cultivar - Ecosystem` as they are at that moment. A route that was just written or changed answers on the very next request.
+
+`@Web Builder Route Server` itself needs a restart only when its own code changes, or when a package it runs on does. Whoever makes that change runs `@Restart a GroveHost Program`.
+
+Routes run side by side, up to a limit. A route that runs past its time limit is stopped, and the others go on answering.
+
+---
+
+## What It Answers
+
+When a route returns, the answer is 200 with whatever the route returned, or 201 for a `POST`. When a route raises `@Web Builder Route Server Py Module Wrapper - RouteRefusal`, the answer is 400 with the words of that refusal.
+
+`@Web Builder Route Server` refuses some requests without running a route: 404 when no route answers at the address, 400 when a `POST` is not a JSON object, 413 when it is too large, and 429 when posts come too often.
+
+When a route fails in any other way, the answer is 500, and when it runs past its time limit, the answer is 504. Both come with a fixed message. The error itself goes only to the log of `@Web Builder Route Server`, because it may say something the route would never have returned. That includes a `ValueError`, which is what a `@Py Module` of the `@Grove` raises, in words that name the files and columns of the `@Grove`.
+
+---
+
+## A `@Visitor`'s Write
+
+`@Web Builder Route Server` limits how often a `POST` can be sent, both by one sender and by all senders together. A sender is known by the address that the entry point passes on. The count is kept in memory, so it starts over after a restart.
+
+`@Web Builder Route Server` also limits how large a `POST` can be.
+
+---
+
+## What It Owes Its Host
+
+The `@Py Service` runs `@Web Builder Route Server` for one `@Web Builder Site`, and keeps to `@GroveHost Program Standard - Service`. It listens only on its own port of `127.0.0.1`. It never logs a header, because when a `@Grove` asks for a password, every request carries that password in one.
+
+A `@Web Builder Site` that the `@Grove` does not have, or that has no `@Py Module`, is refused before anything is served.

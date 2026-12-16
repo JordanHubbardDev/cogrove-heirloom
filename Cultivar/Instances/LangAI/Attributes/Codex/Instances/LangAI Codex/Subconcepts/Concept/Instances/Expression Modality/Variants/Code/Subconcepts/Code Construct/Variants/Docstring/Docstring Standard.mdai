@@ -1,0 +1,7 @@
+# Docstring Standard
+
+---
+
+## Placement
+
+A `@Code File` that is a `@Facet` carries no in-source docstring. The construct's contract is its `@Executable Wrapper`, per `@Executable Wrapper - Contract Echo`.

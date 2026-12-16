@@ -1,0 +1,13 @@
+# Mdai Heading Standard
+
+---
+
+## Line
+
+An `@Mdai Heading` is one line. It is not blank, and holds no ` - `, which separates the parts of a `@Concept Reference`. No two directly under the same `@Mdai Heading` match the same segment of a `@Concept Reference Standard - Format - Heading Path`.
+
+---
+
+## H1
+
+The one H1 of a file is its `@Mdai File Title`. An H1 in the `@Mdai Body` is an error, and is read as text where it sits.

@@ -1,0 +1,139 @@
+# Skill Standard
+
+---
+
+## Earns Its Place
+
+A `@Concept` carries a `@Skill` when it has a procedure that takes the judgment of an `@Agent`, and that procedure is run more than once.
+
+---
+
+## `@Skill Wrapper`
+
+Each `@Skill` has a `@Skill Wrapper`.
+
+---
+
+## Prose Address
+
+A `@Skill` is written in the second person, and gives its instructions in the imperative. What must hold is stated as a fact.
+
+---
+
+## Goal
+
+A capable `@Agent` could do the work from the Goal and the information it is pointed to, with the steps covered up.
+
+---
+
+## `@Concept Reference`
+
+A `@Skill` runs another by naming that `@Skill`, as code imports code and not its docs. From outside, whoever points to it names its `@Skill Wrapper`.
+
+---
+
+## The Steps
+
+### Judgment
+
+A step arranges the work around the judgment of the `@Agent`, and never scripts the judgment itself.
+
+#### `@Example Block`
+
+##### Bad
+
+Do not script the judgment. The reading can only find what one of the questions asks about.
+
+```
+### Weigh Each Sentence
+
+List every sentence of the manuscript. Ask of each whether it is true, whether it is needed, whether it is in the right chapter, and whether it is spelled correctly.
+```
+
+##### Good
+
+Say what to learn, and when enough is known. Give the goal, show it met, and leave the judgment open.
+
+```
+## Preparation
+
+### Learn What It Is About
+
+Read the manuscript, and whatever it was written from. Go on when you could tell its story to someone with the manuscript closed.
+
+## The Steps
+
+### Edit It
+
+The aim is a `@<Book>` its reader finishes. `@<Book Example>` shows one. You can move anything.
+```
+
+### What a Step Does
+
+A step sets one part of the work in its place, after what comes before it and ahead of what follows. That takes a choice from the `@Agent`, and one of two things makes it worth taking.
+
+A part with neither is not a step. What there is to know for it is given with the rest, all at once, and the `@Agent` does the work as it judges best.
+
+#### The Finished Work Depends on It
+
+Done in another place, or together with the rest, the part would leave the finished work substantially different.
+
+#### It Spares a Cost
+
+Done in its place, the part spares a cost, and the cost is worth more than the choice.
+
+#### Inside a Step
+
+A step names what the `@Agent` needs to know for that part, plainly. It says what the `@Agent` may do, where that is wider than it would assume.
+
+An `@Mdai Heading` inside a step sets a part in its place for one of the same two reasons, or it names something to know, and sets no order.
+
+#### `@Example Block`
+
+In `@<Print a Book> Skill`, each copy is printed, left to dry, and bound.
+
+##### Bad
+
+Do not give each part a step of its own where nothing calls for the order. Every copy is now printed before the first is bound.
+
+```
+### Print Them
+
+Print each copy.
+
+### Let Them Dry
+
+Leave each copy for an hour.
+
+### Bind Them
+
+`@<Bind a Book> Skill` for each copy.
+```
+
+##### Good
+
+Make them one step. The one thing the order hangs on is how long a copy takes to dry, so give that as a fact, and the `@Agent` arranges the rest.
+
+```
+### Print and Bind Them
+
+#### Dry Time
+
+When a copy is printed, it needs an hour to dry from the time it comes out.
+
+#### Binding Procedure
+
+`@<Bind a Book> Skill` has the procedure for binding each copy.
+```
+
+---
+
+## An Early End
+
+Where the work can stop early, the `@Skill` says what state that leaves it in, and where the state is kept.
+
+---
+
+## Completeness Condition
+
+It keeps what the `@Skill Wrapper - Promise` says, from the side of whoever does the work.

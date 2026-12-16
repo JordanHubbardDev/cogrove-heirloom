@@ -1,0 +1,9 @@
+# Expression Modality
+
+The way a statement is expressed and interpreted, either mechanically or with judgment.
+
+---
+
+## Within a File
+
+A file can hold more than one `@Expression Modality`. A `@Comment` in a `@Code File` is `@Prose`, and a name or a key in a `@Prose File` is `@Code`. Each statement is held to the rules of the one it is written in, whichever file holds it.

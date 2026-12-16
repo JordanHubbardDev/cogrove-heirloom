@@ -1,0 +1,41 @@
+# DaySteward Cultivar Source File Template
+
+---
+
+## Instructions
+
+The shape of the `@Artifact` of one source a peer `@Cultivar` defines, under the name `@The User` gives the source. It holds the preferences `@Mdai Body Section` of the one `@DaySteward RegisterBook` the source feeds, and leaves out the others. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+
+---
+
+## Format
+
+```mdai
+# [ The name `@The User` gives the source. ]
+
+[ What the source is, in a line. ]
+
+---
+
+## Peer `@Concept`
+
+[ A `@Concept Reference` to the `@Concept` of the peer `@Cultivar` that defines the source. ]
+
+---
+
+## DaySteward Inbox Preferences
+
+[ Which messages to take in and which to leave out, and where a first read starts: with the source's history, or fresh from now. ]
+
+---
+
+## DaySteward Calendar Preferences
+
+[ What `@The User` follows from this source and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+
+---
+
+## DaySteward Notebook Preferences
+
+[ Which sorts of notes to pull in. ]
+```

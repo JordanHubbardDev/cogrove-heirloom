@@ -1,0 +1,39 @@
+# Mdai Digest
+
+---
+
+## `@Mdai`
+
+`@Mdai` is Markdown with a few firm rules, optimized for use with AI.
+
+### Implements `@Concept Reference`
+
+`@Mdai` is built around the `@Concept Reference`: a name in backticks with an `@` in front, which resolves to a single file in the `@Cultivar - Ecosystem`, wherever that file sits, or to an `@Mdai Heading` in that file.
+
+#### An `@Mdai Heading` Is an Address
+
+An `@Mdai Heading` is written the way Markdown writes one, and is also a name that a `@Concept Reference` can point to. Rewording one is closer to renaming something in code than to editing a sentence.
+
+### An `@Mdai File` Opens With What It Is
+
+An `@Mdai File` is its `@Mdai Preamble`, which says what the file is, and then its `@Mdai Body`. The `@Mdai Preamble` is often all an `@Agent` sees before deciding whether to open the file, so it can carry an `@Mdai Definition`: one line for what the name leaves unsaid.
+
+### `@Mdai Structure` Takes the Place of Lists and Tables
+
+An `@Mdai File` has no bullet lists and no pipe tables. It has the `@Heading List` and the `@Mdai Table`, which are built from `@Mdai Heading`s, so a single item or a single cell has an address too.
+
+Other content that keeps coming up has an `@Mdai Structure` of its own, such as an `@Example Block`, or a `@Threshold` for a decision that takes judgment.
+
+### `@Code` Reads an `@Mdai File` Too
+
+Some of what looks like documentation is also what runs. The `@Py Script Wrapper` that tells an `@Agent` how to call a `@Py Script` is where the `@Py Script` itself gets its arguments, so there is no second copy to fall behind.
+
+### Tools
+
+#### `@Mdai Linter`
+
+The `@Mdai Linter` checks the `@Prose` of a `@Grove`, and the `@Concept Reference`s in its `@Code`, for naming, structure, uniqueness, and other best practices. Whether content has taken the right `@Mdai Structure` is still a judgment for whoever writes it.
+
+#### `@CoGrove IDE Extension`
+
+`@CoGrove IDE Extension` makes `@Mdai` a language the editor knows, where a `@Concept Reference` can be followed, and a finding of `@Mdai Linter` shows on the line it is about.

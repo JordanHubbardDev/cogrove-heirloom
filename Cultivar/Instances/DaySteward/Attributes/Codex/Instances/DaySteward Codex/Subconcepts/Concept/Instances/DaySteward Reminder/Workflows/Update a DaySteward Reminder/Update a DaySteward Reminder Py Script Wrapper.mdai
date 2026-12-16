@@ -1,0 +1,57 @@
+# Update a DaySteward Reminder Py Script Wrapper
+
+Change a reminder that is still to fire: when it fires, its event, or what its alert says.
+
+---
+
+## Use
+
+```
+pycli update_a_daysteward_reminder_py_script
+	--id <The reminder's id>
+	--changes <JSON: what to change>
+```
+
+---
+
+## Arguments Table
+
+### id
+
+#### Description
+
+The `id` of the reminder, as `@Insert a DaySteward Reminder Py Script Wrapper` returns it.
+
+#### Required
+
+#### Type
+
+int
+
+### changes
+
+#### Description
+
+JSON object of what to change, keyed as `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder` keys a reminder. A `minutes_before` or `fires_at` takes the place of the time the reminder holds. A `title` or `body` given as null leaves a reminder of an event to show the event's.
+
+#### Required
+
+#### Type
+
+json.loads
+
+---
+
+## Returns
+
+`{"reminder": <row>}`: the reminder as it now stands.
+
+---
+
+## Invocation
+
+Five minutes before its event, in place of the time it was set for.
+
+```
+pycli update_a_daysteward_reminder_py_script --id <id> --changes "{\"minutes_before\": 5}"
+```

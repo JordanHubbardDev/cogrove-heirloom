@@ -1,0 +1,21 @@
+# Py File File Template
+
+---
+
+## Instructions
+
+`@Py File Standard - Imports` says which file carries the `py_bootstrap` line, and when it carries `# noqa: F401`.
+
+---
+
+## Format
+
+```python
+# imports from outside the grove the file uses, e.g.:
+# import sys
+
+import py_bootstrap  # noqa: F401
+
+# imports by programmatic name the file uses, e.g.:
+# import py_lib_py_module
+```

@@ -1,0 +1,149 @@
+# Move Files Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import move_files_py_module
+```
+
+---
+
+## perform_move_and_regenerate
+
+A move made whole: `perform_move`, then every `@Probe Cache` output regenerated, which `@Sync Probe Caches` commits. A move that is refused regenerates nothing.
+
+### Use
+
+```
+perform_move_and_regenerate(
+	old_path=<old_path>,
+	new_path=<new_path>
+)
+```
+
+### Arguments Table
+
+#### old_path
+
+##### Description
+
+As `perform_move` takes it.
+
+##### Required
+
+##### Type
+
+str
+
+#### new_path
+
+##### Description
+
+As `perform_move` takes it.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+What `perform_move` returns.
+
+#### Type
+
+dict
+
+### Raises
+
+What `perform_move` raises.
+
+---
+
+## perform_move
+
+One move of several: plans, executes, and commits, then has `@Concept Py Module` forget the `@Cultivar - Ecosystem` it read before the move. Each `@Probe Cache` output is left as it was, for a caller that regenerates them once its last move is made. A file git does not track moves or is rewritten on disk and stays uncommitted. Raises `ValueError` before anything moves: on validation refuse, while a merge is open in the folder, and where a tracked file the move would commit holds uncommitted changes, each of which it names.
+
+### Use
+
+```
+perform_move(
+	old_path=<old_path>,
+	new_path=<new_path>
+)
+```
+
+### Arguments Table
+
+#### old_path
+
+##### Description
+
+The file or folder to move, as a `@Grove - Path`.
+
+##### Required
+
+##### Type
+
+str
+
+#### new_path
+
+##### Description
+
+The `@Grove - Path` it ends up at, including its own name: never a folder to move it into. The parent folder must exist, and nothing may sit at the path yet.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+JSON object with statistics from the move.
+
+#### Type
+
+dict
+
+---
+
+## uncommitted_in_the_way
+
+Each tracked file with uncommitted changes that a run of moves would commit, read before the first of them is made, so a caller can refuse the run as a whole. Each move is read against the tree as it is now.
+
+### Use
+
+```
+uncommitted_in_the_way(
+	<moves>
+)
+```
+
+### Arguments Table
+
+#### moves
+
+##### Description
+
+Each move of the run, in order, as `(old_path, new_path)` as `perform_move` takes them.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+list[tuple[str, str]]
+
+### Returns
+
+Each such file as a `@Grove - Path`, sorted. Empty where nothing holds the run up.
+
+#### Type
+
+list[str]

@@ -1,0 +1,39 @@
+# GroveHost Program
+
+Allows live read and write to the `@Grove` from outside it, over the web.
+
+---
+
+## Promises
+
+### Runs What a `@Grove` Declares
+
+A `@GroveHost Program` is the service its `@Grove` declares, run as declared. `@GroveHost` knows nothing of what the service does, and a `@Grove` that declares none has none running.
+
+### Kept Running
+
+A `@GroveHost Program` stays up with no one tending it. It comes back when it stops and when the `@Machine` restarts, and on a `@Remote Machine` it runs with no one logged in.
+
+---
+
+## Declaration
+
+`@GroveHost Program Artifact`, where a `@Grove` names the service it runs, and holds the port it is given.
+
+---
+
+## Service
+
+The service that the `## Declaration` names, which the `@GroveHost Program` runs.
+
+---
+
+## Port
+
+The port of the `@Machine` that the `@GroveHost Program` of one `@Grove` listens on.
+
+---
+
+## Unit
+
+What keeps the `@GroveHost Program` of one `@Grove` running on the `@Machine`.

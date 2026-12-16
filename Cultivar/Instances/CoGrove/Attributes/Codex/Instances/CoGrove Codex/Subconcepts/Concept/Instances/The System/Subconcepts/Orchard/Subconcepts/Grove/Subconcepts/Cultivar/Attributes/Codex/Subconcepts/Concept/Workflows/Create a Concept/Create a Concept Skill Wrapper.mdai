@@ -1,0 +1,51 @@
+# Create a Concept Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Create a Concept Skill`
+Existing `@Instance`: <Existing Instance>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Existing `@Instance`
+
+#### Description
+
+A draft `@Concept` to continue, if any.
+
+#### Values
+
+Any `@Instance` of `@Concept`.
+
+#### Default
+
+Will create a new `@Concept` if none is provided.
+
+### Notes
+
+#### Description
+
+Prose description of the new `@Concept` — purpose, rough shape, any relevant context.
+
+#### Values
+
+Prose.
+
+---
+
+## Outcome
+
+A new, reviewed `@Concept - Folder`.
+
+---
+
+## Promise
+
+Notes will be taken however rough they are. Whether the idea is a `@Concept` at all will be judged first, and the caller will be heard before it is built.

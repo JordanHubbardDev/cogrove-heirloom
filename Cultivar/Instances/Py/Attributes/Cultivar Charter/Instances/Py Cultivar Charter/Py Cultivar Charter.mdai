@@ -1,0 +1,27 @@
+# Py Cultivar Charter
+
+---
+
+## Framing
+
+Not every part of a `@Cultivar` is its product. It also has to keep its own technical world in order, through work that must be direct, flexible, and close to `@The System`.
+
+`@Py` gives an AI-managed `@Cultivar` a shared Python floor to inherit, so its language layer begins as known ground rather than another design problem.
+
+---
+
+## Minimum Working State
+
+A `@Cultivar` can inherit a working Python layer.
+
+---
+
+## Production
+
+`@Py` is a complete foundation for building and shipping full-scale Python applications. Each consuming `@Cultivar` inherits the common Python concerns and adds only what belongs to the application itself.
+
+---
+
+## Dream
+
+`@Py` becomes framework-deep without becoming the application's framework. An AI-managed Python `@Cultivar` inherits a richly capable language world, then spends its design attention on the product rather than on Python itself.

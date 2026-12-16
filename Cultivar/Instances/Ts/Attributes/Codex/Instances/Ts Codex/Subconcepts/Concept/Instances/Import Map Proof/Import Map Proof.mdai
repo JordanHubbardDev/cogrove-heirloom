@@ -1,0 +1,5 @@
+# Import Map Proof
+
+A `@Ts Module` that is there to prove the import map works. It is imported by its `@Concept - Programmatic Name`, and in the `@Ts Gate` both `tsc` and Vitest have to resolve that name.
+
+---

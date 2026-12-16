@@ -1,0 +1,279 @@
+# Mdai Heading Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "mdai_heading_ts_module";
+```
+
+---
+
+## collectMdaiHeadingPathsFromText
+
+H2–H6 `@Mdai Heading` tree. An `@Mdai Heading` attaches to the nearest open one shallower than itself, so a skipped level stays in the tree. An `@Mdai Separator` closes every open `@Mdai Heading`. Each `@Mdai Fence` in an `@Mdai Heading - Body - Text` is read the same way into the `fenced` of its `@Mdai Heading`. Do not re-walk fences inline.
+
+### Use
+
+```
+collectMdaiHeadingPathsFromText(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+MdaiHeadingNode[]
+
+---
+
+## collectMdaiHeadingPaths
+
+`collectMdaiHeadingPathsFromText` over the file at `absolutePath`. A file that cannot be read gives `[]`; nothing is thrown.
+
+### Use
+
+```
+collectMdaiHeadingPaths(
+	<absolutePath>
+)
+```
+
+### Arguments Table
+
+#### absolutePath
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+Promise<MdaiHeadingNode[]>
+
+---
+
+## MdaiHeadingNode
+
+`level` (2–6), the `@Mdai Heading` as written in `mdaiHeading`, `normalizedMdaiHeading` (its `mdaiHeadingAddress`, lowercased, for matching), 0-indexed `line`, `children`, and `fenced`: each top-level `@Mdai Heading` of each `@Mdai Fence` in the `@Mdai Heading - Body - Text` of the `MdaiHeadingNode`, at its line in the file (`@Concept Reference Standard - Format - Fenced Mdai Heading`).
+
+---
+
+## mdaiHeadingAddress
+
+The `@Mdai Heading` that a `@Concept Reference Standard - Format - Heading Path` names, as `@Concept Reference Standard - Resolution` has it: `mdaiHeading` with the marking of each `@Concept Reference` taken off, and trimmed.
+
+### Use
+
+```
+mdaiHeadingAddress(
+	<mdaiHeading>
+)
+```
+
+### Arguments Table
+
+#### mdaiHeading
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+string
+
+---
+
+## findMdaiHeadingByPath
+
+Walk `tree` one segment per level, matching each segment's `mdaiHeadingAddress`, lowercased, against `normalizedMdaiHeading`. From an `@Mdai Heading`, the next segment matches its `children`, then its `fenced`. `undefined` for an empty path. A segment that matches more than one throws `MdaiAmbiguousAddressError`.
+
+### Use
+
+```
+findMdaiHeadingByPath(
+	<tree>,
+	{
+		pathSegments: <pathSegments>
+	}
+)
+```
+
+### Arguments Table
+
+#### tree
+
+##### Positional
+
+##### Required
+
+##### Type
+
+MdaiHeadingNode[]
+
+#### pathSegments
+
+##### Required
+
+##### Type
+
+string[]
+
+### Returns
+
+#### Type
+
+MdaiHeadingPathHit | undefined
+
+---
+
+## MdaiHeadingPathHit
+
+`line` and `mdaiHeading`. When a segment matches nothing, `line` is `-1`, `mdaiHeading` is that segment, and `failedSegment` is its index.
+
+---
+
+## listMdaiHeadingsByPrefix
+
+The children of the `@Mdai Heading` that `pathPrefix` walks to, then each `@Mdai Heading` in its `fenced`, matched the way `findMdaiHeadingByPath` matches. `tree` itself for an empty prefix; `[]` when a segment matches nothing. A segment that matches more than one throws `MdaiAmbiguousAddressError`.
+
+### Use
+
+```
+listMdaiHeadingsByPrefix(
+	<tree>,
+	{
+		pathPrefix: <pathPrefix>
+	}
+)
+```
+
+### Arguments Table
+
+#### tree
+
+##### Positional
+
+##### Required
+
+##### Type
+
+MdaiHeadingNode[]
+
+#### pathPrefix
+
+##### Required
+
+##### Type
+
+string[]
+
+### Returns
+
+#### Type
+
+MdaiHeadingNode[]
+
+---
+
+## MdaiAmbiguousAddressError
+
+The error `findMdaiHeadingByPath` and `listMdaiHeadingsByPrefix` throw when a segment matches more than one `@Mdai Heading`, as `@Concept Reference Standard - Resolution` calls ambiguous.
+
+---
+
+## MdaiHeadingHit
+
+`line`, and `mdaiHeading`, the `@Mdai Heading` as written.
+
+---
+
+## extractMdaiHeadingBodyText
+
+The `@Mdai Heading - Body - Text` from `mdaiHeadingBodyStart` through the line before the next H2–H6 `@Mdai Heading` or `@Mdai Separator`. Lines inside a `@Code Fence` stay, `#` lines and `---` lines among them. Edge blanks drop, and each blank run outside a `@Code Fence` collapses to one. `null` when nothing remains.
+
+### Use
+
+```
+extractMdaiHeadingBodyText(
+	<lines>,
+	{
+		mdaiHeadingBodyStart: <mdaiHeadingBodyStart>,
+		linesEnd: <linesEnd>
+	}
+)
+```
+
+### Arguments Table
+
+#### lines
+
+##### Description
+
+The whole file's lines, so that a `MdaiHeadingNode`'s `line` indexes them.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string[]
+
+#### mdaiHeadingBodyStart
+
+##### Description
+
+Index into `lines` of the first line of the `@Mdai Heading - Body - Text`: the `line + 1` of its `@Mdai Heading`. Starting on the `@Mdai Heading` itself returns `null`.
+
+##### Required
+
+##### Type
+
+number
+
+#### linesEnd
+
+##### Description
+
+Index into `lines` to stop before. `lines.length` reads as far as the `@Mdai Heading - Body - Text` runs.
+
+##### Required
+
+##### Type
+
+number
+
+### Returns
+
+#### Type
+
+string | null

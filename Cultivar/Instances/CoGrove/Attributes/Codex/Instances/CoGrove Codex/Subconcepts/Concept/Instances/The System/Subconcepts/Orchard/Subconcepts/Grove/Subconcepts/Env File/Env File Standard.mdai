@@ -1,0 +1,31 @@
+# Env File Standard
+
+---
+
+## Writing a Value
+
+An `@Agent` gives `@The User` the whole line to write into `@Env File`, with the value left for them to fill.
+
+`@Env File` is at mode 600 before a value is written into it. An `@Agent` makes `@Env File` at that mode where none stands, or sets it to that mode.
+
+One prohibition: an `@Agent` never reads a value out of `@Env File`, and never prints one.
+
+### `@Example Block`
+
+```
+LIBRARY_CARD_PIN="<pin>"
+```
+
+---
+
+## Line
+
+Each value sits on a line of its own, as `<KEY>=<value>`. A value made only of letters, digits and `-_./:@+` is written bare. Any other value sits in double quotes, with a `\` before each `"` and each `\` inside it.
+
+A value between single quotes is read as written. A line that starts with `#` is a `@Comment`, and an `export ` before a key is read past.
+
+---
+
+## Key
+
+A key is the `@Concept - Programmatic Name` of the `@Concept` that reads it, upper-cased, then a name for the value, as `LIBRARY_CARD_PIN` is for `@<Library Card>`.

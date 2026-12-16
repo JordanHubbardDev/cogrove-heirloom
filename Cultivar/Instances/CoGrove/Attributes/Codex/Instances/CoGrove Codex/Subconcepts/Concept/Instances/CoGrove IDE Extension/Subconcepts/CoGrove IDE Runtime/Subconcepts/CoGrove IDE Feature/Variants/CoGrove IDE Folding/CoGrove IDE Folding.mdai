@@ -1,0 +1,11 @@
+# CoGrove IDE Folding
+
+Gutter collapse for an `@Mdai Heading`, from the lines `@CoGrove IDE Range Adapter` gives it and its `@Mdai Heading - Body`.
+
+---
+
+## Body
+
+Each `@Mdai Heading` and its `@Mdai Heading - Body` run to the next `@Mdai Heading` of the same or higher level, and Fold Level follows that depth. The fold ends at the last content line of the `@Mdai Heading - Body`: the blank lines and the `---` separator before the next `@Mdai Heading` stay visible, so a collapsed one keeps its spacing and divider. An `@Mdai Heading` with only blank lines under it does not fold.
+
+These ranges come from a folding provider. While it returns ranges, the editor uses them instead of the indentation and `<!-- #region -->` folds in `Assets/language-configuration.json`.

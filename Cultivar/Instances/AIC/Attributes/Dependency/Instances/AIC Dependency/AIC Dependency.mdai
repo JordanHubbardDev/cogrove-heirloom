@@ -1,0 +1,38 @@
+# AIC Dependency
+
+---
+
+## Dependencies
+
+### `@CoGrove`
+
+### `@LangAI`
+
+### `@MachineAI`
+
+### `@Mdai`
+
+### `@Py`
+
+---
+
+## `@Command`s
+
+### claude
+
+>=2.1.277
+
+---
+
+## IDE Extensions
+
+### anthropic.claude-code
+
+---
+
+## Git Ignore
+
+```
+.claude/settings.local.json
+.mcp.json
+```

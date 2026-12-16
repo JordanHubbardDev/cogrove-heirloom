@@ -1,0 +1,15 @@
+# Narrative
+
+The story of how we want to be able to use a `@Concept`, with no regard to how it is built.
+
+---
+
+## Authority
+
+`@Facet Standard - Hierarchy - Secondary Authority`
+
+---
+
+## Story First
+
+A `@Narrative` is written from the use. Whatever builds the `@Concept` is held to it: its code, its `@Skill`, its tests.

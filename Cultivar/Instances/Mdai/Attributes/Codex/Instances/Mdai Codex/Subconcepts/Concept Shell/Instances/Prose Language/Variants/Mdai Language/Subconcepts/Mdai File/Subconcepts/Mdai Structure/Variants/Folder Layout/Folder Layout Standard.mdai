@@ -1,0 +1,19 @@
+# Folder Layout Standard
+
+---
+
+## Complete
+
+Each file the plan makes is an entry. A name in angle brackets stands for each `@Concept Kind - Record` of a 1:M collector. A reader builds from it without inventing a file.
+
+---
+
+## Choices
+
+Each folder is a `@Concept Kind` chosen, each name says its cardinality (`@Concept Standard - Naming Convention - Stem`), and each file is a `@Facet` that earns its place. A `@Concept` the plan files under the `@Concept` of a peer `@Cultivar`, through a `@Concept Shell`, gets a tree of its own, rooted at that `@Concept Shell`.
+
+---
+
+## Entries
+
+An entry's note says what it holds, in one line; how it works belongs to the document around the tree. What holds for every entry of a kind is said once, above the tree.

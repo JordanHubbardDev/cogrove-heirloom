@@ -1,0 +1,17 @@
+# Create a Web Builder Site
+
+Build a `@Web Builder Site` with `@The User`, or make a change to one.
+
+---
+
+## One `@Skill`
+
+One `@Skill` builds a `@Web Builder Site` and makes each change to it. It reads the `@Web Builder Site` as it stands first, so a change is asked for in `@The User`'s own words.
+
+---
+
+## What It Leaves
+
+The `@Instance` of the `@Web Builder Site`, its files, and a route for each thing it shows of its `@Grove` or takes in, each committed.
+
+Where the `@Orchard` has an entry point, the `@Web Builder Site` is given to `@GroveHost` to be served, and each page it wrote has been loaded at the address of the `@Grove`. Where the `@Orchard` has none, or the `@Grove` sits in no `@Orchard`, nothing is given to `@GroveHost` and `@The User` is told where the folder is.

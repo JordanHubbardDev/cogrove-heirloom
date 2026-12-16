@@ -1,0 +1,169 @@
+# Retire a Work Grove Py Script Wrapper
+
+Remove a `@Work Grove` and delete its `@Work Grove - Branch` once nothing in it would be lost, or list each `@Artifact` in it that differs from the one in the `@Grove - Primary`.
+
+---
+
+## Use
+
+```
+pycli -C <primary grove path> retire_a_work_grove_py_script <name>
+	[--list]
+	[--settled <token>]
+```
+
+Run it from a shell whose `@Folder` is outside the `@Work Grove`. `--list` runs from anywhere.
+
+---
+
+## Arguments Table
+
+### name
+
+#### Description
+
+The name of the `@Work Grove`.
+
+#### Positional
+
+#### Required
+
+#### Type
+
+str
+
+### list
+
+#### Description
+
+List each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary`, and remove nothing.
+
+#### Type
+
+bool
+
+### settled
+
+#### Description
+
+The `settled` token of the listing whose every `@Artifact` the closing `@Agent` accounted for.
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+### Exit 0
+
+`listed` or `retired`, with `name`, `work_grove_branch`, `work_grove` and `primary_grove_folder`.
+
+### Exit 1
+
+Every other status, with `error` set to its `reason`. Otherwise `{"error": <message>}` alone: a name that is no name a `@Work Grove` can take, a `@Grove - Primary` with no `@Staging Branch`, nothing of that name, a `@Folder` that is a `@Work Grove` on another `@Version Control Branch`, or a git failure.
+
+---
+
+## Status Table
+
+### listed
+
+#### Ok
+
+#### Means
+
+Nothing was removed.
+
+#### Keys
+
+`differences`, each `{"artifact", "differs"}`, where `differs` is `primary_grove_only`, `work_grove_only` or `changed`, and a changed one adds `files`, each `{"path", "differs"}`. `settled`, the token for this listing, or `null` when nothing differs.
+
+### retired
+
+#### Ok
+
+#### Means
+
+The `@Work Grove` and its `@Work Grove - Branch` are gone.
+
+#### Keys
+
+`removed`, whether a registered `@Work Grove` was removed this run. `work_grove_branch_deleted`, the commit the `@Work Grove - Branch` held, or `null` when it was already gone.
+
+### inside
+
+#### Means
+
+The run is inside the `@Work Grove`. Nothing was removed. `reason` gives the `@Py CLI - Command - Line` to run instead.
+
+### merge_open
+
+#### Means
+
+A merge is open in the `@Work Grove`. Nothing was removed.
+
+### uncommitted
+
+#### Means
+
+The `@Work Grove` holds uncommitted work. Nothing was removed.
+
+#### Keys
+
+`uncommitted`.
+
+### not_landed
+
+#### Means
+
+The `@Work Grove - Branch` holds commits the `@Staging Branch` lacks. Nothing was removed.
+
+#### Keys
+
+`commits`, each `{"sha", "subject"}`.
+
+### unsettled
+
+#### Means
+
+An `@Artifact` differs and no `--settled` was passed, or the token passed is not this listing's. Nothing was removed.
+
+#### Keys
+
+`differences` and `settled`, as `listed` gives them.
+
+### linked
+
+#### Means
+
+The `@Work Grove` holds a link to a `@Folder` outside it. Nothing was removed.
+
+#### Keys
+
+`links`, each `{"path", "target"}`.
+
+### remove_refused
+
+#### Means
+
+Git refused the removal and removed nothing.
+
+### leftover
+
+#### Means
+
+The `@Folder` is no longer a `@Work Grove` of the `@Grove - Primary`, and still holds files: what a process held open when git removed the rest. The `@Work Grove - Branch` was deleted when it was still there and the `@Staging Branch` held it.
+
+#### Keys
+
+`leftover`, `work_grove_branch_deleted`.
+
+---
+
+## Invocation
+
+```
+pycli -C ~/Code/Grove retire_a_work_grove_py_script mdai-index --settled 3f9a0c1d2b4e5f60
+```

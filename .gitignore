@@ -1,0 +1,28 @@
+# pycli install_dependencies_py_script writes this file whole, from the Git Ignore of each Dependency and of the Grove Dependency Instance.
+# An ignore line of your own goes in .git/info/exclude.
+
+# AIC
+.claude/settings.local.json
+.mcp.json
+
+# CoGrove
+**/Artifacts/
+/.worktrees/
+.env
+.cache/
+/Tended Codebases/
+
+# LocalDb
+*.db
+*.db.tmp
+
+# Py
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+/build/
+
+# Ts
+**/node_modules/**
+**/dist/**

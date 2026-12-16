@@ -1,0 +1,49 @@
+# Py Digest
+
+---
+
+## `@Py`
+
+`@Py` is what all the Python in a `@Grove` has in common: how it is found, run, and checked.
+
+Python is for the work that has to come out the same every time, so that an `@Agent` can call it instead of working it out again.
+
+### Each `@Cultivar` Keeps Its Own Python
+
+Very little of the Python in a `@Grove` is in `@Py`. Each Python file sits beside the `@Concept` it does the work of, in whichever `@Cultivar` that is.
+
+#### Found by Name
+
+Python is reached by the name of its `@Concept`, and never by a path, so nothing that uses a file has to know where the file sits.
+
+### A `@Py Script` Is a Way Into a `@Py Module`
+
+The work itself belongs in a `@Py Module`, which other Python imports. A `@Py Script` opens that work to an `@Agent`, or to anything else outside of Python, and a `@Concept` can have both.
+
+#### `@Py Service`
+
+A `@Py Service` is started the way a `@Py Script` is, and stays up until it is stopped.
+
+#### An `@Executable Wrapper` Speaks for the Code
+
+An `@Executable Wrapper`, such as a `@Py Script Wrapper` or a `@Py Module Wrapper`, is what a caller reads in place of the code.
+
+#### `@Py Lib`
+
+`@Py Lib` holds each helper too general to belong to any one `@Concept`.
+
+### `@Py CLI` Goes by Where It Is Run
+
+`@Py CLI` is how a `@Py Script` or a `@Py Service` is run, whichever `@Cultivar` it belongs to. `@Py CLI` is installed once on a `@Machine` and serves every `@Grove` there, so the Python it runs is that of the `@Grove` it is run from, even when that is a `@Work Grove`.
+
+### `@Py Gate` Covers All of It
+
+`@Py Gate` is the `@Quality Gate` `@Instance` for Python. It holds the Python of every `@Cultivar` to the same checks, and a new file is covered as soon as it exists.
+
+#### `@Py Module Test`
+
+A `@Py Module Test` that needs a `@Grove` to work on is given a copy, and the real one is left alone.
+
+### `@LangAI` Says What Each Part Is For
+
+What an `@Executable Module`, an `@Executable Script` or an `@Executable Test` is for is the same in any language, and `@LangAI` is where that is said. `@Py` says only what is different in Python.

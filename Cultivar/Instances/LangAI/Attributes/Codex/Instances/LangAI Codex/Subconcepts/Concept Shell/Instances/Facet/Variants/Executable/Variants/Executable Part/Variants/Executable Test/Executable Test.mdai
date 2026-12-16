@@ -1,0 +1,41 @@
+# Executable Test
+
+Deterministic check that a known-wrong outcome fails.
+
+---
+
+## Authority
+
+`@Facet Standard - Hierarchy - Content`
+
+---
+
+## Scenario and Stories
+
+What a test is written from: a scenario, and the stories told in it.
+
+Where the `@Concept` of a test has a `@Narrative`, that is the story the test is written from, and the scenario of its test file is told in the terms of that `@Narrative`. Where it has none, the scenario at the head of the test file is the story.
+
+### Scenario
+
+The world the stories are told in, one a reader can picture.
+
+### Story
+
+One use case, told in the scenario's terms. A story stands alone.
+
+### Case
+
+One way a story goes, held by one test. An edge case is a branch of a use, so writing the story is what grounds the edge cases.
+
+"But" opens a refusal and "Because" names its cause. "And" opens a use that still succeeds.
+
+#### `@Example Block`
+
+```
+Someone goes to move a file...
+...But they give an invalid folder path...
+    ...Because they forget to escape the path.
+    ...Because the path doesn't exist.
+...But a merge is already open.
+```

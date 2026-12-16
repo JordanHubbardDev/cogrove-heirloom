@@ -1,0 +1,21 @@
+# Ts File Standard
+
+---
+
+## Exports
+
+A file exports each name at its declaration, and has no default export. A file a tool reads exports as the tool asks.
+
+---
+
+## Code Shape
+
+`@Code File - Code Shape`
+A private name is unexported. Named parameters travel in one destructured object, the last parameter: `invokePyScript(pyScript, { groveFolderRoot, args })`. An exported `@Function` annotates its parameters and its return type.
+
+---
+
+## Not a `@Facet`
+
+`@Code File - Not a Facet`
+`vitest.config.ts` at the `@Grove` `@Folder - Root` is the only `.ts` file that is no `@Facet`.

@@ -1,0 +1,35 @@
+# Trial Work Grove
+
+A `@Work Grove` an `@Agent` plants to try something in, and throws away.
+
+---
+
+## Amends
+
+`@Work Grove`
+
+---
+
+## Branch
+
+`trial/<name>`, which never lands.
+
+---
+
+## Planted by Judgment
+
+Any `@Agent` plants a `@Trial Work Grove`, with no one telling it to, when trying a thing out could break the `@Grove` it works in. In the `@Trial Work Grove` it breaks what it likes.
+
+---
+
+## Starts From Here
+
+A `@Trial Work Grove` starts at the `HEAD` of the `@Grove` it is planted from, so it holds each commit that `@Grove` holds, Direct work the `@Staging Branch` lacks included. `.env` and each `@Artifact` are copied from there. Uncommitted work stays behind, so an `@Agent` runs `@Commit a Writeset` on its own first.
+
+---
+
+## Never Lands
+
+A `@Trial Work Grove` holds no work of its own to land, and `@Make a Landing` refuses in it.
+
+What a `@Trial Work Grove` proves leaves it as ordinary work: the `@Agent` writes the lesson, or the file proven correct, in the `@Grove` its work belongs in, and commits it there, through `@Commit a Writeset`.

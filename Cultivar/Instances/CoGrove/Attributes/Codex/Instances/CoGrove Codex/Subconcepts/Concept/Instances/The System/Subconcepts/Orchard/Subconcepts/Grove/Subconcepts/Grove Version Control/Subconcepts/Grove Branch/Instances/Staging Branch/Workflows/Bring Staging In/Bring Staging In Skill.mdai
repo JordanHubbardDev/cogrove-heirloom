@@ -1,0 +1,57 @@
+# Bring Staging In Skill
+
+---
+
+## Use
+
+```
+`@Bring Staging In Skill`
+```
+
+---
+
+## Goal
+
+Bring what the `@Staging Branch` holds into the `@Version Control Branch` this `@Grove` is on, and leave the `@Grove` ready to work in: what arrived works here, and every change of anyone else's is where they left it.
+
+---
+
+## The Steps
+
+### Read the Status
+
+`pycli bring_staging_in_py_script` brings it in wherever nothing needs judging, and `@Bring Staging In Py Script Wrapper - Status Table` says what each status means. Run it again as often as the work needs.
+
+A `fetch_error` means the `@Staging Branch` on this `@Machine` did not follow that of the `@Remote Repository`, most often because the `@Machine` is offline. What was brought in is the one on this `@Machine`.
+
+#### What Is Someone Else's
+
+Each file named in `blocking` or `in_the_way`, each folder in `stranded_artifacts`, and a merge you did not open belong to someone else, most often `@The User`. Leave each one as it is, and say what it holds back. It clears once its owner commits it, moves it aside, or says where it goes. A folder in `stranded_artifacts` was left by a `@Concept` the `@Staging Branch` moved: find where that `@Concept` went, and move each `@Artifact` there with `@Move Files` once `@The User` agrees.
+
+On `busy`, another run is at work in this folder, often that of another `@AI Session`, and it may be one of `@Sync a Grove`. Run again once it is done.
+
+#### What Arrived
+
+A run that brings the `@Staging Branch` in also takes each step of `@Install What Arrived`. A `regenerate_error` means the merged tree breaks a rule of `@Mdai Linter Standard - Ecosystem Rules`, and `@Run a Quality Gate Pass Skill` repairs the break with an ordinary commit.
+
+On `unfinished`, what arrived is in, and `reason` gives each step that is left. Take one that failed again where what it says reads as passing, such as a package index that could not be reached. One that is held waits for your judgment, and for that of `@The User` where it would lose something of theirs. Each one in `findings` is cleared as `@Install a Grove Skill` clears it.
+
+Each file in `left_changed` was written by a step from the declarations it found, most often a lock file that arrived out of step with them. Commit it through `@Commit a Writeset` where those declarations are committed.
+
+### Resolve an Open Merge
+
+A conflict in an authored file is named to `@The User`, and `--open` opens the merge once they say to resolve it now.
+
+With the merge open, every commit in the folder is refused, so work through it without delay. For each file in `conflicts`, `git show :2:<path>` gives the folder's own side and `git show :3:<path>` that of the `@Staging Branch`. Write the file to hold what each side meant. Leave each generated file alone, since concluding regenerates it. `--conclude` concludes the merge, and `--abort` gives it up.
+
+---
+
+## Completeness Condition
+
+The `@Grove` holds what the `@Staging Branch` holds, or `@The User` knows what holds it back and whose it is to clear. Nothing of anyone else's was changed, moved or committed, and no merge is left open. What arrived works here, each step the merge left undone taken or before `@The User`. They know in a line or two what arrived, whether the `@Remote Repository` was reached, and each `@Artifact` left behind.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

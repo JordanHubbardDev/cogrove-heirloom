@@ -1,0 +1,91 @@
+# Concept Standard
+
+---
+
+## Earns Its Place
+
+### Naming
+
+Should something be named, either as a `@Concept`, or as an `@Mdai Heading` on one?
+
+#### Pointer and Drift Threshold
+
+Does the use of a term or phrasing by `@The System` occur in multiple valid places, and they point to the same exact thing? Do we `@System Term - Drift` in how we're talking about the same thing? Until the difference is real, the term goes unnamed.
+
+##### `@Example Block`
+
+###### Bad
+
+```
+... the `@<Library>` where the physical files are held ...
+... the main branch of the `@<Library>` network ...
+... the central `@<Library>` ...
+```
+
+###### Good
+
+Any of the three would suffice, based on the `### Concept Filing Threshold`.
+
+```
+`@<Main Library>`
+`@<Library - Main>`
+`@<Library - Locations - Main>`
+```
+
+### `@Concept` Filing Threshold
+
+Complexity - does the part have its own structure and rules? Until it does, it stays an `@Mdai Heading` of the file that holds it.
+
+---
+
+## Record Path
+
+The path of a `@Concept Kind - Record` keeps each `<Kind>s/<Concept>/` step of the schema path, and adds `Instances/<Instance>/` after each step that has an `@Instance`: the `@Concept - Folder` of that `@Instance`.
+
+---
+
+## Naming Convention
+
+### Shape
+
+A `@Concept - Name` is capitalized. It is letters, digits, spaces, apostrophes, and commas, starting with a letter or a digit. Spaces separate words, and a name never contains `-`.
+
+### Stem
+
+#### 1:M
+
+A name of its own.
+
+#### 1:1
+
+The name of the `@Instance` above it, then its own: `<Parent Instance Name> <Concept Name>`.
+
+### Singular `@Concept` Name Threshold
+
+Is there a grammatical or contextual reason to pluralize a `@Concept - Name`? Without one, it stays singular.
+
+---
+
+## Programmatic Name
+
+A `@Concept - Name` as code writes it: lowercase, each space an underscore. A `@Facet` other than the `@Spec` takes its whole stem, the suffix included.
+
+### `@Example Block`
+
+```
+`@<Coloring Book>` -> `coloring_book`
+`@<Coloring Book> Py Script` -> `coloring_book_py_script`
+`@<Widget>` -> `widget`
+```
+
+---
+
+## Url Name
+
+The `## Programmatic Name` with each underscore written as a hyphen, for a place that takes no underscore, as a hostname is.
+
+### `@Example Block`
+
+```
+`@<Coloring Book>` -> `coloring-book`
+```

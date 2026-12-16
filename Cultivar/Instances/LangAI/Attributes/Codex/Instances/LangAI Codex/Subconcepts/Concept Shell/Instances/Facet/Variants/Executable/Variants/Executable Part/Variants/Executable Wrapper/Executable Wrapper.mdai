@@ -1,0 +1,39 @@
+# Executable Wrapper
+
+The face an `@Executable Source` shows its caller.
+
+---
+
+## Authority
+
+`@Facet Standard - Hierarchy - Content Wrapper`
+
+---
+
+## Promise
+
+What one part promises its caller, apart from what its `@Concept` promises `@The System`. An `@Executable Wrapper` fills the `@Spec - Role` in relation to its `@Executable Source`.
+
+---
+
+## Export Marker
+
+An outward-facing `@Executable Source` ships with its `@Executable Wrapper`, whose presence is what exports it: no `@Executable Wrapper`, no registration on the source's surface.
+
+---
+
+## Wrap, Don't Expose
+
+A consumer consults the `@Executable Wrapper`, never the source; only the host reads the source, to run it.
+
+---
+
+## Contract Echo
+
+The `@Executable Wrapper` is the whole outward contract of its source, and the one the source is audited against, per `@Intent Over Implementation`. A docstring or `@Comment` in source that restates it is an echo, and the source carries none.
+
+---
+
+## Caller Naming
+
+An `@Executable Wrapper` names no caller of its `@Executable Source`. It carries the contract of the `@Executable Source` itself: intent, signature, inputs, result, error surface. Caller relationships go stale (`@Prose Is Runtime`) and live in the caller's own file.

@@ -1,0 +1,26 @@
+# Land a Work Grove Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Land a Work Grove Skill`
+`@Work Grove`: <Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Work Grove`
+
+#### Description
+
+The name of the `@Work Grove` to land.
+
+---
+
+## Promise
+
+The piece of work will be seen through to its `@Landing`, with care for whatever landed before it. `@The User` will be brought in only where it takes their judgment.

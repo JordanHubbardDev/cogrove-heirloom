@@ -1,0 +1,33 @@
+name: Quality Gate
+
+on:
+  pull_request:
+    branches: [staging]
+  push:
+    branches: [staging]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Git identity
+        run: |
+          git config --global user.name "Quality Gate"
+          git config --global user.email "gate@example.invalid"
+          git config --global init.defaultBranch main
+      - name: Install
+        run: python py_entry.py install_dependencies_py_script
+      - name: Stub each Artifact
+        run: python py_entry.py stub_artifacts_py_script
+      - name: Quality Gate
+        # stdout holds every finding as JSON, so the log ends with the readable ones on stderr.
+        # The JSON goes outside the checkout, where no file may sit that no Concept claims.
+        run: python py_entry.py quality_gate_py_script > "$RUNNER_TEMP/quality-gate.json"

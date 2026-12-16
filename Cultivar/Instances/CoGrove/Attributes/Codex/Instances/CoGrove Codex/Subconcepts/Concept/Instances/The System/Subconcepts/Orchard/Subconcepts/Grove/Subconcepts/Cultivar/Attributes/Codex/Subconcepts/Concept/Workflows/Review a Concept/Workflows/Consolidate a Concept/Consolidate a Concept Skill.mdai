@@ -1,0 +1,66 @@
+# Consolidate a Concept Skill
+
+---
+
+## Use
+
+```
+`@Consolidate a Concept Skill`
+`@Concept`: <Concept>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to consolidate.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Goal
+
+Bring everything `@The System` holds about a `@Concept` home to it.
+
+---
+
+## Preparation
+
+### Learn What It Is
+
+Read the `@Concept`, then everything outside it that leans on it or speaks of it. Go on when you could say what the `@Concept` is to someone who has never opened it, what about it they could only have learned elsewhere, and how you know that what is said of it is true.
+
+Where a line reads oddly, read its history, since a word sweep can change what it says.
+
+---
+
+## The Steps
+
+### Bring It Home
+
+`@Concept - Reach` says what is its own, `@Facet Digest - Facet Routing` says where each thing goes, and `@Concept Reference Standard` says how it is named from outside. `@Prose Digest - Default Mode` and `@Prose Digest - Inert Truth` say what is worth saying at all.
+
+What another `@Concept` says of itself is its own, however much it leans on this one. `@Review a Concept Structure Skill` says when a `@Concept` is too slight to be one, and is brought home whole. What you are not sure of stays, and goes in the `@AI Chat - Report`.
+
+You can change any file that speaks of the `@Concept`.
+
+---
+
+## Completeness Condition
+
+Whoever reads only the `@Concept` knows everything `@The System` relies on it for, and nothing outside it knows something about it that it does not. Whatever is said of it is true, wherever it is said, and worth saying there.
+
+---
+
+## Returns
+
+`@AI Chat - Report`

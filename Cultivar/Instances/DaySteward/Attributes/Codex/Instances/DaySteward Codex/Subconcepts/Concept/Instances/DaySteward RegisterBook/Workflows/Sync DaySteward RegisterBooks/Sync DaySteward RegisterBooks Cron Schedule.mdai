@@ -1,0 +1,21 @@
+# Sync DaySteward RegisterBooks Cron Schedule
+
+Every four hours, a cadence `@The User` changes in their own `@Grove`.
+
+---
+
+## `@Sync DaySteward RegisterBooks` Cron Schedule
+
+### schedule
+
+0 */4 * * *
+
+### py_cli_command
+
+sync_daysteward_registerbooks_py_script
+
+### args
+
+### enabled
+
+true

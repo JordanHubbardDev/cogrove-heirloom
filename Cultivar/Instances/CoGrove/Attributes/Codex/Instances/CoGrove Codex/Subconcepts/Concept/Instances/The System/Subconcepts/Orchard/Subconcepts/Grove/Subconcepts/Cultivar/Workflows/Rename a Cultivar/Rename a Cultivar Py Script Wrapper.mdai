@@ -1,0 +1,53 @@
+# Rename a Cultivar Py Script Wrapper
+
+Rename a whole `@Cultivar` and rewrite everything that names it.
+
+---
+
+## Use
+
+```
+pycli rename_a_cultivar_py_script
+	--old-name <Current `@Cultivar - Name` (e.g. `Mdai`)>
+	--new-name <New `@Cultivar - Name`>
+```
+
+---
+
+## Arguments Table
+
+### old-name
+
+#### Description
+
+Current `@Cultivar - Name` (e.g. `Mdai`).
+
+#### Required
+
+#### Type
+
+str
+
+### new-name
+
+#### Description
+
+New `@Cultivar - Name`.
+
+#### Required
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+### Exit 0
+
+JSON with operation stats, the per-move `operations` list, rewrite totals, `concept_rewrites`, and `next_step`. Each tracked file the run changed is committed, each `@Probe Cache` output included, so its caller commits none of them.
+
+### Exit 1
+
+JSON `{"error": "..."}` naming the refuse or the move that stopped the run. stderr carries the progress log through that break. Each move made before the break is committed.

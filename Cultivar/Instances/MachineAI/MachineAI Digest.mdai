@@ -1,0 +1,47 @@
+# MachineAI Digest
+
+---
+
+## `@MachineAI`
+
+`@MachineAI` knows the `@Machine`, so that the rest of `@The System` doesn't have to.
+
+It covers what differs from one `@Machine` to the next, and what it takes to get a `@Grove` from one to another.
+
+### A `@Machine` Can Be Any Computer
+
+A `@Grove` can be on the computer `@The User` sits at, or on a server with nobody at it, and `@Machine` means either one. Where it matters which, the first is the `@Machine - Local`, and the second is a `@Remote Machine`.
+
+`@The System` takes a `@Machine` as it finds it. `@MachineAI` names each part that `@The System` works through, from a `@Folder` up to the `@Operating System`, and what the part does is left to the `@Machine`.
+
+#### `@Operating System`
+
+`@The System` is built for Unix. On Windows, a `@Grove` runs inside WSL.
+
+##### A Job Is Asked For in the Same Words Everywhere
+
+Each `@Operating System` has its own way to show a notification, or to keep a program running. Each of these is an `@Operating System - Job`: another `@Cultivar` asks for it by what it needs done, and leaves the how to `@MachineAI`.
+
+Asking works everywhere, and the job may not. `@MachineAI` can have no way yet to do a job on one `@Operating System`, and a job that is not done says so.
+
+#### `@IDE`
+
+The `@IDE` is the editor `@The User` works in. `@The System` is built for one, and leaves it to `@IDE` to say which.
+
+### `@Version Control` Is git, Whatever It Is Used For
+
+`@Version Control` holds what is true of git, and of GitHub, in any project. How a `@Grove` puts them to use is `@Grove Version Control`, which is a part of `@CoGrove`.
+
+### `@Remote Machine`
+
+A `@Remote Machine` is a server `@The User` has a way in to, and is theirs to use for anything. An `@Agent` can work there as it does here, whether or not the `@Remote Machine` holds a `@Grove`.
+
+`@Set Up a Remote Machine` opens the way in, and puts a `@Grove` there if `@The User` wants one.
+
+#### A `@Grove` There Runs What Was Released
+
+No work is made in a `@Grove` on a `@Remote Machine`. It is given what was released, and nothing else: its `@Artifact`s, secrets and data are its own.
+
+#### A `@Release` Does Not Arrive by Itself
+
+Making a `@Release` changes nothing on a `@Remote Machine`. What runs there stays as it was until `@Sync a Remote Machine` brings the `@Release` over.

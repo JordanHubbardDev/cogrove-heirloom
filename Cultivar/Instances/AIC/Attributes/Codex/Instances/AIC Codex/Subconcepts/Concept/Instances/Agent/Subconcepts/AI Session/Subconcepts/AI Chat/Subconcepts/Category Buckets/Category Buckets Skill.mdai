@@ -1,0 +1,65 @@
+# Category Buckets Skill
+
+---
+
+## Use
+
+```
+`@Category Buckets Skill`
+List: <List>
+Buckets: <Buckets>
+```
+
+---
+
+## Arguments Table
+
+### List
+
+#### Description
+
+The items to sort.
+
+#### Required
+
+#### Values
+
+A passage, a file, a todo list, or prose in the call.
+
+### Buckets
+
+#### Description
+
+The buckets to sort into.
+
+#### Required
+
+#### Values
+
+An `@Instance` of `@Category Buckets`, or buckets named in the call.
+
+---
+
+## Goal
+
+Sort the whole list into the buckets, so that its reader can deal with each bucket as a whole, and answer any item by its number.
+
+---
+
+## The Steps
+
+### Sort It
+
+`@Category Buckets` gives the groups their shape. `@Category Buckets Standard` has rules for formatting.
+
+---
+
+## Completeness Condition
+
+The whole list is there. Each item sits in the bucket that whoever wrote the buckets would have put it in, and is written as that bucket's description asks.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

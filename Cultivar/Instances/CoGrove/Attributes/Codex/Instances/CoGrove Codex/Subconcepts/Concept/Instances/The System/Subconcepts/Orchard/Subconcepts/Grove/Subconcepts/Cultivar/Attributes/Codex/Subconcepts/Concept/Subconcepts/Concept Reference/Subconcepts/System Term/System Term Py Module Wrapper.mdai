@@ -1,0 +1,488 @@
+# System Term Py Module Wrapper
+
+Reads a `@System Term`, and finds each of its words in a text.
+
+---
+
+## Import
+
+```python
+import system_term_py_module
+```
+
+---
+
+## BUCKETS
+
+The `@Mdai Body Section - Title` of each bucket, in the order a `@System Term` holds them: `Allows`, `Watches`, `Forbids`.
+
+### Type
+
+tuple[str, ...]
+
+---
+
+## UNRESOLVED
+
+The bucket of a word of `@System Term - Catch` that no line of words under `BUCKETS` lists, as `@System Term - Unresolved` has it: `Unresolved`.
+
+### Type
+
+str
+
+---
+
+## SystemTerm
+
+One `@System Term` as code reads it. Frozen.
+
+### name
+
+The stem of the `@System Term`.
+
+#### Type
+
+str
+
+### word
+
+Its own word, in lower case, taken from the name by `@System Term Standard - Naming Convention`.
+
+#### Type
+
+str
+
+### concepts
+
+The stem of each `@Concept` under `@System Term - Concepts`, in the order written.
+
+#### Type
+
+tuple[str, ...]
+
+### words
+
+Each word of `@System Term - Catch`, then each phrase on a line of words that holds one of them, in lower case, with its bucket: the `@Mdai Body Section - Title` over the line of words that lists it, or `UNRESOLVED`. A line of words is the one `@System Term Standard - Line of Words` describes, and code reads no other line.
+
+#### Type
+
+tuple[tuple[str, str], ...]
+
+### problems
+
+Each way the `@System Term` breaks: a line under `@System Term - Catch` that is no line of words, its own word missing from it, a word listed under more than one `@Mdai Body Section - Title`, or a word under `@System Term - Forbids` that holds no word of `@System Term - Catch`.
+
+#### Type
+
+tuple[str, ...]
+
+### declared
+
+Each `@Mdai Heading` that `@System Term - Concepts` names, as the stem of its file, then the `@Mdai Heading`.
+
+#### Type
+
+tuple[tuple[str, str], ...]
+
+### programmatic_names
+
+The `@Concept - Programmatic Name` of each `@Concept` that `@System Term - Concepts` names, an `@Mdai Heading` after its `@Concept`, as `py_cli_command_line` names `@Py CLI - Command - Line`.
+
+#### Type
+
+tuple[str, ...]
+
+---
+
+## Mention
+
+One place a word stands in a text. Frozen: `word` as its `@System Term` lists it, the `term` that lists it and the `bucket` it stands under there, `start` and `end` as character offsets, and the 1-indexed `line`. A word two of the `terms` list gives one `Mention` for each.
+
+### place
+
+Where the word stands, when the call that found it says: `prose`, `mdai heading`, `quoted`, `backticks`, `fence`, `mdai fence` or `name`. Empty from `find_mentions`.
+
+It is `name` where the word is part of a longer name, wherever that name is written: the name of a variable or a `@Function`, a key, a path, the flag of a `@Command - Line` or a slot.
+
+#### Type
+
+str
+
+### quoted
+
+True where the word stands between quote marks: the word itself, named and not used.
+
+#### Type
+
+bool
+
+---
+
+## read_system_term
+
+Read one `@System Term` from its file.
+
+### Use
+
+```
+read_system_term(
+	<document>
+)
+```
+
+### Arguments Table
+
+#### document
+
+##### Positional
+
+##### Required
+
+##### Type
+
+mdai_file_py_module.MdaiFile
+
+### Returns
+
+#### Type
+
+SystemTerm
+
+---
+
+## load_system_terms
+
+Each `@System Term` of the `@Cultivar - Ecosystem`, by name.
+
+### Use
+
+```
+load_system_terms(
+	<system_probe_records>
+)
+```
+
+### Arguments Table
+
+#### system_probe_records
+
+##### Description
+
+Every `@System Probe - Record`, so a caller that already walked the `@Cultivar - Ecosystem` shares its walk. Omitted, this runs the probe itself.
+
+##### Positional
+
+##### Type
+
+list[dict] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+tuple[SystemTerm, ...]
+
+---
+
+## find_mentions
+
+Each place a word of `terms` stands in `text`, the longest word first, so a phrase is taken before the word inside it. Case is ignored, and a word answers for its plural and its possessive. The whole of `text` is read: a caller masks what is no prose first.
+
+A word is left out where it is part of a longer name: after a letter, an `@`, a `/`, a `<` or the `--` of a flag, and before a `/`, a `>` or a file extension. A word between quote marks is found, and marked `quoted`.
+
+### Use
+
+```
+find_mentions(
+	<text>,
+	terms=<terms>,
+	in_names=<in_names>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### terms
+
+##### Required
+
+##### Type
+
+tuple[SystemTerm, ...]
+
+#### in_names
+
+##### Description
+
+Read `text` as code. A word then stands between the joints of a name: an underscore, a digit, or the capital that opens the next word.
+
+A word is left out where the name holds, over it, the `@Concept - Programmatic Name` of a `@Concept` its term names, of two words or more, as `run_command_line` holds `command_line`. Its last word may be in the plural.
+
+##### Type
+
+bool
+
+##### Default
+
+False
+
+### Returns
+
+#### Type
+
+list[Mention]
+
+---
+
+## may_mention
+
+Whether `text` holds a place where a word of `terms` could stand, in any view of `text` that `find_mentions`, `mdai_mentions`, `mentions_beyond_prose` or `forbidden_mentions` reads. A text that answers false holds no mention, so a caller skips the slower read. A text that answers true may still hold none.
+
+### Use
+
+```
+may_mention(
+	<text>,
+	terms=<terms>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### terms
+
+##### Required
+
+##### Type
+
+tuple[SystemTerm, ...]
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## mask_code_spans
+
+`text` with what is no prose turned to spaces, each line as long as it was: a backtick span, a `<code>` element, a slot or a tag in angle brackets, and a bare `@` with the name after it.
+
+### Use
+
+```
+mask_code_spans(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## mentions_beyond_prose
+
+Each place a word of `terms` stands in `text` that `found` does not hold: alone in a backtick span or a `<code>` element, which gives `backticks`, or inside a longer name, which gives `name`. A `@Concept Reference` gives none.
+
+In prose, a word that only a capital joins to the next is part of one word, as the Hub of GitHub is, and gives none.
+
+### Use
+
+```
+mentions_beyond_prose(
+	<text>,
+	terms=<terms>,
+	found=<found>,
+	code=<code>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### terms
+
+##### Required
+
+##### Type
+
+tuple[SystemTerm, ...]
+
+#### found
+
+##### Description
+
+What was already found in `text`, as `find_mentions` gives it for `mask_code_spans` of the same `text`.
+
+##### Required
+
+##### Type
+
+list[Mention]
+
+#### code
+
+##### Description
+
+Read `text` as code, where a capital joins one word to the next.
+
+##### Type
+
+bool
+
+##### Default
+
+False
+
+### Returns
+
+#### Type
+
+list[Mention]
+
+---
+
+## mdai_mentions
+
+Each place a word of `terms` stands in the text of an `@Mdai File`, with its `place`. The `@Mdai File Title` is the file's own name and gives none, and neither does one in an `mdai` fence, an `@Mdai Heading` that `@System Term - Concepts` names, or a `@Concept Reference`. An `@Mdai Heading` or a key that is a name in code takes `name` as its place, wherever it is written, and so does each entry of an `@Executable Module Wrapper` and the type an `@Executable Wrapper` gives under Type. A backtick span that wraps onto the next line is one span. A quoted word in prose or in an `@Mdai Heading` takes `quoted` as its place.
+
+### Use
+
+```
+mdai_mentions(
+	<text>,
+	terms=<terms>,
+	in_names=<in_names>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### terms
+
+##### Required
+
+##### Type
+
+tuple[SystemTerm, ...]
+
+#### in_names
+
+##### Description
+
+Give each place `mentions_beyond_prose` finds as well.
+
+##### Type
+
+bool
+
+##### Default
+
+False
+
+### Returns
+
+#### Type
+
+list[Mention]
+
+---
+
+## forbidden_mentions
+
+Each place the Prose of an `@Mdai File` holds a word that a line of words under `@System Term - Forbids` lists, in its body, an `@Mdai Heading` or an `mdai` fence. This is what `@Check for Forbidden Words` reports. A name in code is Code and holds none, a quoted word is named and not used, and a fence with no tag says nothing of its language.
+
+### Use
+
+```
+forbidden_mentions(
+	<text>,
+	terms=<terms>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### terms
+
+##### Required
+
+##### Type
+
+tuple[SystemTerm, ...]
+
+### Returns
+
+#### Type
+
+list[Mention]

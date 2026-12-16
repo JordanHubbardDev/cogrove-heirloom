@@ -1,0 +1,137 @@
+# Py CLI
+
+How each `@Py Script` and `@Py Service` of a `@Grove` is run from the terminal: through `pycli`, which finds them all across the `@Cultivar - Ecosystem`.
+
+---
+
+## Install
+
+```bash
+pip install --user .
+```
+
+Once per `@Machine`, from any `@Grove`. Copies `pycli_launcher.py` into site-packages as the `pycli` console script. The launcher is stdlib. The packages of each `@Grove` are installed into its own `.venv` by `pycli install_dependencies_py_script`. Non-editable on purpose: the launcher keeps the path of no `@Grove`, so it survives one moving and serves each `@Grove` on the `@Machine`. `-e` would tie `pycli` to one folder again.
+
+Where the `@Operating System` manages its own Python, `pip` refuses a user install with `externally-managed-environment`, and `pip install --user --break-system-packages .` is the `@Command - Line`. The override is safe here: the install adds one stdlib launcher to the user site and no package the `@Operating System` owns. `@Check a Grove` prints whichever `@Command - Line` the `@Machine` needs.
+
+`python py_entry.py install_dependencies_py_script` from the `@Grove` `@Folder - Root` creates the `.venv` of that `@Grove` before `pycli` is on PATH.
+
+---
+
+## Command
+
+What `pycli` runs: a `@Py Script` as `<name>_py_script`, or a `@Py Service` as `<name>_py_service`, where `<name>` is its `@Concept - Programmatic Name`.
+
+### Line
+
+A `@Command - Line` that `pycli` begins. `pycli` is not a `@Py Script`: its output and exit code are the dispatched file's, not JSON of its own. `py_entry.py` calls `py_cli_py_module.dispatch()` directly.
+
+#### Use
+
+```
+pycli
+	[-C <path> | Find the `@Grove` from `<path>` instead of the current directory, and run as if started there. Must come first. ]
+	[ | List each `@Py Script`, then each `@Py Service`. ]
+	[--help | -h | Same as bare invocation. ]
+	[ <py_cli_command> | Dispatch to the named `@Py Script`, or start the named `@Py Service`. ]
+	[ <py_cli_command> --help | Forward to the target file's argparse help. ]
+	[ [args...] | Arguments forwarded verbatim to the dispatched file. ]
+```
+
+#### Arguments Table
+
+##### -C
+
+###### Values
+
+A directory. The walk of `## Grove Resolution` starts there; the default is the current directory. `pycli_launcher.py` reads it, so `python py_entry.py` does not take it.
+
+##### py_cli_command
+
+###### Description
+
+Each argument after it is defined by the dispatched file.
+
+###### Values
+
+`## Command`.
+
+#### Returns
+
+The dispatched file's exit code, forwarded verbatim. Exit 1 with a message on stderr when no `@Grove` is found from the start directory upward.
+
+---
+
+## `@Grove` Resolution
+
+`pycli` finds its `@Grove` the way `git` finds `.git`: it walks up from the current directory to the nearest one holding `py_entry.py` and `py_bootstrap.py`, then runs the `py_entry.py` found there with the `.venv` Python of that `@Grove` when that file exists, and with the launcher's Python otherwise. `py_entry.py` repeats that choice, so an older launcher still ends up in the `.venv`. When the `@Grove` has no `.venv`, `py_entry.py` refuses every `@Py Script` and `@Py Service` except `install_dependencies_py_script` and `check_a_grove_py_script`, which run on the Python of the `@Machine`. `pycli -C <path> <py_cli_command>` starts the walk at `<path>` and runs the `@Py Script` or `@Py Service` as if started there. Outside any `@Grove` it exits 1 and names `-C`.
+
+Each dispatched file runs as a child process with `PYTHONPATH` set to the `@Grove` `@Folder - Root`, so its `import py_bootstrap` resolves to the copy in this `@Grove` — never to the copy in another.
+
+---
+
+## Dispatch
+
+`@Py CLI` walks the tree of every `@Cultivar` for each `@Py Script Wrapper` and maps the `@Py Script` beside it under its `@Concept - Programmatic Name`.
+
+Adding a `@Py Script` to `@Py CLI` is as easy as adding a `@Concept` with a `@Py Script Wrapper` `@Facet`.
+
+It finds each `@Py Service Wrapper` in the same walk, and starts the `@Py Service` beside it the way it runs a `@Py Script`. A service stays up, so the list holds each one apart from each `@Py Script`.
+
+---
+
+## Extension Consumer Contract
+
+`@CoGrove IDE Extension` invokes `@Py CLI` directly via `py_entry.py` (without requiring the `pycli` shim on PATH) to run `@System Probe` and the `@Quality Gate`:
+
+```bash
+python py_entry.py system_probe_py_script
+python py_entry.py quality_gate_py_script --tier fast
+python py_entry.py quality_gate_py_script --tier full
+```
+
+`py_entry.py` is the file the `pycli` launcher runs, at the `@Grove` `@Folder - Root`; the extension passes that `@Folder - Root` as the working directory. Each covers the full `@Cultivar - Ecosystem`, not the slice of a single `@Cultivar`.
+
+---
+
+## Assets Table
+
+### Package File
+
+#### Path
+
+`/pyproject.toml`
+
+#### Description
+
+What `pip install --user .` reads to install `pycli` (`## Install`). Its `requires-python` is written by `@Install Dependencies - Floors`. It also holds the settings of pytest (`@Py Module Test - Collection`) and of ruff (`@Py Linter`), each described where it is used.
+
+### Entry
+
+#### Path
+
+`/py_entry.py`
+
+#### Description
+
+The file `pycli` runs in the `@Grove` it finds.
+
+### Bootstrap
+
+#### Path
+
+`/py_bootstrap.py`
+
+#### Description
+
+Names the `@Grove` `@Folder - Root` for each process, and finds each `@Py Module` and `@Py Script` by its `@Concept - Programmatic Name` through `@Py Module Probe Cache` and `@Py Script Probe Cache`.
+
+### Launcher
+
+#### Path
+
+`/pycli_launcher.py`
+
+#### Description
+
+The `pycli` console script that `## Install` copies into site-packages.

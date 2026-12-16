@@ -1,0 +1,311 @@
+/* The colours and type of the CoGrove Cultivar Brand. The page stays light,
+   since the mark loses its Ink outline on a dark ground. */
+:root {
+	color-scheme: light;
+	--leaf: #28a65a;
+	--ink: #000000;
+	--paper: #f7f4ec;
+	--bark: #523310;
+	--soft: #3d3a33;
+	--line: #d9d3c3;
+	--band: 0.25rem;
+	--heading: "Fraunces", Georgia, serif;
+	--reading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* An element marked hidden stays hidden, whatever else styles it. */
+[hidden] {
+	display: none !important;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--paper);
+	color: var(--ink);
+	font: 1.0625rem/1.65 var(--reading);
+}
+
+main,
+.masthead,
+.footer {
+	width: 100%;
+	max-width: 46rem;
+	margin: 0 auto;
+	padding-left: 1.25rem;
+	padding-right: 1.25rem;
+}
+
+/* The bar at the top */
+
+.masthead {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	max-width: none;
+	/* The bar spans the window, and its contents line up with the column below. */
+	padding: 0.875rem max(1.25rem, calc((100% - 46rem) / 2 + 1.25rem));
+	background: var(--paper);
+	border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+	font-family: var(--heading);
+	font-size: 1.375rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* Type */
+
+h1,
+h2,
+h3 {
+	font-family: var(--heading);
+	font-weight: 600;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+h1 {
+	margin: 0 0 1.25rem;
+	font-size: clamp(2.25rem, 6vw, 3.25rem);
+	letter-spacing: -0.01em;
+}
+
+h2 {
+	margin: 0 0 1.25rem;
+	font-size: 1.875rem;
+}
+
+/* A short Leaf rule above each section, in the even band of the mark. */
+h2::before {
+	content: "";
+	display: block;
+	width: 3rem;
+	height: var(--band);
+	margin-bottom: 1.25rem;
+	background: var(--leaf);
+}
+
+h3 {
+	margin: 2.25rem 0 1rem;
+	color: var(--bark);
+	font-family: var(--reading);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+p,
+ul,
+ol,
+dl {
+	margin: 0 0 1rem;
+}
+
+a {
+	color: var(--ink);
+	text-decoration-color: var(--leaf);
+	text-decoration-thickness: 0.15em;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	text-decoration-color: var(--ink);
+}
+
+a.quiet {
+	font-size: 0.9375rem;
+}
+
+code,
+pre {
+	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	font-size: 0.9375rem;
+}
+
+pre {
+	margin: 0.75rem 0 0;
+	padding: 0.875rem 1rem;
+	overflow-x: auto;
+	background: #fffdf7;
+	border: 2px solid var(--ink);
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+/* Sections */
+
+section {
+	padding: 4rem 0;
+	border-bottom: 1px solid var(--line);
+}
+
+section:last-child {
+	border-bottom: 0;
+}
+
+.hero {
+	padding-top: 3.5rem;
+}
+
+.mark {
+	display: block;
+	margin: 0 0 1.75rem;
+}
+
+.eyebrow {
+	margin-bottom: 0.75rem;
+	color: var(--bark);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.lede {
+	max-width: 38rem;
+	margin-bottom: 2rem;
+	font-size: 1.1875rem;
+}
+
+/* The one primary action: a Leaf fill with an Ink outline, as the mark has. */
+.button {
+	display: inline-block;
+	padding: 0.75rem 1.5rem;
+	background: var(--leaf);
+	border: 2px solid var(--ink);
+	box-shadow: 0.25rem 0.25rem 0 var(--ink);
+	color: var(--ink);
+	font-weight: 600;
+	text-decoration: none;
+	transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.button:hover {
+	transform: translate(0.125rem, 0.125rem);
+	box-shadow: 0.125rem 0.125rem 0 var(--ink);
+}
+
+/* How a grove grows */
+
+.ideas > div {
+	padding: 1.25rem 0;
+	border-top: 1px solid var(--line);
+}
+
+.ideas > div:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.ideas dt {
+	margin-bottom: 0.25rem;
+	font-family: var(--heading);
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.ideas dd {
+	margin: 0;
+}
+
+/* What the Heirloom ships */
+
+.cultivars {
+	display: grid;
+	gap: 1.5rem 2rem;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 40rem) {
+	.cultivars {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.cultivars li {
+	position: relative;
+	padding-left: 1.75rem;
+}
+
+/* A small ring stood on its corner, taken from the mark: a Leaf band between
+   two Ink outlines, open inside. */
+.cultivars li::before {
+	content: "";
+	position: absolute;
+	top: 0.5rem;
+	left: 0.25rem;
+	width: 0.6875rem;
+	height: 0.6875rem;
+	border: 0.1875rem solid var(--leaf);
+	box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1.5px var(--ink);
+	transform: rotate(45deg);
+}
+
+.cultivars strong {
+	display: block;
+	font-family: var(--heading);
+	font-size: 1.1875rem;
+	font-weight: 600;
+}
+
+.cultivars p {
+	margin: 0.125rem 0 0;
+	color: var(--soft);
+}
+
+/* Plant your first grove */
+
+.steps {
+	padding-left: 1.5rem;
+}
+
+.steps li {
+	margin-bottom: 0.75rem;
+	padding-left: 0.25rem;
+}
+
+.steps li::marker {
+	color: var(--bark);
+	font-weight: 600;
+}
+
+/* The foot of the page */
+
+.footer {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	/* The rule spans the text column alone, so the foot carries no side padding. */
+	width: calc(100% - 2.5rem);
+	max-width: 43.5rem;
+	padding: 2rem 0 3rem;
+	border-top: var(--band) solid var(--leaf);
+	color: var(--soft);
+}
+
+.footer p {
+	margin: 0;
+}
+
+.footer strong {
+	color: var(--ink);
+	font-family: var(--heading);
+	font-weight: 600;
+}

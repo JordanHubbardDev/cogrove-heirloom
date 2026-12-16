@@ -1,0 +1,76 @@
+# Earn the Complexity
+
+Add a part for use that is real and near. Everyone after reads it and keeps it current, and being valid, complete, or useful someday pays for none of that.
+
+---
+
+## Body
+
+An `@Agent` builds a part at almost no cost, so the effort of building no longer keeps a system small. The cost that remains is the reading and the keeping, and every later reader pays it.
+
+Count it net. A part that makes many others simpler has paid for itself. `@One Home` pulls out what repeats, and this `@AI Worldview Tenet` says when: once the new part leaves less to read than it adds.
+
+`@Earns Its Place` asks whether a thing has a job. This `@AI Worldview Tenet` asks whether the job is worth what the thing costs.
+
+---
+
+## Test
+
+Who needs this, and how soon? A part with no answer waits.
+
+---
+
+## Valid `@Example Block`
+
+`@<Novel> Standard` says what goes on a spine label. `@<Cookbook>` now needs a spine label too.
+
+### Bad
+
+Do not make a `@Concept` of a rule on its second use. Two readers who needed one line each now have a `@Spec`, a `@Standard` and a `@Template` to open.
+
+```
+<Spine Label>/
+  <Spine Label>.mdai
+  <Spine Label> Standard.mdai
+  <Spine Label> File Template.mdai
+```
+
+### Good
+
+Point at the `@Standard` that already holds the rule. Once many point there, the rule has turned out to be more than it looked, and `@<Spine Label>` earns a `@Concept` of its own.
+
+```
+# <Cookbook> Standard
+
+## Spine Label
+
+`@<Novel> Standard - Spine Label`
+```
+
+---
+
+## Complete `@Example Block`
+
+A library lends from Main Street, and a second lending point on the river opens in March.
+
+### Bad
+
+Do not add a part to round out the set. Nobody has asked for a loan by post or from a van, and each of the two is now read and kept current for no one.
+
+```
+<Lending Point>/Instances/
+  Main Street/
+  Riverside/
+  By Post/
+  Bookmobile/
+```
+
+### Good
+
+Add the part that someone is waiting on, even before its first day. Riverside has a date and a librarian, so it is filed now and says that it has not opened.
+
+```
+<Lending Point>/Instances/
+  Main Street/
+  Riverside/
+```

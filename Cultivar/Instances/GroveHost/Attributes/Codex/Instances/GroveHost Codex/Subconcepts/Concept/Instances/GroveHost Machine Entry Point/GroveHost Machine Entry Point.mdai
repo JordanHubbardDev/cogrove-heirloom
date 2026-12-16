@@ -1,0 +1,57 @@
+# GroveHost Machine Entry Point
+
+Lets every `@Grove` on a `@Machine` be on the web without running a web server of its own.
+
+---
+
+## Promises
+
+### Set Up Once
+
+`@The User` sets up the `@Machine` one time. After that, a `@Grove` can go on the web, change what it shows, or come off again, and nothing on the `@Machine` has to be touched.
+
+### Private Stays Private
+
+A `@Visitor` sees what a `@Grove` has chosen to show. Nothing else on the `@Machine` can be reached from the web, even if a `@Grove` asks for it to be shown.
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Public Server`
+
+Where its `## Address` is a domain.
+
+---
+
+## In Place
+
+An `@Orchard` has its `@GroveHost Machine Entry Point` once its `## Address` is settled and the `@Machine` lacks no part of it.
+
+---
+
+## Address
+
+Where the `@Orchard` on this `@Machine` is served, and so who can reach it: `localhost` keeps it to this `@Machine` alone, and a domain of `@The User`'s puts it on the internet. `@GroveHost Machine Entry Point Artifact` holds it.
+
+---
+
+## Main Config
+
+The one file the `@GroveHost Machine Entry Point` starts from. It takes in each `## Site Config`.
+
+---
+
+## Site Config
+
+The file the `@GroveHost Machine Entry Point` is given for one `@GroveHost Site`, made from what its `@Grove` declares.
+
+### Folder
+
+The folder that holds each `## Site Config`.
+
+---
+
+## Account
+
+The user of the `@Machine` that the `@GroveHost Machine Entry Point` runs as. It is an account of its own, apart from `@The User`.

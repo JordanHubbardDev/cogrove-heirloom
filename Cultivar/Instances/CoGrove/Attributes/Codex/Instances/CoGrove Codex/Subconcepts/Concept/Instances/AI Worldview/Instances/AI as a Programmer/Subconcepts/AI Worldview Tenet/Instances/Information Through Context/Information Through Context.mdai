@@ -1,0 +1,73 @@
+# Information Through Context
+
+An `@Agent` gathers meaning from position, name, and shape, so put what you can there, and let prose leave unsaid what they already say.
+
+---
+
+## Body
+
+Variable naming, file placement, organization, the order each `@Function` is written in - none of these things matter to a traditional compiler, but they can make or break how an `@Agent` deals with large amounts of information.
+
+The filesystem is the strongest case. A path is an identity claim about a real artifact, not a navigational hint: restructuring the tree changes the claim, and prose that restates what the tree already says is a second copy that goes stale.
+
+`@Readable Cold` still holds: each sentence names what it is about. What goes unsaid is a fact the structure carries, such as where a file sits, and never the subject of the sentence.
+
+---
+
+## Test
+
+Could a reader learn this fact from where the thing sits, what it is named, or how it is shaped?
+
+---
+
+## Placed `@Example Block`
+
+A story has Episodes in various lifecycle states.
+
+### Bad
+
+Do not keep the state inside each file. "What am I currently drafting?" forces a content read of every file, and a status enum that grows requires a parser update.
+
+```
+Episodes/
+  Episode-01.md   (status: drafting)
+  Episode-02.md   (status: in_review)
+  Episode-03.md   (status: published)
+  Episode-04.md   (status: drafting)
+```
+
+### Good
+
+Let the folder carry the state. `ls Episodes\ In\ Progress/` answers the question without opening anything. Moving an Episode through its lifecycle is `@Move Files`, not a frontmatter edit — the path change IS the state change.
+
+```
+Episodes In Progress/
+  Episode-01.md
+  Episode-04.md
+Episodes In Review/
+  Episode-02.md
+Episodes Published/
+  Episode-03.md
+```
+
+---
+
+## Unsaid `@Example Block`
+
+A line about each `@<Book>` `@Instance`.
+
+### Bad
+
+Do not say again what the path already says. The second sentence is true until a folder moves, and nothing flags it then.
+
+```
+The `@<Book>` `@Instance`s are sorted by `@<Book> - Title`. They are found in the `Book/Instances` folder.
+```
+
+### Good
+
+Cut the second sentence. The first still names its subject (`@Readable Cold`), and the tree says where each one is.
+
+```
+The `@<Book>` `@Instance`s are sorted by `@<Book> - Title`.
+```

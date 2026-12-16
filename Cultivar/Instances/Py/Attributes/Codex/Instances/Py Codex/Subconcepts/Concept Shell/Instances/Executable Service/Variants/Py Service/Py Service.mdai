@@ -1,0 +1,27 @@
+# Py Service
+
+Python that stays up for a `@Concept` — the `@Py` realization of `@Executable Service`.
+
+---
+
+## Filename
+
+`<Concept> Py Service.py`.
+
+---
+
+## Start
+
+`pycli` starts a service under `<name>_py_service`, where `<name>` is the `@Concept - Programmatic Name`. It lists each `@Py Service` apart from each `@Py Script`, so a reader of the list knows which of them end.
+
+---
+
+## Not Imported
+
+Nothing imports a service, so `py_bootstrap` registers no name for one. What a `@Concept` shares with other code is in its `@Py Module`.
+
+---
+
+## Arguments Come From the `@Py Service Wrapper`
+
+`main()` builds its parser with `@Py Script Wrapper Py Module Wrapper - pycli_parser`, which reads the `@Py Service Wrapper` beside the file. `main()` and its exit backstop follow `@Py File Standard - Entry point`.

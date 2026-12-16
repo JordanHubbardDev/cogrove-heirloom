@@ -1,0 +1,23 @@
+# Router Standard
+
+---
+
+## Placement
+
+A `@Cultivar - Instance Router` sits in the `@Concept - Folder` of its `@Cultivar`. Any other `@Concept` has a `@Router` only where one earns its place under `@Earn the Complexity`.
+
+---
+
+## Route
+
+A route is an `@Mdai Heading` and its `@Mdai Heading - Body`. A route's body names where to go and the one fact that makes the path not obvious, and leaves the rules to the `@Concept` it names.
+
+### Route Threshold
+
+What would an `@Agent` do here without ever looking? A route is written only where it would do by hand what the `@Concept` already does, the work would come out worse for it, and nothing else would tell it so. The default is to leave it out. A `@Concept` with no route that passes has no `@Router`.
+
+---
+
+## Reading a `@Router`
+
+An `@Agent` reads the whole `@Router` before it takes a path from it, since a route further down can fit the situation more closely.

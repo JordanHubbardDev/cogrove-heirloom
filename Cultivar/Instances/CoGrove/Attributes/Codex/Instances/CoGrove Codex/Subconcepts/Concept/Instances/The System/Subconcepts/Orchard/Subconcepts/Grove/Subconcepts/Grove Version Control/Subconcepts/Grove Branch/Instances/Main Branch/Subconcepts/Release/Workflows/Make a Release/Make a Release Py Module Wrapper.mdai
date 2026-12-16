@@ -1,0 +1,85 @@
+# Make a Release Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import make_a_release_py_module
+```
+
+---
+
+## make_a_release
+
+Give the `@Make a Release - Report`, or make the `@Release`, per `@Make a Release`. With `release` left as `None` it only reads: the commits the `@Main Branch` and the `@Staging Branch` hold, the tag of each `@Release`, each `@Landing` since the last one, the version this `@Release` would be given (`@Release - Versions`), and whatever is in the way. With `release` given, and nothing in the way, it makes the `@Release`, and on a `@Release - Remote Release` then publishes its `@Release - Page`.
+
+Where `@Version Control Py Module Wrapper - has_remote` is true, the `@Main Branch`, the `@Staging Branch` and the tags are read from the `@Remote Repository` through `@Remote Repository Py Module`, and this `@Machine` is asked only for the history behind them, so nothing is fetched to read the `@Make a Release - Report`. The `@Remote Quality Gate` on the commit the `@Staging Branch` holds is read once and not waited for. `@Make a Release` moves the `@Main Branch` and makes the tag on the `@Remote Repository`, and those on this `@Machine` then follow by a fetch.
+
+Where it is false, everything is read from this `@Machine`, no `@Remote Quality Gate` is asked for, and `@Make a Release` moves the `@Main Branch` with `git push . <commit>:refs/heads/main`, which git refuses unless it is a fast-forward and while a folder has the `@Main Branch` open, and makes the tag with `git tag`.
+
+### Use
+
+```
+make_a_release(
+	release=<release>,
+	title=<title>,
+	notes=<notes>
+)
+```
+
+### Arguments Table
+
+#### release
+
+##### Description
+
+`None` for the `@Make a Release - Report` alone. To make the `@Release`, the commit the `@Staging Branch` holds, as the `@Make a Release - Report` gave it, whole or by its first seven characters or more. `@Make a Release` refuses when the `@Staging Branch` holds another commit.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### title
+
+##### Description
+
+The headline of the `@Release - Page`, without the version.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### notes
+
+##### Description
+
+The text of the `@Release - Page`, in Markdown.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+### Returns
+
+`ok`, `status`, and the keys of `@Make a Release Py Script Wrapper - Returns - The Report`, with any key `@Make a Release Py Script Wrapper - Status Table` names for its status. `ok` is true on `ready` and `released` alone. Every other status is a refusal, which also carries `reason`, to say aloud. A refusal made before the `@Main Branch` and the `@Staging Branch` were read, as one for a missing token is, carries `remote` alone.
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` when `release` is no commit id. `RuntimeError` when a `@Grove` without a `@Remote Repository` has no `@Main Branch` or no `@Staging Branch`, or a git step on the `@Machine` fails. What git or GitHub refuses is a status and is not raised.

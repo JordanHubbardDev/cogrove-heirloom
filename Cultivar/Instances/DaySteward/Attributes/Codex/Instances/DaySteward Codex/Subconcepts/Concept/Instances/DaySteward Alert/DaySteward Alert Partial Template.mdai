@@ -1,0 +1,29 @@
+# DaySteward Alert Partial Template
+
+---
+
+## Instructions
+
+The shape and the phrasing of one alert, as `@DaySteward Alert Py Script` and `@DaySteward Alert Py Module` take it.
+
+An alert answers one action, and a button names what to do about it. A click on the body opens nothing, or opens the link of that button.
+
+The prompt of an `@AI Chat - Link` names the `@Skill` to run and its arguments. It holds no `@Untrusted Text`.
+
+---
+
+## Format
+
+```json
+{
+	"title": "[ What happened, in a few words, such as Your Brief is ready. ]",
+	"body": "[ What waits for `@The User`, in one or two short sentences, such as 1 message stands out. 1 event waits for approval. | Optional. ]",
+	"opens": [ The link a click on the body opens: {"chat": "<prompt>"}. | Optional. ],
+	"buttons": [
+		{
+			"label": "[ One or two words for the action, such as Review. ]",
+			"opens": [ The link the button opens. ]
+		}
+	]
+}
+```

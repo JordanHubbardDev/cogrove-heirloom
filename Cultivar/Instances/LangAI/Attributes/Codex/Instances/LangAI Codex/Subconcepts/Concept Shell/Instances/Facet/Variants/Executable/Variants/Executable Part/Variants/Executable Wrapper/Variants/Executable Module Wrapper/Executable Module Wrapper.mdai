@@ -1,0 +1,43 @@
+# Executable Module Wrapper
+
+AI-facing import contract for an `@Executable Module`.
+
+---
+
+## Export Marker
+
+`@System Probe` flags either half alone — an `@Executable Module` without its `@Executable Module Wrapper`, or the other way round — as a structural error. Internal code takes neither shape (`@Executable Module - Earns Its Place`), so a lone half leaves the intent ambiguous.
+
+---
+
+## Public Surface
+
+The `@Executable Module Wrapper` lists the whole public surface of its `@Executable Module`: each public name has an entry, and nothing else does. Each language marks every other name private its own way.
+
+### Import
+
+The only H2 that is not an entry. It shows how a consumer reaches the `@Executable Module`; the entries are the list of what it offers.
+
+### Entry
+
+One H2 per export, titled with the export's bare name. Anything about that export sits under it.
+
+### Function Entry
+
+An export a caller calls. Prose on what it is for, then `@Executable Contract Partial Template` one level down. Its `Use`, the rows of its `Arguments Table`, and its `Returns` `Type` match the code's signature.
+
+### Value Entry
+
+A constant, or a member read as a value (a field or a property). Prose on what it holds, with its `Type` one level down.
+
+### Type Entry
+
+A class, interface, type alias, or error. Prose on what it is, then its members one level down, each titled with the member's bare name. Each public method takes an `@Executable Module Wrapper - Public Surface - Function Entry`. A constructor takes one when callers construct the type. A field or property is a Value Entry when the prose does not already say what it holds.
+
+### Export Threshold
+
+Would code outside this `@Executable Module` reach for the name on its own? Make it public when it would; keep it private when unsure.
+
+#### Trapped Primitive
+
+A helper kept private in one `@Executable Module`, or copied into another, once a second one needs it. Promote it instead: to its language's home for generic helpers when it is generic, otherwise to the `@Executable Module` of the `@Concept` that owns it, with an entry on its `@Executable Module Wrapper`. A helper that carries a policy is promoted even with one consumer, so the policy has one home.

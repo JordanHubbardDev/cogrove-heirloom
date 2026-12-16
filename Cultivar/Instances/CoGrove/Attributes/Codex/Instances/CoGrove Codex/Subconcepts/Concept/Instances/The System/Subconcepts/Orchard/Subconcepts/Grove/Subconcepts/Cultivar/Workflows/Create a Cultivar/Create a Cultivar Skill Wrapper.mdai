@@ -1,0 +1,64 @@
+# Create a Cultivar Skill Wrapper
+
+Plan an idea, build something new.
+
+---
+
+## Use
+
+```
+`@Create a Cultivar Skill`
+Existing `@Instance`: <Existing Instance>
+Name: <Name>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### Existing `@Instance`
+
+#### Description
+
+The `@New Cultivar Form` of a `@Cultivar` already begun. The work will be taken up where it stopped.
+
+#### Values
+
+Any `@Instance` of `@New Cultivar Form`.
+
+#### Default
+
+Will create a new `@New Cultivar Form` if none is provided.
+
+### Name
+
+#### Description
+
+A working name. What the `@Cultivar` is called will be settled with `@The User` before it is built.
+
+#### Values
+
+A name that keeps `@Cultivar Standard - Naming Convention`, which becomes the `@Cultivar - Name`.
+
+### Notes
+
+#### Description
+
+The idea and what it is for, with whatever exists of it already, such as a draft or a `@Concept - Name`. None of it will be dropped without `@The User`.
+
+#### Values
+
+Prose.
+
+---
+
+## Outcome
+
+The `@Cultivar`, each change it needed in another `@Cultivar`, and a `@Backlog Item` for whatever is worth coming back to.
+
+---
+
+## Promise
+
+The idea will be tested while it is still cheap to change, only what is worth building will be built, and what the `@Cultivar` is for will be left to `@The User`.

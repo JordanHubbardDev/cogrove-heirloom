@@ -1,0 +1,37 @@
+# Mdai Definition Standard
+
+---
+
+## One Line
+
+An `@Mdai Definition` is a single line that stands alone under the `@Mdai File Title`. A paragraph there with a second line is no `@Mdai Definition`, and is an error (`@Mdai Preamble Standard - Nothing Else`).
+
+---
+
+## Inclusion Threshold
+
+Can the meaning of the `@Mdai File` be worked out from the context around it and the common usage of the words in its name? Would whoever searches for it in their own words recognize it by that name?
+
+An `@Mdai Definition` is written only when the answer to one of these is no.
+
+---
+
+## Reads Without Its Parent
+
+An `@Mdai Definition` is worded so that it can be understood without the parent of its `@Concept`. A parent that is only a label for the rest is cut, and an `@Mdai Definition` that says no more than the name and the parent already say is left out. Where an `@Mdai Definition` cannot be said without its parent, it names the parent.
+
+### `@Example Block`
+
+#### Bad
+
+Do not open on the parent as a label.
+
+```
+A `@<Parent Concept>`: holds each file of one language to the rules of that language.
+```
+
+#### Good
+
+```
+Holds each file of one language to the rules of that language.
+```

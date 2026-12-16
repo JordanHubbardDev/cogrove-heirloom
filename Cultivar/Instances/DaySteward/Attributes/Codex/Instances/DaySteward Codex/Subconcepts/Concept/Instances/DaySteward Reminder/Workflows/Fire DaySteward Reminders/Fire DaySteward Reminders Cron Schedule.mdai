@@ -1,0 +1,21 @@
+# Fire DaySteward Reminders Cron Schedule
+
+Each minute, so a reminder fires on the minute it is due.
+
+---
+
+## `@Fire DaySteward Reminders` Cron Schedule
+
+### schedule
+
+* * * * *
+
+### py_cli_command
+
+fire_daysteward_reminders_py_script
+
+### args
+
+### enabled
+
+true

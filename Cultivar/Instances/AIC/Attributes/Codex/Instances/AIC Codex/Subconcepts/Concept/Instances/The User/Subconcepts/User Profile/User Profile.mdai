@@ -1,0 +1,31 @@
+# User Profile
+
+What `@The User` wants an `@Agent` to know when talking with them, and whether they work in the `@IDE`. One per `@Grove`. Notes can differ from one `@Grove` of `@The User` to another.
+
+---
+
+## Location
+
+`@User Profile Artifact`, the `@Artifact` of `@User Profile`.
+
+---
+
+## Shape
+
+`@User Profile File Template` is the empty file. `@Set Up a Grove` fills each `@Grove`'s own from it, with `@The User`.
+
+---
+
+## Editor
+
+Where `@The User` works in the `@IDE`, this `@Mdai Body Section` names `@IDE` by its `@Concept Reference`, and an `@AI Chat - Link` that code opens for them opens in the `@IDE`. Where they work in a terminal, the `@Mdai Body Section` is left out, and the `@AI Chat - Link` opens in a terminal.
+
+---
+
+## Declined Warnings
+
+A no that `@The User` gives to a warning that is theirs to call is written on `@User Profile Artifact`, under an `@Mdai Body Section` titled Declined Warnings, as a line of prose that names the warning it answers. The warning is still raised in full, so an `@Agent` still sees what is so. An `@Agent` that reads the no beside the warning treats the warning as settled, and does not put it to `@The User` again. `@The User` takes a no back by deleting its line.
+
+### Declinable Warning Threshold
+
+Would clearing this warning mean choosing to take on something the `@Grove` offers but does not need in order to run, such as turning a feature on, giving a secret, or installing an optional `@Command`? Only such a warning takes a no. Where the answer is unclear, treat the warning as something to fix.

@@ -1,0 +1,76 @@
+# Set Up a DaySteward RegisterBook Skill
+
+---
+
+## Use
+
+```
+`@Set Up a DaySteward RegisterBook Skill`
+`@DaySteward RegisterBook`: <DaySteward RegisterBook>
+```
+
+---
+
+## Arguments Table
+
+### `@DaySteward RegisterBook`
+
+#### Description
+
+The kind of thing whose rules and sources you take from `@The User`. One set up before is refined with them, and keeps what it holds.
+
+#### Required
+
+#### Values
+
+Any `@Variant` of `@DaySteward RegisterBook`.
+
+---
+
+## Goal
+
+With `@The User`, fit the `@DaySteward RegisterBook` to them: rules of their own for what of its kind matters to them, and every place it reaches them from.
+
+---
+
+## Preparation
+
+### Learn the Kind
+
+Read `@DaySteward RegisterBook`, then the `@Spec` of its `@Variant` and its `@File Template`, which is the shape of its `@Artifact`. Go on when you could say what each rule in the `@File Template` decides.
+
+### Read What Exists
+
+Read the `@Artifact` of the `@DaySteward RegisterBook` where one exists, the `@Artifact` of each `@DaySteward RegisterBook Source`, and the connectors `@Grove Dependency Instance` declares.
+
+---
+
+## The Steps
+
+### Take the General Rules
+
+Take each rule of the `@File Template` with `@The User`, and write it into the `@Artifact` of the `@DaySteward RegisterBook` in their own words. Advise where a rule would miss what they describe wanting, or bring in more than they want.
+
+Each source's preferences are taken against these rules, so the rules are written first.
+
+#### A Skipped `@DaySteward RegisterBook`
+
+When `@The User` skips the `@DaySteward RegisterBook`, write the stub of its `@Artifact`, as `@Artifact Standard - Filling` describes, and end there.
+
+### Set Up Each Source
+
+Run `@Set Up a DaySteward RegisterBook Source Skill` for each source. As a courtesy, offer each place already set up as a source for another `@DaySteward RegisterBook` before any new one, since it is already connected.
+
+After those places, offer each connector that `@Grove Dependency Instance` declares under `@Dependency - Connectors` and that fits this `@DaySteward RegisterBook`, where no source of this `@DaySteward RegisterBook` reads through it yet, since the `@Grove` has chosen it already. A connector fits when its tools read the kind of thing this `@DaySteward RegisterBook` holds, as you judge from the tools it offers. A connector that fits and that you miss is no fault, since `@The User` can still name it as a source.
+
+---
+
+## Completeness Condition
+
+Each rule in the `@Artifact` of the `@DaySteward RegisterBook` is in the words of `@The User`, and does what they mean it to: it brings in what they want of the kind, and nothing they would rather not see. Each place this kind reaches them from is set up for it, and they have seen what its first read brought in.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

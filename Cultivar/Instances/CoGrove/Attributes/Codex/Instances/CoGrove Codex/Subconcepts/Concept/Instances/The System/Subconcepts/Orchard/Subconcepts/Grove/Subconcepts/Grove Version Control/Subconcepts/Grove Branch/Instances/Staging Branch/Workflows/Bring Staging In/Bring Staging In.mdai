@@ -1,0 +1,67 @@
+# Bring Staging In
+
+Bring what the `@Staging Branch` holds into the `@Version Control Branch` a `@Grove` is on.
+
+---
+
+## Any Folder
+
+`@Bring Staging In` acts on whatever `@Version Control Branch` the `@Grove` is on, and works the same in the `@Grove - Primary` and in a `@Work Grove`. The `@Staging Branch` is the one `@Version Control Branch` it names.
+
+---
+
+## The Remote Comes First
+
+In a `@Grove` with a `@Remote Repository`, a run begins with `@Staging Branch - Fetch`, so it takes in what another `@Machine` or a teammate landed. A `@Machine` that cannot reach the `@Remote Repository` says so in one line, and brings in the `@Staging Branch` it has.
+
+---
+
+## One Run at a Time
+
+The `@Grove - Primary` and each `@Work Grove` each have one run of this `@Workflow` at work at a time, whoever started it. Another run that finds it at work says so and touches nothing. A run settles only a merge it opened itself, and one that fails aborts that merge. A run that dies holds up no other.
+
+`@Sync a Grove` makes the same merge with another commit, and takes the same turn, so the two never merge into one `@Grove` at once.
+
+---
+
+## Opens Only When Asked
+
+A run concludes whenever nothing needs judging, so neither the `@Grove - Primary` nor any `@Work Grove` is left mid-merge by an `@AI Session` nobody is watching. A conflict in an authored file is named and no merge is opened. An `@Agent` that means to resolve it asks for the merge to open, and concludes or aborts it through this same `@Workflow`.
+
+---
+
+## Generated Files Are Regenerated
+
+A generated file is never merged. A conflict in one is settled by regenerating it from the merged tree, and nothing reads its conflict markers on the way. Where the merged tree breaks a rule of `@Mdai Linter Standard - Ecosystem Rules` and cannot be regenerated, the merge concludes with the generated files the `@Grove` had, says so, and leaves the break to the `@Quality Gate`.
+
+---
+
+## A Blocked Merge Says Why
+
+A file that would block the merge is named before anything is opened: one that `@Version Control - Add` holds, or one that is `@Version Control - Uncommitted` and that the `@Staging Branch` also changed. Only its owner can clear it, by committing.
+
+`@Bring Staging In` never writes over a file that is not `@Version Control - Tracked`, whether or not it is `@Version Control - Ignored`. Where the `@Staging Branch` has a file at the path of one, the run names each such path and opens nothing. Only its owner can clear it, by moving it aside.
+
+---
+
+## Nothing Is Lost
+
+While its merge is open, every other edit in the `@Grove` is left alone, and concluding it commits only what the merge itself touched and the generated files.
+
+---
+
+## What Arrived
+
+A run that brings the `@Staging Branch` in reports the files the merge changed.
+
+---
+
+## Whatever Arrives Is Installed
+
+A run that brings the `@Staging Branch` in, whether its merge concludes at once or once each conflict is resolved, then runs `@Install What Arrived` while it still holds its turn. Each file a step leaves `@Version Control - Uncommitted` is named with the run.
+
+---
+
+## An Artifact Stays Behind
+
+A merge moves only what is `@Version Control - Tracked`. Where it empties a path that still holds an `Artifacts/` folder, as it does when the `@Staging Branch` renamed or moved a `@Concept`, the run names each such folder and moves none of them. The `@Agent` finds where each `@Artifact` belongs now, and moves it there once `@The User` agrees.

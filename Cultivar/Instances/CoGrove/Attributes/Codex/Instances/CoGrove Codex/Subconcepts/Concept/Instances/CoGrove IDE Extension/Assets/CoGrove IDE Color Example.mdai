@@ -1,0 +1,41 @@
+# CoGrove IDE Color Example
+
+---
+
+<!-- mdai-no-lint -->
+
+---
+
+## Each `@Mdai Heading`
+
+# H1 Headings
+## H2 Headings
+### H3 Headings
+#### H4 Headings
+##### H5 Headings
+###### H6 Headings
+
+---
+
+## Each `@Concept Reference`
+
+`@Concept`
+`@Concept - Name`
+`@Concept Standard - Naming Convention - Shape`
+`@<Book>`
+
+---
+
+## Code Spans
+
+`Single ticks escape`
+
+```
+Triple tick code escape block
+```
+
+---
+
+## Emphasis
+
+**Bold should almost never be used** and *neither should italics*

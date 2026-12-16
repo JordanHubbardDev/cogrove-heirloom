@@ -1,0 +1,106 @@
+# The System Digest
+
+The least an `@Agent` needs to know about `@The System` in order to learn the rest from `@The System` itself.
+
+---
+
+## `@The System` in One Breath
+
+There is one `@Orchard` per `@Machine`, and it can run any amount of `@Grove`s.
+
+A `@Grove` holds the `@Cultivar - Ecosystem`, where each `@Cultivar` sits side by side with its peers at `Cultivar/Instances/<Name>/`. 
+
+Nearly everything that is true of `@The System` is written as `@Prose`, in `.mdai` files. Each `@Code File` sits in the same tree, next to those files.
+
+`@The System` describes itself. Each `@Concept` that defines it is a file inside it. Nothing is defined outside the tree, so every rule can be found by walking the tree.
+
+A name in backticks with an `@` in front, as in `` `@<Stem>` ``, is a `@Concept Reference`. It resolves to the one file in the `@Cultivar - Ecosystem` whose stem it is, and text after its first ` - ` names an `@Mdai Heading` in that file. Any term written that way can be opened, and `pycli system_probe_py_script --name-glob "<Stem>"` finds its file.
+
+What `@Start a Session` gives an `@Agent` is enough to find its way around, but not enough to work from. Read and search freely, without asking anyone first. Read more files than you think you need.
+
+Before working with a `@Cultivar`, read its `@Cultivar - Instance Digest`. Before changing a file, read the other files in its `@Concept - Folder`: each one is a part of the same `@Concept`, and its `@Facet` says which part. Then read the `@Spec` of the `@Facet` the file plays, and the files next to that `@Spec`, since they say how a file of that `@Facet` is written.
+
+---
+
+## System Tools
+
+### System Tools Inclusion Threshold
+
+Is this a native interaction the `@Agent` should reach for ahead of its `@Coding Agent Harness`'s own tools? Include it only when it is one of the few that matter.
+
+### Tools
+
+`pycli` with no argument lists every `@Py Script` in the `@Grove`, with what each one does. The `@Py Script Wrapper` of each one gives its arguments in full.
+
+#### `@Start a Session`
+
+`pycli start_a_session_py_script` is the mandatory first turn of every `@AI Session`. It bundles the files that give an `@Agent` its orientation.
+
+#### `@Commit a Writeset`
+
+Commit each file you wrote before your turn ends, without being asked, and always with this tool. The first line of the message is a title that says what changed, in 72 characters at most (`@Commit a Writeset - The Message`).
+`@Commit a Writeset Py Script Wrapper`
+
+##### usage
+
+```
+pycli commit_a_writeset_py_script --message <message> --paths '["<path>", ...]'
+```
+
+#### `@Move Files`
+
+Used to move a file or `@Folder`, so that everything that names it still finds it. `@Rename a Concept` is how a `@Concept` changes its name.
+`@Move Files Py Script Wrapper`
+
+##### usage
+
+```
+pycli move_files_py_script --old-path <path> --new-path <path>
+```
+
+#### `@System Probe`
+
+Used to find the files of every `@Cultivar` by what they are.
+`@System Probe Py Script Wrapper`
+
+##### usage
+
+```
+pycli system_probe_py_script
+	[--facet <slug>]
+	[--concept-kind <kind>]
+	[--parent-concept <name>]
+	[--name-glob <glob>]
+	[--cultivar <name>]
+	[--filetype <suffix>]
+```
+
+#### `@Mdai Linter`
+
+Used to lint the `@Grove` for consistency and best practices.
+`@Mdai Linter Py Script Wrapper`
+
+##### usage
+
+```
+pycli mdai_linter_py_script
+```
+
+#### `@Assemble Files`
+
+Used to quickly read a `@Folder` or a list of files.
+`@Assemble Files Py Script Wrapper`
+
+##### usage
+
+```
+pycli assemble_files_py_script <input>[#deep|#shallow]
+	[<input>[#deep|#shallow] ...]
+	[--deep]
+	[--key {stem|name|path}]
+	[--ext <suffix>]
+```
+
+#### `@Quality Gate`
+
+`pycli quality_gate_py_script` runs every `@Quality Gate - Check` of each filed `@Instance`, and gives each `@Quality Gate - Finding` at its file and line. `--tier fast` runs only the checks cheap enough to follow a save.

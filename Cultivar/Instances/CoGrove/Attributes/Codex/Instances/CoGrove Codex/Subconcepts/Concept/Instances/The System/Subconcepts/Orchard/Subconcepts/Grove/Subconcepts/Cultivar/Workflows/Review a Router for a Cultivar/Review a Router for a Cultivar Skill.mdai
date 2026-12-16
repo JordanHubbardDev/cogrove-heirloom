@@ -1,0 +1,68 @@
+# Review a Router for a Cultivar Skill
+
+---
+
+## Use
+
+```
+`@Review a Router for a Cultivar Skill`
+`@Cultivar`: <Cultivar>
+```
+
+---
+
+## Arguments Table
+
+### `@Cultivar`
+
+#### Description
+
+The `@Cultivar` to route. Each route of a `@Cultivar - Instance Router` it already has is weighed again.
+
+#### Required
+
+#### Values
+
+A `@Cultivar - Name`.
+
+---
+
+## Goal
+
+Find what an `@Agent` working outside a `@Cultivar` would do by itself that the `@Cultivar` already does, and write its `@Cultivar - Instance Router`.
+
+---
+
+## Preparation
+
+### Learn the `@Cultivar`
+
+Study the `@Cultivar`, both what it says of itself and how `@The System` reaches into it from outside. Go on when you could say what an `@Agent` working outside the `@Cultivar` needs from it, and what that `@Agent` would do by itself without ever looking.
+
+---
+
+## The Steps
+
+### Write It
+
+`@Router Standard` has the rules for writing, and `@Review a Router for a Cultivar Example` shows an example.
+
+`@Review Prose in a File Skill` is there for what you write.
+
+Where a route you cut was the only way to something, the `@Concept` it is about takes the pointer.
+
+### Send It Out
+
+Each `@Agent` reads a `@Router` from `@Router Probe Cache Output`, which `@Sync Probe Caches Py Script Wrapper` brings up to date once the `@Router` is committed.
+
+---
+
+## Completeness Condition
+
+An `@Agent` working anywhere in the `@Grove` knows, from the `@Cultivar - Instance Router`, what it does not have to do itself, and reads nothing else.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

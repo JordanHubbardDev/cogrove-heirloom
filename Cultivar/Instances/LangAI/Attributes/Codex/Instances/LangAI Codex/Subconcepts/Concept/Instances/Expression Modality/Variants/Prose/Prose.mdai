@@ -1,0 +1,17 @@
+# Prose
+
+Gives plain language the room that judgment needs, without the ambiguity that usually comes with it.
+
+---
+
+## Promises
+
+### Nothing to Translate
+
+`@Prose` follows grammar, which describes how people already speak, so `@The User` reads the same sentence an `@Agent` acts on, and both take the same meaning from it.
+
+---
+
+## Reader
+
+The most common reader of `@Prose` is an `@Agent` that acts on each line. It lands on a line by search, with no memory of the file around it.

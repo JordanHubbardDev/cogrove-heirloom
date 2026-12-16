@@ -1,0 +1,713 @@
+# Version Control Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import version_control_py_module
+```
+
+---
+
+## run_git_raw
+
+Run one git `@Command - Line` rooted at `root` and return the raw `CompletedProcess` without raising.
+
+### Use
+
+```
+run_git_raw(
+	<args>...,
+	stdin_text=<stdin_text>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### args
+
+##### Description
+
+The git subcommand and its arguments, one string each, such as `"status", "--short"`. `git` itself is left out.
+
+##### Positional
+
+##### Repeatable
+
+##### Type
+
+str
+
+#### stdin_text
+
+##### Description
+
+Text fed to git's stdin — the channel for payloads too large for argv, e.g. a NUL-separated `--pathspec-from-file=-` pathspec.
+
+##### Type
+
+str | None
+
+##### Default
+
+None
+
+#### root
+
+##### Description
+
+The `@Folder` git runs in. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+subprocess.CompletedProcess[str]
+
+---
+
+## run_git
+
+`run_git_raw` that returns stdout on exit 0 and raises `RuntimeError` on non-zero exit.
+
+### Use
+
+```
+run_git(
+	<args>...,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### args
+
+##### Description
+
+The git subcommand and its arguments, one string each, such as `"status", "--short"`. `git` itself is left out.
+
+##### Positional
+
+##### Repeatable
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Folder` git runs in. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## run_git_list
+
+`run_git` for a `@Command - Run` that ends each name it lists with a NUL, as `-z` has one do. A name is kept whole whatever it holds, a line break included.
+
+### Use
+
+```
+run_git_list(
+	<args>...,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### args
+
+##### Description
+
+The git subcommand and its arguments, one string each, such as `"ls-files", "-z"`. `git` itself is left out.
+
+##### Positional
+
+##### Repeatable
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Folder` git runs in. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[str]
+
+### Raises
+
+`RuntimeError` when git exits non-zero.
+
+---
+
+## REMOTE_NAME
+
+The `@Version Control - Remote` that each call here asks, `origin`.
+
+### Type
+
+str
+
+---
+
+## UPSTREAM_NAME
+
+The `@Version Control - Remote` a `@Grove` was planted from (`@Create a Grove - Steps - Upstream`), `upstream`. No call here asks it.
+
+### Type
+
+str
+
+---
+
+## has_remote
+
+Whether this `@Version Control Repository` has a `@Version Control - Remote` named `origin`.
+
+### Use
+
+```
+has_remote()
+```
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## fetch
+
+Fetch from the remote named `origin`, signed in as git itself is on the `@Machine`, and say what went wrong where it did. Nothing is forced: git refuses a refspec whose two sides have parted. A remote that wants a password is not asked for one, and one that gives no answer is given up on after `seconds`.
+
+### Use
+
+```
+fetch(
+	<refspecs>...,
+	seconds=<seconds>
+)
+```
+
+### Arguments Table
+
+#### refspecs
+
+##### Description
+
+Each refspec git is given, one string each, such as `"<version_control_branch>:<version_control_branch>"`.
+
+##### Positional
+
+##### Repeatable
+
+##### Type
+
+str
+
+#### seconds
+
+##### Description
+
+How long the remote is waited on.
+
+##### Type
+
+int
+
+##### Default
+
+60
+
+### Returns
+
+`None` once the fetch is made. Otherwise one line saying why it was not, in git's own words, with any sign-in the remote's address holds left out.
+
+#### Type
+
+str | None
+
+---
+
+## commit_of
+
+The commit `name` resolves to, or `None` where this `@Version Control Repository` holds none under that name. A tag that holds an object of its own is followed to its commit.
+
+### Use
+
+```
+commit_of(
+	<name>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+A commit's id, or any name git resolves to one, such as `refs/heads/main`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+str | None
+
+---
+
+## is_ancestor
+
+Whether `descendant` holds `ancestor`: true when the two are one commit, or when `ancestor` is somewhere in `descendant`'s history.
+
+### Use
+
+```
+is_ancestor(
+	ancestor=<ancestor>,
+	descendant=<descendant>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### ancestor
+
+##### Description
+
+A commit, by its id or any name git resolves to one.
+
+##### Required
+
+##### Type
+
+str
+
+#### descendant
+
+##### Description
+
+A commit, given the same way.
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+bool
+
+### Raises
+
+`RuntimeError` when git cannot compare the two, as when one of them is no commit this `@Version Control Repository` holds.
+
+---
+
+## current_version_control_branch
+
+The `@Version Control Branch` the folder is on, or `None` when its `HEAD` is detached.
+
+### Use
+
+```
+current_version_control_branch(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+str | None
+
+---
+
+## paths_held_by_add
+
+Each path that `@Version Control - Add` holds in the `@Folder`, sorted.
+
+### Use
+
+```
+paths_held_by_add(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[str]
+
+---
+
+## uncommitted_paths
+
+Each path that is `@Version Control - Uncommitted` in the `@Folder`, sorted, as `git status` lists them.
+
+### Use
+
+```
+uncommitted_paths(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[str]
+
+---
+
+## untracked_in_the_way
+
+Each path that `new` holds and `old` lacks at which the folder holds a file git does not track, whether or not git ignores it. Git writes a tracked file over an ignored one without a word, and refuses over an untracked one, so a caller that is about to move the folder from `old` to `new` names each such path first and moves nothing. It reads the folder and changes nothing in it.
+
+### Use
+
+```
+untracked_in_the_way(
+	old=<old>,
+	new=<new>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### old
+
+##### Description
+
+The commit the folder holds, given as `commit_of` takes one.
+
+##### Required
+
+##### Type
+
+str
+
+#### new
+
+##### Description
+
+What the folder would hold after the move: a commit, or a tree such as the one `preview_merge` gives.
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[str]
+
+### Raises
+
+`RuntimeError` when git cannot compare the two.
+
+---
+
+## merge_in_progress
+
+Whether a `@Version Control - Merge` is open in the `@Folder`. A `@Version Control Worktree` keeps `MERGE_HEAD` outside its own `@Folder`, so git is asked.
+
+### Use
+
+```
+merge_in_progress(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## preview_merge
+
+What merging `commit` into `head` would give, read with `git merge-tree` and without touching the folder: the id of the tree the merge would leave, and each path that would conflict in it, sorted. The tree is written into the object store of the `@Version Control Repository` and nothing points at it.
+
+### Use
+
+```
+preview_merge(
+	head=<head>,
+	commit=<commit>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### head
+
+##### Description
+
+The commit merged into, given as `commit_of` takes one.
+
+##### Required
+
+##### Type
+
+str
+
+#### commit
+
+##### Description
+
+The commit brought in, given the same way.
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Folder` to ask, where it is not the one the code runs in.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+tuple[str, list[str]]
+
+### Raises
+
+`RuntimeError` when git cannot preview the merge, as when the two share no history.
+
+---
+
+## Worktree
+
+Frozen `version_control_branch` (the `@Version Control Branch` open there, or `None` when none is), `bare` (whether it is a `@Version Control Repository` with no files of its own), and `gone` (whether its `@Folder` was deleted), for one `@Version Control Worktree`.
+
+---
+
+## registered_worktrees
+
+Each `@Version Control Worktree` git has registered for the `@Version Control Repository`, the first `@Folder` of it included, and one whose `@Folder` was deleted included.
+
+### Use
+
+```
+registered_worktrees(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+Any `@Folder` of the `@Version Control Repository`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+Each resolved `@Folder` path to its `Worktree`.
+
+#### Type
+
+dict[Path, Worktree]
+
+### Raises
+
+`RuntimeError` when git cannot list them.

@@ -1,0 +1,68 @@
+# Review a Facet for a Concept Skill
+
+---
+
+## Use
+
+```
+`@Review a Facet for a Concept Skill`
+`@Facet` Record: <Facet Record>
+```
+
+---
+
+## Arguments Table
+
+### `@Facet`
+
+#### Description
+
+The `@Facet - Record` to review.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Goal
+
+Give one `@Facet - Record` everything that is its to hold, from wherever `@The System` has it, and move out what is another file's
+
+---
+
+## Preparation
+
+### Learn the `@Facet`
+
+Read the `@Facet - Schema`, and each one above it in the `@Facet - Family`. Go on when you could say what a file of this `@Facet` holds, and which file holds what it does not.
+
+### Learn the `@Concept`
+
+Read the `@Concept - Folder`, then what the `@Facet - Record` names and what names it. Go on when you could write the `@Facet - Record` with the file closed, and say where each thing in it comes from.
+
+---
+
+## The Steps
+
+### Place It
+
+`@Facet Digest - Facet Routing` says what this `@Facet` holds, and where the rest goes. `@Facet Standard - Hierarchy` says which file gives way where two disagree. 
+
+You can change any file that holds what this one should, or should hold what this one does.
+
+`@Editor Tool Skill` sets right what the file then holds.
+
+---
+
+## Completeness Condition
+
+Whoever knows the `@Facet` would point to this file as what one looks like. Whoever comes to the `@Concept` for what the `@Facet` holds finds all of it here, and nothing here that is another file's to hold. What it said before that is worth saying is still said, here or where it went.
+
+---
+
+## Returns
+
+`@AI Chat - Report`

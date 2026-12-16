@@ -1,0 +1,527 @@
+# DaySteward RegisterBook Source Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import daysteward_registerbook_source_py_module
+```
+
+---
+
+## CONCEPT
+
+The name of `@DaySteward RegisterBook Source`. Each `@Variant` under it is a kind of source.
+
+### Type
+
+str
+
+---
+
+## records
+
+Each source the `@Grove` keeps, by name: each `@Artifact` of a kind, as `{name, kind, path}`. `kind` is the `@Variant` the `@Artifact` belongs to, and `path` is a `@Grove - Path`.
+
+### Use
+
+```
+records()
+```
+
+### Returns
+
+#### Type
+
+list[dict]
+
+---
+
+## record
+
+The one source named `source`, as `records` gives it. The name matches in any case.
+
+### Use
+
+```
+record(
+	<source>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@Artifact` of the source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a blank name, or one no `@Artifact` holds. The message names each source.
+
+---
+
+## registerbook
+
+The `@DaySteward RegisterBook` a source feeds, by the title of the one `@DaySteward RegisterBook Source - Preferences` `@Mdai Body Section` its `@Artifact` holds. `None` for an `@Artifact` that holds none.
+
+### Use
+
+```
+registerbook(
+	<record>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+str | None
+
+### Raises
+
+`ValueError` for an `@Artifact` that holds preferences for more than one `@DaySteward RegisterBook`.
+
+---
+
+## mdai_body_section_text
+
+The `@Mdai Heading - Body - Text` under one `@Mdai Body Section - Title` of the `@Artifact` of a source, such as its address. `None` when the `@Artifact` has no such `@Mdai Body Section - Title`, or nothing under it.
+
+### Use
+
+```
+mdai_body_section_text(
+	<record>,
+	mdai_body_section_title=<mdai_body_section_title>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### mdai_body_section_title
+
+##### Description
+
+The `@Mdai Body Section - Title`.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str | None
+
+---
+
+## mdai_heading_texts
+
+Each `@Mdai Heading` directly under one `@Mdai Body Section - Title` of the `@Artifact` of a source, with its `@Mdai Heading - Body - Text`, such as each page of a website. Empty when the `@Artifact` has no such `@Mdai Body Section - Title`, or no `@Mdai Heading` under it.
+
+### Use
+
+```
+mdai_heading_texts(
+	<record>,
+	mdai_body_section_title=<mdai_body_section_title>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### mdai_body_section_title
+
+##### Description
+
+The `@Mdai Body Section - Title`.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+dict[str, str | None]
+
+---
+
+## written_address
+
+The address an `@Mdai Heading - Body - Text` holds: its first line, without the backticks or angle brackets an address is often written in. `None` for one that holds none.
+
+### Use
+
+```
+written_address(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Description
+
+An `@Mdai Heading - Body - Text` of the `@Artifact` of a source.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str | None
+
+### Returns
+
+#### Type
+
+str | None
+
+---
+
+## fetch
+
+What an http or https address answers, as bytes, fetched with the standard library under a generic client name. An address can be a source's only secret, so no message names any part of it.
+
+### Use
+
+```
+fetch(
+	<address>,
+	what=<what>
+)
+```
+
+### Arguments Table
+
+#### address
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### what
+
+##### Description
+
+What is being fetched, as each message opens, such as `The feed of <source>`.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+bytes
+
+### Raises
+
+`ValueError` for an address that is not http or https, one that cannot be fetched, with why, and an answer larger than 10 MB.
+
+---
+
+## sync_state
+
+The `@DaySteward RegisterBook Source - Sync State` that the `@Artifact` of a source holds, as `{last_successful_read, last_error, last_error_at, read_began}`. A value it does not hold is `None`.
+
+### Use
+
+```
+sync_state(
+	<record>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## read_began
+
+Opens a read: writes `now` as the Read Began of the `@Artifact` of the source, and returns its Sync State. Where a read is already open, the `@Artifact` keeps the time it holds.
+
+### Use
+
+```
+read_began(
+	<record>,
+	now=<now>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### now
+
+##### Description
+
+The time the read begins, in `@Machine - Time`.
+
+##### Required
+
+##### Type
+
+datetime
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## read_closed
+
+Closes the open read: in the `@Artifact` of the source, Read Began becomes Last Successful Read, and Last Error is removed. Returns the Sync State.
+
+### Use
+
+```
+read_closed(
+	<record>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` when the `@Artifact` holds no open read.
+
+---
+
+## read_failed
+
+Notes a failed read: writes `error` as the Last Error of the `@Artifact` of the source, with `now`, and removes its Read Began. Its Last Successful Read stays. Returns the Sync State.
+
+### Use
+
+```
+read_failed(
+	<record>,
+	error=<error>,
+	now=<now>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### error
+
+##### Description
+
+Why the read failed. It is held as one line of at most 500 characters, with each backtick written as an apostrophe.
+
+##### Required
+
+##### Type
+
+str
+
+#### now
+
+##### Description
+
+The time the read failed, in `@Machine - Time`.
+
+##### Required
+
+##### Type
+
+datetime
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a blank `error`.
+
+---
+
+## read_file_path
+
+The `@Grove - Path` under `.cache/` that the `@Py Script` of a source's kind writes what it read to, as JSON. Closing a read of the source finds what was read there.
+
+### Use
+
+```
+read_file_path(
+	<record>
+)
+```
+
+### Arguments Table
+
+#### record
+
+##### Description
+
+A source, as `record` gives it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+str

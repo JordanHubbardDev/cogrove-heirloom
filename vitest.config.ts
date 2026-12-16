@@ -1,0 +1,40 @@
+import { defineConfig } from "vitest/config";
+import { readFileSync, existsSync } from "fs";
+import { resolve, dirname } from "path";
+import { fileURLToPath } from "url";
+
+const GROVE_FOLDER_ROOT = dirname(fileURLToPath(import.meta.url));
+const PATHS_PATH = resolve(GROVE_FOLDER_ROOT, "tsconfig.paths.json");
+
+function loadAliases(): Record<string, string> {
+  if (!existsSync(PATHS_PATH)) return {};
+  let raw: { compilerOptions?: { paths?: Record<string, unknown> } };
+  try {
+    raw = JSON.parse(readFileSync(PATHS_PATH, "utf-8"));
+  } catch (error) {
+    throw new Error(
+      `tsconfig.paths.json is not valid JSON; regenerate it with \`pycli sync_probe_caches_py_script\`. ${(error as Error).message}`,
+    );
+  }
+  const paths = raw.compilerOptions?.paths ?? {};
+  const aliases: Record<string, string> = {};
+  for (const [name, entries] of Object.entries(paths)) {
+    const grovePath = Array.isArray(entries) ? entries[0] : undefined;
+    if (typeof grovePath !== "string") continue;
+    aliases[name] = resolve(GROVE_FOLDER_ROOT, grovePath);
+  }
+  return aliases;
+}
+
+export default defineConfig({
+  resolve: {
+    alias: loadAliases(),
+  },
+  test: {
+    include: [
+      "Cultivar/Instances/**/* Ts Module Test.ts",
+    ],
+    exclude: ["**/node_modules/**", "**/dist/**"],
+    passWithNoTests: true,
+  },
+});

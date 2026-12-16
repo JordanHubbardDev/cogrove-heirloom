@@ -1,0 +1,41 @@
+# Mdai Preamble Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "mdai_preamble_ts_module";
+```
+
+---
+
+## liftMdai
+
+The `@Mdai File Title` and the one-line `@Mdai Definition` of a file's text, each `null` when the `@Mdai Preamble` has none. `mdaiFileTitle` is `null` when the first line is not an H1. The `@Mdai Preamble` ends at the first `---` or the first H2–H6 `@Mdai Heading` outside a code fence, so a file that never writes a `---` still gives its definition.
+
+### Use
+
+```
+liftMdai(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+{ mdaiFileTitle: string | null; definition: string | null }

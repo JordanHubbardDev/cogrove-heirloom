@@ -1,0 +1,36 @@
+# Skill Wrapper
+
+---
+
+## Definition
+
+The words an `@Agent` might search for the `@Skill Wrapper` by, where its name does not hold them (`@Mdai Definition Standard - Inclusion Threshold`). What the `@Skill` does is said by the `@Spec`.
+
+---
+
+## Prose Address
+
+Third person, passive, future tense.
+
+The boundary test: could a manager read the `@Skill Wrapper` and know what they're buying, without knowing how the `@Agent` dialogues? If it prescribes how the `@Agent` thinks or speaks, it belongs in the `@Skill`.
+
+---
+
+## Outcome
+
+What is there afterward that was not there before, where the `@Skill` delivers something concrete. An `@AI Chat - Report` or an `@AI Chat - Response` is listed where it is the main outcome: where nothing is changed, or where it has a `@Template`. A closing `@AI Chat - Recap` is a given.
+
+---
+
+## Promise
+
+What the `@Skill` promises its caller: what it upholds for them, and the care it takes. It can include subjective qualities the `@Skill` is held to, or specific parts that stand out and make the procedure unique.
+
+---
+
+## Use
+
+```
+`@<Concept Name> Skill`
+Name: <Value>
+```

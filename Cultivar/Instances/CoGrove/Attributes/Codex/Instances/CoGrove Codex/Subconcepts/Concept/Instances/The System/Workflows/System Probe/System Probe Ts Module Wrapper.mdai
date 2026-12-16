@@ -1,0 +1,89 @@
+# System Probe Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "system_probe_ts_module";
+```
+
+---
+
+## runProbe
+
+Invokes `@System Probe Py Script` with no arguments and returns the parsed `ProbePayload`, through `invokePyScript` of `@Pycli Invoke`, which owns the spawn/parse/envelope mechanics. Every failure is rethrown as `ProbeError` carrying the underlying message (refusal, malformed output, non-zero exit, or spawn failure).
+
+### Use
+
+```
+runProbe(
+	<groveFolderRoot>,
+	{
+		pythonCommand: <pythonCommand>
+	}
+)
+```
+
+### Arguments Table
+
+#### groveFolderRoot
+
+##### Description
+
+The `@Grove` `@Folder - Root` as an absolute path: the `@Folder` that holds `py_entry.py`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+#### pythonCommand
+
+##### Type
+
+string
+
+##### Default
+
+"python"
+
+### Returns
+
+#### Type
+
+Promise<ProbePayload>
+
+---
+
+## ProbeError
+
+The error `runProbe` throws, with the message of the `InvokeError` beneath it.
+
+---
+
+## SystemProbeRecord
+
+A `@System Probe - Record`, one of `@System Probe Py Module Wrapper - probe_system - Returns - system_probe_records`.
+
+---
+
+## ProbeFilters
+
+The active filter set echoed back in the payload.
+`@System Probe Py Script Wrapper` has detailed information on the arguments.
+
+---
+
+## ProbePayload
+
+The payload of `@System Probe Py Module Wrapper - probe_system - Returns`.
+
+---
+
+## ProbeErrorEnvelope
+
+The top-level output the probe emits instead of `ProbePayload` on refusal.

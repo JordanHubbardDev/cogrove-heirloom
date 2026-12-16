@@ -1,0 +1,53 @@
+# Break it Down Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Break it Down Skill`
+Subject: <Subject>
+Destination: <Destination>
+```
+
+---
+
+## Arguments Table
+
+### Subject
+
+#### Description
+
+What to explain.
+
+#### Required
+
+#### Values
+
+A `@Concept`, a passage, a todo item, or a file span.
+
+### Destination
+
+#### Description
+
+Where the explanation goes, and who reads it there.
+
+#### Values
+
+Free text, such as a file and the reader it is written for.
+
+#### Default
+
+`@The User`, in `@AI Chat`, explained from what their `@User Profile` says they already have.
+
+---
+
+## Outcome
+
+A plain-language explanation of the subject.
+
+---
+
+## Promise
+
+The subject will be explained for whoever reads it at its destination, so that they understand it with none of the context around it.

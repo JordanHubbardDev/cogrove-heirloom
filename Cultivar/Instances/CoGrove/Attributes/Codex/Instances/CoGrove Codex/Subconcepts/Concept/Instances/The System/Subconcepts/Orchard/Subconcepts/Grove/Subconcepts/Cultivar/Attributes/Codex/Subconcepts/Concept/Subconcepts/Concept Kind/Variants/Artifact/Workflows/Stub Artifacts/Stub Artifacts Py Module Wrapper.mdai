@@ -1,0 +1,93 @@
+# Stub Artifacts Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import stub_artifacts_py_module
+```
+
+---
+
+## named_artifacts
+
+Each `@Artifact` `@The System` names for the `@Grove` at `root`, per `@Stub Artifacts - The List Is Read`, whether or not the `@Grove` holds it. It writes nothing.
+
+### Use
+
+```
+named_artifacts(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder - Root`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+Each one's path from `root`, in order.
+
+#### Type
+
+list[str]
+
+### Raises
+
+As `stub_artifacts`.
+
+---
+
+## stub_artifacts
+
+Write the stub that `@Artifact Standard - Filling` defines for each `@Artifact` `@The System` names and the `@Grove` at `root` lacks, per `@Stub Artifacts`. One that exists is left as it is.
+
+### Use
+
+```
+stub_artifacts(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder - Root`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+`written`, each stub this call wrote, and `kept`, each `@Artifact` that was there already. Each is a list of paths from `root`, in order.
+
+#### Type
+
+dict
+
+### Raises
+
+`RuntimeError` when git cannot list the files of the `@Grove`, and `@Mdai File Py Module Wrapper - MdaiNotFoundError` when a tracked `@File Template` holds no Format `@Mdai Body Section`.

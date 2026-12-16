@@ -1,0 +1,37 @@
+# Operating System Service
+
+A program of a `@Grove` that the `@Operating System` keeps running with nobody tending it, and holds to the bounds it was given.
+
+---
+
+## Promises
+
+### Kept Running
+
+A service comes back when it stops, and when the `@Machine` restarts, until whoever asked for it takes it off.
+
+### Never Without Its Bounds
+
+Whoever asks for a service says what it may see, and the `@Operating System` holds it to that. Where an `@Operating System` has no way to, the service is refused, and is not run.
+
+### Root Once
+
+What a `## Kind` needs in place is put there once, and is the last time `@The User` is asked for root. Each service of that kind is started, changed and taken off without it.
+
+---
+
+## Kind
+
+Every service that runs the same thing, one to a `@Grove`, across an `@Orchard`.
+
+---
+
+## View
+
+What a service sees of the files of `@The User`. A service of a `## Kind` sees its own `@Grove` and can write there. A service that a package installed can be given a view of the `@Orchard`, which it only reads.
+
+---
+
+## Words
+
+What differs from one service of a `## Kind` to the next: the arguments each is started with.

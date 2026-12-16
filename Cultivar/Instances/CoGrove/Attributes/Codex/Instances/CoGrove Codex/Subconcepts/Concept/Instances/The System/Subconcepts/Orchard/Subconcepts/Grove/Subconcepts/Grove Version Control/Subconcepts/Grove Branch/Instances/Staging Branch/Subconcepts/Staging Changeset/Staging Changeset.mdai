@@ -1,0 +1,27 @@
+# Staging Changeset
+
+The commits made on one `@Version Control Branch` to land on the `@Staging Branch` together, under one title.
+
+---
+
+## Landed Whole
+
+The files of its `@Landing` are those of the `@Staging Changeset` exactly, so a `@Staging Changeset` is taken back whole or not at all.
+
+---
+
+## Its Name
+
+One made in a `@Work Grove` is named by the `@Work Grove - Branch`. One made in the `@Grove - Primary` is given its name when it lands, since each one made there shares the `@Dev Branch`.
+
+---
+
+## Its Title and Summary
+
+Its `@Landing` carries both, so the `@Staging Branch` reads as one titled merge commit for each `@Staging Changeset`. The title says what changed, the way the title of a commit does (`@Commit a Writeset - The Message - Title`).
+
+---
+
+## Branch
+
+The `@Version Control Branch` it is pushed as on the `@Remote Repository`. It takes the name of the `@Staging Changeset`, and is deleted once the `@Landing` is made.

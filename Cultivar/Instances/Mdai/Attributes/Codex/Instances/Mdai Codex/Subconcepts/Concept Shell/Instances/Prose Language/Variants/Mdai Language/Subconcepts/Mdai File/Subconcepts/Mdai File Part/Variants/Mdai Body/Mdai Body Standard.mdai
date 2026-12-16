@@ -1,0 +1,13 @@
+# Mdai Body Standard
+
+---
+
+## Sections Only
+
+An `@Mdai Body` holds its content in `@Mdai Body Section`s only. The one line that stands outside them is an `@Mdai Directive`, where the file has one (`@Mdai Directive Standard - Placement`).
+
+---
+
+## Inclusion Threshold
+
+Is there necessary information that fits nowhere else? Include the `@Mdai Body` only then.

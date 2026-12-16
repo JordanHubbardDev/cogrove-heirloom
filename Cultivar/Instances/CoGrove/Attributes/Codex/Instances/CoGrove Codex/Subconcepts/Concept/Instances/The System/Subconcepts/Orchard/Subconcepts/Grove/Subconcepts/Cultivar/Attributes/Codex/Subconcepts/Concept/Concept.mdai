@@ -1,0 +1,37 @@
+# Concept
+
+The unit of meaning in a `@Cultivar`: one idea under one name, divided among the parts that hold it.
+
+---
+
+## Folder
+
+The `@Folder` a `@Concept` has of its own. It carries the `@Concept - Name`, and holds the `@Spec` beside each other `@Facet`.
+
+---
+
+## Reach
+
+All that a `@Concept` governs, wherever it sits. It starts at the `@Concept - Folder` and does not end there: `@Folder - Deep` follows the disk, and `@Concept - Reach` follows what is governed.
+
+### `@Example Block`
+
+A style guide for novels governs each novel printed under it, on whichever shelf the novel stands.
+
+---
+
+## Name
+
+A `@Concept - Name` is unique across the whole `@Cultivar - Ecosystem`. 
+
+---
+
+## Programmatic Name
+
+A valid name for a `@Concept`, in a format accessible to most coding conventions. A lossless way to convert between a readable Prose form and a readable Code form.
+
+---
+
+## Url Name
+
+A valid name for a `@Concept`, in a form parsable as a URL.

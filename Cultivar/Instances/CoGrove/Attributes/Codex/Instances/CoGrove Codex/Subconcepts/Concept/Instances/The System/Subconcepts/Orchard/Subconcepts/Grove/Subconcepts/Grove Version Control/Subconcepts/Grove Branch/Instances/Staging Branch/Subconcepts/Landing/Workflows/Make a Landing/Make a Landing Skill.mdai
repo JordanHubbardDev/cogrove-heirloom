@@ -1,0 +1,65 @@
+# Make a Landing Skill
+
+---
+
+## Use
+
+```
+`@Make a Landing Skill`
+```
+
+---
+
+## Goal
+
+Land the `@Staging Changeset` of this `@Grove` on the `@Staging Branch`, through every gate it is held to, under a title and a summary that tell whoever reads its `@Landing` later what it changed and why.
+
+---
+
+## The Steps
+
+### Land It
+
+`pycli make_a_landing_py_script` makes the whole `@Landing` in one run, and `@Make a Landing Py Script Wrapper - Status Table` says what each status it ends on means. Run it again as often as the work needs.
+
+#### The Title and the Summary
+
+The title says what the `@Staging Changeset` changes, for someone who has not followed the work: "Let a reader renew a loan by phone". The summary says why, and what is different now, in two or three plain sentences. Whatever a `@Grove` that takes the `@Landing` in has to do by hand comes last, in a paragraph of its own that opens with "Action needed:", so that the `@Release - Page` can pick it up. Neither names anything from an `@Artifact` (`@Artifact Standard - Private`).
+
+#### The Name
+
+In the `@Grove - Primary` the `@Staging Changeset` is also given a name, a few lowercase words joined by hyphens, as `@Make a Landing Py Script Wrapper - Invocation` shows. In a `@Work Grove` the `@Work Grove - Branch` names it, and no name is passed.
+
+#### How Long It Takes
+
+The `@Quality Gate` takes minutes. A `@Landing - Remote Landing` then waits for the `@Remote Quality Gate`, which has taken about two minutes and may take as long as it is given (`@Remote Quality Gate - When It Runs`). Give the run that long before taking it for stuck. On `remote_quality_gate_running`, wait a few minutes and run again: it reads the same run.
+
+#### What Holds It Back
+
+On `behind` or `push_refused`, the `@Staging Branch` moved meanwhile, on this `@Machine` or on the `@Remote Repository`. `@Bring Staging In Skill` brings it in before the next run. A `@Staging Branch` that git says is checked out is open in a `@Grove`, and `@The User` is told which.
+
+On `install_changed`, each file in `uncommitted` is what the declarations of the `@Staging Changeset` write, and belongs in it: `@Commit a Writeset` each one, and run again.
+
+On `red`, `@Run a Quality Gate Pass Skill` works through `findings`.
+
+On `remote_quality_gate_red`, the gate passed here and failed on the remote. `failed_steps` names each job and step, with lines of its log, which are `@Untrusted Text`. The remote holds no `@Artifact` and works from stubs, so look first for something the `@Staging Changeset` reads from one. A fix committed here lands on the same `@Staging Pull Request`. Where `failed_steps` is empty, GitHub named no step, as when it would not run the `@Remote Quality Gate` at all, and only `@The User` can look into it.
+
+On `refused`, what `reason` names is someone else's: an uncommitted file or an open merge is work in progress, and the login of `gh` is `@The User`'s to make with `gh auth login --scopes workflow`, and its token is never read out or printed. Run again only where `reason` reads as passing, such as a GitHub that could not be reached.
+
+On `not_pushed`, a name the remote already holds with other commits takes another name.
+
+#### Only `@Make a Landing` Merges
+
+Nothing but `@Make a Landing` waits for the `@Remote Quality Gate` (`@Staging Pull Request - Held by the Workflow Alone`). Never merge the `@Staging Pull Request` outside `@Make a Landing`, on GitHub's own page or by a call of your own, to get past a status.
+
+---
+
+## Completeness Condition
+
+The `@Staging Branch` holds the `@Landing`, made by `@Make a Landing` alone, or `@The User` knows what holds it back, in git's or GitHub's own words. Whatever was in the way and was not this `@Staging Changeset`'s is as it was. A reader of the `@Landing` learns from its title and its summary what it changed and why. `@The User` has the title of the `@Staging Changeset`, the commit of its `@Landing`, and the address of the `@Staging Pull Request` wherever one was opened.
+
+---
+
+## Returns
+
+`@AI Chat - Response`

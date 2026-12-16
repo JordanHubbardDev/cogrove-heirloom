@@ -1,0 +1,68 @@
+# Update a DaySteward Event Py Script Wrapper
+
+Change an event on the native calendar, or note the answer of `@The User` for one event or a batch.
+
+---
+
+## Use
+
+```
+pycli update_a_daysteward_event_py_script
+	[--key <One event's key>]
+	[--batch <A batch mark>]
+	--changes <JSON column values>
+```
+
+---
+
+## Arguments Table
+
+### key
+
+#### Description
+
+The key of the one event to change. Give this or `batch`.
+
+### batch
+
+#### Description
+
+A batch mark: the changes reach each Unapproved event that carries it. Give this or `key`.
+
+### changes
+
+#### Description
+
+JSON object of the columns of `@DaySteward Event LocalDb Table` to change, and their new values. A time is ISO-8601 text, and a time with a zone moves to `@Machine - Time`. `attending` takes true for Attending, false for Declined, and null for Unapproved. A new time or cancellation given with no `attending` leaves the event Unapproved. An event that the changes cancel loses its batch mark. An `attending` of true or false given with no `trouble` clears the event's `trouble`. An Attending event that is moved, or stops being Attending, loses each reminder still to fire.
+
+#### Required
+
+#### Type
+
+json.loads
+
+---
+
+## Returns
+
+`{"events": [<row>, ...]}`: each event changed, as it now stands.
+
+---
+
+## Answer Invocation
+
+`@The User` is going to one event.
+
+```
+pycli update_a_daysteward_event_py_script --key <key> --changes "{\"attending\": true}"
+```
+
+---
+
+## Batch Invocation
+
+One answer for each Unapproved event of a batch.
+
+```
+pycli update_a_daysteward_event_py_script --batch <batch> --changes "{\"attending\": true}"
+```

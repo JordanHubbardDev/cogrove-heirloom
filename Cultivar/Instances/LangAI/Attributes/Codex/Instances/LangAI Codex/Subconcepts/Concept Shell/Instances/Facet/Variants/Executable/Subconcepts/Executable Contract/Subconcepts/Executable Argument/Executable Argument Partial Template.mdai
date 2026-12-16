@@ -1,0 +1,35 @@
+# Executable Argument Partial Template
+
+---
+
+## Instructions
+
+This level of nesting holds for root level. If the parent is an H2 block, put each `@Mdai Heading` one level deeper.
+
+---
+
+## Format
+
+```mdai
+### [ `@Executable Argument - Name` ]
+
+#### Description
+[ `@Executable Argument - Description` | Optional when the name says it all. ]
+
+#### Positional [ Only include if it is. ]
+#### Repeatable [ Only include if it is. ]
+#### Required [ Only include if it is. ]
+
+#### Type
+[ `@Executable Argument - Type` ]
+
+#### Values
+[ `@Executable Argument - Values` ]
+
+#### Occurrence
+[ `@Executable Argument - Occurrence` | Optional. Only if there's a specific reason one would help. ]
+
+#### Default
+[ `@Executable Argument - Default` ]
+
+```

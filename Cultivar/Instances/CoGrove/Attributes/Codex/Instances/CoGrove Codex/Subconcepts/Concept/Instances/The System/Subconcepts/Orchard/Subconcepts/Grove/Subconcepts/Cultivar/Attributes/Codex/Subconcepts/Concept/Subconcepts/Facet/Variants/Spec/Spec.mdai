@@ -1,0 +1,29 @@
+# Spec
+
+Outlines the identity of a `@Concept` - what it promises, what it brings, no matter how anything underneath or beside it is implemented.
+
+---
+
+## Role
+
+To say what something is and what it promises to `@The System` and `@The User`, apart from how that is carried out. A file can fill this role in relation to something other than a `@Concept`.
+
+Key enforcer of `@Intent Over Implementation`- everything it bounds can be rebuilt, and it still holds true.
+
+---
+
+## Promises
+
+### Top Authority
+
+Whoever has read the `@Spec` of a `@Concept` knows what they can count on from it, without reading further. Each other file of the `@Concept` is held to what its `@Spec` says.
+
+### The Gap Is Intentional
+
+A `@Spec` holds its `@Concept` to what it should already be. Where `@The System` falls short of a `@Spec`, the shortfall stays in view, as work still owed. 
+
+---
+
+## Authority
+
+`@Facet Standard - Hierarchy - Top`

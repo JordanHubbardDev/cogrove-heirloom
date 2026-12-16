@@ -1,0 +1,21 @@
+# Command
+
+Lets a file name a program by the word typed to run it, and get the same program on every `@Operating System`.
+
+---
+
+## Line
+
+All a shell is given to run once: a `@Command` and each argument after it, as `pip install --user .`.
+
+---
+
+## Run
+
+A `## Line`, run once. Unless the file that asks for it says otherwise, it runs from the `@Grove` `@Folder - Root`, in the shell `@Operating System - Shell` names, as `@The User` and not as root.
+
+---
+
+## Package
+
+What installs a `@Command` on one `@Operating System`, as `python3-pip` installs `pip` on `@Ubuntu OS`.

@@ -1,0 +1,13 @@
+# Py Router
+
+---
+
+## Something to Run From the Terminal
+
+A `@Py Script` beside any `@Concept` runs through `pycli` from anywhere in the `@Grove` as soon as it has a `@Py Script Wrapper`. Its arguments and its `--help` are read from that `@Py Script Wrapper`, with no parser to write.
+
+---
+
+## Writing a Secret to a File From Python
+
+`@Py Lib Py Module Wrapper - write_closed` writes a file that only its owner can read, and closes it to everyone else before the secret is in it.

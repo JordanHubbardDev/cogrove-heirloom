@@ -1,0 +1,37 @@
+# Install What Arrived
+
+Put what new work brought into a `@Grove` to use there, so that the `@Grove` runs on what its files now say.
+
+---
+
+## Why It Is Needed
+
+Git carries each tracked file and nothing else. A package, a database and a running program each stay as they were until something brings them in line with the files that arrived.
+
+---
+
+## One Owner
+
+Each `@Workflow` that brings work into a `@Grove` ends in this one, and takes none of its steps itself. A step that arriving work comes to need is added here, or is filed by the `@Cultivar` that needs it.
+
+---
+
+## The Steps
+
+### Packages and Declarations
+
+`@Install Dependencies` runs first, whatever arrived, since every other step runs on what it installs.
+
+### Each `@Cultivar`
+
+Each filed `@Instance` of `@Grove Arrival Cultivar Hook` then takes its own steps. None is named here, and one that fails holds up no other.
+
+### What the `@Grove` Still Lacks
+
+`@Check a Grove` runs last, and what it finds is cleared as `@Install a Grove` clears it.
+
+---
+
+## What Is Left Is Said
+
+Nothing that arrived is taken back when a step fails. A step that failed, or that was held back for an `@Agent` to judge, is reported with its reason and the `@Py CLI - Command - Line` that takes it.

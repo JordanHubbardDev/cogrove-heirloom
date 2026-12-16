@@ -1,0 +1,40 @@
+# Review a Facet for a Concept Skill Wrapper
+
+A file that strays from its `@Template`, misses a part, or does the job of another.
+
+---
+
+## Use
+
+```
+`@Review a Facet for a Concept Skill`
+`@Facet` Record: <Facet Record>
+```
+
+---
+
+## Arguments Table
+
+### `@Facet`
+
+#### Description
+
+The file to review. Another file of its `@Concept` may be changed, or made, to take what this one gives up.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Outcome
+
+The rewritten file.
+
+---
+
+## Promise
+
+The file will be held to what its `@Facet` asks of it for this `@Concept`. Nothing worth saying will be lost from the `@Concept`.

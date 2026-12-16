@@ -1,0 +1,33 @@
+# DaySteward Brief Standard
+
+---
+
+## One Brief
+
+The Brief is `@DaySteward Brief Artifact`. Each build writes a new one in its place.
+
+---
+
+## Who Writes What
+
+Code writes each list, fresh at every build, from each `@Database Table` of `@DaySteward`, the matters, and the `@Artifact` of each source, so no time or name passes through a model. Each date carries its weekday.
+
+The `@Agent` writes the Summary and each suggestion.
+
+---
+
+## Answers
+
+An answer is kept on the event or the matter it is for, where the next build reads it. Nothing is kept on the Brief, since each build writes a new one.
+
+---
+
+## Outside Text
+
+The Brief holds text written outside the `@Grove`, as a matter does, so it carries `mdai-no-lint`.
+
+---
+
+## For `@The User`
+
+`@Start a Session` orients the `@Agent`, not `@The User`, so the Brief stays out of it. The `@Agent` that walks the Brief reads it itself.

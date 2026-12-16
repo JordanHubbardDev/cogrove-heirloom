@@ -1,0 +1,33 @@
+# Remote Quality Gate
+
+The `@Quality Gate` as a `@Version Control Forge - Check` on the `@Remote Repository`, so a reader can see that what lands on the `@Staging Branch` passed without having to trust the `@Machine` it came from.
+
+---
+
+## The Same Gate
+
+The `@Remote Quality Gate` has no logic of its own. Its file, `.github/workflows/quality-gate.yml`, installs the `@Grove`, writes a stub for each `@Artifact` `@The System` names (`@Stub Artifacts`), and runs the `@Quality Gate`. `@GitHub Forge - Check File` fixes the place of that file, outside the `@Cultivar - Ecosystem`, and `## Assets Table` claims it from there.
+
+The JSON of the `@Quality Gate` goes to a file, so the log of a red run ends with the readable findings. That file sits in the temporary folder of the run, outside the `@Grove`, since a file in the `@Grove` that no `@Concept` claims fails the `@Quality Gate` it was written by.
+
+---
+
+## When It Runs
+
+The `@Remote Quality Gate` runs for each `@Staging Pull Request`, on what merging it would give, and for each push to the `@Staging Branch`, so the commit the `@Staging Branch` holds carries a verdict of its own, which is the one `@Make a Release` reads on a `@Release - Remote Release`. It is given as long as its file says, and it is green only when its run ended in success.
+
+---
+
+## It Runs After the `@Machine`
+
+The `@Quality Gate` sits behind `@Quality Gate Py Script` alone, so it runs on the `@Remote Repository` the same way it runs on the `@Machine`. The run on the `@Machine` comes first, and it is the only one that reads each `@Artifact`, since none of them is on the `@Remote Repository`. The `@Remote Quality Gate` is the one that others can see. A `@Staging Changeset` lands only when both have passed.
+
+---
+
+## Assets Table
+
+### Workflow File
+
+#### Path
+
+`/.github/workflows/quality-gate.yml`

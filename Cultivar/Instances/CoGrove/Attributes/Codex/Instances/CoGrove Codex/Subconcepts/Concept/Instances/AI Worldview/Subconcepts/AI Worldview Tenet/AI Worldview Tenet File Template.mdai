@@ -1,0 +1,35 @@
+# AI Worldview Tenet File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+````mdai
+# [ `@Mdai File Title` ]
+
+[ `@Mdai Definition` | The whole statement: what is true of work with an `@Agent`, and what follows from that. It is read alone. ]
+
+---
+
+## Body
+
+[ Why the statement holds, and where it stops. Where another `@AI Worldview Tenet` sits close, what tells the two apart. | Optional, with its `@Mdai Body Section - Title`. ]
+
+---
+
+## Test
+
+[ `@AI Worldview Tenet - Test` ]
+
+---
+
+[ `@Example Block Partial Template` | A contrast, at H2. Repeat for each case the `@Mdai Definition` names. Left out where each case is a corollary with its own. ]
+
+---
+
+[ A corollary with a name of its own, at H2, with its `@Example Block` at H3. | Optional. Repeat for each one. ]
+````

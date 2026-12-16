@@ -1,0 +1,32 @@
+# Pull Request as a System Term
+
+---
+
+## Catch
+
+"pull request", "PR"
+
+---
+
+## `@Concept`s
+
+`@Staging Pull Request`, where it is the page of a `@Staging Changeset`, opened to the `@Staging Branch`.
+
+---
+
+## Allows
+
+The words of GitHub: its permission Pull requests, its `pull_request` event, its `/pulls` address and what it answers.
+
+---
+
+## Watches
+
+GitHub's own, that is no page of a `@Staging Changeset`: one to the `@Main Branch`, or the feature of the host itself.
+"pull request"
+
+---
+
+## Forbids
+
+"PR"

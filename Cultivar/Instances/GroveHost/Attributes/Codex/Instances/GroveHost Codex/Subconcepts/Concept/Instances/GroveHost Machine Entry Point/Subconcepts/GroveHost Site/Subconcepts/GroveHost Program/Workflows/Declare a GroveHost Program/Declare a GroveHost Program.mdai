@@ -1,0 +1,15 @@
+# Declare a GroveHost Program
+
+Write what one `@Grove` declares of its `@GroveHost Program`, and give it its port.
+
+---
+
+## Promises
+
+### A Port of Its Own
+
+The port is one that no other `@Grove` of the `@Orchard` declares, and that nothing else on the `@Machine` listens on. A `@Grove` that already declares a port keeps it, where no other `@Grove` declares the same one.
+
+### Nothing Starts
+
+A declaration starts nothing. `@Sync a GroveHost Machine Entry Point` runs what each `@Grove` declares.

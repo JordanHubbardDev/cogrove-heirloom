@@ -1,0 +1,241 @@
+# CoGrove Cultivar Brand
+
+---
+
+## Position
+
+### Audience
+
+A developer who builds with an `@Agent`, opening the `@Version Control Repository` the `@Agent` worked in overnight and about to decide which folders they must reread.
+
+### Alternative
+
+One `@Version Control Repository` with a README in each folder and a rules file for the `@Agent`. Where one piece of work ends and the next begins is kept in the developer's head.
+
+### Difference
+
+The only development system whose work holds itself together: each `@Cultivar` a whole you can leave alone until its own work calls, every rule written inside the shape it governs, and a `@Grove` that stays whole however many actors work in it.
+
+---
+
+## Identity
+
+### Name
+
+CoGrove. One word, with a capital C and a capital G.
+
+### Tagline
+
+Tend your `@Grove`. Share your `@Cultivar`s.
+
+### Elevator Line
+
+`@CoGrove` grows every `@Cultivar` of a developer in one `@Grove` that holds itself together: each `@Cultivar` a bounded whole that they and their `@Agent`s pick up, understand alone, and trust until it needs attention, however many actors are at work.
+
+### Personality
+
+#### Natural
+
+Says a thing the plain way, in the order it happens. Never folksy.
+
+#### Balanced
+
+Gives each side of a trade its weight, then decides. Never on the fence.
+
+#### Wild
+
+Leaves room for what nobody planned, and lets structure follow growth. Never careless.
+
+---
+
+## Verbal
+
+### Tone
+
+Spare and precise. A sentence lands and steps back. The metaphors carry the weight an explanation would, and botanical language appears without announcement.
+
+The tone sits nearer formal than casual, serious than funny, respectful than irreverent, and matter-of-fact than enthusiastic. A new reader gets one image, then the plain claim. A stuck reader gets what happened, then what to do, with the image left out. A reader who is done gets one short line.
+
+### Vocabulary
+
+#### `@Grove`
+
+Every `@Cultivar` together, in a `@Folder` of their own. Said where another tool says workspace or monorepo.
+
+#### `@Cultivar`
+
+One bounded whole in the `@Grove`, grown for one purpose and carried whole to another `@Grove`. Said where another tool says package. A new reader meets it beside a `@Cultivar` they can picture, such as one that keeps their calendar.
+
+#### Ecosystem
+
+Every `@Cultivar` of one `@Grove`, and what each relies on.
+
+#### Niche
+
+What one `@Cultivar` is there to do. Said when asking which `@Cultivar` a piece of work belongs to.
+
+#### Tend
+
+The verb for upkeep. A `@Grove` is tended.
+
+#### Share
+
+The verb for passing a `@Cultivar` on. A `@Cultivar` is refined, then shared.
+
+#### `@Heirloom`
+
+What a new `@Grove` is planted with.
+
+### Sample Lines
+
+#### Headline
+
+Every `@Cultivar` a whole. Every whole in one `@Grove`.
+
+#### First Run
+
+Nothing grows here yet. Start with one `@Cultivar`.
+
+#### Error
+
+`@Py Gate` names no file in this `@Grove`. Check the spelling, or add the `@Concept` first.
+
+#### Done
+
+Gate green. The `@Grove` holds.
+
+---
+
+## Visual
+
+### Logo
+
+Two square rings stood on their corners and linked, one above the other, in Leaf with a heavy Ink outline. The pair reads as a gate, and loosely as a C over a G: two wholes joined, with neither absorbed. It holds at 32 pixels, and at 16 the bands close up. It sits on Paper or any light ground. On Ink the outline is lost.
+
+### Graphic Style
+
+Every figure is built from bands of one even weight and left open inside. Colour is flat, on a transparent ground. The root mark is ruled, with mitred corners. A member's mark is one figure, drawn freehand with round ends.
+
+### Illustrative Metaphors
+
+#### `@Grove`
+
+The work is tending: cultivating, pruning, letting things root.
+
+#### Ecosystem
+
+Every element is finely balanced and aware of every other. A dependency is symbiosis, and structure emerges from growth.
+
+---
+
+## Color Table
+
+### Leaf
+
+#### Hex
+
+`#28a65a`
+
+#### Use
+
+The colour the brand owns: the mark, a rule, and the one primary action on a surface. About a tenth of a surface. A Leaf fill takes an Ink outline, as the mark does. A link is Ink text underlined in Leaf.
+
+#### Text
+
+Ink
+
+### Ink
+
+#### Hex
+
+`#000000`
+
+#### Use
+
+Body text, and the outline of the mark.
+
+#### Text
+
+Paper
+
+### Paper
+
+#### Hex
+
+`#f7f4ec`
+
+#### Use
+
+The ground of a surface, and most of it.
+
+#### Text
+
+Ink
+
+### Bark
+
+#### Hex
+
+`#523310`
+
+#### Use
+
+The accent, used rarely: a caption, a second rule, a freehand mark. It also serves as a tile behind a mark too pale for Paper.
+
+#### Text
+
+Paper
+
+---
+
+## Typography Table
+
+### Heading
+
+#### Family
+
+Fraunces
+
+#### Fallback
+
+Georgia
+
+#### Source
+
+Google Fonts, under the SIL Open Font License 1.1.
+
+### Reading
+
+#### Family
+
+Inter
+
+#### Fallback
+
+The system sans-serif.
+
+#### Source
+
+Google Fonts, under the SIL Open Font License 1.1.
+
+### Code
+
+#### Family
+
+The reader's system monospace.
+
+#### Fallback
+
+`monospace`
+
+#### Source
+
+Installed with the operating system.
+
+---
+
+## Assets
+
+### cogrove-logo.png
+
+The primary mark, 256 pixels square on a transparent ground.

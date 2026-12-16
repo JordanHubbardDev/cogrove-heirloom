@@ -1,0 +1,63 @@
+# Executable Argument
+
+---
+
+## Name
+
+The argument as the caller writes it: Title Case for a `@Skill`, kebab-case for a flag of a `@Command - Line`, and the language's own spelling for a parameter of a `@Function`. One that means a `@Concept` names it as its host does: a `@Skill` by its `@Concept Reference`, and code by its `@Concept - Programmatic Name`.
+
+---
+
+## Description
+
+What the argument is for. A `@Skill` and its `@Skill Wrapper` share every other field of a row. Only Description changes, and what is said of each of its Values, taking the lens of each `@Facet`:
+
+### Caller
+
+What the invoker should know when calling. The default `## Description` type for most `@Executable`s.
+
+### Actor
+
+How to interpret and use the value once inside the work.
+
+---
+
+## Positional
+
+Passed by position instead of by name. At most one per contract, per `@Function Standard - Named Arguments`.
+
+---
+
+## Repeatable
+
+Takes any number of values: a flag passed once per value, or a variadic parameter.
+
+---
+
+## Required
+
+The caller must supply it.
+
+---
+
+## Type
+
+The value's type as the code declares it, in the code's own spelling. Omit when the code declares none.
+
+---
+
+## Values
+
+The allowed values for the argument.
+
+---
+
+## Occurrence
+
+Accepted values, cited from what exists. Optional.
+
+---
+
+## Default
+
+The value used when the argument is omitted, written as the code writes it, or as prose for a `@Skill`.

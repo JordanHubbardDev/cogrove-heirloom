@@ -1,0 +1,11 @@
+# Delete a DaySteward RegisterBook Source
+
+Drop one source, with each event the calendar holds from it.
+
+---
+
+## Body
+
+Dropping a source drops its events, and each reminder still to fire for one of them. The answers of `@The User` for those events go with them, so an `@Agent` drops a source only once `@The User` confirms it.
+
+Each matter and each note the source fed stays. Each is the `@Grove`'s own memory, whichever source began it.

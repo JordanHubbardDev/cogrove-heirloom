@@ -1,0 +1,41 @@
+# DaySteward Connector Source
+
+An account reached through a connector of the `@Coding Agent Harness`, under `@The User`'s own login.
+
+---
+
+## A Connector That Qualifies
+
+An account is a source once a connector of the `@Coding Agent Harness` reaches it under `@The User`'s own login. `@Coding Agent Harness - Connectors` says what a connector is, and `@Coding Agent Harness - Connectors - Turned On` where one is turned on. Turning a connector on is the sign-in itself, and `@The User` does it in their own account.
+
+---
+
+## The Source Is Personal, the Connector Is Shared
+
+The `@Artifact` of the source holds the preferences and the Sync State of one person, and is tracked by `@Artifact History`, never committed to the `@Grove`. The connector the source reads through is declared for the whole `@Grove`, in `@Grove Dependency Instance`, as `@Dependency - Connectors` writes one.
+
+### Setting Up Declares It
+
+Setting up a source declares each connector its `@Artifact` names that `@Grove Dependency Instance` does not declare yet. The declaration sets the connector up for each person of the `@Grove`, and `@The User` then turns it on in their own account.
+
+### Dropping Leaves It
+
+Dropping a source leaves each connector it names declared, since another person may read through it.
+
+### Chosen for Each `@Grove`
+
+`@DaySteward Dependency` declares no connector, since which accounts are read is chosen for each `@Grove`.
+
+---
+
+## What It Feeds
+
+The account yields whatever its connector reads: messages, events, or notes. The `@Artifact` of the account names each connector the account is read through, by its `@Coding Agent Harness - Connectors - Neutral Name`, and holds the preferences of `@The User` for the one `@DaySteward RegisterBook` it feeds. A connector that reads more than one kind is set up as one source for each kind `@The User` wants read.
+
+---
+
+## Reading
+
+The `@Agent` reads the account through the tools of its connector, and reads its events itself. A dispatched `@Agent` holds the connectors `@The User` has turned on, as an `@Agent` in `@AI Chat` with `@The User` does.
+
+A connector that also sends is only read from during a sync.

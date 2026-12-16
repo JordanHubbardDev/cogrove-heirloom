@@ -1,0 +1,31 @@
+# GroveHost Digest
+
+---
+
+## `@GroveHost`
+
+`@GroveHost` opens a `@Grove` to the web. A `@Visitor` opens the `@Grove` in a browser, at a name of its own, and sees what that `@Grove` declares and nothing else.
+
+`@GroveHost` only serves what a `@Grove` already holds, and knows nothing of what made it.
+
+### One `@GroveHost Machine Entry Point` Serves the Whole `@Orchard`
+
+Serving a `@Grove` takes things that belong to the `@Machine`, and to no one `@Grove`. `@Install a GroveHost Machine Entry Point` puts them in place once, from the `@Heirloom`, so that no `@Grove` has to touch the `@Machine`.
+
+#### Kept to the `@Machine`, or Open to the Internet
+
+The `@GroveHost Machine Entry Point - Address` either keeps the `@Orchard` to the `@Machine` it is on, or puts it on the internet under a domain. The choice is made for the whole `@Orchard`, so a domain opens every `@Grove` in it to the internet, even one that has declared nothing and shows only a placeholder page.
+
+### Each `@Grove` Declares What It Shows
+
+A declaration changes nothing by itself. `@Sync a GroveHost Machine Entry Point` carries out what each `@Grove` of the `@Orchard` declares, all in one run.
+
+#### `@GroveHost Site`
+
+A `@GroveHost Site` shows one folder of its `@Grove`, as it stands. The folder is served from where it sits, so a file written there shows at once, without waiting for a sync.
+
+Anyone who can reach a `@GroveHost Site` can see it, unless its `@Grove` asks for a `@GroveHost Site - Password`.
+
+#### `@GroveHost Program`
+
+A folder can be read, and nothing more. A `@Grove` that has to take something in, or work out an answer, also declares a `@GroveHost Program`: a service of its own, behind the same name. `@GroveHost` keeps it running, and leaves what it does with each request to the `@Grove`.

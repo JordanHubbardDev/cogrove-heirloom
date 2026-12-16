@@ -1,0 +1,74 @@
+# Review Digest Files Skill
+
+---
+
+## Use
+
+```
+`@Review Digest Files Skill`
+Files: <Files>
+```
+
+---
+
+## Arguments Table
+
+### Files
+
+#### Description
+
+The `@Digest` files to review.
+
+#### Repeatable
+
+#### Values
+
+A `@Digest` file name, a `@Concept Reference`, or a path.
+
+#### Default
+
+Every `@Digest` file in the `@Cultivar - Ecosystem`.
+
+---
+
+## Goal
+
+Bring each `@Digest` file back in line with what it was derived from, and leave in it only what is worth restating.
+
+---
+
+## The Steps
+
+### Put the Stalest First
+
+`pycli system_probe_py_script --facet digest` lists every `@Digest` file, and `git log -1 --format=%cs -- <path>` gives the day of a file's last commit.
+
+The file left longest without a change is first in line, so that a run cut short has covered the stalest.
+
+### Dispatch
+
+Dispatch one `@Agent - Subagent` for each file, to carry out `### Review One File` on it. No review waits on another, so they can run side by side where your `@Coding Agent Harness` allows it.
+
+### Review One File
+
+This step is the work of the `@Agent - Subagent` that was given the file.
+
+Read the file and each other file of its `@Concept`, then whatever its entries name or are about. `@Digest` says what such a file is for, and `@Digest Standard` what each entry in it is held to. Go on when you could say where each entry comes from, and what that source says today.
+
+You can rewrite an entry or cut it. You can move a new rule into the `@Facet` that owns it, and keep in the file what derives from it. `@Facet Digest - Facet Routing` says which `@Facet` that is.
+
+A file with nothing left in it is deleted, and a file that is already right stays as it is.
+
+`@Commit a Writeset` what your review changed, as one commit of its own. Return what became of the file, and anything you could not settle.
+
+### Report
+
+`@AI Chat - Report`
+
+What became of each file, and each thing a review could not settle.
+
+---
+
+## Completeness Condition
+
+No entry was kept on trust. Each one that is left was read against `@The System`, says what it says today, and is still worth restating to an `@Agent` at work on its `@Concept`. Each new rule a file held is now in the `@Facet` that owns it.

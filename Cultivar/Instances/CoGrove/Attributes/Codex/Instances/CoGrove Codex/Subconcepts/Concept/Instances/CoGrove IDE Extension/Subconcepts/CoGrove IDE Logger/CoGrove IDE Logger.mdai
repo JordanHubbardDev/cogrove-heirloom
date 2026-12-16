@@ -1,0 +1,9 @@
+# CoGrove IDE Logger
+
+A narrow logging seam — `log(line)` — components take this instead of `vscode.OutputChannel` directly.
+
+---
+
+## Body
+
+Whatever creates the extension's one `vscode.OutputChannel` owns its lifecycle and wraps it with `createChannelLogger` before passing the narrow `IdeExtensionLogger` down. Every component below it — providers, the `@CoGrove IDE Build Lifecycle`, each `@Ts Module` — depends on the interface, never on `vscode.OutputChannel` itself.

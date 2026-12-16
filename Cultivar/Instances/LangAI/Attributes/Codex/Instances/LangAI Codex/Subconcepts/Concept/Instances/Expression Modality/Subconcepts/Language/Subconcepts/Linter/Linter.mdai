@@ -1,0 +1,23 @@
+# Linter
+
+Mechanical enforcement of the rules on the files of a `@Codex`. `@Editor Tool` is the other half, which takes judgment.
+
+---
+
+## Contract
+
+A `@Linter` reports where the files of a `@Codex` break its rules, and the `@Quality Gate` `@Instance` of its `@Cultivar` runs it as one `@Quality Gate - Check`, reaching it the way its `## Ruleset Source` allows.
+
+---
+
+## Ruleset Source
+
+Where the rules of a `@Language` come from, along with the code that checks them. Each `@Language` settles it for its own `@Linter`.
+
+### Authored
+
+The `@Cultivar` invents the rules, so the code that checks them is its own, kept in the `@Grove`. It is large, since the shape is bespoke and nothing off the shelf knows it. The gate imports it and calls it for its findings. `@Mdai Linter` is one.
+
+### Vendored
+
+The rules ship with an installed tool, configured in the `@Grove`. The gate runs the tool, and passes on each finding from the structured output of the tool as the tool gave it, with no rule of ours added to it or taken from it. `@Py Linter` is one.

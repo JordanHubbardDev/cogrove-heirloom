@@ -1,0 +1,276 @@
+/* The colours and type of the CoGrove Cultivar Brand. The page stays light,
+   since the mark loses its Ink outline on a dark ground. */
+:root {
+	color-scheme: light;
+	--leaf: #28a65a;
+	--ink: #000000;
+	--paper: #f7f4ec;
+	--bark: #523310;
+	--soft: #3d3a33;
+	--line: #d9d3c3;
+	--well: #fffdf7;
+	--band: 0.25rem;
+	--heading: "Fraunces", Georgia, serif;
+	--reading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* An element marked hidden stays hidden, whatever else styles it. */
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--paper);
+	color: var(--ink);
+	font: 1.0625rem/1.65 var(--reading);
+}
+
+main {
+	width: 100%;
+	max-width: 46rem;
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+/* The bar at the top. It spans the window, and its contents line up with the
+   column below. */
+
+.masthead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.875rem max(1.25rem, calc((100% - 46rem) / 2 + 1.25rem));
+	border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+	font-family: var(--heading);
+	font-size: 1.375rem;
+	font-weight: 600;
+}
+
+.quiet {
+	color: var(--bark);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+/* Type */
+
+h1,
+h2,
+h3 {
+	margin: 0;
+	font-family: var(--heading);
+	font-weight: 600;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+h1 {
+	margin-bottom: 0.75rem;
+	font-size: clamp(2.25rem, 6vw, 3rem);
+	letter-spacing: -0.01em;
+}
+
+h2 {
+	margin-bottom: 1.25rem;
+	font-size: 1.75rem;
+}
+
+/* A short Leaf rule above each section, in the even band of the mark. */
+h2::before {
+	content: "";
+	display: block;
+	width: 3rem;
+	height: var(--band);
+	margin-bottom: 1.25rem;
+	background: var(--leaf);
+}
+
+h3 {
+	margin-bottom: 0.25rem;
+	font-size: 1.25rem;
+}
+
+p,
+ul {
+	margin: 0 0 1rem;
+}
+
+a {
+	color: var(--ink);
+	text-decoration-color: var(--leaf);
+	text-decoration-thickness: 0.15em;
+	text-underline-offset: 0.2em;
+}
+
+code,
+pre {
+	font-family: var(--code);
+	font-size: 0.9375rem;
+}
+
+.soft {
+	color: var(--soft);
+}
+
+/* Sections */
+
+section {
+	padding: 3.5rem 0;
+	border-bottom: 1px solid var(--line);
+}
+
+section:last-child {
+	border-bottom: 0;
+}
+
+.hero {
+	padding-top: 3rem;
+}
+
+.mark {
+	display: block;
+	margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+	margin-bottom: 0.5rem;
+	color: var(--bark);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.lede {
+	margin: 0;
+	font-size: 1.1875rem;
+}
+
+/* Your Groves: each one a row that links to its own address. */
+
+.groves {
+	display: grid;
+	gap: 0.75rem;
+	padding: 0;
+	list-style: none;
+}
+
+.groves a {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	padding: 1rem 1.25rem 1rem 3rem;
+	background: var(--well);
+	border: 2px solid var(--ink);
+	text-decoration: none;
+	transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.groves a[href]:hover {
+	transform: translate(-0.125rem, -0.125rem);
+	box-shadow: 0.25rem 0.25rem 0 var(--leaf);
+}
+
+/* A small ring stood on its corner, taken from the mark: a Leaf band between
+   two Ink outlines, open inside. */
+.groves a::before {
+	content: "";
+	position: absolute;
+	top: 1.4rem;
+	left: 1.25rem;
+	width: 0.6875rem;
+	height: 0.6875rem;
+	border: 0.1875rem solid var(--leaf);
+	box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1.5px var(--ink);
+	transform: rotate(45deg);
+}
+
+.groves strong {
+	font-family: var(--heading);
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.groves span {
+	color: var(--soft);
+	font-family: var(--code);
+	font-size: 0.875rem;
+}
+
+/* Start here: each command is a prompt to paste into a chat. */
+
+.command {
+	margin-top: 2rem;
+}
+
+.command p {
+	margin-bottom: 0.75rem;
+	color: var(--soft);
+}
+
+.prompt {
+	display: flex;
+	align-items: stretch;
+	border: 2px solid var(--ink);
+	background: var(--well);
+}
+
+.prompt pre {
+	flex: 1;
+	margin: 0;
+	padding: 0.75rem 1rem;
+	overflow-x: auto;
+}
+
+.prompt button {
+	padding: 0 1.25rem;
+	background: var(--leaf);
+	border: 0;
+	border-left: 2px solid var(--ink);
+	color: var(--ink);
+	font: 600 0.9375rem var(--reading);
+	cursor: pointer;
+}
+
+.prompt button:hover {
+	background: #2fb866;
+}
+
+/* The foot of the page. The Leaf rule spans the text column alone. */
+
+.footer {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	width: calc(100% - 2.5rem);
+	max-width: 43.5rem;
+	margin: 0 auto;
+	padding: 2rem 0 3rem;
+	border-top: var(--band) solid var(--leaf);
+	color: var(--soft);
+}
+
+.footer p {
+	margin: 0;
+}
+
+.footer strong {
+	color: var(--ink);
+	font-family: var(--heading);
+	font-weight: 600;
+}

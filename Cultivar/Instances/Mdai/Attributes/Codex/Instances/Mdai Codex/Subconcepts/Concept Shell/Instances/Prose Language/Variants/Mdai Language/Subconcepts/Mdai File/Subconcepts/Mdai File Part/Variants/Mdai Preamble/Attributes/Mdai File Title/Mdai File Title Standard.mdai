@@ -1,0 +1,13 @@
+# Mdai File Title Standard
+
+---
+
+## Required
+
+The file opens with an H1. A file that opens with anything else is an error.
+
+---
+
+## Stem Rule
+
+The H1 matches the filename stem verbatim.

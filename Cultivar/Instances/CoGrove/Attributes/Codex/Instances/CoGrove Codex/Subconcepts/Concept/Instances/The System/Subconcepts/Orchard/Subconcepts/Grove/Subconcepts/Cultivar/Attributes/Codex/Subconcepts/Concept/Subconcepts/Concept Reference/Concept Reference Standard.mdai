@@ -1,0 +1,83 @@
+# Concept Reference Standard
+
+A name in backticks with an `@` in front of it, which points to the one file in the `@Cultivar - Ecosystem` that has that stem. The name alone is enough to link any text to a file.
+
+---
+
+## Format
+
+A `@Concept Reference` is written in backticks. That is its canonical form, and in the text of a file it is the only form read as a `@Concept Reference`. A lookup that is given one as an argument may take it bare, because the argument is input to a tool and not a written `@Concept Reference`.
+
+A `@Concept Reference` in backticks resolves the same way in a `@Comment`, or in a string outside an `@Executable Test`, as it does in an `@Mdai File`. Wherever it is written, the whole of it is on one line.
+
+The default form is unqualified, and gives only the stem:
+
+```
+`@<Stem>`
+```
+
+### Heading Path
+
+A `@Concept Reference` can also name an `@Mdai Heading` inside its target, which is the file it points to. It is then a `### Heading Path`:
+
+```
+`@<Stem> - <Heading>`
+```
+
+Each `@Mdai Heading` in it is a segment. Each ` - ` after the first goes from an `@Mdai Heading` to one of its own children, however many levels lie between the two. An H4 that sits directly under an H2 takes two segments, and nothing stands in for the level that was skipped:
+
+```
+`@<Stem> - <H2 Heading> - <H4 Heading>`
+```
+
+### Fenced `@Mdai Heading`
+
+A code fence tagged `mdai` holds `@Mdai`, and a `### Heading Path` can reach each `@Mdai Heading` inside it. Each top-level `@Mdai Heading` in the fence is a child of the `@Mdai Heading` that holds the fence, whatever level it is written at. An H1 in the fence is the `@Mdai File Title` of the fence's own content, and takes no segment. A slot in a `@File Template` is named this way:
+
+```
+`@<Concept Name> File Template - Format - <Heading>`
+```
+
+A fence with any other tag, or with none, is text, and nothing inside it is an `@Mdai Heading`.
+
+### Delimiter
+
+The first ` - ` in a `@Concept Reference` always ends the stem.
+
+### Placeholder
+
+A name in angle brackets, as in `` `@<Stem>` ``, is a placeholder. It is either a slot to fill, or a name made up for an `@Example` or an `@Example Block`. A placeholder never wraps a real stem, and nothing resolves it.
+
+An `@Example` or an `@Example Block` takes a placeholder and never a real stem, because a real stem would resolve, and would be read as a use.
+
+### Unresolved Shape
+
+In an `@Mdai File`, an `@` directly before a known stem, with no backticks around the two, is a mention that is missing its backticks. In a `@Code File`, an `@` without backticks is not a `@Concept Reference`. Neither is an `@` in backticks when the name after it does not fit `@Concept Standard - Naming Convention - Shape`, as the scope of a package does not.
+
+A `### Heading Path` with an empty segment is not a path. Neither is one whose stem is not that of an `@Mdai File`.
+
+---
+
+## Same File `@Mdai Heading`
+
+When prose names an `@Mdai Heading` in its own file, it gives the line of that `@Mdai Heading` in backticks, with the hashes and without an `@`:
+
+```
+`## <Heading>`
+```
+
+The hashes match the level of the `@Mdai Heading`, and a single `#` is never this form. An `@Mdai Heading` inside one of the file's `mdai` fences can be named this way as well. Where an `@Mdai Heading` reads the same as another that is not its sibling, the prose around the mention says which of them is meant. An `@Mdai Heading` that is a placeholder names nothing.
+
+An `@Mdai Heading` in any other file is named with a `@Concept Reference`.
+
+---
+
+## Resolution
+
+The target of a `@Concept Reference` is most often the `@Spec` of a `@Concept`, `<Name>.mdai`. Any other `@Facet`, such as `<Concept> Py Module.py`, is just as valid a target.
+
+A stem that names no file is broken. A `### Heading Path` is missing when it matches no `@Mdai Heading` in the target, and ambiguous when it matches more than one. Upper and lower case make no difference to whether an `@Mdai Heading` matches.
+
+An `@Mdai Heading` may be a `@Concept Reference`, or have one inside longer text. It is then matched with the backticks and the `@` taken off each `@Concept Reference` in it, so an `@Mdai Heading` of `` `@<Name>` `` is reached as `` `@<Stem> - <Name>` ``. Any other text in backticks is matched as it is written. An `@Mdai Heading` and its sibling are ambiguous when they match the same segment, as `` ### `@<Name>` `` and `` ### <Name> `` do.
+
+An `@Mdai Heading` named in the form of `## Same File Mdai Heading` is matched in the same way.

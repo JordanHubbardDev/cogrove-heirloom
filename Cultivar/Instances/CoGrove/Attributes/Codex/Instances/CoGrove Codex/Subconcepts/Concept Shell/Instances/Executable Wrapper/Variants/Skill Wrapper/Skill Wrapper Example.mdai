@@ -1,0 +1,54 @@
+# Skill Wrapper Example
+
+---
+
+## Use
+
+```
+`@<Print a Book> Skill`
+Manuscript: <Manuscript>
+Copies: <Count>
+Binding: <Bindings>
+```
+
+---
+
+## Arguments Table
+
+### Manuscript
+
+#### Description
+
+The text to print, finished and with every chapter in place.
+
+#### Required
+
+### Copies
+
+#### Default
+
+One.
+
+### Binding
+
+#### Description
+
+What the copies are bound in. Where several are named, the copies are divided evenly among them.
+
+#### Repeatable
+
+#### Default
+
+Paperback.
+
+---
+
+## Outcome
+
+The bound copies.
+
+---
+
+## Promise
+
+Brand new copies will be provided, true to the manuscript and neatly bound according to preference.

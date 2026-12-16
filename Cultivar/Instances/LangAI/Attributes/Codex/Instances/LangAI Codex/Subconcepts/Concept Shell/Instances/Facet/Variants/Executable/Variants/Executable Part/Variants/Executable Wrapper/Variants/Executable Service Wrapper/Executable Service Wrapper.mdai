@@ -1,0 +1,13 @@
+# Executable Service Wrapper
+
+---
+
+## Earns Its Place
+
+Each `@Executable Service` carries one. An `@Executable Service` without its `@Executable Service Wrapper` is started by nothing (`@Executable Wrapper - Export Marker`).
+
+---
+
+## Definition
+
+The `@Mdai Definition` of the `@Executable Service Wrapper` states what the `@Executable Service` does while it runs.

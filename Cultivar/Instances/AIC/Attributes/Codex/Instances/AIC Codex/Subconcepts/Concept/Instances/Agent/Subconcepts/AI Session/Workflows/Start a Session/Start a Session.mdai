@@ -1,0 +1,69 @@
+# Start a Session
+
+The opening of an `@AI Session`, which gives the `@Agent` all it has to know before it works, and readies the `@Grove` it works in.
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Grove Access`
+
+---
+
+## First Turn
+
+Each `@AI Session` in an installed `@Grove` opens with `@Start a Session`, which orients the `@Agent`. The bundle carries `@Start a Session Skill`, which turns what it reports into what the `@Agent` does first.
+
+---
+
+## The Bundle
+
+All that an `@Agent` reads first reaches it in one bundle, so that none of it is skipped.
+
+The bundle carries each file, or part of one, that passes `@Start a Session Standard - Preload Threshold`, the `README.md` of the `@Grove` and its `@Grove Charter`, the `@User Profile`, the name of each `@Operating System` the `@Machine` is on, the state of each `@Tended Codebase`, each problem a `@Concept` raises here, and which `@Folder` the `@AI Session` is in.
+
+---
+
+## Raised Problems
+
+A `@Concept` raises a problem here when it has trouble that would otherwise show only to someone who thought to ask. Its `@Spec` carries an `@Mdai Body Section` titled Raises `@Start a Session` Problems, which says what the trouble is, and its `@Py Module` has a `problems` `@Function`, which takes no argument and gives each problem as one line. Each line becomes a warning.
+
+`@Start a Session` knows none of them by name. It holds no order among them, and a `@Concept` whose reading fails gives one warning that says so, while every other is still read.
+
+---
+
+## `@AI Session` on the `@Dev Branch`
+
+In the `@Grove` on the `@Dev Branch`, `@Start a Session` runs `@Bring Staging In`, and works with `@The User` until the `@Folder` is on a clean slate. Where more than one `@AI Session` opens in the `@Folder` at once, each waits its turn. It never opens a merge on its own: a merge opens only when `@The User` chooses to resolve a conflict there.
+
+---
+
+## Each `@Artifact` as the `@AI Session` Found It
+
+In the `@Grove - Primary` on the `@Dev Branch`, `@Start a Session` sweeps `@Artifact History` before it runs `@Bring Staging In`, so a bad edit made in the `@AI Session` can be undone to the state the `@AI Session` started from.
+
+---
+
+## The Ledger
+
+In the `@Grove - Primary` on the `@Dev Branch`, `@Start a Session` reports each open `@Work Grove` and its kind, so an `@Agent` knows to keep `@Sync Ledger - Made Here`, and clears it when nothing there has to be kept. Once the `@Staging Branch` is in, it carries out each note under `@Sync Ledger - Waiting Here`.
+
+---
+
+## The Place Is Named
+
+On every `@Version Control Branch`, `@Start a Session` names where the `@Grove` sits in its `@Orchard` (`@Orchard - Place`). A `@Grove` outside an `@Orchard` is named as such, and `@Start a Session` still runs in it.
+
+---
+
+## A `@Work Grove` Is Named
+
+Run inside a `@Work Grove`, `@Start a Session` names it, its kind, its `@Work Grove - Branch`, and the `@Grove - Primary` `@Folder`, which is how an `@Agent` dispatched there learns where it is.
+
+---
+
+## The `@AI Session` Goes On
+
+A failure in any duty of the folder becomes a warning, and the bundle is still written.
+
+The same holds where the `@User Profile` is unfilled, where no `@Operating System` `@Instance` matches the `@Machine`, and where the `@AI Session` is not running in the `@Coding Agent Harness`.

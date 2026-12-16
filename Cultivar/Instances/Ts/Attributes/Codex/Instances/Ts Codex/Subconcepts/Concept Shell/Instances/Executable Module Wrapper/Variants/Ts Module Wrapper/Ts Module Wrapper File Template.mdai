@@ -1,0 +1,45 @@
+# Ts Module Wrapper File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+````mdai
+# [ `@Mdai File Title` ]
+
+[ `@Mdai Definition` ]
+
+---
+
+## Import
+
+```typescript
+import { … } from "<`@Concept - Programmatic Name`>_ts_module";
+```
+
+---
+
+## functionName
+
+[ `@Executable Module Wrapper - Public Surface - Function Entry` ]
+
+---
+
+## CONSTANT_NAME
+
+[ `@Executable Module Wrapper - Public Surface - Value Entry` ]
+
+---
+
+## TypeName
+
+[ `@Executable Module Wrapper - Public Surface - Type Entry` ]
+
+---
+
+[ ... | Repeat for each export. ]
+````

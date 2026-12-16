@@ -1,0 +1,227 @@
+# CoGrove IDE Grove Root Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_grove_root_ts_module";
+```
+
+---
+
+## RootKeeper
+
+The `GroveRoots` of one window, disposable. Disposing it disposes each root it made.
+
+### constructor
+
+#### Use
+
+```
+new RootKeeper(
+	<logger>
+)
+```
+
+#### Arguments Table
+
+##### logger
+
+###### Positional
+
+###### Required
+
+###### Type
+
+IdeExtensionLogger
+
+### rootFor
+
+`@CoGrove IDE Grove Root Ts Module Wrapper - GroveRoots - rootFor`.
+
+#### Use
+
+```
+<rootKeeper>.rootFor(
+	<document>
+)
+```
+
+#### Arguments Table
+
+##### document
+
+###### Positional
+
+###### Required
+
+###### Type
+
+vscode.TextDocument
+
+#### Returns
+
+##### Type
+
+Promise<GroveRoot | undefined>
+
+### rootForFolder
+
+`@CoGrove IDE Grove Root Ts Module Wrapper - GroveRoots - rootForFolder`.
+
+#### Use
+
+```
+<rootKeeper>.rootForFolder(
+	<folder>
+)
+```
+
+#### Arguments Table
+
+##### folder
+
+###### Positional
+
+###### Required
+
+###### Type
+
+string
+
+#### Returns
+
+##### Type
+
+Promise<GroveRoot | undefined>
+
+### dispose
+
+Disposes each root it made, with its watcher, and drops every listener.
+
+#### Use
+
+```
+<rootKeeper>.dispose()
+```
+
+---
+
+## GroveRoots
+
+The roots a feature reads from, one for each `@Cultivar - Ecosystem` that an open file or a folder of the window sits in.
+
+### rootFor
+
+The root of the folder a document sits in, made the first time a file under it asks. `undefined` for a document under no root, in a folder that is gone, or not on disk.
+
+#### Use
+
+```
+<roots>.rootFor(
+	<document>
+)
+```
+
+#### Arguments Table
+
+##### document
+
+###### Positional
+
+###### Required
+
+###### Type
+
+vscode.TextDocument
+
+#### Returns
+
+##### Type
+
+Promise<GroveRoot | undefined>
+
+### rootForFolder
+
+The root of a folder that is itself a `@Grove`, or that sits in one, made the first time it is asked for. `undefined` for a folder under no root.
+
+#### Use
+
+```
+<roots>.rootForFolder(
+	<folder>
+)
+```
+
+#### Arguments Table
+
+##### folder
+
+###### Positional
+
+###### Required
+
+###### Type
+
+string
+
+#### Returns
+
+##### Type
+
+Promise<GroveRoot | undefined>
+
+### onDidBuild
+
+Fires after a root's build, once its index holds each `@System Probe - Record` of that build.
+
+#### Type
+
+vscode.Event<GroveRoot>
+
+### onDidGate
+
+Fires when a run of the `@Quality Gate` that a root started begins, and when the runs it keeps change, whoever started them.
+
+#### Type
+
+vscode.Event<GroveRoot>
+
+### onDidDrop
+
+Fires when a root's folder is gone and the root is disposed. A feature clears what it set against that root.
+
+#### Type
+
+vscode.Event<GroveRoot>
+
+---
+
+## GroveRoot
+
+One folder's `discovery` (`CultivarDiscovery`), its `lifecycle` (`BuildLifecycle<ProbePayload>`, whose `ready` gates every feature), its `index` (`ConceptIndex`), its `results` (`GateResults`, the run of the `@Quality Gate` kept for each `@Quality Gate - Tier`), and `running`, whether a run it started is in flight. A build that succeeds runs the fast tier. Each `@Quality Gate - Tier` has one run in flight at a time, and a request during a run queues one more.
+
+### runGate
+
+Request a run of the `@Quality Gate` over the root at `tier`. A run of that `@Quality Gate - Tier` already in flight queues one more, and the kept runs reach `results` once it ends.
+
+#### Use
+
+```
+<groveRoot>.runGate(
+	<tier>
+)
+```
+
+#### Arguments Table
+
+##### tier
+
+###### Positional
+
+###### Required
+
+###### Type
+
+GateTier

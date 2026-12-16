@@ -1,0 +1,87 @@
+# Plant a Work Grove Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import plant_a_work_grove_py_module
+```
+
+---
+
+## plant
+
+Plant the `@Work Grove` named `name` from the `@Staging Branch`, at `@Work Grove Py Module Wrapper - work_grove_folder` on `@Work Grove Py Module Wrapper - work_grove_branch`. Copies `.env` and each `@Artifact` that `@Work Grove Py Module Wrapper - artifact_files` lists in the `@Grove - Primary` whose `@Concept` has a `@Folder` in the `@Staging Branch`, the `@Sync Ledger Artifact` excepted, fills a blank one, and runs `install_dependencies_py_script` and `check_a_grove_py_script` in the `@Work Grove`, each through `@Create a Grove Py Module Wrapper - run_py_script`. A `@Work Grove` already registered at that `@Folder` on that `@Work Grove - Branch` is finished, never replaced: each copy fills only what it lacks. Returns what `@Plant a Work Grove Py Script Wrapper - Returns` lists.
+
+With `trial`, plants a `@Trial Work Grove` on `trial_work_grove_branch`: it starts at the `HEAD` of the `@Grove` `root` is in, and each copy comes from there.
+
+### Use
+
+```
+plant(
+	<name>,
+	trial=<trial>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+The name of the `@Work Grove`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### trial
+
+##### Description
+
+Plant a `@Trial Work Grove`.
+
+##### Type
+
+bool
+
+##### Default
+
+False
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder`, that of the `@Grove - Primary` or of a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`PlantAWorkGroveError` before anything is written when `name` is no name a `@Work Grove` can take, the `@Grove - Primary` has no `@Staging Branch` to start from, the `@Work Grove - Branch` exists with no `@Work Grove`, or the `@Folder` is taken by something else. After the `@Work Grove` exists, any step that fails raises it carrying that step's error and saying a rerun finishes the plant. A `check_a_grove_py_script` with `ok` false is reported, not raised.
+
+---
+
+## PlantAWorkGroveError
+
+A `RuntimeError`.

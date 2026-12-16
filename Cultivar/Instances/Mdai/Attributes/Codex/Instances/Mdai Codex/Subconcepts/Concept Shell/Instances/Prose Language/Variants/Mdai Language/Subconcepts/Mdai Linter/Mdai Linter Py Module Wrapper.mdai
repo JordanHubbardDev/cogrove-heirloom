@@ -1,0 +1,75 @@
+# Mdai Linter Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import mdai_linter_py_module
+```
+
+---
+
+## lint_ecosystem
+
+The programmatic lint entry for a caller in the `@Grove`, and the `@Cultivar - Ecosystem` orchestrator rather than a second parser. It always lints the full `@Cultivar - Ecosystem` — a `@Concept Reference` and the uniqueness of a stem span the whole `@Cultivar - Ecosystem` by nature, so there is no "just this one `@Cultivar`" mode.
+
+One `@System Probe` run feeds the pass: it builds one immutable `MdaiResolutionContext`, invokes `doc.lint(context=…)` on every `.mdai` through `@Mdai File`, scans each backtick `@Concept Reference` in each `@Comment` and each non-test string of `.py`, `.ts`, `.tsx`, `.js`, `.mjs`, and `.toml`, then adds `@Mdai Linter Standard - Ecosystem Rules` on top. A bare `@` in those code files contributes nothing. Root files outside the probe are included via the git listing.
+
+Each `@System Term` is read once for the pass. Each of `@System Term Py Module Wrapper - SystemTerm - problems` adds a `system-term-word-misplaced` error to the file of that `@System Term`, unless that file carries either form of `@Mdai Linter Standard - No-Lint Directive`.
+
+### Use
+
+```
+lint_ecosystem(
+	<system_probe_records>
+)
+```
+
+### Arguments Table
+
+#### system_probe_records
+
+##### Description
+
+Each `@System Probe - Record` of one unfiltered run of `@System Probe`, so a caller that already walked the `@Cultivar - Ecosystem` shares its walk. Omitted, this runs the probe itself.
+
+##### Positional
+
+##### Type
+
+list[dict] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### finding_count
+
+Total per-file findings across the `@Cultivar - Ecosystem`.
+
+#### findings_by_path
+
+`@Grove - Path` → list of findings, one entry per file that produced any. Each finding carries `code`, `severity` (`"error"` or `"warning"`), `message`, `start_line`, and `end_line`. `.mdai` findings are cultivared from `@Mdai File`'s `MdaiFinding`. Code findings use that same dict shape. The codes and the `@Mdai Heading` each one enforces are `@Mdai Linter Standard - Rules Table`. A `.mdai` file carrying a `@Mdai Linter Standard - No-Lint Directive` contributes what its form leaves on. A file the linter itself fails on gets one `lint-crash` error naming the exception, and the pass continues.
+
+#### stem_collisions
+
+Rule of `@Mdai Linter Standard - Ecosystem Rules`: every stem that more than one `@System Probe - Record` claims, leaving out each whose `facet` is `asset`, keyed by `@Cultivar` then paths.
+
+#### hyphenated_stems
+
+Rule of `@Mdai Linter Standard - Ecosystem Rules`: every `@Spec` stem containing a hyphen.
+
+#### concept_graph_problems
+
+Rule of `@Mdai Linter Standard - Ecosystem Rules`: every incoherent `Variants/` declaration in the is-a graph of `@Concept Py Module`, each as `@Concept Py Module Wrapper - concept_graph_problems` returns it. Such a name is read as no `@Facet` rather than breaking every `@Py Script` and `@Py Service` at import, so this list is where they surface.
+
+#### concept_shell_problems
+
+Rule of `@Mdai Linter Standard - Ecosystem Rules`: every folder under an `Instances/` collector that breaks `@Concept Shell`, each as `@Concept Shell Py Module Wrapper - concept_shell_problems` returns it.
+
+#### Type
+
+dict

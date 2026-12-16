@@ -1,0 +1,13 @@
+# Pycli Invoke
+
+Runs a `@Py Script` from TypeScript through `@Py CLI`, parses the one JSON document it prints, and turns any failure into a typed error.
+
+---
+
+## `@Ts Module`
+
+`invokePyScript` spawns `python py_entry.py <pyScript> <args...>` with `groveFolderRoot` as cwd, passes each line of stderr on while the run is in flight, collects stdout, and parses it as one-shot JSON.
+
+Failure mapping, in order: a spawn error (e.g. missing interpreter) rejects immediately; stdout that fails to parse as JSON throws `InvokeError` naming the exit code and a truncated stderr tail; a parsed `{ error: string }` envelope throws `InvokeError` naming the `@Py Script` and the envelope message; valid, envelope-free JSON with an exit the caller did not name as carrying a payload throws `InvokeError` flagging the mismatch. Only envelope-free JSON with an exit the caller named resolves, and 0 is the one named unless the caller names others. A top-level `error` field that isn't a string is payload, not an envelope.
+
+`InvokeError` — the typed error every failure path throws.

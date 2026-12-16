@@ -1,0 +1,31 @@
+# Check for Forbidden Words
+
+A read of the files one change touches, for each word a `@System Term` forbids that stands bare in them, so that whoever wrote the word rewords it while the change is fresh.
+
+---
+
+## Advice
+
+A finding is advice to whoever wrote the word. It never refuses a commit and never fails a `@Quality Gate`. Whoever wrote the word is the one best placed to reword it, and does so once told.
+
+---
+
+## One File at a Time
+
+Each file is read on its own, when it changes. A word that a `@System Term` comes to forbid stands unreported in each file that no change touches, until `@Review a System Term` reads every file for that `@System Term`.
+
+---
+
+## What Is Read
+
+The prose of each `@Mdai File` is read as `@System Term Py Module Wrapper - forbidden_mentions` reads it, each `@Mdai Heading` and each `mdai` fence included.
+
+An `@Artifact` may quote `@The User`, so `@Review a System Term` reads it and this check leaves it out. A file that carries either form of `@Mdai Linter Standard - No-Lint Directive` is left out as well.
+
+---
+
+## Where It Runs
+
+`@Commit a Writeset` runs it on the writeset, once the commit stands, and returns each finding beside the commit.
+
+The `Forbidden Words` `@Quality Gate - Check` of `@CoGrove Gate` runs it on each file not yet committed, in the `fast` `@Quality Gate - Tier`, so `@CoGrove IDE Extension` marks each finding as a warning on its line while the file is being written.

@@ -1,0 +1,40 @@
+# Review a Concept Structure Skill Wrapper
+
+A `@Concept` filed in the wrong place, one tucked inside another, one too thin to stand alone, flat folders that hide structure.
+
+---
+
+## Use
+
+```
+`@Review a Concept Structure Skill`
+`@Concept`: <Concept>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to review, with each `@Concept` filed under it. Where it sits itself will be reviewed as well.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Outcome
+
+What was found and what it would change, as an `@AI Chat - Report`. Each change `@The User` agrees to will then be made.
+
+---
+
+## Promise
+
+Where each `@Concept` sits will show what it is and how it connects to the rest. Nothing will be moved, split or folded in before `@The User` agrees.

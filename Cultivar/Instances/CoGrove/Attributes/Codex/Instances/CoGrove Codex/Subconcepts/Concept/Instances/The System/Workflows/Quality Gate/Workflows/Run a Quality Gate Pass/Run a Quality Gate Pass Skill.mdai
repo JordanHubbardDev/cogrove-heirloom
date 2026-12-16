@@ -1,0 +1,58 @@
+# Run a Quality Gate Pass Skill
+
+---
+
+## Use
+
+```
+`@Run a Quality Gate Pass Skill`
+Scope: <Scope>
+```
+
+---
+
+## Arguments Table
+
+### Scope
+
+#### Description
+
+The part of the work yours to bring to green, such as the files a batch touched. Others are at work in the `@Grove` while you are, so a failure outside it goes in the report.
+
+#### Default
+
+The whole `@Cultivar - Ecosystem`.
+
+#### Values
+
+Prose.
+
+---
+
+## Goal
+
+Bring the `@Quality Gate` to a green that can be trusted, fixing in the work what each failing check guards, and put before `@The User` only what takes their judgment.
+
+---
+
+## The Steps
+
+### Fix What Is Clear
+
+`@Command - Run` `@Quality Gate Py Script Wrapper`, and work from each `@Quality Gate - Finding` it gives, at its file and line. Fix each `error` whose fix is clear and that you are confident of, until what is left needs more than you can settle alone. Between fixes, run it with `--tier fast`, which takes seconds, and end on a run of every `@Quality Gate - Check`, since only that verdict speaks for the `@Quality Gate`.
+
+### Walk the Rest With `@The User`
+
+Put each failure that has no clear fix before `@The User`, with what each would take, and walk them together.
+
+---
+
+## Completeness Condition
+
+The `@Quality Gate`, run once more, is green over the Scope, or each failure it still reports there has been before `@The User`, and they have settled or acknowledged it. Each fix brings the work up to what its check asks, and a check changed to pass is one `@The User` agreed was wrong. Each fix is committed through `@Commit a Writeset`, and each change of another's was left as it was (`@Commit a Writeset - Another's Change Is Left`).
+
+---
+
+## Returns
+
+`@AI Chat - Report`

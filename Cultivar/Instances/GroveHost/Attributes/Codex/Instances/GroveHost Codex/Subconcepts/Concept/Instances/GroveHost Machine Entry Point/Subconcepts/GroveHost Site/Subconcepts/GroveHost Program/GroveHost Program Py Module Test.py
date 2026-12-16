@@ -1,0 +1,230 @@
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+import pytest
+
+import py_bootstrap
+
+import grovehost_program_py_module
+import orchard_py_module
+
+
+# ---------------------------------------------------------------------------
+# Scenario
+# ---------------------------------------------------------------------------
+
+# Robin keeps an `@Orchard` on their `@Machine - Local`: the `@Heirloom`, and two `@Grove`s
+# planted from it, Guest Book and Sandbox. The `@GroveHost Site` of Guest Book takes
+# what each `@Visitor` writes, so the `@Grove` runs a `@GroveHost Program`,
+# `serve_guest_book_py_service`, on port 18100. Sandbox runs none yet.
+#
+# Each test starts there, and writes a declaration or reads one back. The
+# `@Machine` is plain folders under a temporary one.
+
+
+# ---------------------------------------------------------------------------
+# Smoke
+# ---------------------------------------------------------------------------
+
+# The `@GroveHost Program` of Guest Book is declared, and reads back as it was
+# declared.
+def test_a_declared_grovehost_program_reads_back(machine: _Machine) -> None:
+	machine.write("Guest Book")
+	assert grovehost_program_py_module.declared_grovehost_program(machine.guest_book) == {
+		"service": "serve_guest_book_py_service",
+		"arguments": [],
+		"port": 18100,
+	}
+
+
+# ---------------------------------------------------------------------------
+# Public Unit Tests
+# ---------------------------------------------------------------------------
+
+# write_declaration
+#
+# The `@GroveHost Program` of Guest Book is declared...
+
+
+# ...and its declaration holds the service and the port, as the template
+# shapes it.
+def test_a_declaration_holds_the_service_and_the_port(machine: _Machine) -> None:
+	assert machine.write("Guest Book") == _declaration(machine.guest_book)
+	assert _declaration(machine.guest_book).read_text(encoding="utf-8") == (
+		"# GroveHost Program Artifact\n\n---\n\n<!-- mdai-no-lint concept-reference -->\n\n---\n\n"
+		"## Service\n\nserve_guest_book_py_service\n\n---\n\n## Port\n\n18100\n"
+	)
+
+
+#     ...And each word its service is started with is on a line of its own,
+#        and reads back as it was written, a space or a percent sign in it
+#        among the rest.
+def test_each_argument_is_declared_on_a_line_of_its_own(machine: _Machine) -> None:
+	machine.write("Guest Book", arguments=["--book", "Guest Book", "--fill", "50%"])
+	assert "\n## Arguments\n\n--book\nGuest Book\n--fill\n50%\n" in _declaration(machine.guest_book).read_text(encoding="utf-8")
+	assert grovehost_program_py_module.declared_grovehost_program(machine.guest_book) == {
+		"service": "serve_guest_book_py_service",
+		"arguments": ["--book", "Guest Book", "--fill", "50%"],
+		"port": 18100,
+	}
+
+
+# ...But what it declares could not be read back as it was meant, and nothing
+# is written.
+#
+#     ...Because the service is given as its `@Concept - Name`.
+#     ...Because an argument holds a line break, which would split it in two.
+@pytest.mark.parametrize(
+	("service", "arguments", "reason"),
+	[
+		("Serve Guest Book", [], "is no name `pycli` starts a service under"),
+		("serve_guest_book_py_service", ["--book", "Guest\nBook"], "holds a line break, which would split it in two"),
+	],
+)
+def test_a_declaration_that_would_be_misread_is_refused(
+	machine: _Machine, service: str, arguments: list[str], reason: str
+) -> None:
+	with pytest.raises(ValueError, match=reason):
+		machine.write("Guest Book", service=service, arguments=arguments)
+	assert not _declaration(machine.guest_book).exists()
+
+
+# declared_grovehost_program
+#
+# The sync reads what a `@Grove` declares of its `@GroveHost Program`...
+
+
+# ...and Sandbox, which holds no declaration, declares none.
+def test_a_grove_with_no_declaration_declares_no_grovehost_program(machine: _Machine) -> None:
+	assert grovehost_program_py_module.declared_grovehost_program(machine.sandbox) is None
+
+
+#     ...And a stub, as a set up leaves one, declares none either.
+def test_a_stub_declares_no_grovehost_program(machine: _Machine) -> None:
+	_write(machine.sandbox, text="# GroveHost Program Artifact\n\n---\n")
+	assert grovehost_program_py_module.declared_grovehost_program(machine.sandbox) is None
+
+
+# ...But Robin changed Guest Book's declaration outside `@Declare a GroveHost Program`.
+#
+#     ...Because they wrote the service as its `@Concept - Name`.
+#     ...Because they wrote port 80, which a `@GroveHost Program` never holds.
+#     ...Because they wrote the port in words.
+@pytest.mark.parametrize(
+	("service", "port", "reason"),
+	[
+		("Serve Guest Book", "18100", "is no name `pycli` starts a service under"),
+		("serve_guest_book_py_service", "80", "gives `80` as its port"),
+		("serve_guest_book_py_service", "the first one", "gives `the first one` as its port"),
+	],
+)
+def test_a_declaration_changed_outside_declare_a_grovehost_program_is_turned_back(
+	machine: _Machine, service: str, port: str, reason: str
+) -> None:
+	_write(
+		machine.guest_book,
+		text=f"# GroveHost Program Artifact\n\n---\n\n## Service\n\n{service}\n\n---\n\n## Port\n\n{port}\n",
+	)
+	with pytest.raises(ValueError, match=reason):
+		grovehost_program_py_module.declared_grovehost_program(machine.guest_book)
+
+
+# ...But the declaration is no text at all.
+def test_a_declaration_that_cannot_be_read_is_turned_back(machine: _Machine) -> None:
+	_declaration(machine.guest_book).parent.mkdir(parents=True)
+	_declaration(machine.guest_book).write_bytes(b"\xff\xfe\x00")
+	with pytest.raises(ValueError, match="the declaration of its `@GroveHost Program` cannot be read"):
+		grovehost_program_py_module.declared_grovehost_program(machine.guest_book)
+
+
+# service_kind, service_words
+#
+# The sync asks what the `@GroveHost Program` of Guest Book is started with...
+
+
+# ...and it is started on the `@Grove`'s own Python, with the service, each
+# argument whole, then the port.
+def test_the_words_of_a_grovehost_program(machine: _Machine) -> None:
+	machine.write("Guest Book", arguments=["--book", "Guest Book"])
+	declared = grovehost_program_py_module.declared_grovehost_program(machine.guest_book)
+	assert declared is not None
+	assert grovehost_program_py_module.service_kind(machine.orchard).command == (".venv/bin/python", "py_entry.py")
+	assert grovehost_program_py_module.service_words(declared) == [
+		"serve_guest_book_py_service", "--book", "Guest Book", "--port", "18100"
+	]
+
+
+# ---------------------------------------------------------------------------
+# Private Unit Tests
+# ---------------------------------------------------------------------------
+
+# None.
+
+
+# ---------------------------------------------------------------------------
+# Integration Tests
+# ---------------------------------------------------------------------------
+
+# None. `@GroveHost Program Py Module` makes room for no other `@Concept`: each
+# one its code names, it is built from.
+
+
+# ---------------------------------------------------------------------------
+# Staging
+# ---------------------------------------------------------------------------
+
+# Where a `@Grove` holds the declaration of its `@GroveHost Program`: the path it has in this
+# `@Grove`.
+_CONCEPT = Path(grovehost_program_py_module.__file__).resolve().parent.relative_to(py_bootstrap.GROVE_FOLDER_ROOT)
+
+
+# The `@Orchard` Robin works in. A test writes a declaration in one of its `@Grove`s.
+@dataclass
+class _Machine:
+	orchard: Path
+
+	@property
+	def heirloom(self) -> Path:
+		return self.orchard / "Heirloom"
+
+	@property
+	def guest_book(self) -> Path:
+		return self.orchard / "Groves/Guest Book"
+
+	@property
+	def sandbox(self) -> Path:
+		return self.orchard / "Groves/Sandbox"
+
+	# The declaration of the `@Grove` named `grove`, as `@Declare a GroveHost Program` writes it.
+	def write(
+		self,
+		grove: str,
+		*,
+		service: str = "serve_guest_book_py_service",
+		arguments: Sequence[str] = (),
+		port: int = 18100,
+	) -> Path:
+		return grovehost_program_py_module.write_declaration(self.orchard / ("Groves/" + grove), service=service, arguments=arguments, port=port)
+
+
+# The `@Machine` as the Scenario tells it, before any `@GroveHost Program` is declared.
+@pytest.fixture
+def machine(tmp_path: Path) -> _Machine:
+	staged = _Machine(orchard=tmp_path / "home/robin/Orchard")
+	for grove in (staged.heirloom, staged.guest_book, staged.sandbox):
+		grove.mkdir(parents=True)
+		for marker in orchard_py_module.GROVE_MARKERS:
+			(grove / marker).write_text("", encoding="utf-8")
+	return staged
+
+
+def _declaration(grove: Path) -> Path:
+	return grove / _CONCEPT / "Artifacts/GroveHost Program Artifact/GroveHost Program Artifact.mdai"
+
+
+# The declaration of a `@Grove`, written outside `@Declare a GroveHost Program` with `text` as its whole content.
+def _write(grove: Path, *, text: str) -> None:
+	path = _declaration(grove)
+	path.parent.mkdir(parents=True, exist_ok=True)
+	path.write_text(text, encoding="utf-8")

@@ -1,0 +1,21 @@
+# Break it Down
+
+A plain-language explanation of one subject, written for a reader with none of the surrounding context, wherever that reader is.
+
+---
+
+## Subject
+
+Whatever is given: a `@Concept`, a passage, a todo item, or a file span.
+
+---
+
+## Destination
+
+Where the explanation goes, and so who reads it. It is `@The User`, in `@AI Chat`, unless another is named.
+
+---
+
+## Explanation
+
+The explanation quotes the subject exactly, demonstrates it in action, and compares it to something the reader already has.

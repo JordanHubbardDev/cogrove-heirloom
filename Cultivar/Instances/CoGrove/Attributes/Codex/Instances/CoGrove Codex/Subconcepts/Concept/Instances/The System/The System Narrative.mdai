@@ -1,0 +1,61 @@
+# The System Narrative
+
+---
+
+## Stories
+
+### First `@Grove` on a New `@Machine`
+
+`@The User` opens a chosen `@Folder` on their `@Machine` in an `@IDE`, on an otherwise fresh install of an `@Operating System`.
+
+`@The User` downloads the `@Coding Agent Harness` extension in the `@IDE`, and starts a new `@AI Chat`.
+
+They provide the `@Remote Repository` link for the `@Orchard`, and the `@Agent` begins the download and install process.
+
+`@Heirloom` and the first `@Grove` of `@The User` are set up, and they are directed to open a new `@IDE` window for that `@Grove`.
+
+In that window, a new `@AI Chat` opens on `@Start a Session`, and the `@Grove` is ready to work.
+
+`@The User` and `@The System` continue to build and tend the `@Orchard` and each `@Grove`, on the `@Machine` and beyond it.
+
+### Troubleshooting an Insidious Pattern in `@The System`
+
+The best way to troubleshoot a recurring pattern is by tracing how an `@Agent` is exposed to the `@The System`.
+
+AI works through imitation. If a particularly nuanced or subtle characteristic makes its way in (weird spelling, phrasing, a voice other than the `@House Voice`, coding patterns), it can be tough to diagnose where to start before it replicates itself.
+
+`@AI Worldview` and `@AI Worldview Tenet`s form the base of `@The System`. Check here for anything written too literally, too opinionated, or too constraining. 
+
+The `@Start a Session Py Script Wrapper - Autoload` is what each `@AI Session` receives directly when it starts. It shoves everything needed straight in the face of an `@Agent`, so check that bundle clearly for anything off.
+
+`@Prose` creation tools and `@Standard`s like `@Review Prose in a File Skill`, `@Review a System Term`, `@Editor Tool Skill`, and `@Build a Skill Skill` all have a say in how things are worded and presented.
+
+Check `@Template`s and `@Example`s, those are both `@Facet`s that are intended to be imitated. `@Standard`s contain rules that may be taken too literally, or copied.
+
+You can recursively review down the tree - see what the reviews are taking into consideration - `@Review The System`, `@Review a Grove`, `@Review a Cultivar`, `@Review a Concept`
+
+And how each creates - `@Create a Grove`, `@Create a Cultivar` and `@Create a Concept`.
+
+### Re-Deriving the System From Scratch
+
+Consider the issues `@The System` was created to solve.
+
+Starting with the role AI plays in development today, no matter when this is read, consider each role AI plays as an `@AI Worldview`, and each thing that implies an `@AI Worldview Tenet`.
+
+Wrap modern AI practices, and how `@The User` contributes, in `@AIC`.
+
+Consider the ideology of communicating ideas itself. We use `@Concept`s to define any bounded thing, and flesh out `@Facet`s to hold their individual parts. 
+
+We package `@Concept`s into bounded `@Cultivar`s, that any given `@Grove`, our name for an 'application', may share and use. 
+
+`@Grove`s themselves may be shared and customized, but, as `@The Publisher`, we offer `@Heirloom` - a toolbox of `@Cultivar`s any application should have access to. 
+
+Of course, we want to allow multiple applications on the same `@Machine`, so we need a way to coordinate that. So we introduce `@Orchard`, and this gives the added benefit of additional `@Machine` set up through each `@Heirloom`, like one address on the web for every `@Grove` on it.
+
+All of this structure and coordination is managed in `@CoGrove`. Create or use a format that better communicates and structures `@Prose` like `@Code`. We created `@Mdai`.
+
+Come up with the best practices for coding and put them in a single `@Cultivar`, so we're not re-deriving every rule for every language, `@LangAI`.
+
+Say what a `@Machine` is once, and how a `@Grove` gets from one to another, so no other `@Cultivar` has to know, in `@MachineAI`.
+
+This gives us access to `@Py` for `@Machine` level tooling, and `@Ts` for `@IDE` level tooling.

@@ -1,0 +1,27 @@
+# Local Cron Cultivar Charter
+
+---
+
+## Framing
+
+Recurring work still has to happen when nobody remembers to start it. Building timing into each task makes its cadence hard to see, change, or control as a whole.
+
+`@Local Cron` makes a task's cadence a declaration, then runs those declarations locally under the control of `@The User`.
+
+---
+
+## Minimum Working State
+
+Declared recurring work can run locally under the control of `@The User`.
+
+---
+
+## Production
+
+Recurring mechanical work can be declared once, trusted to run at its cadence, and understood when it does not. The same local scheduler carries that work for each `@Concept` without bespoke timing infrastructure.
+
+---
+
+## Dream
+
+Cadence is a native property of work: a `@Concept` declares its rhythm where the work lives, and `@Local Cron` quietly keeps it. Scheduling disappears as infrastructure without disappearing from view.

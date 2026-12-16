@@ -1,0 +1,9 @@
+# AI as a Programmer
+
+An `@Agent` is the highest-volume reader a `@Cultivar` will ever have, so design for it.
+
+---
+
+## Body
+
+How do we help AI help us? What rules should our code follow that make it easier for an `@Agent` to understand? Assume the `@Agent` is the highest-volume reader. Write for the `@Agent` - human convenience is a constraint, not a goal. Rethink what we need to make code cheaper and easier to understand and maintain from the perspective of an `@Agent`.

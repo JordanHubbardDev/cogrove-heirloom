@@ -1,0 +1,135 @@
+# Operating System Timer Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import operating_system_timer_py_module
+```
+
+---
+
+## timer_is_on
+
+Whether a timer of this name is on.
+
+### Use
+
+```
+timer_is_on(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+bool
+
+### Raises
+
+`@Operating System Py Module Wrapper - OperatingSystemError` where this `@Operating System` has no way to run a timer.
+
+---
+
+## turn_timer_on
+
+Turns a timer on, in place of any of the same name.
+
+### Use
+
+```
+turn_timer_on(
+	<name>,
+	folder=<folder>,
+	command_line=<command_line>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Description
+
+One line of text that no other timer ends with.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### folder
+
+##### Description
+
+The `@Folder` the `@Command - Line` runs in, as an absolute path.
+
+##### Required
+
+##### Type
+
+Path
+
+#### command_line
+
+##### Description
+
+The `@Command` and each of its arguments, unquoted. The `@Command` is given by its absolute path, since the `PATH` of a timer is short.
+
+##### Required
+
+##### Type
+
+Sequence[str]
+
+### Raises
+
+`@Operating System Py Module Wrapper - OperatingSystemError` where this `@Operating System` has no way to run a timer, or refuses the change.
+
+---
+
+## turn_timer_off
+
+Turns off the timer of this name, where there is one.
+
+### Use
+
+```
+turn_timer_off(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Raises
+
+`@Operating System Py Module Wrapper - OperatingSystemError` where this `@Operating System` has no way to run a timer, or refuses the change.

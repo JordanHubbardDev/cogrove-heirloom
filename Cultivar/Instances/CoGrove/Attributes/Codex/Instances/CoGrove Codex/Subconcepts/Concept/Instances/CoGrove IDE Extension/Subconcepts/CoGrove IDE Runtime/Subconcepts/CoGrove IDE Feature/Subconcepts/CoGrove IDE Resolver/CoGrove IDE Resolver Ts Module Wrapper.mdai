@@ -1,0 +1,71 @@
+# CoGrove IDE Resolver Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_resolver_ts_module";
+```
+
+---
+
+## resolveConceptReference
+
+Resolve one `@Concept Reference` against the index: to its file, and to the `@Mdai Heading` it names there.
+
+### Use
+
+```
+resolveConceptReference(
+	<conceptReference>,
+	{
+		index: <index>,
+		discovery: <discovery>
+	}
+)
+```
+
+### Arguments Table
+
+#### conceptReference
+
+##### Description
+
+The `ConceptReference` of `@CoGrove IDE Range Adapter`, which carries editor ranges, not the offset-based type of the same name in `concept_reference_ts_module`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+ConceptReference
+
+#### index
+
+##### Required
+
+##### Type
+
+ConceptIndex
+
+#### discovery
+
+##### Required
+
+##### Type
+
+CultivarDiscovery
+
+### Returns
+
+#### Type
+
+Promise<ResolveResult>
+
+---
+
+## ResolveResult
+
+What `resolveConceptReference` found, by `kind`: `unresolved-concept` when no file has the stem, `concept` for a `@Concept Reference` that names no `@Mdai Heading`, `mdai-heading` with its `mdaiHeadingHit`, `mdai-heading-not-found` with the `mdaiHeading` it looked for and, when one segment failed, its index as `failedSegment`, and `mdai-heading-ambiguous` with the `mdaiHeading` it looked for when a segment matches more than one. Every kind carries the `conceptReference`, and every kind but the first the `systemProbeRecord` and a `location`.

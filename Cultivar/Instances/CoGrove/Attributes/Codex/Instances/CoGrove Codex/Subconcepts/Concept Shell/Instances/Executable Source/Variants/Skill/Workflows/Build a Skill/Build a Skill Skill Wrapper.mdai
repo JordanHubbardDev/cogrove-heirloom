@@ -1,0 +1,43 @@
+# Build a Skill Skill Wrapper
+
+A `@Skill` not yet written, one whose runs come out poorly, one nobody has tried.
+
+---
+
+## Use
+
+```
+`@Build a Skill Skill`
+`@Skill`: <Skill>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### `@Skill`
+
+#### Description
+
+The `@Skill` to build. It may be rewritten whole, along with whatever it needs elsewhere in `@The System` in order to work.
+
+#### Default
+
+A new one is made, from Notes.
+
+#### Values
+
+A `@Concept Reference`.
+
+### Notes
+
+#### Description
+
+What the `@Skill` is expected to achieve.
+
+---
+
+## Promise
+
+The `@Skill` will be one that an `@Agent` runs well from the call alone, shown by the work of one that did.

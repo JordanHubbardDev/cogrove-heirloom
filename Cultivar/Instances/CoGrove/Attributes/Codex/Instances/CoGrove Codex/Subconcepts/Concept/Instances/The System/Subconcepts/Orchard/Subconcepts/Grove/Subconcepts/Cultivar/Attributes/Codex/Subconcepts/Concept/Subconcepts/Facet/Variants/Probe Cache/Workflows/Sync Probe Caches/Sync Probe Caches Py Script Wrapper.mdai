@@ -1,0 +1,21 @@
+# Sync Probe Caches Py Script Wrapper
+
+Regenerate every `@Probe Cache` output from its declaration.
+
+---
+
+## Use
+
+```
+pycli sync_probe_caches_py_script
+```
+
+Discovers every `@Probe Cache` declaration via `@System Probe` (`--facet probe_cache`), regenerates all outputs, and commits.
+
+---
+
+## Returns
+
+JSON. Exit 0: `{ "generated_count": N, "output_paths": [...], "committed": true }`. Exit 1: `{ "error": "<message>" }`.
+
+While a merge is open in the `@Grove`, each output is written and none is committed, and `committed` is false.

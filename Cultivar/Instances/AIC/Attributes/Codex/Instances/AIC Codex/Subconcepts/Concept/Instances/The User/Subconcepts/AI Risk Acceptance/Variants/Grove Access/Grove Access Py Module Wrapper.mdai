@@ -1,0 +1,59 @@
+# Grove Access Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import grove_access_py_module
+```
+
+---
+
+## artifact_path
+
+Where the `@Artifact` of `@Grove Access` sits in the `@Grove` at `root`. The file is there once the `@Artifact` is filled or stubbed.
+
+### Use
+
+```
+artifact_path(
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### root
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
+## problems
+
+One line while the `@Artifact` of `@Grove Access` is absent, outside a `@Work Grove`. Empty otherwise.
+
+### Use
+
+```
+problems()
+```
+
+### Returns
+
+#### Type
+
+list[str]

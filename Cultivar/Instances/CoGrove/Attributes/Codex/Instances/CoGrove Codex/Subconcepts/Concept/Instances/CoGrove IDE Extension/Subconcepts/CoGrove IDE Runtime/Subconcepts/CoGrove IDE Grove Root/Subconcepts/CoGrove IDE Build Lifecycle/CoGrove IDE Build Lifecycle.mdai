@@ -1,0 +1,13 @@
+# CoGrove IDE Build Lifecycle
+
+The lifecycle contract for "run this on startup (and other times), report its status, because it informs the plugin."
+
+---
+
+## Body
+
+A live in-memory model of something external (an index, a discovery, anything the editor UI reads) needs bookkeeping: run a build, don't overlap concurrent runs, track whether one is in flight, remember the last success and the last failure, and tell listeners when a new result lands. That bookkeeping is generic. What produces the result — a `@System Probe` run — is not.
+
+This `@Concept` owns the bookkeeping. The extension supplies the build `@Function`; nothing here knows what it builds.
+
+A failed build keeps the last result that succeeded, and reports the failure beside it. Whatever reads the result can then say it is out of date, instead of showing it as current.

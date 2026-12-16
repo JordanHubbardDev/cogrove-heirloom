@@ -1,0 +1,19 @@
+# Mdai Linter Py Script Wrapper
+
+Lint every `@Mdai File` in the `@Cultivar - Ecosystem` and return the findings.
+
+---
+
+## Use
+
+```
+pycli mdai_linter_py_script
+```
+
+---
+
+## Returns
+
+JSON — the payload of `@Mdai Linter Py Module Wrapper - lint_ecosystem`, verbatim. Non-conformance is in-band, so exit stays 0 with findings on the JSON. Each finding carries `code`, `severity`, `message`, `start_line`, and `end_line` of the source text. The codes are `@Mdai Linter Standard - Rules Table`. Exit 1 surfaces JSON `error` only when the pass itself cannot run, such as a failed in-process `@System Probe` run; a single file the linter fails on is a `lint-crash` finding instead.
+
+A file's `@Mdai Linter Standard - No-Lint Directive` silences its per-file findings: all of them, or each `@Concept Reference` finding alone. The stem rules of `@Mdai Linter Standard - Ecosystem Rules` still see the file.

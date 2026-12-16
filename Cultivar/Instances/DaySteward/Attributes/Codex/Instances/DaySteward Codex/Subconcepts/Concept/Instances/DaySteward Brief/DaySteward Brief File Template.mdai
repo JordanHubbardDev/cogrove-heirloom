@@ -1,0 +1,81 @@
+# DaySteward Brief File Template
+
+---
+
+## Instructions
+
+The shape of `@DaySteward Brief Artifact`. `@Build a DaySteward Brief Py Script` writes the file with each list, and leaves the Summary empty. The `@Agent` that builds the Brief writes it and each suggestion, and changes nothing code wrote.
+
+---
+
+## Format
+
+````mdai
+# DaySteward Brief Artifact
+
+[ When the Brief was built. ]
+
+---
+
+<!-- mdai-no-lint -->
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Untrusted Text`
+
+---
+
+## Summary
+
+[ `@DaySteward Brief - Parts - Summary` ]
+
+---
+
+## Upcoming Reminders
+
+### [ The time it fires, and its title. One `@Mdai Heading` for each reminder. ]
+
+[ What its alert says, and when it fired, or that it came due before today and is still to fire. ]
+
+---
+
+## Upcoming Events
+
+### Today
+
+#### [ When it runs, and its title. One `@Mdai Heading` for each event. ]
+
+[ Where it is, its source, and what was unclear as it was read. ]
+
+### This Week
+
+#### [ Its weekday and date, when it runs, and its title. One `@Mdai Heading` for each event. ]
+
+[ Where it is, its source, and what was unclear as it was read. ]
+
+---
+
+## Sources
+
+### [ The source's name. One `@Mdai Heading` for each source. ]
+
+[ Its last successful read, and its last error where it has one. ]
+
+---
+
+## Suggested User Actions
+
+### Event Approval
+
+#### [ An event that waits for an answer, or a batch mark with how many events share it. One `@Mdai Heading` for each answer. ]
+
+[ Whether the event is cancelled, where it is, its source, what was unclear as it was read, and its key. Or the batch mark, its source, and each event of the batch with what was unclear about it. ]
+
+### Correspondence Matters Updates
+
+#### [ The matter's name. One `@Mdai Heading` for each matter that holds a suggestion. ]
+
+[ A `@Concept Reference` to the matter. ]
+````

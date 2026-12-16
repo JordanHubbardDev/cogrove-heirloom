@@ -1,0 +1,41 @@
+# CoGrove IDE Completion Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_completion_ts_module";
+```
+
+---
+
+## registerCompletion
+
+Register completion inside a `@Concept Reference`: `@Concept` stems, then each `@Mdai Heading` of the stem already typed.
+
+### Use
+
+```
+registerCompletion(
+	<roots>
+)
+```
+
+### Arguments Table
+
+#### roots
+
+##### Positional
+
+##### Required
+
+##### Type
+
+GroveRoots
+
+### Returns
+
+#### Type
+
+vscode.Disposable

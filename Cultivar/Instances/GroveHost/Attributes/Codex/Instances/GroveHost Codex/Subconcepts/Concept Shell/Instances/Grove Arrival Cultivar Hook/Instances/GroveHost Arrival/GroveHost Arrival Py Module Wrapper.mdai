@@ -1,0 +1,45 @@
+# GroveHost Arrival Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import grovehost_arrival_py_module
+```
+
+---
+
+## install
+
+The steps of `@GroveHost Arrival`, each run in the `@Heirloom` of the `@Orchard` (`@GroveHost Machine Entry Point Standard - Operates from Heirloom`). `grovehost_sites` is `@Sync a GroveHost Machine Entry Point`. `grovehost_program` is `@Restart a GroveHost Program` for this `@Grove`, where that sync reports a unit for it that it did not start or restart itself, and then carries `unit`. It is held where `grovehost_sites` fails.
+
+### Use
+
+```
+install(
+	run_in_grove=<run_in_grove>
+)
+```
+
+### Arguments Table
+
+#### run_in_grove
+
+##### Description
+
+What runs a `@Py Script` of a `@Grove` in its folder. Defaults to `@Create a Grove Py Module Wrapper - run_py_script`.
+
+##### Type
+
+Callable[..., dict] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[dict]

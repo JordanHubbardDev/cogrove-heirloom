@@ -1,0 +1,329 @@
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+import pytest
+
+import py_bootstrap
+
+import grovehost_machine_entry_point_py_module
+import operating_system_py_module
+import orchard_py_module
+import py_lib_py_module
+
+
+# ---------------------------------------------------------------------------
+# Scenario
+# ---------------------------------------------------------------------------
+
+# Robin keeps an `@Orchard` on their `@Machine - Local`, inside their home folder: the
+# `@Heirloom`, and Sandbox, a `@Grove` inside `@Orchard Groves`. Robin's `@Agent`
+# runs a `@Py Script` of `@GroveHost`, which first finds the `@Orchard` it acts on
+# and where that `@Orchard` is served, then the main config that address calls
+# for, and what the install writes beside it. Robin later thinks of renting a
+# `@Remote Machine` for the same `@Orchard`, under `robins-orchard.example`.
+#
+# The `@Orchard` is plain folders under a temporary one.
+
+
+# ---------------------------------------------------------------------------
+# Smoke
+# ---------------------------------------------------------------------------
+
+# The `@Heirloom` is served at `localhost`, and its main config is the local one.
+def test_the_heirloom_is_served_at_its_address(orchard: _Orchard) -> None:
+	_write_record(orchard.heirloom, address="localhost")
+	address = grovehost_machine_entry_point_py_module.orchard_address(root=orchard.heirloom)
+	assert address == "localhost"
+	assert "auto_https off" in grovehost_machine_entry_point_py_module.main_config(address)
+
+
+# ---------------------------------------------------------------------------
+# Public Unit Tests
+# ---------------------------------------------------------------------------
+
+# heirloom_orchard
+#
+# Robin's `@Agent` runs a `@Py Script` of `@GroveHost`, `sync_a_grovehost_machine_entry_point_py_script`...
+
+
+# ...in the folder of the `@Heirloom`, and is given the `@Orchard` to act on.
+def test_the_heirloom_is_given_its_orchard(groves: _Orchard) -> None:
+	assert grovehost_machine_entry_point_py_module.heirloom_orchard(py_cli_command="sync_a_grovehost_machine_entry_point_py_script", root=groves.heirloom) == groves.orchard
+
+
+# ...But it is in `@AI Chat` in Sandbox. The refusal gives the `@Py CLI - Command - Line`
+# that runs the `@Py Script` in the `@Heirloom` from there.
+def test_a_grove_inside_groves_is_refused_with_the_py_cli_command_line_for_the_heirloom(groves: _Orchard) -> None:
+	with pytest.raises(ValueError, match="a `@Grove` inside `@Orchard Groves`") as refused:
+		grovehost_machine_entry_point_py_module.heirloom_orchard(py_cli_command="sync_a_grovehost_machine_entry_point_py_script", root=groves.sandbox)
+	assert f'pycli -C "{groves.heirloom}" sync_a_grovehost_machine_entry_point_py_script' in str(refused.value)
+
+
+#     ...And from a `@Work Grove` of Sandbox the refusal is the same one: the
+#        `@Py Script` still runs in the `@Heirloom`.
+def test_a_work_grove_of_a_grove_inside_groves_is_sent_to_the_heirloom(groves: _Orchard) -> None:
+	with pytest.raises(ValueError, match="a `@Grove` inside `@Orchard Groves`") as refused:
+		grovehost_machine_entry_point_py_module.heirloom_orchard(py_cli_command="sync_a_grovehost_machine_entry_point_py_script", root=_work_grove(groves.sandbox))
+	assert f'pycli -C "{groves.heirloom}" sync_a_grovehost_machine_entry_point_py_script' in str(refused.value)
+
+
+# ...But it is in a `@Work Grove` of the `@Heirloom`, whose files are not the ones
+# served. The refusal gives the `@Py CLI - Command - Line` that runs the `@Py Script`
+# in the `@Grove`.
+def test_a_work_grove_of_the_heirloom_is_refused_with_the_py_cli_command_line_for_the_primary_grove(groves: _Orchard) -> None:
+	work_grove = _work_grove(groves.heirloom)
+	with pytest.raises(ValueError, match="`@Work Grove`") as refused:
+		grovehost_machine_entry_point_py_module.heirloom_orchard(py_cli_command="sync_a_grovehost_machine_entry_point_py_script", root=work_grove)
+	assert str(work_grove) in str(refused.value)
+	assert f'pycli -C "{groves.heirloom}" sync_a_grovehost_machine_entry_point_py_script' in str(refused.value)
+
+
+# ...But the `@Grove` is Notebook, which Robin cloned on its own, outside any
+# `@Orchard`. There is no entry point there, and the refusal says so.
+def test_a_grove_outside_an_orchard_is_refused(tmp_path: Path) -> None:
+	notebook = tmp_path / "elsewhere/Notebook"
+	notebook.mkdir(parents=True)
+	_git("init", "-q", root=notebook)
+	with pytest.raises(ValueError, match="sits in no `@Orchard`") as refused:
+		grovehost_machine_entry_point_py_module.heirloom_orchard(py_cli_command="sync_a_grovehost_machine_entry_point_py_script", root=notebook)
+	assert "sync_a_grovehost_machine_entry_point_py_script runs in the `@Heirloom` of an `@Orchard`" in str(refused.value)
+
+
+# orchard_address
+#
+# The `@Agent` reads where the `@Orchard` Robin keeps is served, from the
+# `@GroveHost Machine Entry Point Artifact` of the `@Heirloom`...
+
+
+# ...which says `localhost`, and sits in the Artifacts folder of its `@Concept`,
+# where git ignores it.
+def test_the_record_gives_localhost(orchard: _Orchard) -> None:
+	record = _write_record(orchard.heirloom, address="localhost")
+	assert grovehost_machine_entry_point_py_module.orchard_address(root=orchard.heirloom) == "localhost"
+	assert py_lib_py_module.is_artifact_path(record.relative_to(orchard.heirloom).as_posix())
+
+
+# ...which says a domain, as it does on the `@Remote Machine` Robin rents.
+def test_the_record_gives_a_domain(orchard: _Orchard) -> None:
+	_write_record(orchard.heirloom, address="robins-orchard.example")
+	assert grovehost_machine_entry_point_py_module.orchard_address(root=orchard.heirloom) == "robins-orchard.example"
+
+
+# ...But the `@Artifact` is unfilled, and the refusal names the template it is
+# filled from.
+#
+#     ...Because nobody has written it.
+#     ...Because it is a stub, the `@Mdai File Title` alone.
+#     ...Because its Address is left empty.
+@pytest.mark.parametrize(
+	"text",
+	[
+		None,
+		"# GroveHost Machine Entry Point Artifact\n\n---\n",
+		"# GroveHost Machine Entry Point Artifact\n\n---\n\n## Address\n",
+	],
+)
+def test_an_unfilled_record_is_refused(orchard: _Orchard, text: str | None) -> None:
+	if text is not None:
+		_write_record(orchard.heirloom, text=text)
+	with pytest.raises(ValueError, match="is unfilled") as refused:
+		grovehost_machine_entry_point_py_module.orchard_address(root=orchard.heirloom)
+	assert "GroveHost Machine Entry Point File Template" in str(refused.value)
+
+
+# ...But what it holds is neither `localhost` nor a domain.
+#
+#     ...Because it is a web address, with its scheme.
+#     ...Because it carries a port, or a path.
+#     ...Because it is one bare word, which no `@Machine` outside this one
+#        answers to.
+#     ...Because it holds an underscore, which no hostname does.
+#     ...Because the template's own placeholder was left in.
+@pytest.mark.parametrize(
+	"address",
+	[
+		"https://robins-orchard.example",
+		"robins-orchard.example:8080",
+		"robins-orchard.example/",
+		"orchard",
+		"robins_orchard.example",
+		"[ `localhost`, which keeps the `@Orchard` to the `@Machine` it is on, or the domain it is served under, as the bare name. ]",
+	],
+)
+def test_an_address_that_is_neither_is_refused(orchard: _Orchard, address: str) -> None:
+	_write_record(orchard.heirloom, address=address)
+	with pytest.raises(ValueError, match="neither `localhost` nor a domain"):
+		grovehost_machine_entry_point_py_module.orchard_address(root=orchard.heirloom)
+
+
+# main_config
+#
+# The `@Agent` asks for the main config Robin's `@Artifact` calls for...
+
+
+# ...where the `@GroveHost Machine Entry Point - Address` is `localhost`: no certificate, a bind to the
+# `@Machine` alone, each `@GroveHost Machine Entry Point - Site Config`, and a 404 for a name
+# no `@Grove` claims.
+def test_the_local_main_config() -> None:
+	assert grovehost_machine_entry_point_py_module.main_config("localhost") == (
+		"{\n"
+		"\tauto_https off\n"
+		"\tdefault_bind 127.0.0.1\n"
+		"}\n"
+		"\n"
+		"import sites/*.caddy\n"
+		"\n"
+		"http:// {\n"
+		"\trespond 404\n"
+		"}\n"
+	)
+
+
+# ...where the `@GroveHost Machine Entry Point - Address` is a domain: each
+# `@GroveHost Machine Entry Point - Site Config` and the 404, with HTTPS and every address left
+# as Caddy has them.
+def test_the_remote_main_config() -> None:
+	assert grovehost_machine_entry_point_py_module.main_config("robins-orchard.example") == (
+		"import sites/*.caddy\n"
+		"\n"
+		"http:// {\n"
+		"\trespond 404\n"
+		"}\n"
+	)
+
+
+# main_config_path, site_config_folder
+#
+# The `@Agent` asks where the main config and the
+# `@GroveHost Machine Entry Point - Site Config - Folder` sit...
+
+
+# ...and they sit in Caddy's own config folder.
+def test_the_entry_points_files_sit_in_caddys_config_folder() -> None:
+	assert grovehost_machine_entry_point_py_module.main_config_path() == Path("/etc/caddy/Caddyfile")
+	assert grovehost_machine_entry_point_py_module.site_config_folder() == Path("/etc/caddy/sites")
+
+
+#     ...And in the folder a caller names in its place.
+def test_the_entry_points_files_sit_in_the_folder_given(tmp_path: Path) -> None:
+	assert grovehost_machine_entry_point_py_module.main_config_path(config_folder=tmp_path) == tmp_path / "Caddyfile"
+	assert grovehost_machine_entry_point_py_module.site_config_folder(config_folder=tmp_path) == tmp_path / "sites"
+
+
+# machine_files
+#
+# The `@Agent` asks what the install writes beside Caddy's config, for the `@Orchard`
+# Robin keeps under a folder with a space in its name...
+
+
+# ...and Caddy is given a view that holds the `@Orchard` alone, to read, and then
+# comes what each `@GroveHost Program` needs in place, with a view of its own `@Grove`
+# alone and no privilege gained.
+def test_caddy_sees_the_orchard_and_each_grovehost_program_its_grove() -> None:
+	files = grovehost_machine_entry_point_py_module.machine_files(_ROBINS_ORCHARD, user="robin")
+	assert [(machine_file["name"], machine_file["path"]) for machine_file in files] == [
+		("caddy view", "/etc/systemd/system/caddy.service.d/grovehost.conf"),
+		("service template", "/etc/systemd/system/grovehost-program@.service"),
+		("service rule", "/usr/share/polkit-1/rules.d/50-grovehost-program.rules"),
+		("boot service", "/etc/systemd/system/grovehost-programs.service"),
+	]
+	assert 'ProtectHome=tmpfs\nBindReadOnlyPaths="/home/robin/My Orchard"\n' in files[0]["text"]
+	assert 'NoNewPrivileges=yes\nProtectHome=tmpfs\nBindPaths="/home/robin/My Orchard/%I"\n' in files[1]["text"]
+
+
+#     ...And under the folder a caller names in place of `/`.
+def test_each_file_goes_under_the_folder_given(tmp_path: Path) -> None:
+	files = grovehost_machine_entry_point_py_module.machine_files(_ROBINS_ORCHARD, user="robin", system_folder=tmp_path)
+	assert all(Path(machine_file["path"]).is_relative_to(tmp_path) for machine_file in files)
+
+
+# ---------------------------------------------------------------------------
+# Private Unit Tests
+# ---------------------------------------------------------------------------
+
+# None.
+
+
+# ---------------------------------------------------------------------------
+# Integration Tests
+# ---------------------------------------------------------------------------
+
+# None. `@GroveHost Machine Entry Point Py Module` makes room for no other
+# `@Concept`: each one its code names, it is built from.
+
+
+# ---------------------------------------------------------------------------
+# Staging
+# ---------------------------------------------------------------------------
+
+# The `@Machine` of the Scenario runs Ubuntu, whatever the tests themselves run on.
+@pytest.fixture(autouse=True)
+def on_ubuntu(monkeypatch: pytest.MonkeyPatch) -> None:
+	monkeypatch.setattr(operating_system_py_module, "this_system", lambda: "Ubuntu OS")
+
+
+# Where Robin keeps the `@Orchard` the install writes for.
+_ROBINS_ORCHARD = Path("/home/robin/My Orchard")
+
+
+# Robin's `@Orchard`: the `@Heirloom` and Sandbox.
+@dataclass
+class _Orchard:
+	orchard: Path
+
+	@property
+	def heirloom(self) -> Path:
+		return self.orchard / "Heirloom"
+
+	@property
+	def sandbox(self) -> Path:
+		return self.orchard / "Groves/Sandbox"
+
+
+# The `@Orchard` as the Scenario tells it.
+@pytest.fixture
+def orchard(tmp_path: Path) -> _Orchard:
+	staged = _Orchard(orchard=tmp_path / "home/robin/Orchard")
+	for grove in (staged.heirloom, staged.sandbox):
+		grove.mkdir(parents=True)
+		for marker in orchard_py_module.GROVE_MARKERS:
+			(grove / marker).write_text("", encoding="utf-8")
+	return staged
+
+
+# The same `@Orchard`, with the `@Heirloom` and Sandbox each holding a `@Version Control Repository`
+# with a commit, so a place can be read and a `@Work Grove` planted.
+@pytest.fixture
+def groves(orchard: _Orchard, monkeypatch: pytest.MonkeyPatch) -> _Orchard:
+	for role in ("AUTHOR", "COMMITTER"):
+		monkeypatch.setenv(f"GIT_{role}_NAME", "t")
+		monkeypatch.setenv(f"GIT_{role}_EMAIL", "t@t")
+	for grove in (orchard.heirloom, orchard.sandbox):
+		_git("init", "-q", root=grove)
+		_git("add", ".", root=grove)
+		_git("commit", "-q", "-m", "root", root=grove)
+	return orchard
+
+
+def _git(*args: str, root: Path) -> None:
+	subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True)
+
+
+# A `@Work Grove` inside a `@Grove`, where `@Plant a Work Grove` puts one.
+def _work_grove(grove: Path) -> Path:
+	_git("worktree", "add", "-q", "-b", "work/alpha", ".worktrees/alpha", root=grove)
+	return grove / ".worktrees/alpha"
+
+
+# `@GroveHost Machine Entry Point Artifact` in a `@Grove`, at the path it has in this one: the
+# Artifacts folder of the `@Concept` this `@Workflow` belongs to. It is written as
+# the template shapes it, or with `text` as its whole content.
+def _write_record(grove: Path, *, address: str = "", text: str | None = None) -> Path:
+	concept = Path(grovehost_machine_entry_point_py_module.__file__).resolve().parent.relative_to(py_bootstrap.GROVE_FOLDER_ROOT)
+	record = grove / concept / "Artifacts/GroveHost Machine Entry Point Artifact/GroveHost Machine Entry Point Artifact.mdai"
+	record.parent.mkdir(parents=True)
+	if text is None:
+		text = f"# GroveHost Machine Entry Point Artifact\n\n---\n\n## Address\n\n{address}\n"
+	record.write_text(text, encoding="utf-8")
+	return record

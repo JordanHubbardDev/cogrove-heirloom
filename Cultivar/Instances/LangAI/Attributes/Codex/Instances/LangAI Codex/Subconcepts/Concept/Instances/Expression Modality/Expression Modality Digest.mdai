@@ -1,0 +1,215 @@
+# Expression Modality Digest
+
+Editing catches.
+
+---
+
+## Overview
+
+Tactical labels tied to the current AI model's failure modes. Inclusive, not exclusive — the `@Digest` of each `@Expression Modality` and of each `@Language` adds its own on top of these.
+
+Each catch says what to look for in text that is already written, and what verdict to give it. What a catch maps to says how to write the text in the first place.
+
+---
+
+## Right `@Concept`
+
+LOOK FOR information in the wrong `@Concept`. Maps to `@One Home`.
+
+Always relocate it to the `@Concept` that `@Facet Digest - Facet Routing` finds, even if you need to create a new file.
+
+---
+
+## Right `@Facet`
+
+LOOK FOR information in the wrong `@Facet`. Maps to `@Facet Standard - Body`.
+
+Always relocate it to the `@Facet` that `@Facet Digest - Facet Routing` finds, even if you need to create a new file.
+
+---
+
+## No Parent-Child Duplication
+
+LOOK FOR information in a child that belongs in the parent. Maps to `@One Home`.
+
+Always relocate it to the parent.
+
+---
+
+## No Filesystem Duplication
+
+LOOK FOR anything that is enumerated or listed when the filesystem already lists it. Maps to `@Information Through Context`.
+
+Always cut it.
+
+### Enumerate `@Example Block`
+
+#### Bad
+
+Do not list every member in a row. Usually obvious, and its own section.
+```
+The kinds of `@<Book>` are `@<Novel>`, `@<Atlas>` and `@<Cookbook>`.
+```
+
+#### Good
+
+Cut whole section.
+
+### Lists `@Example Block`
+
+#### Bad
+
+Do not list some of the members in a row. Slightly more subtle.
+```
+some novels, like `@<The Long Road>`, [do this.]
+```
+
+#### Good
+
+Cut the list.
+```
+some novels [do this.]
+```
+
+---
+
+## No Counted Parts
+
+LOOK FOR a number that counts the parts of something, whether the parts are named beside it or listed somewhere else. Maps to `@Information Through Context`.
+
+Cut the number. A part that is added or renamed is carried to each place that names it, and nothing carries it to the count.
+
+### Named Beside It `@Example Block`
+
+#### Bad
+
+Do not count what the sentence goes on to name.
+```
+A `@<Book>` has three parts: a cover, its pages and a spine.
+```
+
+#### Good
+
+```
+A `@<Book>` has a cover, its pages and a spine.
+```
+
+### Listed Elsewhere `@Example Block`
+
+#### Bad
+
+Do not state how many there are.
+```
+Any of the 3 kinds of `@<Book>`...
+```
+
+#### Good
+
+Simply leave out the number.
+```
+Any kind of `@<Book>`...
+```
+
+---
+
+## No Enumeration
+
+LOOK FOR a list, written out in prose, of what is already listed somewhere else. Maps to `@Generalize Over Enumerate`.
+
+Edit it to say what the list was trying to say.
+
+### `@Example Block`
+
+#### Bad
+
+```
+the home for titles, authors, and shelf marks
+```
+
+#### Good
+
+Replace with what it's actually trying to say.
+```
+one card per book.
+```
+
+---
+
+## Tautologies
+
+LOOK FOR a statement that restates a definitional relationship the context already carries. Maps to `@Information Through Context`.
+
+Cut the restatement.
+
+### `@Example Block`
+
+#### Bad
+
+```
+A shelf with individual books
+A book carrying what is written in...
+```
+
+#### Good
+
+Cut the kind-restatement; keep any load-bearing residue (e.g. granularity).
+
+---
+
+## Diffuse Discipline
+
+LOOK FOR a recurring rule, pattern, or claim that appears in three or more places and has no single canonical home. Maps to `@One Home`.
+
+Name the discipline at the right tier: an `@AI Worldview Tenet` for a statement that sets the direction of `@The System`, the `@Standard` of what it governs for a rule, the `@Digest` of what it goes wrong in for a specific AI failure mode, or a `@Concept` for a structural artifact. Then cite it from that home, and cut the restatements.
+
+---
+
+## Drift Toward Merge
+
+LOOK FOR two distinct units, whether each is a `@Concept`, an `@Executable Module`, or a `@Function`, whose bodies, claims, or scope have come to overlap until the partition between them is no longer load-bearing. Maps to `@One Home`.
+
+Surface the pair as a candidate to merge. If the partition no longer pays its way, merge them into one. Otherwise, re-anchor each on the load-bearing distinction that originally split them.
+
+---
+
+## Accidental Double-Duty
+
+LOOK FOR one unit, whether a `@Concept`, an `@Executable Module`, or a `@Function`, that does two distinct kinds of work sharing a name but not a role. Maps to `@Coordinate Over Differentiate - Differentiate Over Exceptionalize`.
+
+Split it into two with distinct names. `@Coordinate Over Differentiate` then applies inside each one.
+
+---
+
+## Ambiguous Name
+
+LOOK FOR a unit, whether a `@Concept`, an `@Executable Module`, a `@Function`, or a type, whose name reaches generically for several plausible meanings. Maps to `@Name Is Identity - Distinctive Naming`.
+
+Rename it to the specific term that closes the margin, and surface it when no such term exists. A `@Concept` whose `@Spec` is too thin to say which meaning applies can have its `@Spec` deepened instead. A `@Comment` or a line of an `@Executable Wrapper` explaining which meaning applies patches the name instead of fixing it.
+
+---
+
+## Prevalence Is Not Consent
+
+LOOK FOR a verdict that leaves an issue because the same issue appears elsewhere in the `@Cultivar - Ecosystem`. A flaw in another file is not approval to skip the fix — every statement is judged against the discipline, not against the weakest sibling. Maps to `@Editor Tool Skill - Goal`.
+
+Judge the statement on its own merits. A widespread flaw is a corpus-wide fix to surface, never a reason to keep this occurrence.
+
+---
+
+## State — past or future
+
+`@Agent Standard - No Development State In Files`
+
+LOOK FOR a statement of the past or future state of the `@Grove`: what things used to be like, or declarations or plans of what it should be like. 
+
+This holds in a `@Prose File` and in a `@Code File` alike: a `@Docstring` or `@Comment` is cut when it narrates what the code used to do, which approach it replaced, or why an earlier attempt failed. Maps to `@Prose Is Runtime`.
+
+Cut it.
+
+---
+
+## Understood Without Context
+
+LOOK FOR a statement that has been compressed until a reader needs outside context to understand it. Maps to `@Readable Cold`.
+
+Edit it to write out what the reader was left to supply, even where the line grows.

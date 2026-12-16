@@ -1,0 +1,41 @@
+# CoGrove IDE Navigation Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_navigation_ts_module";
+```
+
+---
+
+## registerNavigation
+
+Register the two providers that follow a `@Concept Reference` to its target: a document link and go-to-definition.
+
+### Use
+
+```
+registerNavigation(
+	<roots>
+)
+```
+
+### Arguments Table
+
+#### roots
+
+##### Positional
+
+##### Required
+
+##### Type
+
+GroveRoots
+
+### Returns
+
+#### Type
+
+vscode.Disposable[]

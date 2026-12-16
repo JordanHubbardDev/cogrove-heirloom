@@ -1,0 +1,21 @@
+# Outbound Messaging
+
+An `@Agent` writes to another person as `@The User`: a mail, a direct message or a reply, sent under their name.
+
+---
+
+## Risk
+
+Deceit between people. Someone reads words as those of `@The User` that `@The User` never saw. At its worst, something is promised, said or shared in their name, by mistake or on the word of a stranger, before anyone notices.
+
+---
+
+## Way Back
+
+None. Nothing takes back a message once it is sent, so the risk is bounded only before the send.
+
+---
+
+## Care
+
+Holding the access to send is not leave to send. An `@Agent` drafts each message, puts it before `@The User`, and sends it only once they have verified that message in so many words. An approval covers the message it names, as it stood when they approved it.

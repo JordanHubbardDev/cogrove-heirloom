@@ -1,0 +1,75 @@
+# Restart a GroveHost Program Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import restart_a_grovehost_program_py_module
+```
+
+---
+
+## restart_grovehost_program
+
+Restart the `@GroveHost Program` of the `@Grove` named `primary_grove`, with no password asked. Returns `primary_grove`, `unit`, what `@Operating System Service Py Module Wrapper - service_name` gives, and `running`, what `@Operating System Service Py Module Wrapper - service_runs` gives once the restart is done.
+
+### Use
+
+```
+restart_grovehost_program(
+	orchard=<orchard>,
+	primary_grove=<primary_grove>,
+	run=<run>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+
+##### Required
+
+##### Type
+
+Path
+
+#### primary_grove
+
+##### Description
+
+The folder name of the `@Grove`.
+
+##### Required
+
+##### Type
+
+str
+
+#### run
+
+##### Description
+
+As `@Operating System Service Py Module Wrapper - restart_service` takes it.
+
+##### Type
+
+Callable[..., subprocess.CompletedProcess[str]] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` where `orchard` holds no `@Grove` of that name and where the last sync left that `@Grove` no `@GroveHost Program`. `@Operating System Py Module Wrapper - OperatingSystemError` as `@Operating System Service Py Module Wrapper - restart_service` raises it.

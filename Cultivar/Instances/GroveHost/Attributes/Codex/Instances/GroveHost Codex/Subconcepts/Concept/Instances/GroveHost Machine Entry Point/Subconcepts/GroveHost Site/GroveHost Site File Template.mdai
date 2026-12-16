@@ -1,0 +1,23 @@
+# GroveHost Site File Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+```mdai
+# GroveHost Site Artifact
+
+---
+
+## Folder
+
+[ The `@GroveHost Site - Folder`, as a `@Grove - Path`. | Leave the `@Mdai Body Section` out where the `@Grove` shows the `@GroveHost Site - Assets Table - Placeholder Page`. ]
+
+---
+
+## Password Asked [ Only include where a `@Visitor` is asked for the password of the `@Grove`. ]
+```

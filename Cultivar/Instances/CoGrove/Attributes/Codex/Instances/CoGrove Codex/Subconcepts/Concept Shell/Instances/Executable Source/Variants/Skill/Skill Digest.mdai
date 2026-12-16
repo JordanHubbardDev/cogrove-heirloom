@@ -1,0 +1,113 @@
+# Skill Digest
+
+---
+
+## Definition
+
+A `@Skill` never carries an `@Mdai Definition`, because its `@Skill Wrapper` carries it.
+
+---
+
+## What a `@Skill` Leaves Unsaid
+
+When it comes up whether some part of the work is included, the pull is to settle it in the `@Skill`, one way or the other. Leave it unsaid. The Goal and the Completeness Condition are written in general terms so that they include it.
+
+Only say it once you have a reason to.
+
+---
+
+## Demonstrate Over Describe
+
+Default to a demonstration rather than a description in prose. Let the demonstration speak for itself.
+
+### `@Example Block`
+
+#### Bad
+
+```
+Functions should be formatted with TypeScript, with a return type.
+```
+
+#### Good
+
+```
+function getDisplayName(user: User): string {
+  return user.displayName ?? user.email;
+}
+```
+
+---
+
+## Write the Verdict
+
+Write the judgment as a side effect, and read it from what was written.
+
+If the verdict must be reliable, give the `@Skill` a `@Py Script` to call. The durable signal is what got written, not what got said.
+
+### `@Example Block`
+
+An approval `@Skill` gates whether a saved link goes on a reading list.
+
+#### Bad
+
+Do not parse the last message of the model for an exact token.
+
+```
+Judge the link. Return exactly one line: `true` or `false`.
+
+Your last message must be exactly and only one word — a plain `true` or `false` without any other text or punctuation. This is critical. It will be parsed by `_parse_approval_response` and if you reply anything at all in your last message besides simply and plainly `true` or `false`, it will be treated as failure, and the work will be wasted.
+```
+
+#### Good
+
+```
+Judge the link per the criteria below. Write your verdict by calling the appropriate `@Py Script`.
+
+### Approve
+`pycli bookmark_update_py_script --id <id> --record "{\"status\": \"Approved\"}"`
+
+### Skip
+`pycli bookmark_update_py_script --id <id> --record "{\"status\": \"Skipped\", \"reason\": \"<brief why>\"}"`
+```
+
+---
+
+## Diagnosing `@Agent` Misbehavior
+
+### Repeated Missing of Problem Areas
+
+#### What it Looks Like
+
+Something you expect to be targeted is not.
+
+#### The Intuition (What Not To Do)
+
+Add more rules, steps, and clarifications.
+
+#### Possible Solutions (What To Examine)
+
+Try to locate the sources.
+Check the sources for negative examples.
+Check for unintentional phrasing, limitations, or additions.
+Solve it systemically. There may be missing functionality or ambiguity elsewhere making it indifferent.
+
+#### `@Example Block`
+
+Given `@<Proofread the Manuscript> Skill`, most spellings and grammar mistakes are caught and corrected. However, the manuscript still has various regional spellings of the same word - `colour` and `color`.
+
+##### Bad
+
+```
+Add a step to the skill that checks for regional differences.
+Add a script that lists and converts `colour` to `color`.
+Add a rule to the `@Standard` that specifies regional differences are included in 'spelling'.
+```
+
+##### Good
+
+```
+See if `colour` is used somewhere in `@The System`.
+See if you interchange regional spellings elsewhere in `@The System`.
+Search and cut existing specifics working against you, "Make sure every word is spelled right" > "Check for spelling."
+Add a `@<Book - Language - Region>` tag, allowing the book the unambiguously claim it for itself. The Skill will now notice the conflict naturally, with no changes to itself.
+```

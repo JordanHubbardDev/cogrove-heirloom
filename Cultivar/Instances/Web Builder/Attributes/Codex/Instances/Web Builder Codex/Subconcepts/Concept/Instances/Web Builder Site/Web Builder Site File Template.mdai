@@ -1,0 +1,49 @@
+# Web Builder Site File Template
+
+---
+
+## Instructions
+
+The shape of an `@Instance` of `@Web Builder Site`. Each `@Mdai Body Section` but the `@Asset - Assets Table Section` is in the words of `@The User`.
+
+---
+
+## Format
+
+```mdai
+# [ Name ] Web Builder Site
+
+[ `@Mdai Definition` | One line: what the `@Web Builder Site` is. ]
+
+---
+
+## What It Is For
+
+[ What the `@Web Builder Site` shows of its `@Grove`, and what it takes in. ]
+
+---
+
+## Who Opens It
+
+[ Each `@Visitor` the `@Web Builder Site` is made for. ]
+
+---
+
+## How It Looks
+
+[ What makes the `@Web Builder Site` look as its own. ]
+
+---
+
+## Assets Table
+
+### [ Name ]
+
+#### Path
+
+`Assets/[ file ]`
+
+#### Description
+
+[ What the file does for this `@Web Builder Site`. | Repeat the row for each `.js` and `.json` file in `Assets/`, named as `@Asset - Assets Table Section - Name` says. ]
+```

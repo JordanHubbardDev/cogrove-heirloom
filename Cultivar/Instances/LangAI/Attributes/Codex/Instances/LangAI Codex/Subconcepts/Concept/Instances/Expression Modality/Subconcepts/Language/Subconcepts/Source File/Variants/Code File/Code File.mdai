@@ -1,0 +1,27 @@
+# Code File
+
+A `@Source File` written in a programming language, whatever `@Facet` it is, or none.
+
+---
+
+## Imports
+
+A code file reaches an `@Executable Module` by its programmatic name, per `@Executable Module - Resolution`.
+
+---
+
+## Code Shape
+
+Code follows `@Code Standard`, and regions `@Comment Standard - Region Dividers`. Public surface follows `@Executable Module Wrapper - Public Surface` and `@Executable Script - Public Surface`. Parameters follow `@Function Standard - Named Arguments`.
+
+---
+
+## Documentation
+
+Each `@Docstring` and each `@Comment` follows its own `@Spec`.
+
+---
+
+## Not a `@Facet`
+
+A `@Code File` is no `@Facet` only to make each one that is reachable, or because a tool finds it by a fixed name.

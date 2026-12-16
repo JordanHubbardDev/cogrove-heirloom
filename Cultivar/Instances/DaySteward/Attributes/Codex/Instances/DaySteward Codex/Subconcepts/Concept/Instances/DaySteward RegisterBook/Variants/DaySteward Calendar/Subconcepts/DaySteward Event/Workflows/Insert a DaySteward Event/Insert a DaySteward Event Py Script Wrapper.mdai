@@ -1,0 +1,44 @@
+# Insert a DaySteward Event Py Script Wrapper
+
+Put an event on the native calendar.
+
+---
+
+## Use
+
+```
+pycli insert_a_daysteward_event_py_script
+	--event <JSON column values>
+```
+
+---
+
+## Arguments Table
+
+### event
+
+#### Description
+
+JSON object of the event's values by column of `@DaySteward Event LocalDb Table`. It holds a `title` and `starts_at`. A time is ISO-8601 text, and a time with a zone moves to `@Machine - Time`. An all-day event takes a bare date. An event given no `attending` lands Unapproved.
+
+#### Required
+
+#### Type
+
+json.loads
+
+---
+
+## Returns
+
+`{"event": <row>}`: the event as stored, with its `id` and its `key`.
+
+---
+
+## Invocation
+
+An event `@The User` adds themselves, which lands Attending.
+
+```
+pycli insert_a_daysteward_event_py_script --event "{\"title\": \"Dentist\", \"starts_at\": \"<starts_at>\", \"attending\": true}"
+```

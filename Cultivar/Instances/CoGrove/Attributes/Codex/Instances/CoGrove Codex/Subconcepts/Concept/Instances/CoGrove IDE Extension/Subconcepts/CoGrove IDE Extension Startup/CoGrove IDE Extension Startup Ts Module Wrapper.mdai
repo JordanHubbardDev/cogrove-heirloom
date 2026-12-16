@@ -1,0 +1,41 @@
+# CoGrove IDE Extension Startup Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_extension_startup_ts_module";
+```
+
+---
+
+## activate
+
+Starts the extension: its output channel, each `@CoGrove IDE Feature` that reads only the open file, the `GroveRoots` of the window, its status bar, then each `@CoGrove IDE Feature` that reads a root. Everything it makes is disposed with `context`.
+
+### Use
+
+```
+activate(
+	<context>
+)
+```
+
+### Arguments Table
+
+#### context
+
+##### Positional
+
+##### Required
+
+##### Type
+
+vscode.ExtensionContext
+
+### Returns
+
+#### Type
+
+Promise<void>

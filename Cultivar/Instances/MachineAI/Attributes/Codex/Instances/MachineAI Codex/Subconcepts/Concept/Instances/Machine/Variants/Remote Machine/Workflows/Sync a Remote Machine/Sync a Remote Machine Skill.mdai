@@ -1,0 +1,63 @@
+# Sync a Remote Machine Skill
+
+---
+
+## Use
+
+```
+`@Sync a Remote Machine Skill`
+```
+
+---
+
+## Goal
+
+Have this `@Grove` on its `@Remote Machine` running what `@The User` released, with their yes to what changes, and see for yourself that it runs.
+
+---
+
+## Preparation
+
+### Learn Where It Runs
+
+Each `@Artifact` of `@Remote Machine` in this `@Grove` says how to reach one. Where there are several, ask which. Where there is none, `@Set Up a Remote Machine Skill` comes first.
+
+`ssh <name> 'bash -lc "<command line>"'` runs a `@Command - Line` there. Where `ssh` is refused, `@The User` has no way in from this `@Machine`, and whoever holds one can open it. Work around nothing.
+
+---
+
+## The Steps
+
+### Release What Is Wanted
+
+Where `@The User` asked to release, or the `@Staging Branch` holds a `@Landing` they want live, run `@Make a Release Skill`. With nothing to release, go on: the `@Remote Machine` can still be behind.
+
+### Show What Would Change
+
+In the `@Grove` there, `@Version Control - Fetch`, and read what `origin/main` holds past where it stands. Someone else may have moved the `@Main Branch` since, so this can be more than the `@Release` just made.
+
+Read from `origin/main`, before any file moves, whether a `@Dependency` asks for a newer `@Command` than the `@Remote Machine` has. An install that fails over one leaves the `@Grove` with its files moved and its packages old, so each is installed first. Other `@Grove`s there share it, so say so.
+
+Show `@The User` each `@Landing` by its title, and what has to be installed. Go on at their yes. A yes to the `@Make a Release - Report` covers the same `@Landing`s, where nothing more has come up.
+
+### Move It
+
+`git merge --ff-only origin/main`, on the `@Main Branch` there. Where git refuses, something was changed there by hand. Leave it as it is, tell `@The User` what it does, and recommend whether to bring it home and land it or to drop it.
+
+Then run `pycli install_what_arrived_py_script` there, and settle each step its `reason` names. The `@Grove` stays on the `@Main Branch`, so leave the warning that it is not on the `@Dev Branch`.
+
+### See It Run
+
+Open its address, where it has one, and whatever the change touched. Where it does not run, read why there and say so before you change anything else. A `@Release` is taken back by a `@Landing` that undoes it, released in its turn (`@Main Branch - Never Moved Back`).
+
+---
+
+## Completeness Condition
+
+The `@Grove` on the `@Remote Machine` stands at the commit the `@Main Branch` holds, with what it runs on installed, and you saw it answer. Or it stands where it stood and still runs, and `@The User` knows what held it. They saw what would change before it did. Nothing changed there by hand was lost.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

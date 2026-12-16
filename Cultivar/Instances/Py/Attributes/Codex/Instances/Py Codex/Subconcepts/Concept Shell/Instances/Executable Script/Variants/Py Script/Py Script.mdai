@@ -1,0 +1,41 @@
+# Py Script
+
+CLI-exposed Python for a `@Concept` — the `@Py` realization of `@Executable Script`.
+
+---
+
+## Filename
+
+`<Concept> Py Script.py`. Spaces are tolerable on disk — the path appears in argv and on the shell. Consumers never import by filename; they import by `Programmatic Name` registered in `sys.modules` via `py_bootstrap`.
+
+---
+
+## Programmatic Name
+
+Per `@Concept - Programmatic Name`: `import move_files_py_script`. A duplicate name raises a `RuntimeError` at `py_bootstrap` startup.
+
+---
+
+## Discovery
+
+`py_bootstrap` reads the `@Py Script Probe Cache` at startup and registers each entry in the same `_ModuleFinder` as `@Py Module` entries (`@Py Module - Resolver`). A `@Py Script` loads lazily on its first import.
+
+---
+
+## CLI-Tool-First Contract
+
+`@Executable Script - CLI-Tool-First Contract`
+
+### Arguments Come From the `@Py Script Wrapper`
+
+`main()` builds its parser with `@Py Script Wrapper Py Module Wrapper - pycli_parser`, which maps each `@Executable Contract - Arguments` row of the `@Py Script Wrapper` onto `argparse`. An argument that parser refuses is a refusal like any other, and ends as `@Executable Script - CLI-Tool-First Contract - JSON on Stdout, Exit 0 or 1` has one end. `main()` and its exit backstop follow `@Py File Standard - Entry point`.
+
+### Help Is Text
+
+`--help` is the one call a `@Py Script` answers outside JSON: the help of its parser, as text on stdout, with exit 0.
+
+---
+
+## Shared Infrastructure
+
+`@Py Lib` is the `@Py`-owned home for generic helpers. Import order follows `@Py File Standard - Imports`.

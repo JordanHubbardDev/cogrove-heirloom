@@ -1,0 +1,23 @@
+# Staging Pull Request
+
+The `@Version Control Forge - Pull Request` of a `@Staging Changeset` on the `@Remote Repository`: where it is shown whole, passes the `@Remote Quality Gate`, and is merged into the `@Staging Branch`.
+
+---
+
+## One `@Staging Changeset`
+
+A `@Staging Pull Request` shows one `@Staging Changeset`: its title, its summary, its commits and its diff. The title and the summary are all that is written for it, since GitHub lists the commits itself. `@Make a Landing` opens one for each `@Staging Changeset` of a `@Landing - Remote Landing`, so landing through one is the default there and not something `@The User` turns on.
+
+---
+
+## Merged With a Merge Commit
+
+A `@Staging Pull Request` is merged with a merge commit that carries the title of the `@Staging Changeset`, with the number of the `@Staging Pull Request` after it, and the summary as its message. That merge commit is its `@Landing`, and GitHub makes the number a link back to the `@Staging Pull Request`. It is merged only once its `@Remote Quality Gate` is green, and only while the `@Staging Changeset` still holds everything the `@Staging Branch` holds and nothing more was pushed to it.
+
+By default it does not wait for `@The User`, since the pause for their word belongs to `@Make a Release - On the User's Word`.
+
+---
+
+## Held by the `@Workflow` Alone
+
+`@Make a Landing` is the only thing that waits for the `@Remote Quality Gate`, and a `@Staging Pull Request` merged outside it, as on GitHub's own page, is held by nothing. On a free account, `@GitHub Forge - Branch Protection` holds none back.

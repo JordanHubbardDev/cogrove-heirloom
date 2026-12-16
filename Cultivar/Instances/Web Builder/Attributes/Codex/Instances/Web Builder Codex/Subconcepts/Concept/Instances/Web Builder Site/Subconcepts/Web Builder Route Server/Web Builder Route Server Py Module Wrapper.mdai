@@ -1,0 +1,251 @@
+# Web Builder Route Server Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import web_builder_route_server_py_module
+```
+
+---
+
+## RouteRefusal
+
+What a route raises to turn a request back in words its `@Visitor` reads. The router answers 400 with those words, and the words of no other error reach a `@Visitor` (`@Web Builder Route Server - What It Answers`).
+
+### Basic Invocation
+
+A route that takes one kind of thing:
+```
+raise RouteRefusal("we bake no such bread")
+```
+
+---
+
+## run_in_child
+
+Run one route in a child of its own, and return its outcome as a kind and a value. The child imports the `@Py Module` afresh, so the route runs as its file stands.
+
+### Use
+
+```
+run_in_child(
+	py_module_name=<py_module_name>,
+	function_name=<function_name>,
+	request=<request>,
+	seconds=<seconds>
+)
+```
+
+### Arguments Table
+
+#### py_module_name
+
+##### Description
+
+The programmatic name of the `@Py Module` that holds the route.
+
+##### Required
+
+##### Type
+
+str
+
+#### function_name
+
+##### Required
+
+##### Type
+
+str
+
+#### request
+
+##### Description
+
+What the request gave, which the route is called with.
+
+##### Required
+
+##### Type
+
+dict
+
+#### seconds
+
+##### Description
+
+How long the route is given before its child is ended.
+
+##### Type
+
+float
+
+##### Default
+
+_ROUTE_SECONDS
+
+### Returns
+
+`("returned", <JSON text>)` for a route that returned, and `("refused", <words>)` for one that raised `RouteRefusal`. The value is `None` for each other kind: `missing` where the `@Py Module` holds no such `@Function`, `failed` where the route raised any other error or returned what is no JSON, and `outlasted` where it ran past `seconds`.
+
+#### Type
+
+tuple[str, str | None]
+
+---
+
+## build_app
+
+The router for one `@Py Module` of routes, as an ASGI app. It answers `GET` and `POST` at `/api/<slug>` per `@Web Builder Route Server - What It Answers`, and holds each `POST` to `@Web Builder Route Server - A Visitor's Write`.
+
+### Use
+
+```
+build_app(
+	py_module_name=<py_module_name>,
+	run_route=<run_route>,
+	clock=<clock>
+)
+```
+
+### Arguments Table
+
+#### py_module_name
+
+##### Description
+
+The programmatic name of the `@Py Module` of the `@Web Builder Site`, as `web_builder_site_py_module_name` returns it.
+
+##### Required
+
+##### Type
+
+str
+
+#### run_route
+
+##### Description
+
+What runs a route, called as `run_in_child` is with its first three arguments. Defaults to `run_in_child`.
+
+##### Type
+
+Callable[..., tuple[str, str | None]] | None
+
+##### Default
+
+None
+
+#### clock
+
+##### Description
+
+The clock the bound on posts is kept by, in seconds. Defaults to `time.monotonic`.
+
+##### Type
+
+Callable[[], float] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+Any
+
+---
+
+## web_builder_site_py_module_name
+
+The programmatic name of the `@Py Module` that the `@Web Builder Site` named `web_builder_site` carries.
+
+### Use
+
+```
+web_builder_site_py_module_name(
+	<web_builder_site>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### web_builder_site
+
+##### Description
+
+The name of the `@Web Builder Site`, as its folder is named.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### root
+
+##### Description
+
+The `@Grove` `@Folder - Root`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+str
+
+### Raises
+
+`ValueError` where the `@Grove` holds no `@Web Builder Site` of that name, or the `@Web Builder Site` carries no `@Py Module`.
+
+---
+
+## serve
+
+Run `@Web Builder Route Server` for the `@Web Builder Site` named `web_builder_site`, on `port` of `127.0.0.1`. It returns once its host stops it.
+
+### Use
+
+```
+serve(
+	web_builder_site=<web_builder_site>,
+	port=<port>
+)
+```
+
+### Arguments Table
+
+#### web_builder_site
+
+##### Required
+
+##### Type
+
+str
+
+#### port
+
+##### Required
+
+##### Type
+
+int
+
+### Raises
+
+`ValueError`, as `web_builder_site_py_module_name` raises it, before anything is served.

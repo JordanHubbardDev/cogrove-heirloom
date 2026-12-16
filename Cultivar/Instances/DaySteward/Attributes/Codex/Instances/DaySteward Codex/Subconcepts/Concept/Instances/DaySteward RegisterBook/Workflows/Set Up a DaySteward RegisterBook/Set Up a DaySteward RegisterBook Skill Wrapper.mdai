@@ -1,0 +1,38 @@
+# Set Up a DaySteward RegisterBook Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Set Up a DaySteward RegisterBook Skill`
+`@DaySteward RegisterBook`: <DaySteward RegisterBook>
+```
+
+---
+
+## Arguments Table
+
+### `@DaySteward RegisterBook`
+
+#### Description
+
+The `@DaySteward RegisterBook` to set up. One already set up will be refined, and what it holds will be kept.
+
+#### Required
+
+#### Values
+
+Any `@Variant` of `@DaySteward RegisterBook`.
+
+---
+
+## Outcome
+
+The `@Artifact` of the `@DaySteward RegisterBook`, the `@Artifact` of each source that feeds it, and whatever the first read of each brought in.
+
+---
+
+## Promise
+
+Each rule will be `@The User`'s own, and will do what they mean it to.

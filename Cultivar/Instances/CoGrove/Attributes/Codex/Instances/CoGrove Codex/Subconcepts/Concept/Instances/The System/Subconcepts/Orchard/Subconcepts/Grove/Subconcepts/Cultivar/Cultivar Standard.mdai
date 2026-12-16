@@ -1,0 +1,74 @@
+# Cultivar Standard
+
+---
+
+## New `@Cultivar` Threshold
+
+Which `@Cultivar` fills this niche? One already does where its `@Horizon - Framing` names the problem. Lean toward the existing `@Cultivar` where the answer is unclear. A new one starts only for a niche of its own: what another `@Cultivar`, or a human, would rely on as a whole.
+
+---
+
+## Naming Convention
+
+The name of a `@Cultivar` is capitalized and distinctive.
+
+### Third Party
+
+A `@Cultivar` built on the library or the language of a third party takes a name of its own. Where the implementation could change, the name is generic. Where the `@Cultivar` wraps one library or language, the name points at it.
+
+#### `@Example Block`
+
+What prints each `@<Book>` is built on a library named Inkwell.
+
+##### Bad
+
+Do not take the name of the library.
+
+```
+Inkwell
+```
+
+##### Good
+
+Name what it does where another library could do it, and point at Inkwell where it wraps Inkwell.
+
+```
+Book Printing
+Ink
+```
+
+---
+
+## Hierarchy
+
+These levels rank the parts of a `@Cultivar` against each other. Inside each part, `@Facet Standard - Hierarchy` ranks its files.
+
+### Top
+
+The `@Spec` of the `@Cultivar` is the highest authority on it. Its `@Mdai Definition` is the promise the `@Cultivar` makes to `@The System`: what it is meant to do, how it fits into `@The System`, and what should never fail.
+
+### Secondary Authority
+
+A part at this level applies to the whole `@Cultivar`, however its `@Codex` is built, and can be written before anything is built.
+
+The `@Cultivar Charter` expands the promise of the `@Spec` into what the `@Cultivar` is for, read at each `@Horizon` altitude, from the issue it addresses to its full reach. The altitudes are the stages on the way there, each held as a standing read that the rest of the `@Cultivar` is judged against.
+
+The `@Cultivar Brand` holds how the `@Cultivar` presents itself on every surface the `@Codex` builds.
+
+### Content
+
+The `@Codex` carries out the `@Cultivar Charter`. Each `@Concept` it holds does its part toward the promise of the `@Spec`.
+
+### Derived
+
+A part at this level follows from what the `@Cultivar` holds, and is corrected where the two disagree.
+
+The `@Cultivar - Instance Router` and the `@Cultivar - Instance Digest` are the entry points to the `@Cultivar`, from two perspectives: how to use it in action, and how to understand its structure from the top down.
+
+The `@Dependency` declares what the `@Codex` uses.
+
+---
+
+## `@Instance` `@Digest`
+
+A `@Cultivar - Instance Digest` reads as a narrative table of contents: an outline of the key `@Concept`s of the `@Cultivar` as they relate to each other, with short lines of connecting `@Prose`. It is as long or short as it needs to be, and carries whatever `@Mdai Structure` it needs to get the point across.

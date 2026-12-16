@@ -1,0 +1,21 @@
+# Ts Script
+
+TypeScript entry point for a `@Concept` — the `@Ts` realization of `@Executable Script`.
+
+---
+
+## Filename
+
+`<Concept> Ts Script.ts`. Spaces are tolerable on disk — the bundler config names the file by path.
+
+---
+
+## Entry Point
+
+A `@Ts Script`'s host is the VS Code extension host, which loads `activate()`. It is bundled from its file path.
+
+---
+
+## Imports
+
+A `@Ts Script` imports each `@Ts Module` by programmatic name through the import map. It has no programmatic name of its own and is not in the map, so nothing imports it.

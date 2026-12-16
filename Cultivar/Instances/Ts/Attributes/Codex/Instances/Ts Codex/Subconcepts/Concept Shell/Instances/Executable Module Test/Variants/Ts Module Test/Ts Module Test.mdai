@@ -1,0 +1,17 @@
+# Ts Module Test
+
+---
+
+## Collection
+
+Vitest collects `* Ts Module Test.ts` files, as declared in `vitest.config.ts` at the `@Grove` `@Folder - Root`, and resolves programmatic names through the same import map as `tsc` (`@Ts Module - Resolver`).
+
+---
+
+## Assets Table
+
+### Vitest Config
+
+#### Path
+
+`/vitest.config.ts`

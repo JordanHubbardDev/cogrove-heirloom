@@ -1,0 +1,63 @@
+# DaySteward RegisterBook Source
+
+A place that one kind of thing reaches `@The User` from, such as a mail account, a calendar feed, or a web page.
+
+---
+
+## `@Artifact`
+
+Each source is an `@Artifact` of its kind, under the name `@The User` gives it. The `@Artifact` holds the place, how it is reached, the preferences of `@The User` for the `@DaySteward RegisterBook` it feeds, and its Sync State. The kind's `@File Template` is its shape.
+
+---
+
+## What It Feeds
+
+A source feeds one `@DaySteward RegisterBook`. A place that yields more than one kind of thing, such as an account whose connector reads both meetings and notes, is set up as one source for each `@DaySteward RegisterBook` it feeds, each under its own name.
+
+---
+
+## Kinds
+
+Each `@Variant` is a kind of source, and its `@Spec` says how that kind is read. A sync reads each source as its kind says, and knows no kind by name.
+
+---
+
+## Preferences
+
+The `@Artifact` of a source holds one `@Mdai Body Section`, `<RegisterBook> Preferences`, titled for the `@DaySteward RegisterBook` the source feeds, with the preferences of `@The User` for it in prose: what to follow, what to leave out, and where a first read starts. The preferences add to the `@DaySteward RegisterBook - General Rules` of that `@DaySteward RegisterBook`, and hold where the two differ.
+
+---
+
+## Sync State
+
+Code writes the `## Sync State` of each `@Artifact`, through `@Sync a DaySteward RegisterBook Source`.
+
+### Read Began
+
+When the read now open began. A read that closes or fails removes it. A read opened over one that never closed keeps the earlier time.
+
+### Last Successful Read
+
+When the last read that closed began. The next read of the source's messages starts from here, so what arrives during a read is met by the next one.
+
+### Last Error
+
+Why the last read failed, and when, as one line. A read that closes removes it. A failed read leaves Last Successful Read as it is.
+
+---
+
+## Name
+
+A source keeps its name. Each event it gave the calendar carries the name, and is keyed from it.
+
+---
+
+## Dropping
+
+Dropping a source drops its events, through `@Delete a DaySteward RegisterBook Source`.
+
+---
+
+## Reading Only
+
+A sync only reads at a source. It marks, moves, and labels nothing there, since another `@Grove` may read the same account.

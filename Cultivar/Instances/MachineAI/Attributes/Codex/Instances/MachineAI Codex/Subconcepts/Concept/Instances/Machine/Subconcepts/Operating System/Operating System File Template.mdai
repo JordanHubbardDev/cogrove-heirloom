@@ -1,0 +1,55 @@
+# Operating System File Template
+
+---
+
+## Instructions
+
+Write an `@Mdai Body Section` only where this `@Operating System` adds to its base or differs from it (`@Operating System Standard - One Base Each`).
+
+---
+
+## Format
+
+```mdai
+# [ `@Mdai File Title` ]
+
+[ One line naming the `@Operating System`, and how the `@Grove` runs on it. ]
+
+---
+
+## Amends
+
+[ The `@Operating System` `@Instance` this one amends. | Omit the `@Mdai Body Section` when there is none. ]
+
+---
+
+## Detection
+
+[ `@Operating System - Detection` | Each test as `@Operating System Standard - Detection` writes it. Omit the `@Mdai Body Section` where an `@AI Session` never starts on this `@Operating System` alone. ]
+
+---
+
+## Shell
+
+[ `@Operating System - Shell` ]
+
+---
+
+## Package Manager
+
+[ `@Operating System - Package Manager` ]
+
+### Packages
+
+#### [ The `@Command` as it is typed, or the name of the check ]
+
+[ `@Command - Package` | Repeat for each of `@Dependency - Commands`, and for each check that names no `@Command`. ]
+
+---
+
+## Quirks
+
+### [ Summary ]
+
+[ One fact, and what to do about it. | Repeat for each fact. ]
+```

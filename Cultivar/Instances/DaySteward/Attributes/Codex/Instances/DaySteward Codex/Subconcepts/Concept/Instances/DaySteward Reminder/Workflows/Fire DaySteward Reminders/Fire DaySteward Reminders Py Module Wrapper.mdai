@@ -1,0 +1,33 @@
+# Fire DaySteward Reminders Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import fire_daysteward_reminders_py_module
+```
+
+---
+
+## fire_reminders
+
+Fires each reminder that is due and still to fire, earliest first, per `@DaySteward Reminder - Firing`, and marks each as fired. Returns `{due, shown, reminders}`: how many had come due, how many showed as an alert, and each one as `{id, title, fires_at, event_key, shown, why}`. The `title` of a reminder of an event that holds none is the event's title as it stands at the tick.
+
+A reminder is marked before its alert shows, and only while it is still to fire, so two ticks at once show it once. One whose alert cannot be read, or that the `@Operating System` does not show, stays marked, with why.
+
+### Use
+
+```
+fire_reminders()
+```
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a `@Database Table` the live database lacks. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.

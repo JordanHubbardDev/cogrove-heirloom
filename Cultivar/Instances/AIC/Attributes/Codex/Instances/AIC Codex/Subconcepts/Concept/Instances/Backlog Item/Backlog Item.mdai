@@ -1,0 +1,75 @@
+# Backlog Item
+
+A piece of work to be done, written down on a card of its own.
+
+---
+
+## Card
+
+Each card is an `@Artifact`. Once its work lands it is deleted, or kept for a time under `### Z: Finished`.
+
+---
+
+## Prereq
+
+Work that a card tracks beside its own: the work holds without the card, and would be done if the card were dropped, but the work of the card goes more smoothly once it has landed. A card lists each Prereq under an H2 titled Prereqs, as an H3 that hosts a `@Work Task` one level below it. A Prereq lands before the work of the card that leans on it.
+
+---
+
+## Readiness
+
+### Needs Initial Research
+
+In-depth research is required to understand and decide. When we know what's wrong or what we want to do, but not how to do it.
+
+### Needs Decision-Making
+
+We've more or less defined the end goal, and the method, but further decisions around key parts of implementation are required.
+
+### Needs Pre-Review
+
+Each individual part is relatively well understood, but additional details, open questions, confirmation, or checks may be needed.
+
+### Prereqs Ready
+
+Prereqs are ready to start being developed.
+
+### Card Ready
+
+Can start the bulk of the work immediately.
+
+### Finished
+
+---
+
+## Category
+
+The letter prepended on the card name: not a body H2.
+
+### A: Broken
+
+This should already be fixed - do it immediately. Just tack it on now.
+
+### B: Queued
+
+The work we are ready to do when we get to it next. This is where we should generally start.
+
+### C: Polish
+
+Existing Polish that needs to be done, but isn't breaking anything. Let's hold off a moment until we're ready.
+
+### D: Maturation Level
+
+We will need this, but not until the `@Grove` reaches a later `@Grove Maturity`.
+
+### E: Nice to Have
+
+Nice but not essential - wait until a valid need arises.
+
+### F: Future Feature
+
+This will be developed eventually, but far out.
+
+### Z: Finished
+
+The work has been completed, and the card is kept to look back on until the work has settled. Then it is deleted.

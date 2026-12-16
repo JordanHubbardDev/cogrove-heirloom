@@ -1,0 +1,64 @@
+# Orchard Directory Web Builder Site Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import orchard_directory_web_builder_site_py_module
+```
+
+---
+
+## get_groves
+
+The route at `/api/groves`: each `@Grove` of the `@Orchard`, as `{ "groves": [{ "name", "address" }] }`, in the order `@GroveHost Site Py Module Wrapper - listed_grovehost_sites` gives them. `name` is the folder name of the `@Grove`, and `address` is where it opens, or `None` where its name makes no hostname. It reads nothing outside the `@Grove` at `root`, since the `@GroveHost Program` that answers it sees that `@Grove` alone.
+
+### Use
+
+```
+get_groves(
+	<request>,
+	root=<root>
+)
+```
+
+### Arguments Table
+
+#### request
+
+##### Description
+
+What the request gave. The route reads none of it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### root
+
+##### Description
+
+The `@Heirloom` `@Folder - Root`, where the sync keeps its list of each `@Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError`, as `@GroveHost Site Py Module Wrapper - listed_grovehost_sites` raises it where no sync has listed the `@Grove`s in `root`.

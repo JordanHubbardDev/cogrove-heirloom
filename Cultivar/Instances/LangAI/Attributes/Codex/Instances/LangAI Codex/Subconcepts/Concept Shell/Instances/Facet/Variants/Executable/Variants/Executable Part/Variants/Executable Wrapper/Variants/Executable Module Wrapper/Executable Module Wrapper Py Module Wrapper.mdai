@@ -1,0 +1,151 @@
+# Executable Module Wrapper Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import executable_module_wrapper_py_module
+```
+
+---
+
+## public_surface_findings
+
+Hold the entries for one `@Executable Module` to `@Executable Module Wrapper - Public Surface`. One finding per public name with no entry, per entry that names nothing public, per repeated entry, and per entry titled with more than its bare name.
+
+### Use
+
+```
+public_surface_findings(
+	<executable_module_wrapper>,
+	public=<public>
+)
+```
+
+### Arguments Table
+
+#### executable_module_wrapper
+
+##### Description
+
+The path of the `@Executable Module Wrapper`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+#### public
+
+##### Description
+
+The public names of the `@Executable Module`.
+
+##### Required
+
+##### Type
+
+Iterable[str]
+
+### Returns
+
+#### Type
+
+list[WrapperFinding]
+
+---
+
+## signature_findings
+
+Hold each `@Executable Module Wrapper - Public Surface - Function Entry` in one `@Executable Module Wrapper` to its code's signature: one finding per entry whose Arguments Table rows do not name the parameters in call order, per row whose Positional, Repeatable, Required, Type, or Default disagrees with its parameter, and per Returns Type that differs from the declared return. Its Use block is a finding when missing, when it calls something other than the entry (or the signature's `call`, when it names one), or when its arguments are not the signature's: each positional as `<name>`, or `<name>...` when repeatable, then what `named_arguments` writes for the named ones. A public method with no member entry is a finding unless its signature is a `hook`.
+
+### Use
+
+```
+signature_findings(
+	<executable_module_wrapper>,
+	signatures=<signatures>,
+	normalize=<normalize>,
+	named_arguments=<named_arguments>
+)
+```
+
+### Arguments Table
+
+#### executable_module_wrapper
+
+##### Description
+
+The path of the `@Executable Module Wrapper`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+#### signatures
+
+##### Description
+
+Each public `@Function`, keyed by each `@Mdai Heading` that leads to its entry: `(name,)` for one that stands alone, `(class, member)` for a method.
+
+##### Required
+
+##### Type
+
+Mapping[tuple[str, ...], FunctionSignature]
+
+#### normalize
+
+##### Description
+
+The language's spelling-insensitive form of a type or default, applied to each cell of the `@Executable Module Wrapper` before the cell is compared. The signatures arrive already in that form.
+
+##### Required
+
+##### Type
+
+Callable[[str], str]
+
+#### named_arguments
+
+##### Description
+
+The language's way of writing named arguments in a Use block: given their names in call order, the argument lines a call shows for them, each indented one level inside the call.
+
+##### Required
+
+##### Type
+
+Callable[[list[str]], list[str]]
+
+### Returns
+
+#### Type
+
+list[WrapperFinding]
+
+---
+
+## FunctionSignature
+
+The parameters of one `@Function`, in call order, and its declared return type — `None` when it returns nothing or declares no type. Two marks belong to the language that reads it: `hook` when the language calls it rather than a caller, so it needs an entry only when one is written, and `call`, the head its Use block shows when that is not the entry's own name, such as a constructor's.
+
+---
+
+## FunctionParameter
+
+One parameter as its row in the `@Executable Module Wrapper` describes it: `name`, the `positional`, `repeatable`, and `required` flags, and its `type` and `default` text, each `None` when the code declares none.
+
+---
+
+## WrapperFinding
+
+One finding of `public_surface_findings` or `signature_findings`: its `message`, and the `line` in the `@Executable Module Wrapper` of the `@Mdai Heading` it is about, which is `None` where that `@Mdai Heading` is missing.

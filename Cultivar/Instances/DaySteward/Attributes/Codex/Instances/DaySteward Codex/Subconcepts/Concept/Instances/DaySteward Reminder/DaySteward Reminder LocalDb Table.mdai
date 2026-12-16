@@ -1,0 +1,81 @@
+# DaySteward Reminder LocalDb Table
+
+---
+
+## `@DaySteward Reminder` LocalDb Table
+
+### fires_at
+
+#### type
+
+datetime
+
+#### description
+
+When the reminder is due.
+
+### title
+
+#### type
+
+string
+
+#### description
+
+The title of its alert. A reminder of an event that holds none shows the event's title as it stands when the reminder fires.
+
+### body
+
+#### type
+
+string
+
+#### description
+
+The body of its alert. A reminder of an event that holds none says when the event starts, and where, as the event stands when the reminder fires.
+
+### opens
+
+#### type
+
+string
+
+#### description
+
+The link the body of its alert opens, as JSON.
+
+### buttons
+
+#### type
+
+string
+
+#### description
+
+Each button of its alert, as JSON.
+
+### event_key
+
+#### type
+
+string
+
+#### description
+
+The key of the `@DaySteward Event` it is set for.
+
+### fired_at
+
+#### type
+
+datetime
+
+#### description
+
+When it was marked as fired. A reminder with none is still to fire.
+
+---
+
+## `@AI Risk Acceptance`
+
+### `@Untrusted Text`

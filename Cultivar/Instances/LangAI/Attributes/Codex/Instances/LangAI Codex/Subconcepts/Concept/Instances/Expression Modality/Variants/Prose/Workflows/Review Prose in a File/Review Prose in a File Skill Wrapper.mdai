@@ -1,0 +1,40 @@
+# Review Prose in a File Skill Wrapper
+
+Awkward wording, grammar, a file that is hard to read.
+
+---
+
+## Use
+
+```
+`@Review Prose in a File Skill`
+File: <File>
+```
+
+---
+
+## Arguments Table
+
+### File
+
+#### Description
+
+The file to rewrite. An `@Mdai Heading` it renames will be followed in each file that names it.
+
+#### Required
+
+#### Values
+
+A path, or a `@Concept Reference`.
+
+---
+
+## Outcome
+
+The rewritten file.
+
+---
+
+## Promise
+
+The file will read as good prose, and will mean what it meant before.

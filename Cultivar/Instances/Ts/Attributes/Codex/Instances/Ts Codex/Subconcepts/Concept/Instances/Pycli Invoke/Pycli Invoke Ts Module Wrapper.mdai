@@ -1,0 +1,120 @@
+# Pycli Invoke Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "pycli_invoke_ts_module";
+```
+
+---
+
+## invokePyScript
+
+Spawns `python py_entry.py <pyScript> <args...>` with `groveFolderRoot` as cwd and returns the parsed one-shot JSON stdout as `T`. Throws `InvokeError` on spawn failure, non-JSON stdout, a parsed `{ error }` envelope, or envelope-free JSON with an exit that `payloadExitCodes` does not hold.
+
+### Use
+
+```
+invokePyScript(
+	<pyScript>,
+	{
+		groveFolderRoot: <groveFolderRoot>,
+		args: <args>,
+		pythonCommand: <pythonCommand>,
+		onStderrLine: <onStderrLine>,
+		payloadExitCodes: <payloadExitCodes>
+	}
+)
+```
+
+### Arguments Table
+
+#### pyScript
+
+##### Description
+
+The programmatic name of the `@Py Script`, such as `system_probe_py_script`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+#### groveFolderRoot
+
+##### Description
+
+The `@Grove` `@Folder - Root`, as an absolute path: the `@Folder` that holds `py_entry.py`.
+
+##### Required
+
+##### Type
+
+string
+
+#### args
+
+##### Type
+
+string[]
+
+##### Default
+
+[]
+
+#### pythonCommand
+
+##### Type
+
+string
+
+##### Default
+
+"python"
+
+#### onStderrLine
+
+##### Description
+
+Called with each line of stderr as it arrives, while the run is in flight.
+
+##### Type
+
+(line: string) => void
+
+#### payloadExitCodes
+
+##### Description
+
+Each exit that carries a payload, such as the exit 1 of a `@Quality Gate` run that is red.
+
+##### Type
+
+number[]
+
+##### Default
+
+[0]
+
+### Returns
+
+#### Type
+
+Promise<T>
+
+---
+
+## InvokeError
+
+The error `invokePyScript` throws. Its `message` carries the diagnostic.
+
+---
+
+## InvokeErrorEnvelope
+
+The top-level shape a `@Py Script` emits instead of `T` on refusal.

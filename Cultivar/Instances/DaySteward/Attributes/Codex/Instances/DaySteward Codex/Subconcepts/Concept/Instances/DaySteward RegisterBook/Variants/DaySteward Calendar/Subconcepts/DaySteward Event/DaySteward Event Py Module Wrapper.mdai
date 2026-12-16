@@ -1,0 +1,254 @@
+# DaySteward Event Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import daysteward_event_py_module
+```
+
+---
+
+## DATABASE_TABLE
+
+The name of the `@Database Table` of `@DaySteward Event`, for each `@LocalDb` operation that reads the native calendar.
+
+### Type
+
+str
+
+---
+
+## stored_time
+
+One time as a `datetime` column stores it: ISO-8601 text to the second, in `@Machine - Time`. A zoned time moves to `@Machine - Time`, and a bare date is that date's midnight.
+
+### Use
+
+```
+stored_time(
+	<column>,
+	raw=<raw>
+)
+```
+
+### Arguments Table
+
+#### column
+
+##### Description
+
+The column the time is for, which the error names.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### raw
+
+##### Description
+
+The time, as ISO-8601 text.
+
+##### Required
+
+##### Type
+
+object
+
+### Returns
+
+#### Type
+
+str
+
+### Raises
+
+`ValueError` for a `raw` that is not ISO-8601 text.
+
+---
+
+## stored_values
+
+`values` with each value as its column stores it: a time as text to the second in `@Machine - Time`, and a true or false as `1` or `0`. A zoned time moves to `@Machine - Time`. It takes any part of an event, so a change is compared with the row it changes.
+
+### Use
+
+```
+stored_values(
+	<values>
+)
+```
+
+### Arguments Table
+
+#### values
+
+##### Description
+
+Values by column name. A time is ISO-8601 text, and a bare date is that date's midnight.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for values that are not a dict, a time that is not ISO-8601 text, or a true or false that is neither.
+
+---
+
+## checked_event
+
+A whole event as the `@Database Table` stores it, after it passes each rule of `@DaySteward Event`. An event given no `all_day` or `cancelled` holds false for it, and an all-day event given no end takes the midnight after its start.
+
+### Use
+
+```
+checked_event(
+	<event>
+)
+```
+
+### Arguments Table
+
+#### event
+
+##### Description
+
+Every value the event holds, by column name.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError`, as `stored_values` raises it, and for an event with no `key`, `title` or `starts_at`, an all-day event whose time is not midnight, an event that ends before it starts, or a cancelled event that is Attending.
+
+---
+
+## has_ended
+
+Whether a stored event has ended by `now`, per `@DaySteward Event - Time`.
+
+### Use
+
+```
+has_ended(
+	<event>,
+	now=<now>
+)
+```
+
+### Arguments Table
+
+#### event
+
+##### Description
+
+A row of the `@Database Table`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### now
+
+##### Description
+
+The time to judge it at, in `@Machine - Time`.
+
+##### Required
+
+##### Type
+
+datetime
+
+### Returns
+
+#### Type
+
+bool
+
+---
+
+## source_key
+
+The key of an event a sync writes, per `@DaySteward Event - Key`: the same for one source and one identity at every read, as 16 hex digits.
+
+### Use
+
+```
+source_key(
+	<source>,
+	identity=<identity>
+)
+```
+
+### Arguments Table
+
+#### source
+
+##### Description
+
+The name of the `@DaySteward RegisterBook Source` the event came from.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### identity
+
+##### Description
+
+What names the event at its source, the same at every read.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str
+
+### Raises
+
+`ValueError` for a blank `source` or `identity`.

@@ -1,0 +1,59 @@
+# Py Module Test
+
+The pytest file covering a `@Py Module` — the `@Py` realization of `@Executable Module Test`.
+
+---
+
+## Collection
+
+pytest collects each file matching `* Test.py` and each `@Function` named `test_*`, as declared under `[tool.pytest.ini_options]` in `pyproject.toml` at the `@Grove` `@Folder - Root`. `conftest.py` beside it imports `py_bootstrap` so a test reaches any programmatic name. `@Py Gate` runs pytest from that `@Folder - Root`, and `conftest.py` writes each failure of that run as a line of JSON to the file `--failures-file` names, for `@Py Gate` to read.
+
+---
+
+## Dividers
+
+Each section of `@Executable Module Test - Sections` opens on the titled `@Comment` of `@Comment Standard - Region Dividers`, as `@Py Module Test File Template` writes it. The scenario and each line of a story are each a `@Comment`.
+
+A section that holds no test keeps that `@Comment`, and one line says why.
+
+---
+
+## Staging
+
+Staging sits at the foot of the file. Python reads a name inside a `@Function` when the `@Function` runs, so a test may use a name defined below it. A value passed to `parametrize` is read as the file loads, before Staging is, so a test that takes one writes the value out.
+
+A fixture is one part of the scenario, built in Staging and passed to each test that names it as an argument.
+
+---
+
+## Test `@Grove`
+
+A scenario made of the files of a `@Grove` is staged in a test `@Grove`: a copy of this `@Grove`, which the code under test takes for the `@Grove`. A test changes the copy, never the `@Grove` it runs in.
+
+### Staging In It
+
+Staging lists each file of the scenario with what it says, and a fixture writes them into the copy and commits them. The copy already holds each real `@Cultivar` and each real `@Facet`, so writing and committing are enough, and nothing builds a `@Grove` for a test.
+
+A test asserts on what Staging wrote, never on what the `@Grove` itself holds.
+
+### Shared
+
+`open_test_grove` opens one copy for a file's tests to share. The scenario is staged in it once, and each test that only reads the scenario reads it there.
+
+### Its Own
+
+`test_grove` gives one test a copy of its own, which starts from the scenario. A test that changes the scenario takes one.
+
+---
+
+## Assets Table
+
+### Conftest.py
+
+#### Path
+
+`/conftest.py`
+
+#### Description
+
+Holds `open_test_grove` and `test_grove` (`## Test Grove`), which pytest passes to each test that names one.

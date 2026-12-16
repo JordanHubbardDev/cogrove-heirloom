@@ -1,0 +1,37 @@
+# Backlog Item File Template
+
+---
+
+## Instructions
+
+`## Readiness` is the fixed region — a definition-plus-readiness sweep over `Artifacts/` reads the whole backlog without opening bodies. The `@Backlog Item - Category` letter lives on the name. `## Body` after the attributes is unstructured: a single line suffices; planning accumulates there as the card develops, and a part that earns a name takes its own H2.
+
+---
+
+## Format
+
+```mdai
+# [ Category letter ] [ Card Name ]
+
+[ One-line definition: what work this card holds. ]
+
+---
+
+<!-- mdai-no-lint concept-reference -->
+
+---
+
+## Readiness
+
+[ `@Backlog Item - Readiness` ]
+
+---
+
+## Body
+
+[ Free body — note through plan-seed. ]
+
+---
+
+[ `@Work Task Partial Template` | Once `@Backlog Item - Readiness - Card Ready`. ]
+```

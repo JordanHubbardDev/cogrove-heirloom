@@ -1,0 +1,123 @@
+# Workflow Standard
+
+---
+
+## Naming Convention
+
+Each `@Workflow` shares one terminology. When applicable, reuse the verb phrase of `## Verb Table` that describes the operation.
+
+---
+
+## Verb Table
+
+### Create
+
+#### Meaning
+
+Make something new, from the thinking that comes before it: what it is for and what it should be, drawn out with `@The User` where they have none in mind yet. It settles the name.
+
+#### Retires
+
+Add, Make
+
+### Insert
+
+#### Meaning
+
+Put a `@Concept Kind - Record` or a row of a database in from content it is given.
+
+#### Retires
+
+Add
+
+### Update
+
+#### Meaning
+
+Change a `@Concept Kind - Record` or a row of a database from content it is given.
+
+#### Retires
+
+Edit, Modify
+
+### Delete
+
+#### Meaning
+
+Remove a `@Concept Kind - Record` or a row of a database.
+
+#### Retires
+
+Remove
+
+### Review
+
+#### Meaning
+
+Look a subject over and set it right, whether it is new or long standing: add what it lacks and change what is wrong, until it is consistent with itself and with what it meets.
+
+#### Retires
+
+Evaluate, Judge, Assess
+
+### Check
+
+#### Meaning
+
+Mechanical test that reports pass or fail.
+
+#### Retires
+
+Validate, Verify
+
+### Sync
+
+#### Meaning
+
+Bring a derived target in line with its declared source.
+
+#### Retires
+
+Generate, Create, Rebuild
+
+### Install
+
+#### Meaning
+
+Put declared things onto the `@Machine`.
+
+### Set Up
+
+#### Meaning
+
+Give a thing all that only `@The User` holds, with them.
+
+### Run
+
+#### Meaning
+
+Carry out the parent's main act, which may include its own start and end.
+
+#### Retires
+
+Execute, Perform
+
+### Start
+
+#### Meaning
+
+The opening, where it is specific enough to stand apart from Run.
+
+#### Retires
+
+Begin, Open
+
+### End
+
+#### Meaning
+
+The closing, where it is specific enough to stand apart from Run.
+
+#### Retires
+
+Complete, Finish, Close

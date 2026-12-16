@@ -1,0 +1,42 @@
+# Set Up a GroveHost Site Skill Wrapper
+
+Put a page online, change what a `@Grove` shows, ask a `@Visitor` for a password.
+
+---
+
+## Use
+
+```
+`@Set Up a GroveHost Site Skill`
+Folder: <Folder>
+```
+
+---
+
+## Arguments Table
+
+### Folder
+
+#### Description
+
+The folder the `@Grove` is to show, for a caller that has settled it already. It is held to `@GroveHost Site Standard - Declared Folder` all the same.
+
+#### Values
+
+A `@Grove - Path`.
+
+#### Default
+
+`@The User` is asked which folder.
+
+---
+
+## Outcome
+
+The `@GroveHost Site Artifact`, and the address of the `@Grove`.
+
+---
+
+## Promise
+
+The `@GroveHost Site` will show what `@The User` means it to, to whoever they mean it for. A password will be written by them alone, and seen by no one else. Where a run stops short of serving the `@Grove`, `@The User` will know what it waits on.

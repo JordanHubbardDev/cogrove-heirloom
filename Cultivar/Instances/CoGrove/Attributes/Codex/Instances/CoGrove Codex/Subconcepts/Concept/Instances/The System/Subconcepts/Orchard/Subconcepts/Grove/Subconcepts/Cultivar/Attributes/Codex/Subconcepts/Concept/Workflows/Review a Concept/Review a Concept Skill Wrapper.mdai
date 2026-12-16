@@ -1,0 +1,34 @@
+# Review a Concept Skill Wrapper
+
+An audit, a cleanup, a `@Concept` nobody has gone over.
+
+---
+
+## Use
+
+```
+`@Review a Concept Skill`
+`@Concept`: <Concept>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to review. Whatever the work needs may be written, in its files and outside them.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Promise
+
+The `@Concept` will be one that can be relied on as it stands, and where it is not yet, `@The User` will be told why. Nothing worth saying will be lost, and nothing will be changed before `@The User` agrees.

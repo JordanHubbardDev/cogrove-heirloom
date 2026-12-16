@@ -1,0 +1,15 @@
+# Key Block
+
+Settings that code reads, written as a key and its value on each line.
+
+---
+
+## Body
+
+Nothing in its syntax marks a `@Key Block` apart from prose. Text is a `@Key Block` because whatever owns it reads it as one. Code reads one through `@Mdai File Py Module Wrapper - MdaiFile - key_block`.
+
+A key can come back on a later line, where what reads the block takes it more than once, and the lines keep their order.
+
+### Not an `@Mdai Table`
+
+An `@Mdai Table` gives each of several items a value under the same names, and no name comes twice in one row (`@Mdai Table Standard - Column`). A `@Key Block` is one item, whose keys can come back on purpose and whose order can carry meaning, as each argument of a `@Command - Line` does. Each value stays on the line of its key, so a block of many keys reads at a glance.

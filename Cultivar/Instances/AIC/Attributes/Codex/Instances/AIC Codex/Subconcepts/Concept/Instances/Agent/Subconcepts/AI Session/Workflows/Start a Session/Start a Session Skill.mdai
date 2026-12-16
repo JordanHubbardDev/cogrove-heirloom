@@ -1,0 +1,57 @@
+# Start a Session Skill
+
+---
+
+## Use
+
+```
+`@Start a Session Skill`
+```
+
+---
+
+## Goal
+
+Open this `@AI Session` ready to work: oriented in `@The System`, in a `@Grove` that is up to date with the `@Staging Branch`, with anything that needs `@The User` raised with them.
+
+---
+
+## Preparation
+
+### Read the Bundle
+
+You are reading it. Each entry under `files` is a whole file, so you do not need to open any of them again. An entry whose name includes an `@Mdai Heading` holds only that part of its file. The entries for a `@Coding Agent Harness` describe the one you are running in.
+
+`README.md` says what this `@Grove` is for, and its `@Grove Charter`, where it has one, says where it is headed. The work of this `@AI Session` serves both.
+
+`orchard` and `folder` say where you are: the `@Orchard - Place` of this `@Grove`, and whether its `@Folder` is the `@Grove - Primary` or a `@Work Grove`.
+
+`operating_systems` names each `@Operating System` `@Instance` this `@Machine` runs. Read each one before you install anything, or before you do anything that reaches outside the terminal, such as raising an alert, opening a link or opening the editor.
+
+---
+
+## The Steps
+
+### Act on Each Warning
+
+Each line under `warnings` is a problem. Act on each one that `@The User` has not declined under `@User Profile - Declined Warnings`. One they declined is settled. The key is absent when there are none.
+
+### Bring the `@Staging Branch` In
+
+`bring_staging_in` gives the status of that step, and its `ok` says whether the step went well. `@Bring Staging In Py Script Wrapper - Status Table` says what each status means, and `@Bring Staging In Skill - The Steps` says what to do when `ok` is false. Where it is true and `findings` is there, each one is something this `@Machine` lacks since the work arrived: settle it as a warning.
+
+### Tend the Ledger
+
+Once the `@Staging Branch` has been brought in, carry out each note that `sync_ledger` lists as waiting, the way `@Sync Ledger - Waiting Here` describes. While `work_groves` lists a `@Work Grove` that will land, keep `@Sync Ledger - Made Here` for the rest of this `@AI Session`.
+
+---
+
+## Completeness Condition
+
+You reach your first task oriented. Each warning has been dealt with, declined by `@The User` already, or raised with them when only they can settle it. The `@Staging Branch` has been brought in, or `@The User` knows what is holding it back, and none of their work was changed unless they said so. Each note that was waiting on this `@Grove` has been carried out, or is waiting on something that is not done yet.
+
+---
+
+## Returns
+
+`@AI Chat - Recap`

@@ -1,0 +1,23 @@
+# Public Server
+
+An `@Agent` sets a `@Machine` up to serve anyone on the internet: a `@GroveHost Machine Entry Point` whose `@GroveHost Machine Entry Point - Address` is a domain, each `@GroveHost Site` it serves, and each `@GroveHost Program` behind it.
+
+---
+
+## Risk
+
+A mistake in the config of the `@GroveHost Machine Entry Point` serves a file from outside a `@Grove`'s declared folder, a `.env` among them.
+
+A `@GroveHost Program` takes each request anyone sends under `/api/`, and runs as `@The User`, in a view of the disk that holds its own `@Grove` alone. A flaw in it, or in what it is sent, reads and writes what that `@Grove` holds, its `.env` among it, and what `@The User` can reach outside `/home`.
+
+---
+
+## Way Back
+
+Closing ports 80 and 443 in the provider's panel takes each page and each `@GroveHost Program` off the internet, and no `@Agent` on the `@Machine` reopens them. `systemctl stop` on the unit `@Operating System Service Py Module Wrapper - service_name` gives for a `@Grove`, `grovehost-program@<instance>.service`, stops its `@GroveHost Program` at once, with no root, until the `@Machine` restarts. Each login the `@Machine` held is revoked from `@The User`'s own account and made again.
+
+---
+
+## Care
+
+The `@GroveHost Machine Entry Point` serves each `@Grove`'s declared folder, and passes each request under `/api/` to the one `@GroveHost Program` that `@Grove` declares, and nothing else. Each `@GroveHost Program` is an `@Operating System Service`, which gains no privilege and sees its own `@Grove` alone. The firewall is changed from `@The User`'s panel alone.

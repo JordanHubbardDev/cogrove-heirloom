@@ -1,0 +1,39 @@
+# Import Map Proof Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "import_map_proof_ts_module";
+```
+
+---
+
+## greet
+
+### Use
+
+```
+greet(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+string

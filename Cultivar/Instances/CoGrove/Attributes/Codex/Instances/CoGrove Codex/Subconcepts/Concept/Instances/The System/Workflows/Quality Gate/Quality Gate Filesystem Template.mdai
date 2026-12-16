@@ -1,0 +1,20 @@
+# Quality Gate Filesystem Template
+
+The minimum setup for a new `@Quality Gate` `@Instance`.
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+```
+[ `@Concept Shell` | Of `@Quality Gate`. ]/Instances/<Cultivar Name> Gate/
+├── <Cultivar Name> Gate.mdai  ← `@Spec`; what the `@Instance` holds the `@Cultivar - Ecosystem` to
+├── <Cultivar Name> Gate Py Module.py  ← `checks()`, each `@Quality Gate - Check` of the `@Instance`
+├── <Cultivar Name> Gate Py Module Wrapper.mdai  ← `checks`, with each `@Quality Gate - Check` under it
+├── <Cultivar Name> Gate Py Script.py  ← `@Quality Gate Py Module Wrapper - run` with `gate` set to this `@Instance`
+└── <Cultivar Name> Gate Py Script Wrapper.mdai  ← `pycli <cultivar>_gate_py_script`
+```

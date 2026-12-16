@@ -1,0 +1,41 @@
+# Env File Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import env_file_py_module
+```
+
+---
+
+## read_env
+
+Each key of the `@Env File` at `path`, with its value read as `@Env File Standard - Line` writes it. A file that is absent gives none.
+
+### Use
+
+```
+read_env(
+	<path>
+)
+```
+
+### Arguments Table
+
+#### path
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+dict[str, str]

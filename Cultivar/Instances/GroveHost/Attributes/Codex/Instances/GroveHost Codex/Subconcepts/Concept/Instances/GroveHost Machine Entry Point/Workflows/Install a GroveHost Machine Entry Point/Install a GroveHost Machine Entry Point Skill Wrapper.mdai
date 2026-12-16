@@ -1,0 +1,23 @@
+# Install a GroveHost Machine Entry Point Skill Wrapper
+
+Serve the `@Orchard` in a browser, at `localhost` or under a domain.
+
+---
+
+## Use
+
+```
+`@Install a GroveHost Machine Entry Point Skill`
+```
+
+---
+
+## Outcome
+
+A running `@GroveHost Machine Entry Point`, and the address of the `@Heirloom` on it.
+
+---
+
+## Promise
+
+A working `@GroveHost Machine Entry Point` will be provided, with care for whatever is private on the `@Machine`. Where a run stops short, `@The User` will know what the `@Machine` still lacks.

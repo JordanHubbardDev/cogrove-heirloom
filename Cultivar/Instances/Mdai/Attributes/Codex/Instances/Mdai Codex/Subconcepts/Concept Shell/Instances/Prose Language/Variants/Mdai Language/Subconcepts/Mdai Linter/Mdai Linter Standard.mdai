@@ -1,0 +1,354 @@
+# Mdai Linter Standard
+
+---
+
+## Ruleset Source
+
+`@Linter - Ruleset Source`
+Authored
+
+---
+
+## Linter Rules
+
+Per-file findings. Each code in `## Rules Table` names its severity and the `@Mdai Heading` it enforces. On a freshly parsed file, `start_line` and `end_line` are lines of that source text; after a mutation they follow the current revision. An `mdai` fence is checked where it sits, per `@Mdai Fence Standard`. A file carrying a `## No-Lint Directive` contributes what its form leaves on. A file the pass itself cannot read contributes one `lint-crash` error, and the pass continues.
+
+A backtick `@Concept Reference` in a `@Comment` or a non-test string is a per-file finding on `.py`, `.ts`, `.tsx`, `.js`, `.mjs`, and `.toml`. A bare `@` in those files is not a `@Concept Reference`. The no-lint directive stays on `.mdai` files.
+
+---
+
+## No-Lint Directive
+
+An `@Mdai Directive`, in one of two forms. A file carries one form: it takes its shape checks, or opts out whole. Either way a `@Concept Reference` to the file still resolves, and `## Ecosystem Rules` still read it.
+
+### Whole File
+
+`<!-- mdai-no-lint -->`
+
+The file contributes no finding. For a file whose shape is not `@Mdai`'s to judge: a `@Scratch`, a file that shows broken shape on purpose, text written outside the `@Grove`.
+
+### `@Concept Reference`
+
+`<!-- mdai-no-lint concept-reference -->`
+
+The file contributes no `@Concept Reference` finding, and every other finding stands. For a file that names what it does not use, or what does not exist yet.
+
+---
+
+## Rules Table
+
+### file-title-missing
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai File Title Standard - Required`
+
+### file-title-stem-mismatch
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai File Title Standard - Stem Rule`
+
+### preamble-extra-content
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Preamble Standard - Nothing Else`
+
+### non-canonical-form
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai File Standard - Canonical Form`
+
+### heading-empty
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Heading Standard - Line`
+
+### heading-duplicate
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Heading Standard - Line`
+
+### heading-address-delimiter
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Heading Standard - Line`
+
+### heading-missing-separator
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Separator Standard - Placement`
+
+### body-untitled-text
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Body Standard - Sections Only`
+
+### separator-stray
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Separator Standard - Placement`
+
+### heading-h1-in-body
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Heading Standard - H1`
+
+### fence-unclosed
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Code Fence Standard - Delimiters`
+
+### table-too-deep
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Format`
+
+### table-stray-text
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Malformed Child Shape`
+
+### table-wrong-level-child
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Malformed Child Shape`
+
+### table-nested-cell-content
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Malformed Child Shape`
+
+### table-blank-row
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Row`
+
+### table-duplicate-row
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Row`
+
+### table-blank-column
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Column`
+
+### table-duplicate-column
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Column`
+
+### table-inconsistent-order
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Mdai Table Standard - Column Order`
+
+### concept-reference-broken
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Resolution`
+
+### concept-reference-placeholder-stem
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Format - Placeholder`
+
+### concept-reference-spans-lines
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Format`
+
+### concept-reference-bare-mention
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Format - Unresolved Shape`
+
+### concept-reference-heading-malformed
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Format - Unresolved Shape`
+
+### concept-reference-heading-non-mdai
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Format - Unresolved Shape`
+
+### concept-reference-heading-ambiguous
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Resolution`
+
+### concept-reference-heading-missing
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Resolution`
+
+### concept-reference-own-heading-missing
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@Concept Reference Standard - Same File Mdai Heading`
+
+### system-term-word-misplaced
+
+#### Severity
+
+error
+
+#### Enforces
+
+`@System Term`
+
+---
+
+## Ecosystem Rules
+
+`@Cultivar - Ecosystem` rules are not per-file findings. Stem collisions break the one-stem promise in `@Concept Reference`. A hyphenated `@Spec` stem breaks `@Concept Standard - Naming Convention`. `concept_graph_problems` is the is-a graph's own refusal list — a declaration with no `@Spec`, one name with a `@Concept - Folder` in two places, or a `@Concept` declared again outside a `@Concept Shell` — surfaced here so a bad `Variants/` declaration does not fail import. `concept_shell_problems` enforces `@Concept Shell - Home`, and that a folder under `Instances/` without its `@Spec` is a `@Concept Shell`. Each graph and shell problem names the files it is shown on.

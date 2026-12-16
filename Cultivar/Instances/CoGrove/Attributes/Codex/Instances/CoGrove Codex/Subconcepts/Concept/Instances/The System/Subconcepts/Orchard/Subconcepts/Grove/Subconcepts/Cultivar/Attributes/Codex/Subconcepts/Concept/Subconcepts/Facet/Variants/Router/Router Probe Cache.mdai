@@ -1,0 +1,13 @@
+# Router Probe Cache
+
+---
+
+## Cache Declaration
+
+### probe_filter
+
+--facet router
+
+### entry_template
+
+body_entry

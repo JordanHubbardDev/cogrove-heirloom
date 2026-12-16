@@ -1,0 +1,9 @@
+# Mdai Table
+
+Rows that each give a value under named columns, written in `@Mdai Heading`s.
+
+---
+
+## Cell
+
+Each cell can be named on its own, by a `@Concept Reference Standard - Format - Heading Path` that runs through each `@Mdai Heading` above the `@Mdai Table`, then through its row to its column. One at H2 is named as `` `@<Stem> - <Name> Table - <Row> - <Column>` ``, and one at H3 as `` `@<Stem> - <H2> - <Name> Table - <Row> - <Column>` ``. The path names the `@Mdai Heading` of the column, and the value is the text under it.

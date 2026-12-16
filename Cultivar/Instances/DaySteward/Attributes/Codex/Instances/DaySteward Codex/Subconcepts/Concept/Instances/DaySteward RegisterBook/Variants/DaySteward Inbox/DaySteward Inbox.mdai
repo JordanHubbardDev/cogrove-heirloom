@@ -1,0 +1,15 @@
+# DaySteward Inbox
+
+The `@DaySteward RegisterBook` for messages: mail and chat, kept as the matters they belong to.
+
+---
+
+## Matters
+
+A message is kept as part of a `@DaySteward Correspondence Matter`.
+
+---
+
+## What Is Read
+
+A read takes in only the messages that could concern this `@Grove`. A plain filter in `@DaySteward Inbox Artifact` or in a source's preferences, such as a sender or a channel, goes into the search itself.

@@ -1,0 +1,149 @@
+# System Term
+
+One word as `@The System` has settled it: each `@Concept` the word can mean, and what is done with every other use of it.
+
+---
+
+## Bare Use
+
+The word written plain, where it is not part of a `@Concept Reference`, or of a use that `## Allows` holds.
+
+A bare word is ambiguous, because its reader has to guess whether it means the `@Concept` or only the plain word. When the `@Concept` is renamed, the bare word is left behind, and nothing reports it. Each one also leads to more, because an `@Agent` writes the way the text it reads is written.
+
+---
+
+## Drift
+
+Different words for one thing.
+
+### `@Example Block`
+
+A `@<Book>` is called "the story" in one place and "the writing" in another.
+
+---
+
+## Collision
+
+One word for different things.
+
+### `@Example Block`
+
+A `@<Book>` is a `@Concept`, but the text also says "book an appointment".
+
+---
+
+## Name
+
+The name a `@System Term` is filed under, which carries its word.
+
+---
+
+## Catch
+
+Each word found written where the word could be meant: the word itself, and each other word written in its place. One word is often a `## Catch` of more than one `@System Term`.
+
+### `@Example Block`
+
+In `@<Book as a System Term>`, this `@Mdai Body Section` might hold:
+
+```
+## Catch
+
+"book", "novel", "story", "writing"
+```
+
+---
+
+## `@Concept`s
+
+Each `@Concept` the word can mean, along with what tells it from the others. A mention that means one of them takes its `@Concept Reference`, whichever word of `## Catch` it was written with.
+
+### `@Example Block`
+
+In `@<Book as a System Term>`, this `@Mdai Body Section` might hold:
+
+```
+## `@Concept`s
+
+`@<Book>`, where it is one we keep track of.
+```
+
+---
+
+## Allows
+
+A use there is no way around. However often it is written, it stays, and it is written the way its line here writes it.
+
+This `@Mdai Body Section` also holds safe ways to use a related word, which do not encroach on the word.
+
+### Basic `@Example Block`
+
+In `@<Book as a System Term>`, to "book a criminal" is allowed. It is a specific legal procedure, and no direct synonym exists for it.
+
+```
+## Allows
+
+"book a criminal"
+```
+
+### Safe `@Example Block`
+
+In `@<Book as a System Term>`, to "book an appointment" has another valid phrasing, which does not encroach on "book". That phrasing is the one allowed.
+
+```
+## Allows
+
+"schedule an appointment"
+```
+
+---
+
+## Watches
+
+A use that is neither always allowed nor always forbidden, so each mention of it is judged on its own. Watching a use is a positive claim: it says that each mention of it is confirmed.
+
+### `@Example Block`
+
+In `@<Book as a System Term>`, "writing" is watched. It should not stand in for a `@<Book>`, as it does in "the writing", but in the general sense of the verb it is impossible to avoid completely.
+
+### Review
+
+`@Review a System Term` makes one of two calls on each mention of a watched use.
+
+#### Claim It
+
+Keep the mention, with the understanding that keeping it claims the use is important enough to review again.
+
+#### Change It
+
+If the use is not worth reviewing again, change the mention.
+
+---
+
+## Forbids
+
+A use with no reason to stand. It is reworded, and `@Review a System Term` does not bring it to `@The User`. `@Check for Forbidden Words` reports each one that stands bare in the prose of an `@Mdai File` a change touches.
+
+### `@Example Block`
+
+In `@<Book as a System Term>`, "novel" is forbidden, because every use of it has a valid synonym.
+
+```
+## Allows
+
+"new" or "innovative", in place of "novel".
+
+---
+
+## Forbids
+
+"novel"
+```
+
+---
+
+## Unresolved
+
+`## Allows`, `## Watches` and `## Forbids` are each a positive claim. A word of `## Catch` that none of the three has claimed stands `## Unresolved`.
+
+It is reviewed, as a watched use is, but it is also a sign that there are still other uses to parse out.

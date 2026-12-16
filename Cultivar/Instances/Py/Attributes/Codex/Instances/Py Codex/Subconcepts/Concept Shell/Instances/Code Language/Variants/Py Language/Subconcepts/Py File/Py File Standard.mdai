@@ -1,0 +1,34 @@
+# Py File Standard
+
+---
+
+## Imports
+
+`@Code File - Imports`
+`import py_bootstrap` precedes each import by programmatic name (`@Py Module - Resolver`). A `@Py Script` or a `@Py Service` is the first file its interpreter runs, and carries the import. A `@Py Module` loads only after the bootstrap has run, and carries it only to read `GROVE_FOLDER_ROOT`. Where the name `py_bootstrap` goes unreferenced, the import carries `# noqa: F401`. Each import from outside the `@Grove`, the standard library or an installed package, sits above it.
+
+---
+
+## Entry point
+
+The entry of a file run from the command line interface is `main(argv: list[str] | None = None) -> int`. A `@Py Script` or a `@Py Service` ends with `if __name__ == "__main__": sys.exit(run_main(main))`.
+
+---
+
+## Code Shape
+
+`@Code File - Code Shape`
+A private name is underscore-prefixed. Named parameters sit after a bare `*`.
+
+---
+
+## Folder Root
+
+A `@Function` that acts on a `@Grove` takes its `@Folder - Root` as `root`. Omitted, `root` is `py_bootstrap.GROVE_FOLDER_ROOT`.
+
+---
+
+## Not a `@Facet`
+
+`@Code File - Not a Facet`
+The files `py_bootstrap.py`, `py_entry.py`, `pycli_launcher.py`, and `conftest.py` at the `@Grove` `@Folder - Root` are the only `.py` files that are no `@Facet`.

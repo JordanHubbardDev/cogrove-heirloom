@@ -1,0 +1,291 @@
+# Mdai Element Ts Module Wrapper
+
+The fence-aware scanner every other reader of `@Mdai` in TypeScript stands on.
+
+---
+
+## Import
+
+```typescript
+import { … } from "mdai_element_ts_module";
+```
+
+---
+
+## stepFence
+
+The fence state after `line`, per `@Code Fence Standard - Delimiters`: the value to pass as `openRun` with the line that follows. A return that differs from `openRun` marks `line` as a delimiter.
+
+### Use
+
+```
+stepFence(
+	<line>,
+	{
+		openRun: <openRun>
+	}
+)
+```
+
+### Arguments Table
+
+#### line
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+#### openRun
+
+##### Description
+
+The length of the backtick run that opened the fence `line` sits in, or `0` outside one. A file's first line takes `0`.
+
+##### Required
+
+##### Type
+
+number
+
+### Returns
+
+#### Type
+
+number
+
+---
+
+## fencedBlockSpans
+
+Character spans of code fences after a leading byte-order mark is removed and newlines are normalized. A fence that never closes runs through the end of that text.
+
+### Use
+
+```
+fencedBlockSpans(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+Array<[number, number]>
+
+---
+
+## SEPARATOR
+
+The text of a separator line.
+
+### Type
+
+string
+
+---
+
+## MDAI_HEADING_NODE_MIN_LEVEL
+
+The level of the highest `@Mdai Heading` that is no H1, an H2.
+
+### Type
+
+number
+
+---
+
+## MDAI_HEADING_NODE_MAX_LEVEL
+
+The level of the lowest `@Mdai Heading`, an H6.
+
+### Type
+
+number
+
+---
+
+## isSeparatorLine
+
+Whether `line` is a separator line: `SEPARATOR` from its first character, with nothing after it but whitespace. An indented one is text.
+
+### Use
+
+```
+isSeparatorLine(
+	<line>
+)
+```
+
+### Arguments Table
+
+#### line
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+boolean
+
+---
+
+## scanMdaiHeadingToken
+
+For a line that opens with one to six `#`s and a space, the `level` of its `@Mdai Heading` and the `@Mdai Heading` as written in `mdaiHeading`. `null` for any other line.
+
+### Use
+
+```
+scanMdaiHeadingToken(
+	<line>
+)
+```
+
+### Arguments Table
+
+#### line
+
+##### Description
+
+One line, without its line ending. Fences are the caller's to track with `stepFence`: a `#` line inside one still reads as an `@Mdai Heading`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+{ level: number; mdaiHeading: string } | null
+
+---
+
+## introducesH2
+
+Whether the `---` at `afterIndex` is a separator: the next line that holds something, at most one blank line below it, is an H2.
+
+### Use
+
+```
+introducesH2(
+	<lines>,
+	{
+		afterIndex: <afterIndex>
+	}
+)
+```
+
+### Arguments Table
+
+#### lines
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string[]
+
+#### afterIndex
+
+##### Description
+
+Index into `lines` of the `---`.
+
+##### Required
+
+##### Type
+
+number
+
+### Returns
+
+#### Type
+
+boolean
+
+---
+
+## scanMdaiElements
+
+`lines` as tokens in source order: a `ScannedMdaiHeading` per `@Mdai Heading`, a `ScannedMdaiSeparator` per `---` that introduces an H2, and a `ScannedText` for each run of everything else. Lines inside a code fence stay text.
+
+### Use
+
+```
+scanMdaiElements(
+	<lines>
+)
+```
+
+### Arguments Table
+
+#### lines
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string[]
+
+### Returns
+
+#### Type
+
+ScannedToken[]
+
+---
+
+## ScannedMdaiHeading
+
+`kind` is `"mdai-heading"`, with `level`, `mdaiHeading` and 0-indexed `lineIndex`.
+
+---
+
+## ScannedMdaiSeparator
+
+`kind` is `"mdai-separator"`, with 0-indexed `lineIndex`.
+
+---
+
+## ScannedText
+
+`kind` is `"text"`, with its `lines` and the 0-indexed `lineIndex` the first one stands on.
+
+---
+
+## ScannedToken
+
+One of `ScannedMdaiHeading`, `ScannedMdaiSeparator` or `ScannedText`, told apart by `kind`.

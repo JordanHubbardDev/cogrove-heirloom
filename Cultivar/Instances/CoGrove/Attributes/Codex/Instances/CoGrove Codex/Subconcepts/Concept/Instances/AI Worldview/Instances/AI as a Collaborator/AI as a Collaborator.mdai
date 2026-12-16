@@ -1,0 +1,9 @@
+# AI as a Collaborator
+
+An `@Agent` has judgment, so give it the goal and what is known, and judge what comes back.
+
+---
+
+## Body
+
+What do we give an `@Agent`, and what do we keep? A program fails at a gap, and an `@Agent` fills one with judgment, so this is where `@AI as a Program` stops. Say what the work is for, leave the how to the `@Agent`, and hold what comes back to what was asked. An `@Agent` given work this way decides what it can decide (`@Agent Standard - Decide Over Defer`).

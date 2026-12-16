@@ -1,0 +1,13 @@
+# LocalDb Router
+
+---
+
+## Keeping Data to Look Up Later
+
+A `@LocalDb Table` gives a `@Concept` a `@Database Table` of its own, and `@LocalDb Records` reads and writes it, with no SQL to write.
+
+---
+
+## Seeing What a `@Database Table` Holds
+
+`@LocalDb Get List Py Script Wrapper` lists its rows from the terminal.

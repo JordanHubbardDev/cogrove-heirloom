@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoGrove — Tend your grove. Share your cultivars.</title>
+<meta name="description" content="CoGrove keeps everything you build in one grove that holds itself together, for you and the agents you build with.">
+<link rel="icon" type="image/png" href="cogrove-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="masthead">
+	<a class="wordmark" href="#top">CoGrove</a>
+	<a class="quiet" href="https://github.com/thejhubbs/cogrove-orchard">GitHub</a>
+</header>
+
+<main id="top">
+
+	<section class="hero">
+		<img class="mark" src="cogrove-logo.png" alt="The CoGrove mark: two square rings, stood on their corners and linked." width="112" height="112">
+		<p class="eyebrow">For developers who build with an AI agent</p>
+		<h1>Every cultivar a whole. Every whole in one grove.</h1>
+		<p class="lede">CoGrove keeps everything you build in one folder that holds itself together. Each piece is a cultivar: a bounded whole, grown for one purpose, that you and your agents can pick up, understand on its own, and trust until it needs attention, however many of you are at work.</p>
+		<a class="button" href="#get-started">Get started</a>
+	</section>
+
+	<section>
+		<h2>Work that outgrows its reader</h2>
+		<p>An agent can write more in a night than you can reread in a week. Most repositories answer with a README in each folder and a rules file for the agent. What belongs together, where a rule is written, and whose change is whose all stay in your head.</p>
+		<p>CoGrove gives the work a shape of its own, and writes that shape down where every reader, human or agent, can find it.</p>
+	</section>
+
+	<section>
+		<h2>How a grove grows</h2>
+		<dl class="ideas">
+			<div>
+				<dt>A grove</dt>
+				<dd>One folder that holds every cultivar, along with a full copy of everything they run on. It takes the place a workspace or a monorepo takes elsewhere. Once planted, it is installed and able to run, and asks you only for what you alone hold.</dd>
+			</div>
+			<div>
+				<dt>A cultivar</dt>
+				<dd>In a garden, a variety people have grown for one purpose, which stays itself wherever it is planted. Here, one bounded whole inside the grove, where another tool would say package. DaySteward, which keeps your day, is one. A cultivar is understood on its own, names each other cultivar it uses, and can be left alone until its own work calls.</dd>
+			</div>
+			<div>
+				<dt>Rules written where they apply</dt>
+				<dd>Everything true of the system is written down as prose, in files that sit beside the code they govern. Each term links to the one file that defines it, so you or an agent can open any rule where you meet it. An agent acts on that prose the way a machine acts on code.</dd>
+			</div>
+			<div>
+				<dt>Many hands at once</dt>
+				<dd>You and several agents work in the same grove at the same time. Each one commits only what it wrote, shared history is never rewritten, and a quality gate catches whatever breaks the shape before it lands.</dd>
+			</div>
+			<div>
+				<dt>The Heirloom</dt>
+				<dd>The stock every new grove is planted from. When the Heirloom improves, your grove takes in what is new only when you ask, and keeps what you changed on purpose.</dd>
+			</div>
+		</dl>
+	</section>
+
+	<section>
+		<h2>What the Heirloom ships</h2>
+		<p>Every grove is planted with these cultivars, built together and tested as a set. Each one is yours to change.</p>
+
+		<h3>How it holds together</h3>
+		<ul class="cultivars">
+			<li>
+				<strong>CoGrove</strong>
+				<p>Define nested Concepts that build into Cultivars.</p>
+			</li>
+			<li>
+				<strong>AIC</strong>
+				<p>Align the way you interact with AI.</p>
+			</li>
+			<li>
+				<strong>Mdai</strong>
+				<p>A structured markdown format that bridges the gap between Prose and Code.</p>
+			</li>
+			<li>
+				<strong>LangAI</strong>
+				<p>Best programming practices, no matter the language.</p>
+			</li>
+		</ul>
+
+		<h3>What it is written in</h3>
+		<ul class="cultivars">
+			<li>
+				<strong>Py</strong>
+				<p>System-native tooling accessible to AI.</p>
+			</li>
+			<li>
+				<strong>Ts</strong>
+				<p>Integrate with your IDE.</p>
+			</li>
+		</ul>
+
+		<h3>What it gives a cultivar</h3>
+		<ul class="cultivars">
+			<li>
+				<strong>LocalDb</strong>
+				<p>A database table for any part of the grove.</p>
+			</li>
+			<li>
+				<strong>Local Cron</strong>
+				<p>Scripts recurring on a schedule.</p>
+			</li>
+			<li>
+				<strong>MachineAI</strong>
+				<p>Run your grove on any computer, yours or a server.</p>
+			</li>
+			<li>
+				<strong>GroveHost</strong>
+				<p>Each grove on the web at a name of its own.</p>
+			</li>
+			<li>
+				<strong>Web Builder</strong>
+				<p>Build a website.</p>
+			</li>
+		</ul>
+
+		<h3>What it does for you</h3>
+		<ul class="cultivars">
+			<li>
+				<strong>DaySteward</strong>
+				<p>Your inboxes, calendars and everything else that claims your attention.</p>
+			</li>
+		</ul>
+	</section>
+
+	<section id="get-started">
+		<h2>Plant your first grove</h2>
+		<p>You need VS Code with the Claude Code extension signed in, and git signed in to GitHub. On Windows, work in WSL, and keep everything on the Linux side.</p>
+		<ol class="steps">
+			<li>Open an empty folder in VS Code, and start a chat in Claude Code.</li>
+			<li>
+				Ask it to set up the Orchard there:
+				<pre><code>Set up the CoGrove Orchard here from https://github.com/thejhubbs/cogrove-orchard</code></pre>
+			</li>
+			<li>It clones the Orchard, the folder everything lives in, along with the Heirloom. It installs them, and plants your first grove.</li>
+			<li>Open that grove as its own window, and start a chat there.</li>
+		</ol>
+		<p>To do it by hand, follow the README of <a href="https://github.com/thejhubbs/cogrove-orchard">the Orchard on GitHub</a>.</p>
+	</section>
+
+</main>
+
+<footer class="footer">
+	<img src="cogrove-logo.png" alt="" width="32" height="32">
+	<p><strong>CoGrove.</strong> Tend your grove. Share your cultivars.</p>
+</footer>
+
+</body>
+</html>

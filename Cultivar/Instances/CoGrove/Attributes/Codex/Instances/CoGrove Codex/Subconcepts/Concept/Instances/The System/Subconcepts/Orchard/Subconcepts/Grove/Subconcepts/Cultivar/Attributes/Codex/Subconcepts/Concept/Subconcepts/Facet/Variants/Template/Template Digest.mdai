@@ -1,0 +1,22 @@
+# Template Digest
+
+---
+
+## Template Instructions Duplication
+
+LOOK FOR narration in `@Template File Template - Format - Instructions` of what the `@Template File Template - Format - Format` block, its `[ `@Concept` | constraint ]` placeholders, or the child templates it names already state. Maps to `@One Home`.
+
+Cut it, and default to empty Instructions unless the prose changes a fill decision the Format cannot carry.
+
+### `@Example Block`
+
+#### Bad
+
+```
+The first line carries the book's full title.
+Reproduce `@<Chapter> Partial Template` verbatim so the chapter lifts into a `@<Book>` or drops out to a file without reshaping.
+```
+
+#### Good
+
+Leave Instructions empty.

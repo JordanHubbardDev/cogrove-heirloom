@@ -1,0 +1,330 @@
+import re
+
+import github_forge_py_module
+import remote_repository_py_module
+import grove_version_control_py_module
+import version_control_py_module
+
+
+_MAIN_BRANCH = grove_version_control_py_module.MAIN_BRANCH
+_STAGING_BRANCH = grove_version_control_py_module.STAGING_BRANCH
+_TAG_LETTER = grove_version_control_py_module.RELEASE_TAG_LETTER
+_ASKED_FOR = re.compile(r"^[0-9a-f]{7,40}$")
+
+
+def make_a_release(
+	*, release: str | None = None, title: str | None = None, notes: str | None = None
+) -> dict:
+	asked_for = None if release is None else release.strip().lower()
+	if asked_for is not None and _ASKED_FOR.match(asked_for) is None:
+		raise ValueError(
+			"a `@Release` is made of the commit the `@Staging Branch` holds, as the `@Make a Release - Report` gives it under "
+			f"`staging_branch`, and `{release}` is no commit id"
+		)
+	base: dict = {"remote": version_control_py_module.has_remote()}
+	remote = None
+	if base["remote"]:
+		try:
+			remote = remote_repository_py_module.open_remote()
+		except remote_repository_py_module.NoToken as exc:
+			return _refused(
+				base,
+				reason=(
+					"This `@Grove` has a remote and no token to move the `@Main Branch` there with: "
+					f"{exc}. Nothing moved."
+				),
+			)
+		except remote_repository_py_module.NotGitHub as exc:
+			return _refused(
+				base,
+				reason=(
+					f"The remote of this `@Grove` takes no `@Release` from here: {exc}. "
+					"Nothing moved."
+				),
+			)
+	# With a `@Remote Repository`, the `@Main Branch`, the `@Staging Branch` and the
+	# tags are read from it, and this `@Machine` is asked only for the history behind
+	# them. Nothing here is fetched.
+	try:
+		version_control_branches = _version_control_branches_on_remote(remote) if remote is not None else _version_control_branches_on_machine()
+	except github_forge_py_module.Refused as exc:
+		return _refused(
+			base,
+			reason=f"GitHub stopped `@Make a Release` before anything moved. {exc}",
+		)
+	main_branch = version_control_branches["main_branch"]
+	staging_branch = version_control_branches["staging_branch"]
+	base.update(main_branch=main_branch, staging_branch=staging_branch)
+	if version_control_py_module.commit_of(staging_branch) is None:
+		return _refused(
+			base,
+			status="staging_branch_not_here",
+			reason=(
+				"This `@Machine` does not hold the commit the `@Staging Branch` holds on the remote, so "
+				"no `@Landing` to release can be read here. Run `@Bring Staging In`, which fetches "
+				"it, and then run this again."
+			),
+		)
+
+	numbered = grove_version_control_py_module.numbered_releases(version_control_branches["tags"])
+	last = max(
+		(
+			number
+			for number, commit in numbered.items()
+			if commit is not None
+			and version_control_py_module.is_ancestor(ancestor=commit, descendant=staging_branch)
+		),
+		default=None,
+	)
+	if last is None:
+		return _refused(
+			base,
+			reason=(
+				"No tag of a `@Release` is in the history of the `@Staging Branch`, so no `@Landing` of this "
+				f"`@Grove` can be counted. The count of a `@Grove` starts at "
+				f"`{_TAG_LETTER}0`. Nothing moved."
+			),
+		)
+	landings = grove_version_control_py_module.landings(since=numbered[last], until=staging_branch)
+	number = last + 1
+	tag = f"{_TAG_LETTER}{number}"
+	# Newest first, so the newest has the highest count.
+	for count, landing in zip(range(len(landings), 0, -1), landings):
+		landing["version"] = f"{_TAG_LETTER}{last}.{count}"
+	remarks = []
+	if landings and main_branch == staging_branch:
+		remarks.append(
+			"The `@Main Branch` already stands on the commit the `@Staging Branch` holds, and that commit carries "
+			"no tag of a `@Release`, as one left half made leaves it. Making this `@Release` only "
+			"tags it."
+		)
+	base.update(
+		last_release=f"{_TAG_LETTER}{last}",
+		stands_at=f"{_TAG_LETTER}{last}.{len(landings)}",
+		version=tag if landings else None,
+		landings=landings,
+		remarks=remarks,
+	)
+
+	in_the_way = _in_the_way(base, tag=tag, taken=number in numbered)
+	if in_the_way is not None:
+		return in_the_way
+	if remote is not None:
+		try:
+			remote_quality_gate = remote_repository_py_module.read_remote_quality_gate(remote, commit=staging_branch)
+		except github_forge_py_module.Refused as exc:
+			return _refused(
+				base,
+				reason=f"GitHub stopped `@Make a Release` before anything moved. {exc}",
+			)
+		base.update(remote_quality_gate=remote_quality_gate["state"], run=remote_quality_gate["run"])
+		held = _held_by_remote_quality_gate(base, remote_quality_gate=remote_quality_gate)
+		if held is not None:
+			return held
+	if asked_for is None:
+		return {**base, "ok": True, "status": "ready"}
+	if not staging_branch.startswith(asked_for):
+		return _refused(
+			base,
+			status="staging_branch_moved",
+			reason=(
+				f"A `@Release` of `{asked_for}` was asked for, and the `@Staging Branch` holds `{staging_branch}`, "
+				"so it moved after the `@Make a Release - Report` was read. Nothing moved. Read it again, "
+				"and release what it names."
+			),
+		)
+	if remote is not None:
+		title = (title or "").strip()
+		notes = (notes or "").strip()
+		if not title or not notes:
+			return _refused(
+				base,
+				status="no_page",
+				reason=(
+					f"A `@Release` on the remote has a `@Release - Page`, and this one was given no "
+					f"{'title' if not title else 'notes'} for it. Nothing moved."
+				),
+			)
+		return _release_on_remote(base, remote=remote, tag=tag, title=f"{tag}: {title}", notes=notes)
+	return _release_on_machine(base, tag=tag)
+
+
+def _in_the_way(base: dict, *, tag: str, taken: bool) -> dict | None:
+	main_branch = base["main_branch"]
+	staging_branch = base["staging_branch"]
+	# Where this `@Machine` lacks the commit the `@Main Branch` holds, the `@Staging Branch`
+	# lacks it as well, since the whole of its history is here.
+	held = version_control_py_module.commit_of(main_branch)
+	if held is None or not version_control_py_module.is_ancestor(ancestor=main_branch, descendant=staging_branch):
+		return _refused(
+			base,
+			reason=(
+				"The `@Main Branch` holds a commit that the `@Staging Branch` lacks, so it cannot move "
+				"forward onto it. That should never happen, since the `@Main Branch` takes no commit of its "
+				"own. Nothing moved, and nothing here repairs it."
+			),
+		)
+	if not base["landings"]:
+		return _refused(
+			base,
+			reason=(
+				f"Nothing has landed since `{base['last_release']}`, so there is "
+				"nothing to release."
+			),
+		)
+	if taken:
+		return _refused(
+			base,
+			reason=(
+				f"A tag named `{tag}` already exists at a commit the `@Staging Branch` does not hold, so "
+				"this `@Release` cannot be given its number. That should never happen. Nothing "
+				"moved, and nothing here repairs it."
+			),
+		)
+	return None
+
+
+def _held_by_remote_quality_gate(base: dict, *, remote_quality_gate: dict) -> dict | None:
+	state = remote_quality_gate["state"]
+	if state == "green":
+		return None
+	if state == "missing":
+		return _refused(
+			base,
+			reason=(
+				"The remote holds no run of the `@Remote Quality Gate` for the commit the `@Staging Branch` holds, and "
+				"the `@Main Branch` moves only to a commit whose `@Remote Quality Gate` ended in success. Nothing moved."
+			),
+		)
+	if state == "running":
+		return _refused(
+			base,
+			status="remote_quality_gate_running",
+			reason=(
+				"The `@Remote Quality Gate` for the commit the `@Staging Branch` holds is still running, so the "
+				"`@Main Branch` did not move. Run again once it has ended."
+			),
+		)
+	steps = [
+		f"{step['job']}, {step['step']}" if step["step"] else f"{step['job']}, in no step"
+		for step in remote_quality_gate["failed_steps"]
+	]
+	named = (
+		"It failed in " + "; ".join(steps) + "."
+		if steps
+		else "GitHub names no step that failed."
+	)
+	return _refused(
+		base,
+		status="remote_quality_gate_red",
+		reason=(
+			f"The `@Remote Quality Gate` for the commit the `@Staging Branch` holds ended in `{remote_quality_gate['conclusion']}`, so "
+			f"the `@Main Branch` did not move. {named}"
+		),
+		conclusion=remote_quality_gate["conclusion"],
+		failed_steps=remote_quality_gate["failed_steps"],
+	)
+
+
+def _release_on_remote(
+	base: dict, *, remote: github_forge_py_module.Remote, tag: str, title: str, notes: str
+) -> dict:
+	staging_branch = base["staging_branch"]
+	try:
+		github_forge_py_module.move_forward(remote, version_control_branch=_MAIN_BRANCH, commit=staging_branch)
+	except github_forge_py_module.Refused as exc:
+		return _refused(
+			base,
+			reason=f"GitHub did not move the `@Main Branch`, so nothing moved and no tag was made. {exc}",
+		)
+	try:
+		github_forge_py_module.make_tag(remote, name=tag, commit=staging_branch)
+	except github_forge_py_module.Refused as exc:
+		return _half_made(base, tag=tag, said=str(exc))
+	released = _released(base)
+	# The `@Release` stands without its page, so a page that GitHub refuses takes nothing back.
+	try:
+		released["page"] = github_forge_py_module.make_release_page(remote, tag=tag, title=title, text=notes)
+	except github_forge_py_module.Refused as exc:
+		released.update(page=None, page_error=f"The `@Release` is made, and its `@Release - Page` is not: {exc}")
+	# The `@Release` is made on the `@Remote Repository`, and the `@Main Branch` and the
+	# tag on this `@Machine` follow it. A fetch that fails takes nothing back.
+	try:
+		remote_repository_py_module.follow_release(remote, tag=tag)
+	except github_forge_py_module.Refused as exc:
+		return {
+			**released,
+			"fetched": False,
+			"fetch_error": (
+				"The `@Release` is made on the remote, and the `@Main Branch` and the tag on this "
+				f"`@Machine` did not follow it: {exc}"
+			),
+		}
+	return {**released, "fetched": True}
+
+
+def _release_on_machine(base: dict, *, tag: str) -> dict:
+	staging_branch = base["staging_branch"]
+	# Never forced, so git refuses a move that is not a fast-forward, and any
+	# move while a folder has the `@Main Branch` open.
+	push = version_control_py_module.run_git_raw("push", ".", f"{staging_branch}:refs/heads/{_MAIN_BRANCH}")
+	if push.returncode != 0:
+		return _refused(
+			base,
+			reason=(
+				"git did not move the `@Main Branch`, so nothing moved and no tag was made: "
+				f"{(push.stderr or push.stdout).strip()}"
+			),
+		)
+	made = version_control_py_module.run_git_raw("tag", tag, staging_branch)
+	if made.returncode != 0:
+		return _half_made(base, tag=tag, said=(made.stderr or made.stdout).strip())
+	return _released(base)
+
+
+def _released(base: dict) -> dict:
+	last = base["version"]
+	return {
+		**base,
+		"ok": True,
+		"status": "released",
+		"main_branch": base["staging_branch"],
+		"last_release": last,
+		"stands_at": f"{last}.0",
+	}
+
+
+def _half_made(base: dict, *, tag: str, said: str) -> dict:
+	return _refused(
+		{**base, "main_branch": base["staging_branch"]},
+		status="tag_refused",
+		reason=(
+			f"The `@Main Branch` moved onto the commit the `@Staging Branch` holds, and the tag `{tag}` was not "
+			f"made, so the `@Release` is half made. Run `@Make a Release` again to make the tag. {said}"
+		),
+	)
+
+
+def _refused(base: dict, *, reason: str, status: str = "refused", **extra: object) -> dict:
+	return {**base, "ok": False, "status": status, "reason": reason, **extra}
+
+
+def _version_control_branches_on_remote(remote: github_forge_py_module.Remote) -> dict:
+	return {
+		"main_branch": github_forge_py_module.version_control_branch_commit(remote, version_control_branch=_MAIN_BRANCH),
+		"staging_branch": github_forge_py_module.version_control_branch_commit(remote, version_control_branch=_STAGING_BRANCH),
+		"tags": github_forge_py_module.tags(remote, prefix=_TAG_LETTER),
+	}
+
+
+def _version_control_branches_on_machine() -> dict:
+	version_control_branches = {}
+	for version_control_branch, said in ((_MAIN_BRANCH, "`@Main Branch`"), (_STAGING_BRANCH, "`@Staging Branch`")):
+		version_control_branches[version_control_branch] = version_control_py_module.commit_of(f"refs/heads/{version_control_branch}")
+		if version_control_branches[version_control_branch] is None:
+			raise RuntimeError(f"this `@Grove` has no {said}")
+	return {
+		"main_branch": version_control_branches[_MAIN_BRANCH],
+		"staging_branch": version_control_branches[_STAGING_BRANCH],
+		"tags": grove_version_control_py_module.release_tags(),
+	}

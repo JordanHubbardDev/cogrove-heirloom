@@ -1,0 +1,340 @@
+# DaySteward Reminder Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import daysteward_reminder_py_module
+```
+
+---
+
+## DATABASE_TABLE
+
+The name of the `@Database Table` of `@DaySteward Reminder`, for each `@LocalDb` operation on a reminder.
+
+### Type
+
+str
+
+---
+
+## checked_reminder
+
+The row a reminder is stored as, once it passes each rule of `@DaySteward Reminder`: its event is Attending and still to end, its time is one the event allows, and its alert is one `@DaySteward Alert` can show. The row holds a `title` and a `body` only where the reminder was given them.
+
+### Use
+
+```
+checked_reminder(
+	<reminder>,
+	now=<now>
+)
+```
+
+### Arguments Table
+
+#### reminder
+
+##### Description
+
+A reminder, keyed as `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder` keys one.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### now
+
+##### Description
+
+The time its event is judged at, in `@Machine - Time`, for whether the event has ended.
+
+##### Required
+
+##### Type
+
+datetime
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for a `reminder` that `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder` refuses, and as `@DaySteward Alert Py Module Wrapper - checked_alert` raises it for its alert. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+
+---
+
+## alert_columns
+
+The columns of the `@Database Table` one alert is stored in: its `title` and `body` as they are, and its `opens` and `buttons` as JSON text, or `None` where it has none.
+
+### Use
+
+```
+alert_columns(
+	<alert>
+)
+```
+
+### Arguments Table
+
+#### alert
+
+##### Description
+
+An alert, as `@DaySteward Alert Py Module Wrapper - checked_alert` returns it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## stored_alert
+
+The alert one row of the `@Database Table` holds, as `{title, body, opens, buttons}`. A reminder of an event holds `None` for each word it takes from the event, so its alert goes through `event_alert` before `@DaySteward Alert Py Module Wrapper - fire_alert` takes it.
+
+### Use
+
+```
+stored_alert(
+	<reminder>
+)
+```
+
+### Arguments Table
+
+#### reminder
+
+##### Description
+
+A row of the `@Database Table`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for an `opens` or `buttons` that holds text that is not JSON.
+
+---
+
+## event_alert
+
+The alert of a reminder of an event as it shows: the `title` and `body` the reminder holds, and in place of each it holds none of, the event's title, or when the event starts and where.
+
+### Use
+
+```
+event_alert(
+	<alert>,
+	event=<event>,
+	beside=<beside>
+)
+```
+
+### Arguments Table
+
+#### alert
+
+##### Description
+
+The alert the reminder holds, as `stored_alert` returns it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### event
+
+##### Description
+
+The reminder's event, as a row of the `@Database Table` of `@DaySteward Event`.
+
+##### Required
+
+##### Type
+
+dict
+
+#### beside
+
+##### Description
+
+The time the alert shows at, which the event's start is said beside, as `said_time` says it.
+
+##### Required
+
+##### Type
+
+datetime
+
+### Returns
+
+#### Type
+
+dict
+
+---
+
+## remove_unfired
+
+Removes each reminder of one event that is still to fire, per `@DaySteward Reminder - Event Reminders`, and returns how many it removed. One that has fired stays.
+
+### Use
+
+```
+remove_unfired(
+	<event_key>
+)
+```
+
+### Arguments Table
+
+#### event_key
+
+##### Description
+
+The key of the `@DaySteward Event` the reminders are set for.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+int
+
+### Raises
+
+`ValueError` for a `@Database Table` the live database lacks. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+
+---
+
+## said_time
+
+A time as an alert says it: `at 15:00` where it falls on the day of `beside`, and `<weekday>, <month> <day>, at 15:00` on any other.
+
+### Use
+
+```
+said_time(
+	<moment>,
+	beside=<beside>
+)
+```
+
+### Arguments Table
+
+#### moment
+
+##### Positional
+
+##### Required
+
+##### Type
+
+datetime
+
+#### beside
+
+##### Description
+
+The time the alert shows at. A `moment` in another year carries its year.
+
+##### Required
+
+##### Type
+
+datetime
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## said_day
+
+A day as an alert says it: `<weekday>, <month> <day>`, with its year where that differs from the year of `beside`.
+
+### Use
+
+```
+said_day(
+	<moment>,
+	beside=<beside>
+)
+```
+
+### Arguments Table
+
+#### moment
+
+##### Positional
+
+##### Required
+
+##### Type
+
+datetime
+
+#### beside
+
+##### Description
+
+The time the alert shows at.
+
+##### Required
+
+##### Type
+
+datetime
+
+### Returns
+
+#### Type
+
+str

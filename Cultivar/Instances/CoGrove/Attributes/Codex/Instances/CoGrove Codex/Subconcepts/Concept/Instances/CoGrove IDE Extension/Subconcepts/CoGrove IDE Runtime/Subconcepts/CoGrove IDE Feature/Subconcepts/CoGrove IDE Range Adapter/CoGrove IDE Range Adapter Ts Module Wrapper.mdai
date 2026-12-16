@@ -1,0 +1,87 @@
+# CoGrove IDE Range Adapter Ts Module Wrapper
+
+---
+
+## Import
+
+```typescript
+import { … } from "cogrove_ide_range_adapter_ts_module";
+```
+
+---
+
+## findConceptReferences
+
+### Use
+
+```
+findConceptReferences(
+	<document>
+)
+```
+
+### Arguments Table
+
+#### document
+
+##### Positional
+
+##### Required
+
+##### Type
+
+vscode.TextDocument
+
+### Returns
+
+#### Type
+
+ConceptReference[]
+
+---
+
+## ConceptReference
+
+`{ stem, stemRange: vscode.Range, mdaiHeading: string | null, mdaiHeadingPath: string[], mdaiHeadingRange: vscode.Range | null, fullRange: vscode.Range }`
+
+---
+
+## mdaiHeadingSpans
+
+Every `@Mdai Heading` in `document`, each with the lines that it and its `@Mdai Heading - Body` span.
+
+### Use
+
+```
+mdaiHeadingSpans(
+	<document>
+)
+```
+
+### Arguments Table
+
+#### document
+
+##### Positional
+
+##### Required
+
+##### Type
+
+vscode.TextDocument
+
+### Returns
+
+#### Type
+
+MdaiHeadingSpan[]
+
+---
+
+## MdaiHeadingSpan
+
+`{ line, level, mdaiHeading, mdaiHeadingRange: vscode.Range, endLine, separatorLine }`
+
+`endLine` is the line before the next `@Mdai Heading` of the same or higher level, or the last line of the document.
+
+`separatorLine` is the `---` line introducing an H2, or `undefined` for any other `@Mdai Heading` and for an H2 without one.

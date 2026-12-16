@@ -1,0 +1,27 @@
+# Database Table
+
+Any `SQL`-based database table.
+
+---
+
+## Schema
+
+The `## Column`s each `## Row` has.
+
+---
+
+## Column
+
+One named value each `## Row` has a place for, of one type.
+
+---
+
+## Row
+
+One entry of a `@Database Table`: what it holds for each `## Column`.
+
+---
+
+## Record
+
+Values of one `## Row`, named by `## Column`, as they are given to a `@Database Table` or read from it.

@@ -1,0 +1,18 @@
+# Folder Layout Partial Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+````
+```
+[ Root folder ]/
+├── [ Folder or file ]    ← [ What it holds. ]
+│   └── [ ... | Repeat down to each file. ]
+└── [ ... | Repeat for each entry. ]
+```
+````

@@ -1,0 +1,125 @@
+# Dispatch an Agent Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import dispatch_an_agent_py_module
+```
+
+---
+
+## dispatch_an_agent
+
+`@Dispatch an Agent`, through `@Coding Agent Harness Py Module Wrapper - run_headless`. Enforces a depth-5 recursion guard. Raises `ValueError` when `arguments` is not a dict or `tier` is blank. Raises `RuntimeError` on a `concept` that carries no `@Skill` or depth exceeded, and `@Coding Agent Harness Py Module Wrapper - CodingAgentHarnessError`, a `RuntimeError`, wherever `run_headless` raises it.
+
+### Use
+
+```
+dispatch_an_agent(
+	concept=<concept>,
+	arguments=<arguments>,
+	tier=<tier>,
+	timeout=<timeout>,
+	environ=<environ>
+)
+```
+
+### Arguments Table
+
+#### concept
+
+##### Description
+
+The `@Concept` that carries the `@Skill` — `Review The System` dispatches `@Review The System Skill`.
+
+##### Required
+
+##### Type
+
+str
+
+#### arguments
+
+##### Description
+
+Opaque context for the `@Skill`, stringified into the prompt as JSON. `None` is treated as `{}`.
+
+##### Type
+
+dict | None
+
+##### Default
+
+None
+
+#### tier
+
+##### Type
+
+str
+
+##### Values
+
+A tier of `@Coding Agent Harness - AI Model Tiers` — `Assistant`, `Coding`, or `Review`, with or without the trailing `Tier`.
+
+##### Default
+
+DEFAULT_TIER
+
+#### timeout
+
+##### Type
+
+float | None
+
+##### Values
+
+Positive seconds, or `None` / `0` to disable the kill timer.
+
+##### Default
+
+DEFAULT_TIMEOUT
+
+#### environ
+
+##### Description
+
+The whole environment the dispatch reads and the child inherits. Defaults to the process environment.
+
+##### Type
+
+Mapping[str, str] | None
+
+##### Default
+
+None
+
+### Returns
+
+The fields of `@Coding Agent Harness Py Module Wrapper - Reply`, as a dict: `{ok, text, ai_session_id, model, raw, exit_code, stderr}`.
+
+#### Type
+
+dict[str, Any]
+
+---
+
+## DEFAULT_TIMEOUT
+
+Default dispatch timeout in seconds (10 min). Overridable per `dispatch_an_agent` call and via the `--timeout` flag of `@Dispatch an Agent Py Script Wrapper`.
+
+### Type
+
+float
+
+---
+
+## DEFAULT_TIER
+
+Default dispatch tier, `@Coding Agent Harness - AI Model Tiers - Assistant Tier`. Overridable per `dispatch_an_agent` call and via the `--tier` flag of `@Dispatch an Agent Py Script Wrapper`.
+
+### Type
+
+str

@@ -1,0 +1,7 @@
+# Local Cron Router
+
+---
+
+## Something That Will Need Running Again
+
+A `@Cron Schedule` beside any `@Concept` fires a `@Py Script` on a cadence, and the runs missed while the `@Machine` slept come together as one late run.

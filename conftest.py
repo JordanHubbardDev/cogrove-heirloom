@@ -1,0 +1,97 @@
+import json
+from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, contextmanager
+from pathlib import Path
+
+import pytest
+
+import py_bootstrap
+
+import concept_py_module
+import create_a_grove_py_module
+import version_control_py_module
+
+
+# A copy of the tracked files of this `@Grove` under `folder`, with a
+# `@Version Control Repository` of its own, which each `@Py Module` reads as the `@Grove` until the
+# block ends. Only the files are a copy: the code that runs is still the code
+# of this `@Grove`.
+@contextmanager
+def _test_grove(folder: Path) -> Iterator[Path]:
+	copy = folder / "Grove"
+	create_a_grove_py_module.copy_tracked(source=py_bootstrap.GROVE_FOLDER_ROOT, destination=copy)
+	with pytest.MonkeyPatch.context() as patch:
+		for role in ("AUTHOR", "COMMITTER"):
+			patch.setenv(f"GIT_{role}_NAME", "t")
+			patch.setenv(f"GIT_{role}_EMAIL", "t@t")
+		for args in (("init", "-q", "-b", "dev"), ("add", "-A"), ("commit", "-q", "-m", "root")):
+			version_control_py_module.run_git(*args, root=copy)
+		patch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", copy)
+		# Each `@Facet` of the `@Cultivar - Ecosystem` is read once per process, so what was read is forgotten
+		# on the way in, and again on the way out.
+		concept_py_module.forget_ecosystem()
+		try:
+			yield copy
+		finally:
+			concept_py_module.forget_ecosystem()
+
+
+# A test that changes the `@Grove` asks for `test_grove` by name and changes
+# the copy, which lasts for that one test.
+@pytest.fixture
+def test_grove(tmp_path: Path) -> Iterator[Path]:
+	with _test_grove(tmp_path) as copy:
+		yield copy
+
+
+# Cases that share one copy open it themselves, from a fixture of wider
+# scope: `with open_test_grove(folder) as grove:`. The copy is the `@Grove`
+# only inside that block.
+@pytest.fixture(scope="session")
+def open_test_grove() -> Callable[[Path], AbstractContextManager[Path]]:
+	return _test_grove
+
+
+# `@Py Gate` reads each failure of a run from the file `--failures-file` names, one
+# JSON object a line, since what pytest prints is written for people.
+def pytest_addoption(parser: pytest.Parser) -> None:
+	parser.addoption("--failures-file", default=None, help="write each failure as a line of JSON to this file")
+
+
+def pytest_configure(config: pytest.Config) -> None:
+	failures_file = config.getoption("failures_file")
+	if failures_file:
+		config.pluginmanager.register(_FailureRecorder(Path(failures_file)), "failure-recorder")
+
+
+class _FailureRecorder:
+	def __init__(self, path: Path) -> None:
+		self.path = path
+		path.write_text("", encoding="utf-8")
+
+	def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
+		self._record(report)
+
+	def pytest_collectreport(self, report: pytest.CollectReport) -> None:
+		self._record(report)
+
+	def _record(self, report: pytest.TestReport | pytest.CollectReport) -> None:
+		if not report.failed:
+			return
+		crash = getattr(report.longrepr, "reprcrash", None)
+		location = getattr(report, "location", None)
+		# A failure with no crash, such as an error of collection, ends its report with
+		# what went wrong, after the `E` that marks an error line.
+		said = [line.removeprefix("E").strip() for line in str(report.longrepr or "").strip().splitlines()]
+		failure = {
+			"nodeid": report.nodeid,
+			"when": getattr(report, "when", "collect"),
+			# pytest counts the line of a location from 0.
+			"path": location[0] if location else report.nodeid.split("::")[0],
+			"line": location[1] + 1 if location and location[1] is not None else None,
+			"crash_path": str(crash.path) if crash else None,
+			"crash_line": crash.lineno if crash else None,
+			"message": crash.message if crash else (said[-1] if said else ""),
+		}
+		with self.path.open("a", encoding="utf-8") as out:
+			out.write(json.dumps(failure) + "\n")

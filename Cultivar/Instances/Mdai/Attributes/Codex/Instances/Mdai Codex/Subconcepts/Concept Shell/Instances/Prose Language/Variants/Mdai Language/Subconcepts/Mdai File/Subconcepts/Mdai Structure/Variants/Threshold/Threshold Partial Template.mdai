@@ -1,0 +1,16 @@
+# Threshold Partial Template
+
+---
+
+## Instructions
+
+---
+
+## Format
+
+```mdai
+## [ Threshold name ] Threshold
+
+[ `@Threshold - Question` ] [ `@Threshold - Default` | Same paragraph, often as the closing sentence. ]
+
+```

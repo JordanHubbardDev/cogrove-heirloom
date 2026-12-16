@@ -1,0 +1,16 @@
+{
+	"files.eol": "\n",
+	"files.insertFinalNewline": true,
+	"explorer.decorations.colors": false,
+	"cSpell.words": [
+		"cogrove",
+		"extrapolatable",
+		"localdb",
+		"mdai",
+		"pycli",
+		"Subconcepts",
+		"writeset"
+	],
+	"python.REPL.enableREPLSmartSend": false,
+	"python.terminal.useEnvFile": true
+}

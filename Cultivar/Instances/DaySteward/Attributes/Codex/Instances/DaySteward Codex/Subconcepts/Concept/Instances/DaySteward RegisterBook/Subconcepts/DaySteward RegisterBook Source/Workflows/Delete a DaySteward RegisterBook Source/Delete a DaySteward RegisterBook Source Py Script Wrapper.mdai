@@ -1,0 +1,42 @@
+# Delete a DaySteward RegisterBook Source Py Script Wrapper
+
+Drop one source: its `@Artifact`, each event the calendar holds from it, and each reminder still to fire for one of them.
+
+---
+
+## Use
+
+```
+pycli delete_a_daysteward_registerbook_source_py_script
+	--source <The source's name>
+```
+
+---
+
+## Arguments Table
+
+### source
+
+#### Description
+
+The name of the `@Artifact` of the source. Run it once `@The User` confirms that the source's events go with it.
+
+#### Required
+
+#### Type
+
+str
+
+---
+
+## Returns
+
+`{"source", "events", "reminders", "record"}`: the source's name, how many events and how many unfired reminders were removed, and the `@Grove - Path` its `@Artifact` had.
+
+---
+
+## Invocation
+
+```
+pycli delete_a_daysteward_registerbook_source_py_script --source "<source>"
+```

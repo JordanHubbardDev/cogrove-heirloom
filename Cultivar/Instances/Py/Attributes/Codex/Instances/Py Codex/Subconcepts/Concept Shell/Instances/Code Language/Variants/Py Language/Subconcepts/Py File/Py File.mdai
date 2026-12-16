@@ -1,0 +1,11 @@
+# Py File
+
+What each Python file of a `@Grove` has in common, whatever `@Facet` it is, or none.
+
+---
+
+## Contract
+
+A file run from the command line interface runs the same from inside Python, given the same arguments.
+
+A `@Function` acts on the `@Grove` it is given, and on the one it runs in when given none.

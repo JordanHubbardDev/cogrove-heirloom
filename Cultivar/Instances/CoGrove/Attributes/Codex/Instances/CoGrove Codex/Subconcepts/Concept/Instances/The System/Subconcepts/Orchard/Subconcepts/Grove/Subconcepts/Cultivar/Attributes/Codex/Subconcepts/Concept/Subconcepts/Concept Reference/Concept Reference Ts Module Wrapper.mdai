@@ -1,0 +1,119 @@
+# Concept Reference Ts Module Wrapper
+
+Finds each `@Concept Reference` in a text. It implements the same rules of `@Concept Reference Py Module`, but runs in a fraction of the time, and gives the same answer. The editor asks for parsing on every keystroke, and starting Python takes about a fifth of a second before it does any work. This reads a whole `.mdai` file in a fraction of a millisecond.
+
+---
+
+## Import
+
+```typescript
+import { … } from "concept_reference_ts_module";
+```
+
+---
+
+## findConceptReferences
+
+Each `@Concept Reference` in `text`, in order. A match whose stem does not fit `@Concept Standard - Naming Convention - Shape` is left out.
+
+### Use
+
+```
+findConceptReferences(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+ConceptReference[]
+
+---
+
+## ConceptReference
+
+One `@Concept Reference` as character offsets into the scanned text: `stem` with `stemStart` / `stemEnd`; `mdaiHeading`, the text after the first ` - `, with `mdaiHeadingStart` / `mdaiHeadingEnd` and its segments as `mdaiHeadingPath` (`null`, `null`, and `[]` without one); and `fullStart` / `fullEnd` around the whole backtick form.
+
+---
+
+## unmarkConceptReferences
+
+`text` with the backticks and `@` of each `@Concept Reference` taken off, so `` `@<Name>` `` reads as `<Name>`.
+
+### Use
+
+```
+unmarkConceptReferences(
+	<text>
+)
+```
+
+### Arguments Table
+
+#### text
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+string
+
+---
+
+## isConceptNameShape
+
+Whether `name` fits `@Concept Standard - Naming Convention - Shape`.
+
+### Use
+
+```
+isConceptNameShape(
+	<name>
+)
+```
+
+### Arguments Table
+
+#### name
+
+##### Positional
+
+##### Required
+
+##### Type
+
+string
+
+### Returns
+
+#### Type
+
+boolean
+
+---
+
+## CONCEPT_NAME_SHAPE_REGEX
+
+The pattern `isConceptNameShape` tests.

@@ -1,0 +1,66 @@
+# Review Facets for a Concept Skill
+
+---
+
+## Use
+
+```
+`@Review Facets for a Concept Skill`
+`@Concept`: <Concept>
+```
+
+---
+
+## Arguments Table
+
+### `@Concept`
+
+#### Description
+
+The `@Concept` to review. You read each file of it against `@The System`.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference`.
+
+---
+
+## Goal
+
+Give a `@Concept` the files it should have, with each thing it says in the one that holds it.
+
+---
+
+## Preparation
+
+### Learn What It Is
+
+Read the `@Concept`, code included. Go on when you could lay out the `@Concept - Folder` from nothing: which files it would have, and what each would say.
+
+### Learn What Each `@Facet` Is For
+
+`@Facet Digest - Facet Routing` says what each `@Facet` holds, and the `@Facet - Schema` of each says when a `@Concept` carries one. `@Facet Standard` says how a file is named for its `@Facet`, and which file gives way where two disagree. `@System Probe` says which `@Facet` each file plays now.
+
+---
+
+## The Steps
+
+### Set It Right
+
+You can write whatever the work needs. Most often that is which files the `@Concept` has, and what they say.
+
+`@Review a Facet for a Concept Skill` holds one file to its `@Facet`.
+
+---
+
+## Completeness Condition
+
+Whoever knows the `@Concept`, and what each `@Facet` is for, could name its files before opening the `@Concept - Folder`. In each they would find what they went there for, and find it nowhere else. Each file is one they would point to as what its `@Facet` looks like. Whoever is sent to the `@Concept` from elsewhere still finds what they were sent for. Nothing worth saying was lost.
+
+---
+
+## Returns
+
+`@AI Chat - Report`

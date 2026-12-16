@@ -1,0 +1,109 @@
+# DaySteward Alert Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import daysteward_alert_py_module
+```
+
+---
+
+## checked_alert
+
+One alert, whole and in shape: `{title, body, opens, buttons}`, with each text trimmed, a missing `opens` and a missing or blank `body` as `None`, and missing `buttons` as an empty list. What it returns is what `fire_alert` takes, so an alert kept to fire later is checked as it is kept.
+
+### Use
+
+```
+checked_alert(
+	<alert>
+)
+```
+
+### Arguments Table
+
+#### alert
+
+##### Description
+
+An alert, per `checked_alert - Alert`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError` for an alert that is not an object, one that holds a key other than `title`, `body`, `opens` and `buttons`, or one with no `title`, and for any part of an alert out of shape: a `title` or a button's `label` that is blank or not text, a `body` that is not text, a link that is not `{"chat": <prompt>}` or holds a blank prompt, `buttons` that is not a list or holds more than 5, or a button that is not exactly `{label, opens}`.
+
+### Alert
+
+#### title
+
+Text, and the one value an alert needs.
+
+#### body
+
+Text under the title.
+
+#### opens
+
+The one link a click on the body opens. A link is `{"chat": <prompt>}`, an `@AI Chat - Link` with that prompt filled in.
+
+#### buttons
+
+A list of at most 5, each `{label, opens}`: the button's text, and the link it opens.
+
+---
+
+## fire_alert
+
+Shows one alert per `@DaySteward Alert`, and returns `{shown, why}`. `shown` says whether the `@Operating System` took the alert. `why` says why it did not, and is `None` otherwise.
+
+On an `@Operating System` with no way to show an alert, it shows nothing and returns `shown` as false.
+
+### Use
+
+```
+fire_alert(
+	<alert>
+)
+```
+
+### Arguments Table
+
+#### alert
+
+##### Description
+
+An alert, per `checked_alert - Alert`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+`ValueError`, as `checked_alert` raises it. An `@Operating System` that fails to show the alert raises nothing.

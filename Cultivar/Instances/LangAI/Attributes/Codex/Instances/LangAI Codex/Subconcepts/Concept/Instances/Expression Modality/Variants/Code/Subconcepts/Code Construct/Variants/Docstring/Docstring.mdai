@@ -1,0 +1,5 @@
+# Docstring
+
+The outward-facing contract of a programming construct, written in prose. It holds to `@Intent Over Implementation`, saying what the construct is *for* rather than narrating the code.
+
+---

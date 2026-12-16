@@ -1,0 +1,29 @@
+# Discard a Trial Work Grove
+
+Remove a `@Trial Work Grove` and its `@Trial Work Grove - Branch`, with all they hold.
+
+---
+
+## Everything Goes
+
+A discard checks nothing a trial holds. Uncommitted work, each commit on the `@Trial Work Grove - Branch`, and each `@Artifact` are deleted, with no history to bring one back.
+
+---
+
+## A Trial Alone
+
+A `@Work Grove` on any `@Version Control Branch` but the `@Trial Work Grove - Branch` of its name is refused and left as it is.
+
+---
+
+## Nothing Outside It
+
+A trial holding a link to a folder outside it is refused until the link is removed, since a removal could delete through the link.
+
+---
+
+## As a Retire Does
+
+`@Retire a Work Grove - Where It Runs`
+`@Retire a Work Grove - A Removal Git Cannot Finish`
+`@Retire a Work Grove - Rerun`

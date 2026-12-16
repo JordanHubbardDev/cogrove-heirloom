@@ -1,0 +1,37 @@
+# Orchard Directory Web Builder Site
+
+The `@Web Builder Site` of the `@Heirloom`: one page that lists each `@Grove` of the `@Orchard`.
+
+---
+
+## What It Is For
+
+One address for the `@Orchard`. Its page lists each `@Grove` with a link to the `@Grove`'s own address, as the last `@Sync a GroveHost Machine Entry Point` found them, read when the page is opened. A `@Grove` created today is listed today, since `@Create a Grove` runs that sync. It takes nothing in.
+
+Below the list, it gives the prompts that start the work of the `@Heirloom`, each to paste into `@AI Chat` there with one click to copy it: `@Create a Grove`, and `@Sync Heirloom`.
+
+---
+
+## Who Opens It
+
+`@The User`, to reach each `@Grove` of theirs from one place.
+
+---
+
+## How It Looks
+
+As `@CoGrove Cultivar Brand` says, in the look of `@CoGrove Web Builder Site`: the mark at the top, Paper for the ground, Ink for the text, Leaf for the mark, each rule and each copy button, and Bark for the small labels. Each `@Grove` is a row with an Ink outline, marked with a small ring stood on its corner, taken from the mark. The page stays light whatever the browser asks, since the mark loses its outline on Ink.
+
+---
+
+## Assets Table
+
+### Site.js
+
+#### Path
+
+`Assets/site.js`
+
+#### Description
+
+Its copy of the JavaScript of the `@Web Builder Site - Starter Site`, which reads the list that holds each `@Grove` into the page. It adds a copy button beside each prompt.

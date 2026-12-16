@@ -1,0 +1,35 @@
+# Skill Wrapper File Template
+
+---
+
+## Instructions
+
+Each `@Executable Argument - Description` takes the `Caller` lens.
+
+`@Skill Wrapper Digest` has what to look for in each part.
+
+---
+
+## Format
+
+````mdai
+# [ `@Mdai File Title` ]
+
+[ `@Skill Wrapper - Definition` | Omit when there is none. ]
+
+---
+
+[ `@Executable Contract Partial Template` | Its Use and Arguments Table alone. ]
+
+---
+
+## Outcome
+
+[ `@Skill Wrapper - Outcome` | Omit when there is none. ]
+
+---
+
+## Promise
+
+[ `@Skill Wrapper - Promise` ]
+````

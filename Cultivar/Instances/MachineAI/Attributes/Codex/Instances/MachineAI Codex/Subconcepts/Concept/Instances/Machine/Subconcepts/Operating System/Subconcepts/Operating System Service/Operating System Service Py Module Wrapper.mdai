@@ -1,0 +1,563 @@
+# Operating System Service Py Module Wrapper
+
+---
+
+## Import
+
+```python
+import operating_system_service_py_module
+```
+
+---
+
+## ServiceKind
+
+Frozen `name`, `title`, `orchard` and `command`, for one `@Operating System Service - Kind`. `name` is lowercase words joined by hyphens, and names each file and service of the kind. `title` is how the kind is said in prose. `orchard` is the `@Orchard` `@Folder - Root` that holds each `@Grove`. `command` is the program and what it is always started on, each a path from the `@Grove` `@Folder - Root`, and the `@Operating System Service - Words` follow it.
+
+---
+
+## install_files
+
+Each file that has to be in place before a service of `kind` is started, as `{name, path, text}`. Writing one takes root.
+
+### Use
+
+```
+install_files(
+	<kind>,
+	user=<user>,
+	system_folder=<system_folder>
+)
+```
+
+### Arguments Table
+
+#### kind
+
+##### Positional
+
+##### Required
+
+##### Type
+
+ServiceKind
+
+#### user
+
+##### Description
+
+The name of the account of `@The User`.
+
+##### Required
+
+##### Type
+
+str
+
+#### system_folder
+
+##### Description
+
+The folder that stands for `/`. Defaults to `/`.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+list[dict]
+
+### Raises
+
+`@Operating System Py Module Wrapper - OperatingSystemError` on an `@Operating System` with no way to keep a service within its bounds. `ValueError` where the path of the `@Orchard` holds a character the `@Operating System` would misread, and where `user` is no name an account can have.
+
+---
+
+## view_file
+
+The file that gives a service a package installed its `@Operating System Service - View` of `orchard`, as `{name, path, text}`. Writing it takes root.
+
+### Use
+
+```
+view_file(
+	<service>,
+	title=<title>,
+	orchard=<orchard>,
+	owner=<owner>,
+	system_folder=<system_folder>
+)
+```
+
+### Arguments Table
+
+#### service
+
+##### Description
+
+The name its package gives the service.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### title
+
+##### Description
+
+How the service is said in prose.
+
+##### Required
+
+##### Type
+
+str
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`.
+
+##### Required
+
+##### Type
+
+Path
+
+#### owner
+
+##### Description
+
+Who gives the view, in lowercase, which names the file.
+
+##### Required
+
+##### Type
+
+str
+
+#### system_folder
+
+##### Description
+
+As `install_files` takes it.
+
+##### Type
+
+Path | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+As `install_files` raises.
+
+---
+
+## install_file_lacks
+
+What one file of `install_files` or `view_file` lacks on this `@Machine`, in words: it is missing, cannot be read, differs by a byte, or is in place and not turned on. `None` where it lacks nothing. It reads, and changes nothing.
+
+### Use
+
+```
+install_file_lacks(
+	<install_file>,
+	run=<run>
+)
+```
+
+### Arguments Table
+
+#### install_file
+
+##### Description
+
+As `install_files` or `view_file` returns it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict
+
+#### run
+
+##### Description
+
+What runs a `@Command - Line`, called as `@Py Lib Py Module Wrapper - run_command_line` is. Defaults to it.
+
+##### Type
+
+Callable[..., subprocess.CompletedProcess[str]] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+str | None
+
+---
+
+## service_state
+
+How a service a package installed stands, as `{installed, running, starts_with_machine}`, each true or false.
+
+### Use
+
+```
+service_state(
+	<service>,
+	run=<run>
+)
+```
+
+### Arguments Table
+
+#### service
+
+##### Description
+
+As `view_file` takes it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+str
+
+#### run
+
+##### Description
+
+As `install_file_lacks` takes it.
+
+##### Type
+
+Callable[..., subprocess.CompletedProcess[str]] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict[str, bool]
+
+### Raises
+
+`@Operating System Py Module Wrapper - OperatingSystemError` where the `@Operating System` has no way to keep a service, or does not answer for one.
+
+---
+
+## service_name
+
+What the `@Operating System` calls the service of `kind` in `grove`.
+
+### Use
+
+```
+service_name(
+	<kind>,
+	grove=<grove>
+)
+```
+
+### Arguments Table
+
+#### kind
+
+##### Positional
+
+##### Required
+
+##### Type
+
+ServiceKind
+
+#### grove
+
+##### Description
+
+The `@Grove` `@Folder - Root`, inside the `@Orchard` of `kind`.
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+str
+
+### Raises
+
+`@Operating System Py Module Wrapper - OperatingSystemError` on an `@Operating System` with no way to keep a service within its bounds.
+
+---
+
+## service_is_kept
+
+Whether the last `sync_services` left `grove` a service of `kind`. One that `@The User` stopped since is still kept.
+
+### Use
+
+```
+service_is_kept(
+	<kind>,
+	grove=<grove>
+)
+```
+
+### Arguments Table
+
+#### kind
+
+##### Positional
+
+##### Required
+
+##### Type
+
+ServiceKind
+
+#### grove
+
+##### Description
+
+As `service_name` takes it.
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+bool
+
+### Raises
+
+As `service_name` raises.
+
+---
+
+## service_runs
+
+Whether the service of `kind` in `grove` is running now.
+
+### Use
+
+```
+service_runs(
+	<kind>,
+	grove=<grove>,
+	run=<run>
+)
+```
+
+### Arguments Table
+
+#### kind
+
+##### Positional
+
+##### Required
+
+##### Type
+
+ServiceKind
+
+#### grove
+
+##### Description
+
+As `service_name` takes it.
+
+##### Required
+
+##### Type
+
+Path
+
+#### run
+
+##### Description
+
+As `install_file_lacks` takes it.
+
+##### Type
+
+Callable[..., subprocess.CompletedProcess[str]] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+bool
+
+### Raises
+
+As `service_name` raises.
+
+---
+
+## restart_service
+
+Restarts the service of `kind` in `grove`, with no password asked.
+
+### Use
+
+```
+restart_service(
+	<kind>,
+	grove=<grove>,
+	run=<run>
+)
+```
+
+### Arguments Table
+
+#### kind
+
+##### Positional
+
+##### Required
+
+##### Type
+
+ServiceKind
+
+#### grove
+
+##### Description
+
+As `service_name` takes it.
+
+##### Required
+
+##### Type
+
+Path
+
+#### run
+
+##### Description
+
+As `install_file_lacks` takes it.
+
+##### Type
+
+Callable[..., subprocess.CompletedProcess[str]] | None
+
+##### Default
+
+None
+
+### Raises
+
+`@Operating System Py Module Wrapper - OperatingSystemError` where the `@Operating System` refuses, in its words, and as `service_name` raises.
+
+---
+
+## sync_services
+
+Brings every service of `kind` in line with `words`: starts each new one, restarts each whose words changed, stops each that `words` leaves out, and touches no other. Returns `{written, removed, started, restarted, failed}`. `written`, `removed`, `started` and `restarted` are each a list of what `service_name` gives, and `written` is each one whose words were written. `failed` gives the reason for each service the `@Operating System` would not start, restart or stop, by that name, and such a service holds no other back.
+
+### Use
+
+```
+sync_services(
+	<kind>,
+	words=<words>,
+	run=<run>
+)
+```
+
+### Arguments Table
+
+#### kind
+
+##### Positional
+
+##### Required
+
+##### Type
+
+ServiceKind
+
+#### words
+
+##### Description
+
+The whole of what is to run: each `@Grove` `@Folder - Root`, with its `@Operating System Service - Words`. No word holds a line break.
+
+##### Required
+
+##### Type
+
+dict[Path, Sequence[str]]
+
+#### run
+
+##### Description
+
+As `install_file_lacks` takes it.
+
+##### Type
+
+Callable[..., subprocess.CompletedProcess[str]] | None
+
+##### Default
+
+None
+
+### Returns
+
+#### Type
+
+dict
+
+### Raises
+
+As `service_name` raises. Nothing is written or stopped first.

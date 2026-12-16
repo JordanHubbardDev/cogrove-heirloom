@@ -1,0 +1,23 @@
+# Py Module
+
+Importable Python for a `@Concept` — the `@Py` realization of `@Executable Module`.
+
+---
+
+## Filename
+
+`<Concept> Py Module.py`.
+
+---
+
+## Programmatic Name
+
+Per `@Concept - Programmatic Name`: `import mdai_file_py_module`.
+
+---
+
+## Resolver
+
+`py_bootstrap` reads the `@Py Module Probe Cache` at startup and registers each entry in `sys.modules` under its programmatic name, via `importlib.util.spec_from_file_location`, so a `@Py Script` invocation walks the tree only on a miss. A duplicate name fails there. `pycli sync_probe_caches_py_script` regenerates the cache, and `@CoGrove Gate` fails when it is stale.
+
+A miss is a name the cache lacks, or one whose cached file is gone. It resolves from the tree by filename, so a moved `@Py Module` imports before the cache is regenerated.
