@@ -18,7 +18,7 @@ If a `@Work Grove` is not on the `@Trial Work Grove - Branch` that matches its n
 
 ## Nothing Outside It
 
-If a `@Trial Work Grove` links to a folder outside it, removal could delete files through the link. `@Discard a Trial Work Grove` refuses to proceed until the link is removed.
+Removing a `@Trial Work Grove` could delete files through a link to an outside folder, so `@Discard a Trial Work Grove` refuses to proceed until every such link is removed.
 
 ---
 

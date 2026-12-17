@@ -10,7 +10,7 @@ Remove a `@Trial Work Grove` and delete its `@Trial Work Grove - Branch`, with a
 pycli -C <primary grove path> discard_a_trial_work_grove_py_script <name>
 ```
 
-Run it from a shell whose folder is outside the trial.
+Run `@Discard a Trial Work Grove Py Script` from a shell whose folder is outside the `@Trial Work Grove`.
 
 ---
 
@@ -36,7 +36,7 @@ str
 
 ### Exit 0
 
-`discarded`, with `name`, `trial_work_grove_branch`, `work_grove` and `primary_grove_folder`.
+The result includes status `discarded` along with `name`, `trial_work_grove_branch`, `work_grove` and `primary_grove_folder`.
 
 ### Exit 1
 
@@ -62,17 +62,17 @@ The trial and its `@Trial Work Grove - Branch` are gone.
 
 #### Means
 
-The run is inside the trial. Nothing was removed. `reason` gives the `@Py CLI - Command - Line` to run instead.
+Nothing was removed because the run was inside the `@Trial Work Grove`. The `reason` field gives the `@Py CLI - Command - Line` to run instead.
 
 ### linked
 
 #### Means
 
-The trial holds a link to a folder outside it. Nothing was removed.
+Nothing was removed because the `@Trial Work Grove` contains a link to a folder outside it.
 
 #### Keys
 
-`links`, each `{"path", "target"}`.
+The `links` list contains `{"path", "target"}` for each link to an outside folder.
 
 ### remove_refused
 
@@ -84,7 +84,7 @@ Git refused the removal and removed nothing.
 
 #### Means
 
-The `@Folder` is no longer a `@Work Grove` of the `@Grove - Primary`. The `@Folder` still contains files that a process kept open while Git removed the rest. If the `@Trial Work Grove - Branch` still existed, Git deleted it.
+The `@Folder` is no longer a `@Work Grove` of the `@Grove - Primary` but still contains files a process kept open while Git removed the rest. Git deleted the `@Trial Work Grove - Branch` if it still existed.
 
 #### Keys
 

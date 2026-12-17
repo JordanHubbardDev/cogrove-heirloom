@@ -43,7 +43,7 @@ str
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or any `@Work Grove` other than the `@Trial Work Grove` being removed. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+Use the `@Folder` of the `@Grove - Primary` or any `@Work Grove` other than the `@Trial Work Grove` being removed. The default for `root` is `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -63,10 +63,10 @@ dict
 
 ### Raises
 
-Raises `DiscardATrialWorkGroveError` if `name` is invalid for a `@Work Grove`, neither the `@Folder` nor the `@Trial Work Grove - Branch` exists, the `@Work Grove` in that `@Folder` is not on the expected `@Trial Work Grove - Branch`, or a Git operation fails.
+`discard` raises `DiscardATrialWorkGroveError` if `name` is invalid for a `@Work Grove`, neither the `@Folder` nor the `@Trial Work Grove - Branch` exists, the `@Work Grove` in that `@Folder` is not on the expected `@Trial Work Grove - Branch`, or a Git operation fails.
 
 ---
 
 ## DiscardATrialWorkGroveError
 
-A `RuntimeError`.
+`DiscardATrialWorkGroveError` is a `RuntimeError`.

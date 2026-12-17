@@ -12,8 +12,8 @@
 
 ### It Ends
 
-The `@Agent` that planted a `@Trial Work Grove` uses `@Discard a Trial Work Grove` to remove it as soon as the `@Agent` has what it needs. The `@Agent` must remove the `@Trial Work Grove` by the end of its `@AI Session`. Removal deletes everything in the `@Trial Work Grove`.
+The `@Agent` that planted a `@Trial Work Grove` must use `@Discard a Trial Work Grove` to remove it as soon as the `@Agent` has what it needs and no later than the end of its `@AI Session`. Removal deletes everything in the `@Trial Work Grove`.
 
 ### Nothing Is Synced
 
-Each `@Artifact` in a `@Trial Work Grove` is a copy the `@Agent` can safely break. None of these copies are synced anywhere.
+Each `@Artifact` in a `@Trial Work Grove` is a copy the `@Agent` can safely break because the copy never syncs anywhere.
