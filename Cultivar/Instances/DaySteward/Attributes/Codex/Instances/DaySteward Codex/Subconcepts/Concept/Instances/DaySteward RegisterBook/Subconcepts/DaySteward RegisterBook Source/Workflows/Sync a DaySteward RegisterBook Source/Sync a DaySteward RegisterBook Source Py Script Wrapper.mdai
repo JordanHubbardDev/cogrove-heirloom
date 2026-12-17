@@ -47,7 +47,7 @@ bool
 
 #### Description
 
-Check the decisions for the open read without writing anything. Use the same input as `--read`.
+Use the same input as `--read` to check the decisions for the open read without writing anything.
 
 #### Type
 
@@ -57,7 +57,7 @@ json.loads
 
 #### Description
 
-Close the open read with a JSON object as described in `@Sync a DaySteward RegisterBook Source Py Module Wrapper - close_read`. Every key is optional.
+Close the open read with a JSON object as described in `@Sync a DaySteward RegisterBook Source Py Module Wrapper - close_read`. Every key in the JSON object is optional.
 
 Use `land` to list events from the read file to put on the calendar, each as `{key, batch, trouble}`. Use `events` to list each event the `@Agent` read directly, by column. Use `cancelled` to list the keys of events the source no longer lists.
 
@@ -87,7 +87,7 @@ str
 
 ### Check
 
-Returns `{"source"}` if `--read` would accept the same input with the calendar and read file as they are now.
+`--check` returns `{"source"}` if `--read` would accept the same input with the calendar and read file as they are now.
 
 ### Read
 
@@ -99,7 +99,7 @@ Returns `{"source"}` if `--read` would accept the same input with the calendar a
 
 ### Exit 1
 
-Returns `{"error": <message>}`. A refusal writes nothing. If `--read` fails partway through, some writes may remain. Closing the read again writes the same rows.
+`@Sync a DaySteward RegisterBook Source Py Script` returns `{"error": <message>}` on exit 1. A refusal writes nothing. If `--read` fails partway through, some writes may remain, but closing the read again writes the same rows.
 
 ---
 
