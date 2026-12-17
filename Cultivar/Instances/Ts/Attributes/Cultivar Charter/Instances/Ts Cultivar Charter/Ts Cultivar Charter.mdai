@@ -18,7 +18,7 @@ A `@Cultivar` can inherit a working TypeScript layer.
 
 ## Production
 
-`@Ts` is an adaptable foundation for building and shipping TypeScript across the `@Grove`. Its libraries and tools fit each implementation's technical environment and handle shared concerns without taking over the application.
+`@Ts` is an adaptable foundation for building and shipping TypeScript across the `@Grove`. The libraries and tools in `@Ts` fit each implementation's technical environment and handle shared concerns without taking over the application.
 
 ---
 
