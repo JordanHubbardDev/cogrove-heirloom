@@ -1,6 +1,6 @@
 # Heirloom
 
-The `@Grove` that `@The Publisher` passes down, so that every other one starts from something that already works.
+The `@Heirloom` is the `@Grove` that `@The Publisher` supplies and supports as a starting point for other applications. Its copy in each `@Orchard` coordinates the work those applications share on the `@Machine`.
 
 ---
 
@@ -58,4 +58,6 @@ A `@Grove` is planted from the `@Heirloom`, unless `@The User` chooses another.
 
 ## Serves the `@Orchard`
 
-Work that belongs to the whole `@Orchard` is done from the `@Heirloom`, the one `@Grove` that every `@Orchard` has.
+Work that belongs to the whole `@Orchard` runs from the `@Grove` in the place reserved for the `@Heirloom` (`@Orchard - Place`). That copy can serve the `@Orchard` before `@The User` plants a single application.
+
+`@The Publisher` can develop the same application in another clone on the same `@Machine`. Even when both copies come from the same `@Remote Repository`, only the one in the reserved place acts for the whole `@Orchard`.

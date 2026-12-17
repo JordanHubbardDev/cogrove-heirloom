@@ -18,7 +18,7 @@ A `@Grove` is one application with its own full copy of the `@Code` and `@Prose`
 
 #### `@Heirloom`
 
-Every planted `@Grove` descends from the `@Heirloom`, the `@Grove` that `@The Publisher` passes down.
+Every planted `@Grove` descends from the `@Heirloom`, the `@Grove` that `@The Publisher` passes down. Each `@Orchard` sets one copy apart to coordinate what the applications share on the `@Machine` (`@Orchard - Place`).
 
 `@The User` leaves the `@Heirloom` as they cloned it. A `@Grove` takes in changes from the `@Heirloom` only when `@The User` asks.
 
@@ -50,7 +50,7 @@ The long paths in a `@Grove` spell out each relationship, so you can trace a `@C
 
 ##### An `@Instance` Travels and an `@Artifact` Stays
 
-An `@Instance` and an `@Artifact` each represent one thing of the kind their parent defines. An `@Instance` is committed and travels with its `@Cultivar`, while an `@Artifact` belongs to `@The User` and stays on their `@Machine`.
+An `@Instance` and an `@Artifact` each represent one thing of the kind their parent defines. An `@Instance` travels with the shared work. A `@Cultivar` travels with its `@Grove`, and each `@Grove` has a history of its own. An `@Artifact` stays with `@The User` on their `@Machine` in `@Artifact History`.
 
 #### Each File Plays a `@Facet`
 

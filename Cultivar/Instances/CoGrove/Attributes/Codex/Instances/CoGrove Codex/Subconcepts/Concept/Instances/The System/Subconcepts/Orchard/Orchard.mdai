@@ -22,14 +22,16 @@ Whoever has the `@Orchard` and nothing else, `@The User` or an `@Agent`, can get
 
 ## Place
 
-Where a `@Grove` sits in an `@Orchard`, read from where its `@Folder` is and from nothing else. A `@Grove` is part of the `@Orchard` as soon as its `@Folder` is there, and it can always tell which `@Grove` is the `@Heirloom`.
+A `@Grove` belongs to an `@Orchard` as soon as its `@Folder` is in place. The positions of the `@Folder`s alone tell each `@Grove` which `@Orchard` it belongs to and which `@Grove` serves it.
 
 An `@Orchard` is the `@Folder` that holds both `Heirloom/` and `Groves/`. The `@Grove` at `Heirloom/` is the `@Heirloom`, and each one inside `Groves/` is another `@Grove` of the same `@Orchard`. A `@Grove` anywhere else sits outside an `@Orchard`.
+
+The `@Heirloom` is an `@Instance` of `@Grove`. Its place apart from the other applications marks its role as an `@Attribute` of the `@Orchard` (`@Heirloom - Serves the Orchard`).
 
 ---
 
 ## Repository
 
-The `@Version Control Repository` at the `@Orchard` `@Folder - Root`, which `@The User` clones first. It tracks what gets a `@Machine` as far as its first `@Grove`, and nothing that a `@Grove` holds.
+`@The User` first clones the `@Version Control Repository` of the `@Orchard`. It holds what belongs to the `@Orchard` itself, including the way to set up the first `@Grove`. Each `@Grove`, including the `@Heirloom`, keeps a `@Version Control Repository` of its own.
 
 It changes so rarely that nobody thinks of its push. An `@Agent` that commits a change to it offers `@The User` the push right away.

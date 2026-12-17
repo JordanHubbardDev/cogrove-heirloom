@@ -11,7 +11,7 @@
 ## `@Concept`s
 
 `@Concept Kind - Record`, where what is said holds for an `@Instance` and an `@Artifact` alike.
-`@Instance`, where it is committed and travels with its `@Cultivar`.
+`@Instance`, where it is committed to the shared history of the work it belongs to.
 `@Artifact`, where it stays on its `@Machine`, tracked by `@Artifact History` and never committed to the `@Grove`.
 `@System Probe - Record`, where it is what `@System Probe` reports of one file.
 `@Facet - Record`, where it is a file that plays a `@Facet` for its `@Concept`.

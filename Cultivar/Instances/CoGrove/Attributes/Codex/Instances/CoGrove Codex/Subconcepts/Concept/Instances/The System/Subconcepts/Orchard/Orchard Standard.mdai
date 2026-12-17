@@ -2,6 +2,30 @@
 
 ---
 
+## Hierarchy
+
+`@Concept Standard - Hierarchy` applies to the parts of an `@Orchard`. Each `@Facet` the `@Orchard` carries has the authority its role gives it under `@Facet Standard - Hierarchy`.
+
+### Top
+
+The `@Spec` of the `@Orchard` says what each `@Grove` can count on from the `@Orchard` and what each can decide for itself.
+
+### Secondary Authority
+
+An optional `@Charter` says what `@The User` wants this `@Machine` to be ready for. That purpose guides what an `@Agent` recommends installing, starting or running here.
+
+The `@Heirloom` coordinates what the `@Grove`s share on this `@Machine`. Where several applications share one web server, the `@Heirloom` manages the server and each application decides what to publish.
+
+### Content
+
+Each `@Grove` that `@The User` plants or clones for their own work belongs here. `@Grove Standard - Hierarchy` governs the work inside each `@Grove`, including the `@Heirloom`. A `@Grove` taken to another `@Orchard` keeps its promises.
+
+### Output
+
+The shared services running on the `@Machine`, their generated settings and the directory of applications show what the `@Orchard` has put in place. If the directory still lists an old address, rebuilding it from the current declarations should give the right one.
+
+---
+
 ## Instruction File
 
 The `AGENTS.md` at the `@Orchard` `@Folder - Root` also reaches each `@Agent` that works in a `@Grove` below, because a `@Coding Agent Harness - Instruction File` is loaded from every `@Folder` above. It says that it applies at the `@Orchard` `@Folder - Root` alone, and otherwise holds only the way to `ORCHARD.md`, which holds what an `@Agent` working there follows.
