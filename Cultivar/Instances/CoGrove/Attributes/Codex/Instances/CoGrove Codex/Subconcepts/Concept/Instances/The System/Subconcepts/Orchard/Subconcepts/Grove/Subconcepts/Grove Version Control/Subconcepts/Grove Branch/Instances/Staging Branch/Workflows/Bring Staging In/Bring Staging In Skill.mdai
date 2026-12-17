@@ -20,9 +20,9 @@ Bring the changes from the `@Staging Branch` into the current `@Version Control 
 
 ### Read the Status
 
-Run `pycli bring_staging_in_py_script`. `@Bring Staging In Py Script` brings in the `@Staging Branch` wherever no decision is needed. Use `@Bring Staging In Py Script Wrapper - Status Table` to interpret the result. Repeat the run as often as needed.
+Run `pycli bring_staging_in_py_script` to bring in the `@Staging Branch` wherever no decision is needed. Use `@Bring Staging In Py Script Wrapper - Status Table` to interpret the result and run `@Bring Staging In Py Script` again as often as needed.
 
-A `fetch_error` means this `@Machine` could not update its `@Staging Branch` from the `@Remote Repository`, usually because the `@Machine` is offline. The run used the local `@Staging Branch`.
+A `fetch_error` means this `@Machine` could not update its `@Staging Branch` from the `@Remote Repository`, so the run used the local `@Staging Branch`. The usual cause of a `fetch_error` is an offline `@Machine`.
 
 #### What Is Someone Else's
 
@@ -30,15 +30,15 @@ The files in `blocking` or `in_the_way`, the folders in `stranded_artifacts` and
 
 Each folder in `stranded_artifacts` remains where a `@Concept` used to be on the `@Staging Branch`. Find the new location of the `@Concept` and use `@Move Files` to move each `@Artifact` there once `@The User` agrees.
 
-A `busy` result means another run is using this folder, often in another `@AI Session`. The other run may be `@Sync a Grove`. Try again when the other run finishes.
+A `busy` result means another run is using this folder, often in another `@AI Session`. The run may be `@Sync a Grove` or another `@Bring Staging In`. Try again when the run using the folder finishes.
 
 #### What Arrived
 
-When `@Bring Staging In` brings in the `@Staging Branch`, it also runs each step of `@Install What Arrived`. A `regenerate_error` means the merged tree breaks one of the `@Mdai Linter Standard - Ecosystem Rules`. Use `@Run a Quality Gate Pass Skill` to fix the violation with an ordinary commit.
+When `@Bring Staging In` brings in the `@Staging Branch`, it also runs each step of `@Install What Arrived`. A `regenerate_error` means the merged tree breaks one of the `@Mdai Linter Standard - Ecosystem Rules`, so use `@Run a Quality Gate Pass Skill` to fix the violation with an ordinary commit.
 
-On `unfinished`, the changes are already in place and `reason` lists the remaining steps. Retry a failed step if the error looks temporary, such as an unreachable package index. A step on hold needs your judgment. If `@The User` would lose anything by proceeding, ask them to decide too. Resolve each entry in `findings` as described in `@Install a Grove Skill`.
+On `unfinished`, the changes are already in place and `reason` lists the remaining steps. Retry a failed step if the error looks temporary, such as an unreachable package index. Each step on hold needs your judgment. If `@The User` would lose anything by proceeding, ask them to decide too. Resolve each entry in `findings` as described in `@Install a Grove Skill`.
 
-An installation step wrote each file in `left_changed` from the declarations it found. Often a lock file arrived out of date with those declarations. Use `@Commit a Writeset` to commit each file where its declarations are committed.
+An installation step wrote each file in `left_changed` from the declarations it found, often because a lock file arrived out of date with those declarations. Use `@Commit a Writeset` to commit each file in `left_changed` where its declarations are committed.
 
 ### Resolve an Open Merge
 
@@ -52,7 +52,7 @@ An open merge blocks every commit in the folder, so resolve it promptly. For eac
 
 The `@Grove` includes every change on the `@Staging Branch`, or `@The User` knows what blocked the update and who can resolve it. You left no merge open and did not change, move or commit anyone else's work.
 
-The incoming changes work here. You completed each step the merge left undone or put it before `@The User`. In a line or two, you told `@The User` what arrived, whether the run reached the `@Remote Repository` and which `@Artifact`s stayed behind.
+The incoming changes work in this `@Grove`. For each step the merge left undone, you either completed the step or put it before `@The User`. In a line or two, you told `@The User` what arrived, whether the run reached the `@Remote Repository` and which `@Artifact`s stayed behind.
 
 ---
 

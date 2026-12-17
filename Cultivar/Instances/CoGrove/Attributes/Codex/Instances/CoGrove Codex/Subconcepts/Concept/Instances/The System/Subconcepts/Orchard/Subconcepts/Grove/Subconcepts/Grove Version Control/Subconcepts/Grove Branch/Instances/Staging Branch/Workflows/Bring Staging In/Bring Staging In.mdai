@@ -18,11 +18,11 @@ In a `@Grove` with a `@Remote Repository`, `@Bring Staging In` starts with `@Sta
 
 ## One Run at a Time
 
-Only one run of `@Bring Staging In` can be active per folder, regardless of who started it. This limit applies separately to the `@Grove - Primary` and each `@Work Grove`. A second run in the same folder reports that another run is active and changes nothing.
+The `@Grove - Primary` and each `@Work Grove` allow only one run of `@Bring Staging In` per folder at a time, regardless of who started it. A second run in the same folder reports that another run is active and changes nothing.
 
-A run concludes or aborts only a merge it opened itself. If a run fails, it aborts its own merge. A run that dies does not block later runs.
+A run concludes or aborts only a merge it opened itself. A failed run aborts its own merge, and a run that dies leaves later runs free to proceed.
 
-`@Sync a Grove` performs the same merge with a different commit. `@Sync a Grove` and `@Bring Staging In` share the same merge lock so they never merge into the same `@Grove` at once.
+`@Sync a Grove` performs the same merge as `@Bring Staging In` with a different commit. A shared merge lock prevents `@Sync a Grove` and `@Bring Staging In` from merging into the same `@Grove` at once.
 
 ---
 
@@ -34,13 +34,13 @@ When no decision is needed, `@Bring Staging In` concludes the merge so an unatte
 
 ## Generated Files Are Regenerated
 
-Generated files are never merged. If a generated file conflicts, `@Bring Staging In` regenerates it from the merged tree without letting anything read its conflict markers. If a violation of `@Mdai Linter Standard - Ecosystem Rules` prevents regeneration, `@Bring Staging In` finishes the merge with the existing generated files, reports the problem and leaves it to the `@Quality Gate`.
+`@Bring Staging In` never merges generated files. When a generated file conflicts, `@Bring Staging In` regenerates it from the merged tree without letting anything read its conflict markers. If a violation of `@Mdai Linter Standard - Ecosystem Rules` prevents regeneration, `@Bring Staging In` finishes the merge with the existing generated files, reports the problem and leaves it to the `@Quality Gate`.
 
 ---
 
 ## A Blocked Merge Says Why
 
-Before opening a merge, `@Bring Staging In` names each file that blocks it. Any file in `@Version Control - Add` blocks the merge. A file that is `@Version Control - Uncommitted` also blocks the merge if the `@Staging Branch` changed it. Only the owner can clear the obstruction by committing the file.
+Before opening a merge, `@Bring Staging In` names each file that blocks it. Any file in `@Version Control - Add` blocks the merge, as does any `@Version Control - Uncommitted` file that the `@Staging Branch` changed. Only the owner can clear the obstruction by committing the file.
 
 `@Bring Staging In` never overwrites a file that is not `@Version Control - Tracked`, even if the file is `@Version Control - Ignored`. If the `@Staging Branch` contains a file at the same path, `@Bring Staging In` lists each conflicting path and opens no merge. Only the owner can move the file aside to clear the path.
 
@@ -66,4 +66,4 @@ Whether the merge finishes immediately or after conflict resolution, `@Bring Sta
 
 ## An Artifact Stays Behind
 
-A merge moves only files that are `@Version Control - Tracked`. If the merge removes every tracked file from a path but leaves an `Artifacts/` folder behind, `@Bring Staging In` names each such folder without moving it. This can happen when the `@Staging Branch` renames or moves a `@Concept`. The `@Agent` finds where each `@Artifact` belongs and moves it there once `@The User` agrees.
+A merge moves only files that are `@Version Control - Tracked`. When a merge removes every tracked file from a path but leaves an `Artifacts/` folder behind, `@Bring Staging In` names the folder without moving it. A move or rename of a `@Concept` on the `@Staging Branch` can leave an `Artifacts/` folder behind this way. The `@Agent` finds where each `@Artifact` belongs and moves it there once `@The User` agrees.
