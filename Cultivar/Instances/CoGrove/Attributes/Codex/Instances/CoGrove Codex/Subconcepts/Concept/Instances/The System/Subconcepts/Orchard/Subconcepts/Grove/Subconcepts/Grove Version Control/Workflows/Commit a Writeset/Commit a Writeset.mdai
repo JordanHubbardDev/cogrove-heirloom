@@ -8,7 +8,7 @@ Commit exactly the files their author wrote, and nothing else the folder holds.
 
 "I commit what I wrote; I leave what others have yet to commit."
 
-A commit carries exactly the writeset it is given: the paths its author wrote, and nothing else that the folder holds. Whatever another actor has put in `@Version Control - Add` or left `@Version Control - Uncommitted` stays as it was, so several actors can commit from one folder without one of them carrying another's unfinished work into history. Naming each file also helps to keep a private file from being committed by accident.
+A commit includes exactly the paths its author wrote and listed in the writeset. Any files someone else put in `@Version Control - Add` or left `@Version Control - Uncommitted` stay as they were. Several authors can commit from the same folder without including each other's unfinished work. Naming each file also helps prevent accidental commits of private files.
 
 ### Mechanical `@Py Script`
 
@@ -16,23 +16,23 @@ A mechanical `@Py Script` commits exactly the paths it wrote, under a templated 
 
 ### Artifacts
 
-A writeset commits each `@Artifact` path it names to `@Artifact History`, under the same message, and commits the rest to the `@Grove`. The commit to the `@Grove` comes first and stands. The `HEAD` of the `@Grove` does not move for an `@Artifact`, so the output says what became of each one. A commit to `@Artifact History` that fails is told there and on stderr, and the next `@Start a Session` sweeps the `@Artifact` in.
+`@Commit a Writeset` commits each listed `@Artifact` path to `@Artifact History` and the remaining paths to the `@Grove`. Both commits use the same message. The commit to the `@Grove` comes first and stands even if the `@Artifact History` commit fails. An `@Artifact` does not move `HEAD` in the `@Grove`, so the result says what happened to each one. If the `@Artifact History` commit fails, the error appears in the result and on stderr. The next `@Start a Session` picks up the `@Artifact`.
 
 ---
 
 ## The Message
 
-The message is written in the `@House Voice`, for someone reading down the history who has not opened the files.
+Write the message in the `@House Voice` for someone reading the history without opening the files.
 
 ### Title
 
-The first line is the title. It says what changed, opening with a verb such as "Add", "Move" or "Cut", in 72 characters at most, since GitHub cuts a longer one off. Most commits need nothing more.
+The first line is the title. Start with a verb such as "Add", "Move" or "Cut" and say what changed in at most 72 characters. GitHub cuts off longer titles. Most commits need nothing more.
 
 ### Body
 
-Where the title leaves a reader asking why, a blank line and a few sentences answer that.
+If the title leaves the reader wondering why, leave a blank line and explain in a few sentences.
 
-One prohibition: the body does not retell what the files now say.
+Do not retell what the files now say.
 
 ### `@Example Block`
 
@@ -58,18 +58,18 @@ It is a rule for the Front Desk, and Loan holds only what a Reader is promised.
 
 ## Turn by Turn
 
-A turn that wrote files commits them before it ends. A commit is a trace of one change, and not a promise that the folder as a whole is coherent, so work that spans several turns is committed turn by turn instead of waiting until it is finished.
+An `@Agent` commits the files it wrote before the turn ends, even when the work spans several turns. Each commit captures one change. The folder as a whole may still need work.
 
 ---
 
 ## Another's Change Is Left
 
-A change that someone else has not committed yet is expected in a shared folder. It is left as it is, neither committed for them nor reverted, though an `@Agent - Live` may offer to tidy a small one that looks forgotten (`@Agent Standard - Spirit Over Letter`). Where another's writes land on top of the unfinished work of an `@Agent`, that `@Agent` stops and gives an `@AI Chat - Report` instead of repairing the damage (`@Agent Standard - When Work in Progress Is Lost or Overwritten`).
+Expect uncommitted changes from others in a shared folder. Leave those changes alone without committing or reverting them. Under `@Agent Standard - Spirit Over Letter`, an `@Agent - Live` may offer to tidy a small change that looks forgotten. If someone overwrites an `@Agent`'s unfinished work, the `@Agent` stops and gives an `@AI Chat - Report` without attempting repairs, as required by `@Agent Standard - When Work in Progress Is Lost or Overwritten`.
 
-Once committed, a change is the `@Grove`'s, and no longer its author's. Any actor revises it where its own work calls for that, as `@Agent Standard - Decide Over Defer - What The User Wrote` says of a change `@The User` made.
+Once committed, a change belongs to the `@Grove`. Anyone may revise it as their work requires. Under `@Agent Standard - Decide Over Defer - What The User Wrote`, this includes changes by `@The User`.
 
 ---
 
 ## While a Merge Is Open
 
-While a `@Version Control - Merge` is open in the `@Grove`, a commit is refused before `@Version Control - Add` takes anything, so that aborting the `@Version Control - Merge` loses no edit.
+While a `@Version Control - Merge` is open in the `@Grove`, `@Commit a Writeset` refuses before `@Version Control - Add` stages anything. Aborting the `@Version Control - Merge` then loses no edit.

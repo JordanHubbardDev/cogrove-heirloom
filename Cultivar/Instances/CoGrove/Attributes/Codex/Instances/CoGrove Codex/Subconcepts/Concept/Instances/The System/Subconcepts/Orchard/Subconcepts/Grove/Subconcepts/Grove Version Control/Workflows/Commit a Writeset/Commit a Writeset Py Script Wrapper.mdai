@@ -20,7 +20,7 @@ pycli commit_a_writeset_py_script
 
 #### Description
 
-The commit message, as `@Commit a Writeset - The Message` describes it: a title of 72 characters at most, then a blank line before anything more. A message in any other shape is refused.
+Under `@Commit a Writeset - The Message`, the title may contain at most 72 characters. Leave a blank line between the title and any further text. Other formats are refused.
 
 #### Required
 
@@ -44,11 +44,11 @@ json.loads
 
 ## Returns
 
-`{"committed": <sha>}`: the new commit's SHA, or the current `HEAD` SHA when every path already matches `HEAD` or is an `@Artifact`. A refusal or git failure returns `{"error": <message>}` with exit 1. A commit is refused while a merge is open in the folder, before `@Version Control - Add` takes anything.
+The result `{"committed": <sha>}` gives the new commit's SHA, or the current `HEAD` SHA if every path already matches `HEAD` or is an `@Artifact`. A refusal or Git failure returns `{"error": <message>}` with exit 1. If a merge is open in the folder, `@Commit a Writeset` refuses before `@Version Control - Add` stages anything.
 
-Where the writeset names an `@Artifact`, `artifact_history` says what became of it, with its `paths`: `committed`, the commit of `@Artifact History` that holds it; `not_kept`, in a `@Work Grove`, which keeps no `@Artifact History`; or `error`, also told on stderr, while `committed` still stands.
+For a writeset that includes an `@Artifact`, `artifact_history` lists the `paths` and one outcome. The `committed` key identifies the `@Artifact History` commit. A `@Work Grove` keeps no `@Artifact History`, so its outcome is `not_kept`. On failure, `artifact_history` includes `error` and the same error goes to stderr. The top-level `committed` value stands.
 
-Once the commit stands, `forbidden_words` lists each finding of `@Check for Forbidden Words` in the writeset, as `@Check for Forbidden Words Py Module Wrapper - check_for_forbidden_words` gives it. The key is absent when there is none. A failure of the check is told on stderr while `committed` still stands.
+After the commit, `forbidden_words` lists each finding from `@Check for Forbidden Words` in the writeset, in the format returned by `@Check for Forbidden Words Py Module Wrapper - check_for_forbidden_words`. The result omits `forbidden_words` if there are no findings. If the check fails, the error goes to stderr and `committed` still stands.
 
 ---
 
