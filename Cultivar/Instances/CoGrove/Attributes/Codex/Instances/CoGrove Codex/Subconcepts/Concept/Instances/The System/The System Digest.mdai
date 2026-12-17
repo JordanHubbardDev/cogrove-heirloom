@@ -6,15 +6,17 @@ This `@Digest` gives an `@Agent` just enough to learn the rest of `@The System` 
 
 ## How `@The System` Fits Together
 
-Each `@Machine` has one `@Orchard` and can run any number of `@Grove`s.
+Each `@Machine` has one `@Orchard`. A single `@Orchard` can run any number of `@Grove`s.
 
 Each `@Grove` has a `@Cultivar - Ecosystem` of its own. Each `@Cultivar` sits alongside its peers at `Cultivar/Instances/<Name>/`.
 
-`@The System` describes itself. Every `@Concept` that defines `@The System` has a file in the `@Grove`, so you can find every rule there. Nearly everything about `@The System` is written as `@Prose` in `.mdai` files, with each `@Code File` alongside the `@Prose`.
+`@The System` describes itself. Every `@Concept` that defines `@The System` has a file in the `@Grove`, so you can find every rule there.
+
+Nearly everything about `@The System` is written as `@Prose` in `.mdai` files. Each `@Code File` sits alongside the `.mdai` files.
 
 ### How to Open a `@Concept Reference`
 
-A `@Concept Reference` is a name in backticks with an `@` in front, as in `` `@<Stem>` ``. You can open any `@Concept Reference` because only one file in the `@Cultivar - Ecosystem` has that stem. The text after the first ` - ` in a `@Concept Reference` names an `@Mdai Heading` in the file.
+A `@Concept Reference` is a name in backticks with an `@` in front, as in `` `@<Stem>` ``. You can follow any `@Concept Reference` to the one file in the `@Cultivar - Ecosystem` with the matching stem. The text after the first ` - ` in a `@Concept Reference` names an `@Mdai Heading` in the file.
 
 To find a file by its stem, run `pycli system_probe_py_script --name-glob "<Stem>"`.
 
@@ -22,13 +24,13 @@ To find a file by its stem, run `pycli system_probe_py_script --name-glob "<Stem
 
 ## What to Read Before You Work
 
-`@Start a Session` gives you enough to find your way around. The work itself takes more reading. You can read and search freely without asking anyone first. Read more files than you think you need.
+`@Start a Session` gives you enough to find your way around, but the work itself takes more reading. Read and search freely without asking anyone first. Read more files than you think you need.
 
 Before working with a `@Cultivar`, read its `@Cultivar - Instance Digest`.
 
-Before changing a file, read the other files in its `@Concept - Folder`. Each file in the `@Concept - Folder` holds part of the same `@Concept`, and the `@Facet` each file plays tells you which part.
+Before changing a file, read the other files in its `@Concept - Folder`. The files in a `@Concept - Folder` all belong to the same `@Concept`. The `@Facet` of each file tells you which part of the `@Concept` the file holds.
 
-Then read the `@Spec` of the `@Facet` the file you plan to change plays. The `@Spec` and the files beside it tell you how to write a file of that `@Facet`.
+Then find the `@Facet` of the file you plan to change. Read the `@Spec` of that `@Facet` and the files beside the `@Spec` to learn how to write a file of that kind.
 
 ---
 
@@ -36,7 +38,7 @@ Then read the `@Spec` of the `@Facet` the file you plan to change plays. The `@S
 
 Run `pycli` with no arguments to list every `@Py Script` in the `@Grove` and see what each one does. The `@Py Script Wrapper` beside each `@Py Script` describes all its arguments.
 
-### Which Tools to Include Threshold
+### Tool Selection Threshold
 
 Should an `@Agent` reach for this tool of `@The System` before the tools of the `@Coding Agent Harness`? Include only the few tools where that choice matters most.
 
@@ -46,7 +48,7 @@ Begin the first turn of every `@AI Session` by running `pycli start_a_session_py
 
 ### `@Commit a Writeset`
 
-Before your turn ends, use `@Commit a Writeset` to commit every file you wrote, without waiting to be asked. Always use `@Commit a Writeset`. The first line of `@Commit a Writeset - The Message` is a title that says what changed in at most 72 characters.
+Commit every file you wrote before your turn ends, without waiting to be asked. Always use `@Commit a Writeset`. Open `@Commit a Writeset - The Message` with a one-line title that says what changed in at most 72 characters.
 
 #### `@Commit a Writeset Py Script Wrapper`
 
@@ -82,7 +84,7 @@ pycli system_probe_py_script
 
 ### `@Mdai Linter`
 
-Use the `@Mdai Linter` to check the `@Grove` for consistency and adherence to best practices.
+Use the `@Mdai Linter` to check the `@Grove` for consistency and best practices.
 
 #### `@Mdai Linter Py Script Wrapper`
 
@@ -106,4 +108,4 @@ pycli assemble_files_py_script <input>[#deep|#shallow]
 
 ### `@Quality Gate`
 
-`pycli quality_gate_py_script` runs every `@Quality Gate - Check` of each filed `@Instance` and reports the file and line of each `@Quality Gate - Finding`. Add `--tier fast` to run only the `@Quality Gate - Check`s quick enough to run after each save.
+`pycli quality_gate_py_script` runs every `@Quality Gate - Check` of each filed `@Instance` and reports the file and line of each `@Quality Gate - Finding`. Add `--tier fast` to run only the `@Quality Gate - Check`s that take little enough time to run after every save.
