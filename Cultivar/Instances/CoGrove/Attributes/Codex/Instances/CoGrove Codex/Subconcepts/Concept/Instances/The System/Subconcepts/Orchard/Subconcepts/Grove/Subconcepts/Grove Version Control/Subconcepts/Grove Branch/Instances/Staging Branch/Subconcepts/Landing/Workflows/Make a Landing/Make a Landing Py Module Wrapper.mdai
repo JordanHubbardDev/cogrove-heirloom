@@ -12,9 +12,9 @@ import make_a_landing_py_module
 
 ## make_a_landing
 
-Makes a `@Landing` from `HEAD` in this `@Grove`. First, `make_a_landing` checks for obstacles and verifies that the `@Staging Changeset` has a name, a title and a summary. It runs `@Install Dependencies Py Script` in a separate process and stops if the install fails or leaves any file `@Version Control - Uncommitted`. After the install succeeds, `make_a_landing` runs the `@Quality Gate` and checks again that nothing changed during the run.
+`make_a_landing` creates a `@Landing` from `HEAD` in this `@Grove`. First, `make_a_landing` checks for obstacles and verifies that the `@Staging Changeset` has a name, a title and a summary. `make_a_landing` runs `@Install Dependencies Py Script` in a separate process and stops if the install fails or leaves any file `@Version Control - Uncommitted`. After the install succeeds, `make_a_landing` runs the `@Quality Gate` and checks again that nothing changed during the run.
 
-When `@Version Control Py Module Wrapper - has_remote` returns false, `make_a_landing` creates the `@Landing` with `git commit-tree`. The new commit uses the tree of `HEAD` and has the `@Staging Branch` and `HEAD` as parents. The call to `git push . <commit>:refs/heads/staging` advances the `@Staging Branch` to that commit. Git refuses if the `@Staging Branch` has moved or is checked out in the `@Grove - Primary` or any `@Work Grove`.
+When `@Version Control Py Module Wrapper - has_remote` returns false, `make_a_landing` creates the `@Landing` with `git commit-tree`. The `@Landing` commit uses the tree of `HEAD` and has the `@Staging Branch` and `HEAD` as parents. The call to `git push . <commit>:refs/heads/staging` advances the `@Staging Branch` to the `@Landing` commit. Git refuses the push if the `@Staging Branch` has moved or is checked out in the `@Grove - Primary` or any `@Work Grove`.
 
 When `@Version Control Py Module Wrapper - has_remote` returns true, `make_a_landing` uses `@Remote Repository Py Module` to make the `@Landing` on the `@Remote Repository` alone. Before installation, `make_a_landing` reads the `@Remote Repository` details and token.
 
@@ -90,4 +90,4 @@ dict
 
 ### Raises
 
-`RuntimeError` if the `@Version Control Repository` lacks a `@Staging Branch` or a git step on this `@Machine` fails. If git or GitHub refuses a remote operation or the install fails, `make_a_landing` returns a status without raising an exception.
+`make_a_landing` raises `RuntimeError` if the `@Version Control Repository` lacks a `@Staging Branch` or a git step on this `@Machine` fails. For a failed install or a remote operation refused by git or GitHub, `make_a_landing` returns a status without raising an exception.
