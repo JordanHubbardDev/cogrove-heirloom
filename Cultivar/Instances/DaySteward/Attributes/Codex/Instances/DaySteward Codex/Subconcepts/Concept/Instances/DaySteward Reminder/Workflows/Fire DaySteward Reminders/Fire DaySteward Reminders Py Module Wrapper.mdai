@@ -12,9 +12,9 @@ import fire_daysteward_reminders_py_module
 
 ## fire_reminders
 
-Fires each reminder that is due and still to fire, earliest first, per `@DaySteward Reminder - Firing`, and marks each as fired. Returns `{due, shown, reminders}`: how many had come due, how many showed as an alert, and each one as `{id, title, fires_at, event_key, shown, why}`. The `title` of a reminder of an event that holds none is the event's title as it stands at the tick.
+Fire each due reminder that has not yet fired, earliest first, following `@DaySteward Reminder - Firing`. Return `{due, shown, reminders}`. `due` counts reminders that were due and still waiting to fire. `shown` counts the alerts that appeared. Each entry in `reminders` has the form `{id, title, fires_at, event_key, shown, why}`. If an event reminder has no title of its own, `title` is the event's title at the time of the tick.
 
-A reminder is marked before its alert shows, and only while it is still to fire, so two ticks at once show it once. One whose alert cannot be read, or that the `@Operating System` does not show, stays marked, with why.
+Each tick marks the reminder as fired before showing its alert, but only if it has not already fired. This keeps two simultaneous ticks from showing the same alert twice. If the alert cannot be read or the `@Operating System` does not show it, the reminder stays marked as fired and `why` explains what happened.
 
 ### Use
 
@@ -30,4 +30,4 @@ dict
 
 ### Raises
 
-`ValueError` for a `@Database Table` the live database lacks. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+Raises `ValueError` if the live database lacks a `@Database Table` and `DatabaseBusyError` under `@LocalDb Connection - Busy Database`.
