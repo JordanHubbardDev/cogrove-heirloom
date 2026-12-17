@@ -6,7 +6,7 @@
 
 Recurring work still has to happen when nobody remembers to start it. Building timing into each task makes its cadence hard to see, change, or control as a whole.
 
-With `@Local Cron`, each task declares how often it should run. `@Local Cron` runs it locally under the control of `@The User`.
+Each task declares how often it should run, and `@Local Cron` runs it locally under the control of `@The User`.
 
 ---
 
@@ -18,7 +18,7 @@ Declared recurring work can run locally under the control of `@The User`.
 
 ## Production
 
-Once you declare recurring mechanical work, you can trust it to run on schedule. If it doesn't, you can see why. The same local scheduler serves every `@Concept`, so none needs its own timing code.
+Once you declare recurring mechanical work, you can trust it to run on schedule and see what went wrong whenever it doesn't. The same local scheduler serves every `@Concept`, so none needs its own timing code.
 
 ---
 

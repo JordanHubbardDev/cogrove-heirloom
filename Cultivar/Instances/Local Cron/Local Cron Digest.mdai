@@ -24,7 +24,7 @@ Each `@Local Cron Tick` finds every `@Cron Schedule`, runs each one that's due, 
 
 #### Missed Runs Become One
 
-If a schedule missed runs while the switch was off or the `@Machine` was asleep, one late run at the next tick makes up for them all.
+Each `@Cron Schedule` that missed runs while the `@Local Cron Switch` was off or the `@Machine` was asleep makes up for them all with one late run at the next tick.
 
 ### `@Cron Run` Manages Across `@Local Cron Tick`s
 
@@ -32,10 +32,10 @@ If a schedule missed runs while the switch was off or the `@Machine` was asleep,
 
 #### Coordinating Overlap
 
-A tick lasts until its jobs finish. If a job runs long, the next minute's tick starts while the first is still running.
+A tick lasts until its jobs finish, so when a job runs long, the next minute's tick starts while the first tick is still running.
 
 Ticks use `@Cron Run` to skip a `@Cron Schedule` that's still running. If two ticks try to start the same job at once, only one succeeds.
 
 ### `@Local Cron Status` Reports What Goes Wrong
 
-`@Local Cron Status` checks the `@Local Cron Switch` and compares each `@Cron Schedule` with its entry in `@Cron Run`. It shows whether ticks are arriving, how each schedule's last run went, and which schedules are overdue or stuck.
+`@Local Cron Status` checks the `@Local Cron Switch` and compares each `@Cron Schedule` with its entry in `@Cron Run`. `@Local Cron Status` shows whether ticks are arriving, how each schedule's last run went, and which schedules are overdue or stuck.
