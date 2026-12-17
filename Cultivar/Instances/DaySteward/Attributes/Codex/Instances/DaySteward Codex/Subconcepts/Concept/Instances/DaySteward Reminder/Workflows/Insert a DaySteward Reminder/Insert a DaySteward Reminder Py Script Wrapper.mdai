@@ -1,6 +1,6 @@
 # Insert a DaySteward Reminder Py Script Wrapper
 
-Set a reminder for an event, or one with a time of its own.
+Set a reminder with or without an event.
 
 ---
 
@@ -19,7 +19,11 @@ pycli insert_a_daysteward_reminder_py_script
 
 #### Description
 
-JSON object of the reminder, per `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. For an event: its `event_key`, and `minutes_before`, the minutes before its start. With no event: `fires_at`, an ISO-8601 time in `@Machine - Time`, and a `title`. Either takes a `title`, `body`, `opens` and `buttons` for its alert.
+A JSON object as described in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`.
+
+For an event reminder, give `event_key` and either `minutes_before` (minutes before the event starts) or `fires_at` (an exact time no later than the end of the event). Without an event, give `fires_at` in ISO-8601 format in `@Machine - Time` and a `title`.
+
+Both kinds of reminder accept `title`, `body`, `opens` and `buttons` for the alert.
 
 #### Required
 
@@ -31,13 +35,13 @@ json.loads
 
 ## Returns
 
-`{"reminder": <row>}`: the reminder as stored, with its `id`, the `fires_at` code worked out, and a `title` and a `body` only where it was given them.
+`{"reminder": <row>}` contains the stored reminder, including its `id` and the calculated time in `fires_at`. The row has values for `title` and `body` only if supplied.
 
 ---
 
 ## Event Invocation
 
-Ten minutes before an event `@The User` is going to.
+Remind `@The User` ten minutes before an event they plan to attend.
 
 ```
 pycli insert_a_daysteward_reminder_py_script --reminder "{\"event_key\": \"<key>\", \"minutes_before\": 10}"
