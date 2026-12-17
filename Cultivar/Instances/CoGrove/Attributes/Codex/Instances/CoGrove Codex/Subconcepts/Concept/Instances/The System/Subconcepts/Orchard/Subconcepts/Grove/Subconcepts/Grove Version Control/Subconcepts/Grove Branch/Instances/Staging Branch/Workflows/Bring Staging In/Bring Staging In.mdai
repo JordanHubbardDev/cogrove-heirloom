@@ -22,7 +22,7 @@ Only one run of `@Bring Staging In` can be active per folder, regardless of who 
 
 A run concludes or aborts only a merge it opened itself. If a run fails, it aborts its own merge. A run that dies does not block later runs.
 
-`@Sync a Grove` performs the same merge with a different commit. `@Sync a Grove` and `@Bring Staging In` take turns so they never merge into the same `@Grove` at once.
+`@Sync a Grove` performs the same merge with a different commit. `@Sync a Grove` and `@Bring Staging In` share the same merge lock so they never merge into the same `@Grove` at once.
 
 ---
 
@@ -60,7 +60,7 @@ While the merge is open, `@Bring Staging In` leaves all other edits in the `@Gro
 
 ## Whatever Arrives Is Installed
 
-Whether the merge finishes immediately or after conflict resolution, `@Bring Staging In` runs `@Install What Arrived` before yielding its turn. The result names each file an installation step leaves `@Version Control - Uncommitted`.
+Whether the merge finishes immediately or after conflict resolution, `@Bring Staging In` runs `@Install What Arrived` before releasing the merge lock. The result names each file an installation step leaves `@Version Control - Uncommitted`.
 
 ---
 
