@@ -11,10 +11,9 @@ import operating_system_py_module
 _KETTLE = {
 	"title": "The kettle is on",
 	"body": "Tea in 4 minutes.",
-	"opens": "https://tea.test/kettle",
-	"buttons": [{"label": "Stop it", "opens": "tea://stop?why=too+hot&now=1"}],
+	"opens": "tea://kettle?why=too+hot&now=1",
 }
-_TITLE_ALONE = {"title": "The kettle is on", "body": None, "opens": None, "buttons": []}
+_TITLE_ALONE = {"title": "The kettle is on", "body": None, "opens": None}
 
 
 @pytest.fixture(autouse=True)
@@ -48,16 +47,14 @@ def _toast(sent: list[dict]) -> ElementTree.Element:
 	return ElementTree.fromstring(sent[0]["xml"])
 
 
-def test_a_notification_shows_as_a_toast_whose_links_windows_opens(windows) -> None:
+def test_a_notification_shows_as_a_toast_whose_link_windows_opens(windows) -> None:
 	sent = windows()
 	assert _show(_KETTLE) == {"shown": True, "why": None}
 	toast = _toast(sent)
-	assert toast.attrib == {"activationType": "protocol", "launch": "https://tea.test/kettle", "duration": "long"}
+	assert toast.attrib == {"activationType": "protocol", "launch": "tea://kettle?why=too+hot&now=1", "duration": "long"}
 	assert toast.find("visual/binding").attrib == {"template": "ToastGeneric"}
 	assert [text.text for text in toast.findall("visual/binding/text")] == ["The kettle is on", "Tea in 4 minutes."]
-	assert [action.attrib for action in toast.findall("actions/action")] == [
-		{"content": "Stop it", "activationType": "protocol", "arguments": "tea://stop?why=too+hot&now=1"}
-	]
+	assert toast.find("actions") is None
 
 
 def test_a_toast_carries_the_name_of_its_app(windows) -> None:
@@ -72,14 +69,6 @@ def test_a_title_alone_is_a_toast_no_click_opens(windows) -> None:
 	toast = _toast(sent)
 	assert toast.attrib == {"duration": "long"}
 	assert [text.text for text in toast.findall("visual/binding/text")] == ["The kettle is on"]
-	assert toast.find("actions") is None
-
-
-def test_a_toast_holds_as_many_buttons_as_a_notification_can(windows) -> None:
-	sent = windows()
-	limit = operating_system_notification_py_module.BUTTON_LIMIT
-	_show({**_KETTLE, "buttons": _KETTLE["buttons"] * limit})
-	assert len(_toast(sent).findall("actions/action")) == limit
 
 
 def test_text_from_anywhere_is_written_as_text(windows) -> None:
@@ -89,14 +78,12 @@ def test_text_from_anywhere_is_written_as_text(windows) -> None:
 		{
 			"title": "<b>Tom & \"Jerry's\"</b> \x07rang\x00",
 			"body": body,
-			"opens": None,
-			"buttons": [{"label": "Say \"hi\" & <go>", "opens": "tea://say?a=1&b=\"2\""}],
+			"opens": "tea://say?a=1&b=\"2\"",
 		}
 	)
 	toast = _toast(sent)
 	assert [text.text for text in toast.findall("visual/binding/text")] == ["<b>Tom & \"Jerry's\"</b> rang", body]
-	assert toast.find("actions/action").attrib["content"] == "Say \"hi\" & <go>"
-	assert toast.find("actions/action").attrib["arguments"] == "tea://say?a=1&b=\"2\""
+	assert toast.attrib["launch"] == "tea://say?a=1&b=\"2\""
 
 
 def test_a_system_with_no_way_to_show_one_shows_nothing_and_says_so(windows, monkeypatch) -> None:

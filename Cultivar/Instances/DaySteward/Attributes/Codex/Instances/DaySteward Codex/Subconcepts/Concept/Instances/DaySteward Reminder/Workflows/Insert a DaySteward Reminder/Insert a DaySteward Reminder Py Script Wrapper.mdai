@@ -19,7 +19,7 @@ pycli insert_a_daysteward_reminder_py_script
 
 #### Description
 
-JSON object of the reminder, per `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. For an event: its `event_key`, and `minutes_before`, the minutes before its start. With no event: `fires_at`, an ISO-8601 time in `@Machine - Time`, and a `title`. Either takes a `title`, `body`, `opens` and `buttons` for its alert.
+JSON object of the reminder, per `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. For an event: its `event_key`, and `minutes_before`, the minutes before its start. With no event: `fires_at`, an ISO-8601 time in `@Machine - Time`, and a `title`. Either takes a `title`, `body` and `opens` for its alert.
 
 #### Required
 

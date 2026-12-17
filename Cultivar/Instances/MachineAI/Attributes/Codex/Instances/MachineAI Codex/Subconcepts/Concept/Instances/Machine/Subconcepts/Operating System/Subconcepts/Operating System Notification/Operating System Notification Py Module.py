@@ -7,8 +7,6 @@ from pathlib import Path
 
 import operating_system_py_module
 
-# The most buttons a Windows toast shows, and so the most every notification holds.
-BUTTON_LIMIT = 5
 # What XML 1.0 holds no character for.
 _UNWRITABLE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 # A job cron starts has no Windows folder on its `PATH`, so the full path.
@@ -47,7 +45,7 @@ def _xml(text: str) -> str:
 
 
 def _toast_xml(notification: dict) -> str:
-	# Each link is opened by Windows itself, so a click still opens it once the
+	# The link is opened by Windows itself, so a click still opens it once the
 	# process that showed the toast has exited.
 	opening = '<toast duration="long">'
 	if notification["opens"] is not None:
@@ -55,15 +53,7 @@ def _toast_xml(notification: dict) -> str:
 	texts = "".join(
 		f"<text>{_xml(text)}</text>" for text in (notification["title"], notification["body"]) if text is not None
 	)
-	actions = "".join(
-		f'<action content="{_xml(button["label"])}" activationType="protocol" arguments="{_xml(button["opens"])}" />'
-		for button in notification["buttons"]
-	)
-	return (
-		f'{opening}<visual><binding template="ToastGeneric">{texts}</binding></visual>'
-		+ (f"<actions>{actions}</actions>" if actions else "")
-		+ "</toast>"
-	)
+	return f'{opening}<visual><binding template="ToastGeneric">{texts}</binding></visual></toast>'
 
 
 def _app_id(app_name: str) -> str:

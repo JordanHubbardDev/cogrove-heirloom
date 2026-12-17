@@ -22,6 +22,6 @@ The name a notification shows as its sender, and the one `@The User` finds in th
 
 ---
 
-## Links
+## Link
 
-A notification carries links: at most one that a click on its body opens, and one for each of its buttons. The `@Operating System` opens the link, whether or not the process that showed the notification is still there.
+A notification carries at most one link, which a click on its body opens. The `@Operating System` opens the link, whether or not the process that showed the notification is still there.

@@ -75,7 +75,7 @@ dict
 
 ## alert_columns
 
-The columns of the `@Database Table` one alert is stored in: its `title` and `body` as they are, and its `opens` and `buttons` as JSON text, or `None` where it has none.
+The columns of the `@Database Table` one alert is stored in: its `title` and `body` as they are, and its `opens` as JSON text, or `None` where it has none.
 
 ### Use
 
@@ -111,7 +111,7 @@ dict
 
 ## stored_alert
 
-The alert one row of the `@Database Table` holds, as `{title, body, opens, buttons}`. A reminder of an event holds `None` for each word it takes from the event, so its alert goes through `event_alert` before `@DaySteward Alert Py Module Wrapper - fire_alert` takes it.
+The alert one row of the `@Database Table` holds, as `{title, body, opens}`. A reminder of an event holds `None` for each word it takes from the event, so its alert goes through `event_alert` before `@DaySteward Alert Py Module Wrapper - fire_alert` takes it.
 
 ### Use
 
@@ -145,7 +145,7 @@ dict
 
 ### Raises
 
-`ValueError` for an `opens` or `buttons` that holds text that is not JSON.
+`ValueError` for an `opens` that holds text that is not JSON.
 
 ---
 
