@@ -12,49 +12,55 @@
 
 ## Goal
 
-With `@The User`, open a way in to a `@Remote Machine`, put on it what they want there, and leave written down how to get in. That can be the way in alone, for whatever they ask of it later, or this `@Grove` running there as it was last released. They may never have rented a server: do what needs nobody, and explain what is theirs in plain words.
+Help `@The User` connect to a `@Remote Machine` and save the connection details for the next `@Agent`. Deploy the latest `@Release` of this `@Grove` only if `@The User` asks.
+
+`@The User` may never have rented a server. Handle everything you can yourself and explain in plain language what only `@The User` can do or decide.
 
 ---
 
 ## Preparation
 
-### Learn What Stands
+### Find Out What Is Already Set Up
 
-Read `@Remote Machine` and `@Set Up a Remote Machine`. Find what there is already: an `@Artifact` of `@Remote Machine` in this `@Grove`, a name in the SSH config of `@The User`, a `@Remote Repository`, and, where a way in stands, what the `@Remote Machine` holds. Go on when you know what `@The User` wants the `@Remote Machine` for, and which steps are left. A `@Remote Machine` set up by hand may lack only its `@Artifact`.
+Read `@Remote Machine` and `@Set Up a Remote Machine`. Find out whether this `@Grove` already has an `@Artifact` for the server and a `@Remote Repository`. Look for a shortcut to the server in the SSH configuration of `@The User`. If you can already connect, find out what the server hosts.
 
-### Running a `@Command` There
+Continue once you know how `@The User` plans to use the server and which steps remain. A server set up by hand may need only an `@Artifact`.
 
-`ssh <name> 'bash -lc "<command line>"'` runs one there. The login shell is the one whose `PATH` is complete (`@Ubuntu OS - Shell`).
+### Run a `@Command` on the Server
+
+Use `ssh <name> 'bash -lc "<command line>"'` to run a `@Command - Line` on the `@Remote Machine`. The login shell that `bash -lc` starts has the full `PATH` described in `@Ubuntu OS - Shell`.
 
 ---
 
 ## The Steps
 
-### Agree on What It Is For
+### Agree on What to Set Up
 
-Say what will be put there, and what `@The User` will be asked for. Where they want a `@Remote Machine` to use and no `@Grove` on it, `### Open a Way In` and `### Write Down How to Get In` are the whole of the work.
+Explain what you plan to install and what you need from `@The User`. If `@The User` wants only access to the server, complete just `### Set Up SSH Access` and `### Save the Connection Details`.
 
-Where this `@Grove` goes there, it goes as its `@Main Branch` holds it. Where the `@Main Branch` is behind what they expect to see, `@Make a Release Skill` comes first. One with no `@Remote Repository` is given one by `@Create a Remote Repository Skill`.
+If `@The User` wants to run this `@Grove` on the server, deploy the version on the `@Main Branch`. If the `@Main Branch` lacks changes they expect to see, run `@Make a Release Skill` first. If the `@Grove` has no `@Remote Repository`, run `@Create a Remote Repository Skill`.
 
-### Open a Way In
+### Set Up SSH Access
 
-#### Renting One
+#### Rent a Server
 
-Recommend one size and one `@Operating System` that has an `@Instance`, with the reason and what it costs now, and let `@The User` choose the company. They rent it in their browser.
+Recommend one server size and one `@Operating System` with an `@Instance`. Explain why they fit the work and how much the server costs today. `@The User` chooses the provider and rents the server in their browser.
 
-#### The Key
+#### SSH Key
 
-Use the SSH key `@The User` has, or make one. Give them the public half to paste where the company asks for it, and never print the private half.
+Use the existing SSH key of `@The User` or create one. Give `@The User` the public key to paste into the provider's form.
 
-#### The Account
+Never print the private key.
 
-Work there is done as an account of its own that may use `sudo`, and not as root. Where the `@Remote Machine` came with root alone, make that account and give it the same key.
+#### Server Account
 
-#### The Shortcut
+Use a dedicated non-root account with `sudo` privileges. If the `@Remote Machine` has only a root account, create the dedicated account and authorize the same SSH key.
 
-`~/.ssh/config` on the `@Machine - Local` gives the `@Remote Machine` a short name, so that `@The User` and every `@Agent` get in with `ssh <name>`.
+#### SSH Shortcut
 
-Ask `@The User` what to call it. Where this `@Grove` is the only one that will use the `@Remote Machine`, offer the `@Concept - Url Name` of the `@Grove` as the default. Where others will use it too, or no `@Grove` goes there, offer a name that says what it is for. A name the file already holds is taken.
+Give the `@Remote Machine` a short name in `~/.ssh/config` on the `@Machine - Local` so `@The User` and any `@Agent` can connect with `ssh <name>`.
+
+If you need a new shortcut, ask `@The User` to choose a name that is still available in `~/.ssh/config`. If the server is for this `@Grove` alone, suggest the `@Concept - Url Name` of the `@Grove`. For a shared server or one that will run no `@Grove`, suggest a name that describes its purpose.
 
 ```
 Host <name>
@@ -64,55 +70,57 @@ Host <name>
     IdentitiesOnly yes
 ```
 
-Where an `@Artifact` of `@Remote Machine` stands and this `@Machine` has no such shortcut, as on a new one, write the shortcut from its Way In and ask for no name.
+If the `@Machine - Local` lacks the shortcut but the `@Artifact` for the `@Remote Machine` already exists, recreate the shortcut from the Way In section of the `@Artifact` without asking for a new name.
 
-Go on once `ssh <name>` answers with no password. Then give `@The User` the shortcut to use themselves: `ssh <name>` in a terminal goes in, whatever they type from there runs on the `@Remote Machine`, and `exit` comes back.
+Continue once `ssh <name>` connects without asking for a password. Show `@The User` how to connect from a terminal with `ssh <name>`. Explain that anything they type now runs on the `@Remote Machine` until they type `exit` to return to the `@Machine - Local`.
 
-### Put an `@Orchard` There
+### Set Up the `@Orchard` on the Server
 
-This step and the next are for a `@Grove` that goes there. Where the `@Remote Machine` holds none, clone the `@Orchard` and its `@Heirloom` as `@Readme - Orchard` says, and take the `@Heirloom` through `@Install a Grove Skill` and `@Set Up a Grove Skill` there.
+Complete this step and the next only if `@The User` wants to deploy this `@Grove`. If the `@Remote Machine` has no `@Orchard`, follow `@Readme - Orchard` to clone the `@Orchard` and its `@Heirloom`. Run `@Install a Grove Skill` and then `@Set Up a Grove Skill` in the new `@Heirloom`.
 
-Each `@Command` is shared by every `@Grove` on the `@Remote Machine`. Tell `@The User` before you install a newer one over one that others already run on.
+Every `@Grove` on the `@Remote Machine` shares the same `@Command`s. Tell `@The User` before upgrading a `@Command` that another `@Grove` uses.
 
-### Put This `@Grove` in It
+### Deploy This `@Grove`
 
-#### A Key That Reads It
+#### Read-Only Deploy Key
 
-Make a key on the `@Remote Machine` for this `@Grove` alone, and add its public half to the `@Remote Repository` as a read-only deploy key. The host key of GitHub comes from what GitHub publishes, as `gh api meta` gives it, and is not taken on trust.
+Create a key on the `@Remote Machine` for this `@Grove` alone. Add the public key to the `@Remote Repository` as a read-only deploy key. Verify the GitHub host key against the keys GitHub publishes through `gh api meta`.
 
-#### The Clone
+#### Clone the `@Grove`
 
-The name of its `@Folder` there makes the hostname it is served at (`@Grove - Name`), and need not be the name it has here. Ask `@The User` which address they want before you clone.
+Ask `@The User` which web address they want before you clone the `@Grove`. Under `@Grove - Name`, the name of the `@Folder` on the server determines the hostname. The `@Folder` can have a different name on the `@Machine - Local`.
 
-Clone it into `@Orchard Groves` on the `@Main Branch`, with the key named in the config of that clone, so that it answers for no other `@Grove`:
+Clone the `@Main Branch` into `@Orchard Groves`. Configure the deploy key in the clone so that only this `@Grove` uses it.
 
 ```
 git clone -b main -c core.sshCommand="ssh -i <key> -o IdentitiesOnly=yes" <SSH address> "<Folder name>"
 ```
 
-#### What It Runs On
+#### Install and Configure the Clone
 
-`@Install a Grove Skill`, then `@Set Up a Grove Skill`, in the clone. It stays on the `@Main Branch`, so leave the warning that it is not on the `@Dev Branch`. It lands nothing, so leave the one that `gh` is not logged in as well. Write both under `@User Profile - Declined Warnings` there, so that no later `@Agent` clears them.
+Run `@Install a Grove Skill` and then `@Set Up a Grove Skill` in the clone. The clone stays on the `@Main Branch` and never makes a `@Landing`, so it needs neither a `@Dev Branch` nor a login for `gh`. List both warnings under `@User Profile - Declined Warnings` in the clone so later `@Agent`s leave both settings alone.
 
-Turning on its schedules, and showing it on the web, are each `@The User`'s to say. Before anything is put on the web, tell them what it will show, and to whom.
+`@The User` decides whether to enable schedules and whether to publish the `@Grove` on the web. Before publishing anything, explain who will have access and what each `@Visitor` will see.
 
-### Write Down How to Get In
+### Save the Connection Details
 
-Fill an `@Artifact` of `@Remote Machine` in this `@Grove`, on the `@Machine - Local`, from `@Remote Machine File Template`.
+On the `@Machine - Local`, use `@Remote Machine File Template` to fill in the `@Artifact` for the `@Remote Machine` in this `@Grove`.
 
 ---
 
 ## An Early End
 
-Each step stands by itself. Where the work stops, write the `@Artifact` with what is known, tell `@The User` what is left, and say that running this again goes on from there.
+Each step is independent. If setup stops early, save the details you have in the `@Artifact`. Tell `@The User` what remains and explain that the next run will resume where you stopped.
 
 ---
 
 ## Completeness Condition
 
-`ssh <name>` gets in with no password, and the `@Artifact` would lead an `@Agent` who knows nothing of the `@Remote Machine` in to it. `@The User` chose the name of the shortcut or took the default, and has used it or could. They know what they pay for and to whom, and that they can ask for anything there. No password or private key was printed, and nothing was put there that they did not ask for.
+`ssh <name>` connects without a password. A new `@Agent` can connect using the instructions in the `@Artifact`. `@The User` chose the shortcut or accepted the default and knows how to use it. `@The User` knows what the server costs, which provider they pay and that they can ask an `@Agent` to do other work on the server.
 
-Where this `@Grove` was put there, it runs on the commit its `@Main Branch` holds, and opens at its address where it was put on the web. The key there reads this `@Grove` and cannot push. `@The User` knows what the world can see, and that `@Sync a Remote Machine` is how a later `@Release` reaches it.
+You printed no password or private key and installed only what `@The User` requested.
+
+If `@The User` requested a deployment, the `@Grove` runs the latest commit on the `@Main Branch`. The deploy key can read only this `@Remote Repository` and cannot push changes. If you published the `@Grove` on the web, it opens at the agreed address. `@The User` knows what the public can see and how to deploy a later `@Release` with `@Sync a Remote Machine`.
 
 ---
 
