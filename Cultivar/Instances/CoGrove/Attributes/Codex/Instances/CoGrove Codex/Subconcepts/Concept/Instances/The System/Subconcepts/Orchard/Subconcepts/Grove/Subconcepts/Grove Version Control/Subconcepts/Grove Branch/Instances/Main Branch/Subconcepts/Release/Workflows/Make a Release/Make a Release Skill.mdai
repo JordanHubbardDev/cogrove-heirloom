@@ -26,7 +26,7 @@ Show `@The User` the full `@Make a Release - Report`, including every `@Landing`
 
 #### Its Page
 
-For a `@Release - Remote Release`, follow `@Release Standard - Writing the Page` and show the headline and text of the `@Release - Page` with the `@Make a Release - Report`. Read the summary of each `@Landing` with `git log -1 --format=%b <commit>`. If no headline comes to mind, say so because the `@Release` may not be due yet under `@Release Standard - When One Is Due`.
+For a `@Release - Remote Release`, follow `@Release Standard - Writing the Page` and show the headline and text of the `@Release - Page` with the `@Make a Release - Report`. Read the summary of each `@Landing` with `git log -1 --format=%b <commit>`. If no headline comes to mind, tell `@The User`. Under `@Release Standard - When One Is Due`, a `@Release` without a clear headline may not be due yet.
 
 #### Its Maturity
 

@@ -8,7 +8,7 @@ When both sides change a file, the result preserves what `@The User` intended an
 
 ### No True Disagreement
 
-Two changes can sit close together in a file and concern different things. The `@Heirloom` may have fixed a mistake in text `@The User` kept. If `@The User` has since rewritten the passage the `@Heirloom` corrected, the `@Agent` simply checks the new text against the correction because it no longer applies directly.
+Two changes can sit close together in a file and concern different things. The `@Heirloom` may have fixed a mistake in text `@The User` kept. If `@The User` has since rewritten the passage the `@Heirloom` corrected, the correction no longer applies. The `@Agent` checks the rewritten passage against the correction.
 
 The `@Agent` combines both changes in the file and tells `@The User` what changed.
 

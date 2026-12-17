@@ -110,7 +110,7 @@ Ask separately about each file `@The User` deleted outside such a `@Cultivar`.
 
 #### A File the `@Heirloom` Moved or Dropped
 
-Git detects moves by comparing file contents and can miss a file that changed substantially. Follow `@Sync a Grove - What Takes Judgment - A File the Heirloom Moved` when a file changed in the `@Grove` disappears from the `@Heirloom`. Most files that disappear from the `@Heirloom` have moved, and the commit that removed each file usually says where it went.
+Git compares file contents to detect moves and can miss a move when a file changes substantially. When a file that changed in the `@Grove` disappears from the `@Heirloom`, it has usually moved, so follow `@Sync a Grove - What Takes Judgment - A File the Heirloom Moved`. The commit that removed a file from the `@Heirloom` usually says where it went.
 
 If the file moved, carry the change from `@The User` to the new location unless it is already there, then delete the old file. If the `@Heirloom` dropped the file entirely, tell `@The User` what they changed in it and ask whether to keep it as their own.
 
@@ -122,7 +122,7 @@ For each file on both lists, verify that the old path is gone and the new file c
 
 Read the summary of each incoming `@Landing` with `git log -1 --format=%b <commit>`. If a summary says "Action needed:", explain the required steps to `@The User` and complete them together.
 
-Concluding the merge ran `@Install What Arrived` in the folder. On `unfinished`, `reason` lists each remaining step with its `@Command - Line`. Resolve each item in `findings` as described in `@Install a Grove Skill`.
+When the merge concludes, `@Sync a Grove Py Script` runs `@Install What Arrived` in the folder of the `@Grove`. On `unfinished`, `reason` lists each remaining step with its `@Command - Line`. Resolve each item in `findings` as described in `@Install a Grove Skill`.
 
 A `regenerate_error` usually means the merged code needed a package that was missing. After installation, run `pycli sync_probe_caches_py_script` to regenerate and commit the caches.
 
