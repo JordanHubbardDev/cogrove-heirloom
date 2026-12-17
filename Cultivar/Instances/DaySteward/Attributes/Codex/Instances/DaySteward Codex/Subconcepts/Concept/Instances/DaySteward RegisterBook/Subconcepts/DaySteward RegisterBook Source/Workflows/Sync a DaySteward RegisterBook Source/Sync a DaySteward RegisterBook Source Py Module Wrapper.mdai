@@ -162,7 +162,7 @@ The `@Py Script` for this kind of source writes `{source, read_at, from, to, eve
 
 `close_read` rejects a file in another format or from another source. `close_read` ignores a file whose `read_at` precedes the start time stored under Read Began. If `read_at` is at or after Read Began, `close_read` processes the file regardless of what `read` contains.
 
-`@Update a DaySteward Event` updates each calendar event from this source to match the file when the file lists the event's key. When the file omits the key of a calendar event from this source, `close_read` cancels the event only if it has neither ended nor been cancelled and starts at or after `from` but before `to`.
+For each calendar event from this source whose key appears in the file, `@Update a DaySteward Event` updates the event to match the file. If the file omits the key of an event from this source, `close_read` cancels the event only if it starts at or after `from` but before `to`. Missing events that have ended or are already cancelled stay unchanged.
 
 If the file lists no events and this rule would cancel any, `close_read` refuses the read unless `close_read - Read - cancelled` names every event the rule would cancel.
 

@@ -12,7 +12,7 @@ A reminder is a `@Database Table - Row` that specifies when a `@DaySteward Alert
 
 ## Time
 
-For an event reminder, an `@Agent` can specify an exact time or a time relative to the start of the event, in which case code calculates when to fire. A reminder without an event always specifies its own time. All times use `@Machine - Time`.
+An `@Agent` can set an event reminder for an exact time or a time relative to the start of the event. For a relative time, code calculates when the reminder should fire. A reminder without an event always specifies its own time. All times use `@Machine - Time`.
 
 ---
 
@@ -32,7 +32,7 @@ A reminder without an event fires no matter how late it is.
 
 ## Firing
 
-When a reminder fires, it is marked as fired. Once marked as fired, a reminder never fires again.
+When a reminder fires, code marks it as fired so it never fires again.
 
 ### Late
 

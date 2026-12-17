@@ -55,7 +55,7 @@ If the folder breaks a rule in `@GroveHost Site Standard - Declared Folder`, exp
 
 Follow `@Env File Standard - Writing a Value` when you give `@The User` the line from `@GroveHost Site Standard - Password`.
 
-A `@Grove` that requires a password cannot be served until `@The User` writes it, so wait for `@The User` to confirm they have written the password. If setup ends before `@The User` confirms they have written the password, warn them that the next sync, whoever runs it, will stop the `@Grove` from answering until they write the password.
+Wait for `@The User` to confirm they have written the password because a `@Grove` that requires a password cannot be served without it. If setup ends without confirmation, warn `@The User` that the next sync, whoever runs it, will stop the `@Grove` from answering until they write the password.
 
 ### Serve It
 
