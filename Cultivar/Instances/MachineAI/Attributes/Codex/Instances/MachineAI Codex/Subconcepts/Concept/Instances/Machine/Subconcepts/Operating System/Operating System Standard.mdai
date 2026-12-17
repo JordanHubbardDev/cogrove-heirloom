@@ -4,7 +4,7 @@
 
 ## A Kind of Another
 
-An `@Operating System` is a kind of another where it descends from that one, or is that one run inside a host. Its `@Instance` is then a `@Variant` of the other's.
+When one `@Operating System` descends from another `@Operating System`, or is that `@Operating System` run inside a host, the `@Instance` of the first is a `@Variant` of the `@Instance` of the second.
 
 ---
 

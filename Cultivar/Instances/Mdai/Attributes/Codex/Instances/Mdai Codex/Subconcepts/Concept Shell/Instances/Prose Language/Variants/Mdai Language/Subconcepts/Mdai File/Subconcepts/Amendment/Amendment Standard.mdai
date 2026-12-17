@@ -22,10 +22,6 @@ A base and the file that amends it are read as one, so a reader that meets an Am
 
 A base can amend a base of its own, and a change to a base reaches each file that stands on it.
 
-### Written for a Reader
-
-No code reads an Amends `@Mdai Body Section`, and nothing checks that the base it names is there.
-
 ---
 
 ## Amendment Threshold
