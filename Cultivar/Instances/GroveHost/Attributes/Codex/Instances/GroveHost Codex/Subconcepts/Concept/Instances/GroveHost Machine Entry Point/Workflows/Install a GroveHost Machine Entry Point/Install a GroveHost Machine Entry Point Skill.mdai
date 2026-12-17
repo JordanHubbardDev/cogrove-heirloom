@@ -82,7 +82,7 @@ When the `@GroveHost Machine Entry Point - Address` is a domain, the sync publis
 
 #### A Service Already Running
 
-The report checks the configuration on disk. A running service still uses the configuration it loaded at startup. Restart Caddy once the `@GroveHost Machine Entry Point - Main Config` and the service's view of the disk are in place.
+The report describes only the configuration on disk. A running service still uses the configuration it loaded at startup. Restart Caddy once the `@GroveHost Machine Entry Point - Main Config` and the service's view of the disk are in place.
 
 ---
 
