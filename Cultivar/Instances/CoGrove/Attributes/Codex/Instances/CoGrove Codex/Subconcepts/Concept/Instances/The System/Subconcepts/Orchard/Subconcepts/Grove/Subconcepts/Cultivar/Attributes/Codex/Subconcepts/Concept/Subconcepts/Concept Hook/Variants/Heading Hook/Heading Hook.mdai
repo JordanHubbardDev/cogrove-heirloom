@@ -1,14 +1,14 @@
 # Heading Hook
 
-Lets a `@Concept` answer an owner in one section of its own `@Spec`.
+Lets code find and act on one section that any `@Concept` can write.
 
 ---
 
 ## Offering a `@Heading Hook`
 
-An owner lists what it offers under `` ## `@Heading Hook` `` on its own `@Spec`, giving each `@Heading Hook` an `@Mdai Heading` of its own. The text below tells a contributor what to write.
+A `@Concept Hook - Provider` lists what it offers under `` ## `@Heading Hook` `` on its own `@Spec`, giving each `@Heading Hook` an `@Mdai Heading` of its own. The text below tells a `@Concept Hook - Consumer` what to write, which file to write it in and what the code does with it.
 
-When code reads the contributions, the text also describes the `@Function` that the owner will call on the `@Py Module` of each contributor.
+When the code calls the `@Concept Hook - Consumer`, the text also describes the `@Function` that the `@Py Module` of the `@Concept Hook - Consumer` has to offer.
 
 ### `@Example Block`
 
@@ -19,21 +19,23 @@ When code reads the contributions, the text also describes the `@Function` that 
 
 ### Reports Overdue Loans
 
-Say what can fall overdue here and who has to be told. The `@<Front Desk>` calls `overdue` on the `@Py Module` each morning and expects one line for each overdue `@<Loan>`.
+On your `@Spec`, say what can fall overdue and who has to be told. The `@<Front Desk>` calls `overdue` on your `@Py Module` each morning and expects one line for each overdue `@<Loan>`.
 ```
 
 ---
 
 ## Using a `@Heading Hook`
 
-A contributor answers with a section on its own `@Spec`. The `@Mdai Heading` of the section is the `@Concept Reference` of the `@Heading Hook`, so the owner can find the section and a reader can follow it back to what the owner asked for.
+A `@Concept Hook - Consumer` writes a section titled with the name of the `@Heading Hook`. The first line of the section is the `@Concept Reference` of the `@Heading Hook`, so code can tell whose section it is and a reader can follow it back to the offer. The answer comes below.
 
 ### `@Example Block`
 
 ```
 # <Reading Room>
 
-## `@<Front Desk> - Heading Hook - Reports Overdue Loans`
+## Reports Overdue Loans
+
+`@<Front Desk> - Heading Hook - Reports Overdue Loans`
 
 A rare `@<Book>` is overdue if it is still out when the `@<Reading Room>` closes. The `@<Librarian>` on duty has to be told before going home.
 ```
@@ -42,12 +44,12 @@ A rare `@<Book>` is overdue if it is still out when the `@<Reading Room>` closes
 
 ## Name
 
-The name of a `@Heading Hook` finishes a sentence about the contributor. "The Reading Room reports overdue loans" tells a reader what the section is for before they open the `@Spec` of the owner.
+The name of a `@Heading Hook` finishes a sentence about the `@Concept Hook - Consumer`. "The Reading Room reports overdue loans" tells a reader what the section is for before they open the `@Spec` of the `@Concept Hook - Provider`.
 
 ---
 
-## What the Owner Can Count On
+## What the Provider Can Count On
 
-The owner finds every section written for it and acts on each one. A section that leaves out what the owner asked for is a defect, and the owner reports it.
+The code of the `@Concept Hook - Provider` finds every section written for it and acts on each one. A section that leaves out what the `@Concept Hook - Provider` asked for is a defect, and the `@Concept Hook - Provider` reports it.
 
-`@Mdai Linter` reports a section whose `@Mdai Heading` no longer leads to a `@Heading Hook`, so an owner can rename what it offers without silently losing a contributor.
+`@Mdai Linter` reports a section whose first line no longer leads to a `@Heading Hook`, so a `@Concept Hook - Provider` can rename what it offers without silently losing a `@Concept Hook - Consumer`.
