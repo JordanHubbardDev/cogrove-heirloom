@@ -1,6 +1,6 @@
 # DaySteward Feed Source Py Script Wrapper
 
-Read a calendar feed into a file: each occurrence in the days ahead, keyed, with its time.
+Read a calendar feed for the requested days ahead and write each occurrence to a file with its key and time.
 
 ---
 
@@ -20,7 +20,7 @@ pycli daysteward_feed_source_py_script
 
 #### Description
 
-The name of the `@Artifact` of the `@DaySteward Feed Source` to read.
+The name of the `@Artifact` for the `@DaySteward Feed Source` to read.
 
 #### Required
 
@@ -32,7 +32,7 @@ str
 
 #### Description
 
-How many days ahead to read, counted from today's midnight, 1 or more.
+The number of days to read, starting at midnight at the start of today. The minimum is 1.
 
 #### Type
 
@@ -46,7 +46,9 @@ int
 
 ## Returns
 
-`{"file", "source", "from", "to", "events", "held", "unreadable"}`: the `@Grove - Path` of the file the read is written to, the span it covers, and how many occurrences it holds, how many of those the calendar already holds, and how many could not be read. `@DaySteward Feed Source Py Module Wrapper - read_feed - File` gives the file's shape.
+The result contains `{"file", "source", "from", "to", "events", "held", "unreadable"}`. The `file` field is the `@Grove - Path` of the output file. The `source` field names the feed, and `from` and `to` mark the span read.
+
+The `events` count covers all occurrences in the file. The `held` count shows how many of those are already in `@DaySteward Calendar`. The `unreadable` count shows how many could not be read. `@DaySteward Feed Source Py Module Wrapper - read_feed - File` describes the file format.
 
 ---
 

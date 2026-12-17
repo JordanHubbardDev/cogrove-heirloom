@@ -6,28 +6,28 @@ A published calendar feed, such as ICS.
 
 ## What It Feeds
 
-A feed is a calendar its owner publishes at an address, and it feeds `@DaySteward Calendar` alone. A group that publishes one is set up as a feed.
+A feed is a calendar its owner publishes at an address. A feed supplies only `@DaySteward Calendar`. Set up a group that publishes a calendar as a feed.
 
 ---
 
 ## Address
 
-The `@Artifact` of a feed holds the feed's address. It can be the feed's only secret, as a Google calendar's is, so it lives in the `@Artifact` alone, and nothing code writes or prints names it.
+The address alone may grant access to a feed, as with a private Google Calendar link. Only the `@Artifact` for the feed stores its address. Code never writes or prints the address.
 
 ---
 
 ## Reading
 
-Code reads a feed. `@DaySteward Feed Source Py Script` fetches it, expands each repeating event into its occurrences over the days asked for, and keys each one. It writes them to a file and answers with the path. The `@Agent` reads the file, and names what lands.
+`@DaySteward Feed Source Py Script` fetches the feed, expands repeating events into individual occurrences over the requested days and assigns each occurrence a key. `@DaySteward Feed Source Py Script` writes the occurrences to a file and returns its path. The `@Agent` reads the file and identifies which events to include.
 
 ---
 
 ## Key
 
-An event takes its `@DaySteward Event - Key` from its UID, and an occurrence of a repeating event from the UID and the time its repeat gives it. An event or an occurrence its owner moves keeps its key, so the calendar holds it as one event with a new time.
+An event takes its `@DaySteward Event - Key` from its UID. For each occurrence of a repeating event, the key also includes the time originally scheduled for that occurrence. When the owner reschedules an event or occurrence, the key stays the same and the calendar updates the time on the existing event.
 
 ---
 
 ## Time
 
-A time with a zone moves to `@Machine - Time`, and a time with no zone is taken as `@Machine - Time`. An event given a date and no time is all-day, as `@DaySteward Event - Time` describes.
+`@DaySteward Feed Source Py Script` converts times with a time zone to `@Machine - Time` and treats times without a zone as `@Machine - Time`. An event with a date but no time is an all-day event under `@DaySteward Event - Time`.
