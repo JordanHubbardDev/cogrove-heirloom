@@ -16,4 +16,4 @@ No arguments.
 
 ## Returns
 
-The result is `{"due", "shown", "reminders"}`. `due` counts reminders that were due and still waiting to fire. `shown` counts the alerts that appeared. Each entry in `reminders` has the form `{id, title, fires_at, event_key, shown, why}`. If an event reminder has no title of its own, `title` is the event's title at the time of the tick. If no alert appeared, `why` explains what happened.
+In the result `{"due", "shown", "reminders"}`, `due` counts reminders that were due and still waiting to fire, and `shown` counts alerts that appeared. Each entry in `reminders` has the form `{id, title, fires_at, event_key, shown, why}`. For an event reminder without a title of its own, `title` is the event's title at the time of the tick. If no alert appeared, `why` explains what happened.

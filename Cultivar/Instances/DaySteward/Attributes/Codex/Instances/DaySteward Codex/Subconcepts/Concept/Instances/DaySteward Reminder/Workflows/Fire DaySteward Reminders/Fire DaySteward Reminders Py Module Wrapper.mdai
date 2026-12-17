@@ -12,9 +12,9 @@ import fire_daysteward_reminders_py_module
 
 ## fire_reminders
 
-Fire each due reminder that has not yet fired, earliest first, following `@DaySteward Reminder - Firing`. Return `{due, shown, reminders}`. `due` counts reminders that were due and still waiting to fire. `shown` counts the alerts that appeared. Each entry in `reminders` has the form `{id, title, fires_at, event_key, shown, why}`. If an event reminder has no title of its own, `title` is the event's title at the time of the tick.
+Fire each due reminder that has not yet fired, earliest first, following `@DaySteward Reminder - Firing`. In the result `{due, shown, reminders}`, `due` counts reminders that were due and still waiting to fire, and `shown` counts alerts that appeared. Each entry in `reminders` has the form `{id, title, fires_at, event_key, shown, why}`. For an event reminder without a title of its own, `title` is the event's title at the time of the tick.
 
-Each tick marks the reminder as fired before showing its alert, but only if it has not already fired. This keeps two simultaneous ticks from showing the same alert twice. If the alert cannot be read or the `@Operating System` does not show it, the reminder stays marked as fired and `why` explains what happened.
+Before showing an alert, a tick marks the reminder as fired only if it has not already fired, so two simultaneous ticks cannot show the same alert twice. If the alert cannot be read or the `@Operating System` does not show it, the reminder stays marked as fired and `why` explains what happened.
 
 ### Use
 
