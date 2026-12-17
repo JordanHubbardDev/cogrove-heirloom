@@ -34,7 +34,7 @@ The service answers requests under `/api/` and receives each path unchanged, inc
 
 ### The Password in a Header
 
-If a `@Grove` requires a password, each request reaches the service with the password in the `Authorization` header, so the service logs no headers.
+The service logs no headers. When a `@Grove` requires a password, every request reaches the service with that password in the `Authorization` header.
 
 ### Its Own Bounds
 
