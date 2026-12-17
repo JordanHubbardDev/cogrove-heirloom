@@ -19,7 +19,7 @@ Folder: <Folder>
 
 #### Description
 
-The folder to show if the caller has already chosen one. The folder must meet `@GroveHost Site Standard - Declared Folder`.
+The caller can name a folder to show, provided it meets `@GroveHost Site Standard - Declared Folder`.
 
 #### Values
 
