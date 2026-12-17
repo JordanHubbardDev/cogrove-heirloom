@@ -1,6 +1,6 @@
 # MachineAI
 
-Keeps a `@Grove` the same on whichever `@Machine` it sits on, or wherever it goes to, so that neither `@The User` nor another `@Cultivar` has to know what is underneath.
+`@MachineAI` keeps a `@Grove` working the same way on every `@Machine`, so neither `@The User` nor any other `@Cultivar` needs to know what differs from one `@Machine` to the next.
 
 ---
 
@@ -8,19 +8,19 @@ Keeps a `@Grove` the same on whichever `@Machine` it sits on, or wherever it goe
 
 ### One Set of Terms for Every `@Machine`
 
-Each other `@Cultivar` asks for what it needs of a `@Machine` in the same terms, whichever `@Machine` answers. A new `@Operating System` or a new `@IDE` changes nothing in how it asks.
+Each other `@Cultivar` asks for what it needs in the same terms on every `@Machine`, even when the `@Operating System` or the `@IDE` changes.
 
-### One `@Grove` on Every `@Machine`
+### Taking a `@Grove` to Another `@Machine`
 
-What was made on one `@Machine` reaches another whole, through `@Version Control`. A `@Grove` goes only where `@The User` asked for it.
+A `@Grove` goes only where `@The User` asks to put it. Work done on one `@Machine` reaches the next intact through `@Version Control`.
 
-### Any `@Machine` `@The User` Can Reach
+### With or Without a `@Grove`
 
-A `@Machine` that `@The User` has a way in to is theirs to use for anything, by asking, whether or not a `@Grove` runs there.
+On any `@Machine` that `@The User` can access, an `@Agent` can do whatever `@The User` asks, even if no `@Grove` runs there.
 
-### Who Gets In Is Not Its Say
+### Who Decides What Reaches a `@Machine`
 
-Whoever holds a way in to a `@Machine` decides what reaches it. Each outside service keeps its own say over who that is, and `@MachineAI` adds no lock of its own.
+Whoever has access to a `@Machine` decides what reaches it. Each outside service decides who can gain access through it. `@MachineAI` adds no access restrictions of its own.
 
 ---
 
