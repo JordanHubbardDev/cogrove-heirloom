@@ -6,11 +6,11 @@ Read one source and bring its contents into the `@Grove`.
 
 ## A Read
 
-Opening a read saves its start time. Closing the read updates the source's Sync State. If the source cannot be read, code notes the failure and the reason. A read left open counts as a failed read.
+Opening a read saves its start time, and closing a read updates the source's Sync State. If the source cannot be read, code notes the failure and the reason. A read left open counts as a failed read.
 
 The `@Agent` follows the reading instructions for this kind of source and uses the `@DaySteward RegisterBook Source - Preferences` to decide what lands. Code checks and writes what the `@Agent` selected.
 
-The `@Agent` that dispatched the read writes each matter and note from the read, then closes it with the calendar decisions. Closing the read advances `@DaySteward RegisterBook Source - Sync State - Last Successful Read`. The next read of the source's messages starts at that time. If the `@Agent` stops before writing the matters, the read stays open and the next read picks up the same messages.
+The `@Agent` that dispatched the read writes each matter and note from the read, then closes it with the calendar decisions. Closing the read advances `@DaySteward RegisterBook Source - Sync State - Last Successful Read`, the starting time for the next read of the source's messages. If the dispatching `@Agent` stops before writing the matters, the read stays open and the next read picks up the same messages.
 
 ---
 
@@ -24,7 +24,7 @@ When the `@Py Script` for this kind of source reads the events, the `@Agent` nam
 
 When the read closes, code uses the file the `@Py Script` wrote during this read to update existing calendar events from this source, regardless of which events the `@Agent` names. Code cancels an event the source no longer lists if it falls within the days read and has not ended.
 
-If the source lists no events but the calendar still shows upcoming events from that source within the days read, the read probably failed. Cancellation would drop every answer and reminder. Code refuses the read and writes nothing unless the `@Agent` names each of those events as cancelled.
+If the source lists no events but the calendar still shows upcoming events from that source within the days read, the read probably failed. Cancelling all those events would drop every answer and reminder. When an empty read would cancel events, code refuses the read and writes nothing unless the `@Agent` names each affected event as cancelled.
 
 ### Read by the `@Agent`
 
