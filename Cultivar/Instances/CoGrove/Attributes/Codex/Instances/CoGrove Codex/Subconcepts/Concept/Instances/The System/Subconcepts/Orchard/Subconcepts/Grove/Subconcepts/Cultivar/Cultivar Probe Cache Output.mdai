@@ -18,7 +18,7 @@ Gathers whatever claims the attention of `@The User` into their `@Grove`, and pu
 
 ### `@GroveHost`
 
-Puts each `@Grove` of the `@Orchard` on the web at a name of its own, showing what that `@Grove` declares and nothing else.
+`@GroveHost` puts each `@Grove` in the `@Orchard` on the web under its own name and shows only what the `@Grove` declares.
 
 ### `@LangAI`
 

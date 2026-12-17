@@ -70,11 +70,11 @@ A `@DaySteward Cultivar Source` puts them beside what reaches `@The User` from e
 
 #### Putting a Page on the Web
 
-A `@GroveHost Site` shows one folder of the `@Grove` at the address of that `@Grove`, with no server to start. Each file in the folder is on the web as soon as it is written.
+A `@GroveHost Site` serves one folder at the address of its `@Grove` without a separate server to start. Each file in the folder is on the web as soon as it is written.
 
 #### Letting Only Some People See a Page
 
-A `@GroveHost Site - Password` closes the whole `@GroveHost Site`, and any `@GroveHost Program` behind it, with no login to build.
+A `@GroveHost Site - Password` protects the whole `@GroveHost Site` and any `@GroveHost Program` behind it, with no login to build.
 
 ### `@LangAI Router`
 
