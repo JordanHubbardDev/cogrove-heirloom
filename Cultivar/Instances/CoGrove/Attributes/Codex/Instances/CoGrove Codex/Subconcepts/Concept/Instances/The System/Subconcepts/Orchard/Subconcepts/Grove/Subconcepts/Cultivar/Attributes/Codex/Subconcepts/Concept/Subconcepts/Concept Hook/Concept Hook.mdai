@@ -1,0 +1,37 @@
+# Concept Hook
+
+How one `@Concept` extends another that never names it.
+
+---
+
+## Owner and Contributor
+
+The `@Concept` a `@Concept Hook` extends is its owner. Each `@Concept` that extends the owner through the `@Concept Hook` is a contributor.
+
+The owner names none of its contributors. A contributor opts in on its own files and leaves the files of the owner as they are, so a `@Cultivar` can extend a `@Concept` of another `@Cultivar` without changing it.
+
+---
+
+## Declared in Kind
+
+The owner declares a `@Concept Hook` in the same form that each contribution takes: a section for a section, a `@Concept` for a `@Concept`. A contract that outgrows that form belongs to a tighter `@Variant`.
+
+---
+
+## Reliance
+
+Each `@Variant` of `@Concept Hook` says how far the owner relies on what it finds.
+
+An owner that relies on its contributors reads each one apart. A contribution that fails is reported as a failure of that contribution, and the owner still reads every other.
+
+---
+
+## Carried and Offered
+
+Under an `@Mdai Heading` that is the `@Concept Reference` of a `@Variant` of `@Concept Hook`, each child `@Mdai Heading` says which way the file faces. A child `@Mdai Heading` that is a `@Concept Reference` names a `@Concept Hook` the file carries, defined elsewhere. A child `@Mdai Heading` in plain words defines a `@Concept Hook` the file offers.
+
+---
+
+## Tier Threshold
+
+How far will the owner rely on each contribution, and how much does each contribution hold? Lean toward the loosest `@Variant` whose form carries the contribution.

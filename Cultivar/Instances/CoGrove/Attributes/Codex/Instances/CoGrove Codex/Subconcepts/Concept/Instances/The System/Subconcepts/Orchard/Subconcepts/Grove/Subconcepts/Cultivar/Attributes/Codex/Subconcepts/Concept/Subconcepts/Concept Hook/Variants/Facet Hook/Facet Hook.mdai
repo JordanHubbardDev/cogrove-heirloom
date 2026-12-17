@@ -1,0 +1,23 @@
+# Facet Hook
+
+A kind of file that an owner adds to `@The System`, so that any `@Concept` opts in by carrying one.
+
+---
+
+## Offered
+
+The owner offers a `@Facet Hook` as a `@Variant` of `@Facet`. A `@Cultivar` outside the `@Codex` of `@Facet` files that `@Variant` through a `@Concept Shell`. The `@Spec` of the `@Variant` gives the form of the file.
+
+---
+
+## Carried
+
+Any `@Concept`, of any `@Concept Kind` and in any `@Cultivar`, carries a `@Facet Hook` by holding a file of that `@Facet` in its `@Concept - Folder`.
+
+`@System Probe` classifies the file by its name, and the owner finds each one by its `@Facet`.
+
+---
+
+## Relied On
+
+The file becomes part of `@The System`: each tool that reads a `@Facet` knows it, and the owner reads every one it finds.

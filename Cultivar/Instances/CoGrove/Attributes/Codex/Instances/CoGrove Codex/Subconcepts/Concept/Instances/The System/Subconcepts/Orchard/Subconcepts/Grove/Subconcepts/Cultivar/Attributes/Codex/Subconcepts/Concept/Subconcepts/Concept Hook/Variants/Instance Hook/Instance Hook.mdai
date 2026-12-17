@@ -1,0 +1,35 @@
+# Instance Hook
+
+A `@Concept` of its own that a `@Cultivar` files under an owner, which runs each one without naming it.
+
+---
+
+## Offered
+
+The owner offers an `@Instance Hook` as a `@Concept` whose `@Instance`s are the contributions. The `@Spec` of that `@Concept` holds the contract.
+
+### Name
+
+The form that the name of each `@Instance` takes.
+
+### Earns Its Place
+
+When a `@Cultivar` files an `@Instance`, and when the `@Cultivar` files none.
+
+### Aggregation
+
+What the owner runs of each `@Instance`, and the entry point the owner calls.
+
+---
+
+## Carried
+
+A `@Cultivar` carries an `@Instance Hook` by filing an `@Instance` of it. A `@Cultivar` outside the `@Codex` of the `@Instance Hook` files the `@Instance` through a `@Concept Shell`.
+
+The owner finds each `@Instance` through `@System Probe`, by the `@Concept` it is an `@Instance` of.
+
+---
+
+## Relied On
+
+The owner runs each `@Instance` it finds. An `@Instance` that cannot run is reported as a failure of that `@Instance`.

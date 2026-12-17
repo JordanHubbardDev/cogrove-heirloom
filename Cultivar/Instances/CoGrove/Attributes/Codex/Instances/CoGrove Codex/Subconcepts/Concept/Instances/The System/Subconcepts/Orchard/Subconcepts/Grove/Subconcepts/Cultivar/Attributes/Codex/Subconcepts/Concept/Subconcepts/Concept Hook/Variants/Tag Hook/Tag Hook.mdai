@@ -1,0 +1,39 @@
+# Tag Hook
+
+A `@Concept Reference` that an `@Mdai File` carries, so that whoever reads the `@Mdai File` treats the `@Mdai File` as the `@Concept` named there says.
+
+---
+
+## Carried
+
+An `@Mdai File` carries each tag as a child `@Mdai Heading` of `` ## `@Tag Hook` ``, and that child `@Mdai Heading` is the `@Concept Reference` of the tag. The body of the child `@Mdai Heading` is optional, and gives what the tag takes or why the `@Mdai File` carries it.
+
+Any `@Mdai File` can carry a `@Tag Hook`, whatever its `@Facet`.
+
+### `@Example Block`
+
+```
+## `@Tag Hook`
+
+### `@<Amends>`
+
+`@<Base Concept>`
+
+### `@Untrusted Text`
+
+This came from an email `@The User` received.
+```
+
+---
+
+## Offered
+
+The `@Spec` of the `@Concept` that a tag names says what carrying the tag means. The owner offers nothing more.
+
+---
+
+## Relied On by Nobody
+
+A tag informs the judgment of whoever reads the `@Mdai File`. Nothing in `@The System` fails when a tag is missing or wrong.
+
+An owner that comes to rely on a tag offers a `@Heading Hook` in its place.
