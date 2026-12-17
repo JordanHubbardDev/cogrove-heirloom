@@ -4,7 +4,7 @@
 
 ## Hierarchy
 
-These levels rank the parts of a `@Grove` against each other. Inside each `@Cultivar`, `@Cultivar Standard - Hierarchy` ranks its parts.
+`@Concept - Authority Flow` applies to the parts of a `@Grove`. Inside each `@Cultivar`, `@Cultivar Standard - Hierarchy` ranks its parts.
 
 ### Top
 
@@ -24,7 +24,7 @@ Each `@Cultivar` that does what the `README.md` says the `@Grove` is for, with e
 
 What the `@Grove` uses a `@Cultivar` for settles its level, and where the `@Cultivar` came from does not. A `@Cultivar` made for one `@Grove` is nearly always here. One that the `@Heirloom` ships is here when it does what the `@Grove` is for, and at `### Secondary Authority` in a `@Grove` that only stands on it.
 
-### Derived
+### Output
 
 What the `@Grove` puts out, whether that is a chapter, a page on the web, or another `@Grove` planted from it. It comes from the `@Grove`, and has no authority over it. When it comes out wrong, what made it is changed.
 

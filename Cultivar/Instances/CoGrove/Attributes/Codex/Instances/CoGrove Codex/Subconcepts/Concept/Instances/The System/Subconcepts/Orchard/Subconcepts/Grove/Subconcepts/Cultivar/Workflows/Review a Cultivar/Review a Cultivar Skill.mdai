@@ -61,7 +61,7 @@ Where the `@Cultivar` carries a `@Charter`, `@Review a Charter Skill` helps judg
 
 `@Review a Concept Structure Skill` can be used on the `@Cultivar` whole, since a `@Cultivar` is a `@Concept` itself. `@Review a Concept Skill` can be used on any `@Concept` the `@Codex` holds. 
 
-#### Derived
+#### Output
 
 `@Review a Digest for a Cultivar Skill` guides the `@Cultivar - Instance Digest`, and `@Review a Router for a Cultivar Skill` guides the `@Cultivar - Instance Router`. The `@Dependency` declares each `@Cultivar` the `@Codex` uses, as `@Dependency - Dependencies - Use` defines it.
 

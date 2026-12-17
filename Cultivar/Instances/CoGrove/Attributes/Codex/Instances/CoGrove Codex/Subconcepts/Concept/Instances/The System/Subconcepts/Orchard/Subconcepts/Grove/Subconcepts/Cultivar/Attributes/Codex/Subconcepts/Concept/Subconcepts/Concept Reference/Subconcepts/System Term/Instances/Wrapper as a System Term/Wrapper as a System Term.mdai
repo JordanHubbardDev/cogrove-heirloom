@@ -20,7 +20,7 @@
 `@Py Script Wrapper`, where it is the one beside a `@Py Script`.
 `@Py Service Wrapper`, where it is the one beside a `@Py Service`.
 `@System Probe Py Script Wrapper` and each other `@Executable Wrapper` by its own `@Concept Reference`, where the sentence is about that file, or an `@Agent` is told to call what it stands beside. Never what acts, which is the `@Py Script`.
-`@Facet Standard - Hierarchy - Content Wrapper`, where it is the level of authority each `@Executable Wrapper` holds.
+`@Facet Standard - Hierarchy - Content - Content Wrapper`, where it is the level of authority each `@Executable Wrapper` holds.
 
 ---
 

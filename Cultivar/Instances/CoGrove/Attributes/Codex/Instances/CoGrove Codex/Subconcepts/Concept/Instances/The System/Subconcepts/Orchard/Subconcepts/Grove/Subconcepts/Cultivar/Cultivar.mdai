@@ -32,7 +32,7 @@ A `@Cultivar` runs only in a `@Cultivar - Ecosystem`, where each name it uses re
 
 ## Authority Flow
 
-Authority flows in a `@Cultivar` from one level of `@Cultivar Standard - Hierarchy` to the next according to `@Intent Over Implementation`; from intent to implementation. Each level is read within the bounds of the one above it, so where a lower level falls short of a higher one, the gap is the room the `@Cultivar` has to improve.
+`@Cultivar Standard - Hierarchy`
 
 ---
 

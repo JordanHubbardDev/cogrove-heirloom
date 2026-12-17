@@ -41,7 +41,7 @@ Ink
 
 ## Hierarchy
 
-These levels rank the parts of a `@Cultivar` against each other. Inside each part, `@Facet Standard - Hierarchy` ranks its files.
+`@Concept - Authority Flow` applies to the parts of a `@Cultivar`. Inside each `@Concept`, `@Facet Standard - Hierarchy` ranks its files.
 
 ### Top
 
@@ -59,7 +59,7 @@ The `@Cultivar Brand` holds how the `@Cultivar` presents itself on every surface
 
 Each `@Concept` in the `@Codex` does its part toward the promise of the `@Spec`.
 
-### Derived
+### Output
 
 A part at this level follows from what the `@Cultivar` holds, and is corrected where the two disagree.
 
