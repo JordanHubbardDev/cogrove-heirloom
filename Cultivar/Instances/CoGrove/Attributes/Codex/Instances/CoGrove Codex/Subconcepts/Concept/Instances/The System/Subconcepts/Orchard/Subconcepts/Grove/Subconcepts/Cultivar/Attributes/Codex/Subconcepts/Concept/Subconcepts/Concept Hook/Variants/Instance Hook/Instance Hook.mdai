@@ -1,35 +1,35 @@
 # Instance Hook
 
-A `@Concept` of its own that a `@Cultivar` files under an owner, which runs each one without naming it.
+Lets a `@Cultivar` bring a whole piece of work for an owner to run.
 
 ---
 
-## Offered
+## Offering an `@Instance Hook`
 
-The owner offers an `@Instance Hook` as a `@Concept` whose `@Instance`s are the contributions. The `@Spec` of that `@Concept` holds the contract.
+An `@Instance Hook` is a `@Concept`, and each contribution is an `@Instance` of it. The `@Spec` of the `@Instance Hook` tells the author of a `@Cultivar` what they need to know under these `@Mdai Heading`s.
 
 ### Name
 
-The form that the name of each `@Instance` takes.
+How to name the `@Instance`.
 
 ### Earns Its Place
 
-When a `@Cultivar` files an `@Instance`, and when the `@Cultivar` files none.
+When a `@Cultivar` has enough to contribute, and when it can leave the `@Instance Hook` alone.
 
 ### Aggregation
 
-What the owner runs of each `@Instance`, and the entry point the owner calls.
+What the owner runs from each `@Instance`, and when.
 
 ---
 
-## Carried
+## Using an `@Instance Hook`
 
-A `@Cultivar` carries an `@Instance Hook` by filing an `@Instance` of it. A `@Cultivar` outside the `@Codex` of the `@Instance Hook` files the `@Instance` through a `@Concept Shell`.
+A `@Cultivar` contributes by filing an `@Instance`. When the `@Instance Hook` belongs to another `@Cultivar`, a `@Concept Shell` gives the `@Instance` a place in the contributor's own `@Codex`, so the contribution comes and goes with the `@Cultivar` that made it.
 
-The owner finds each `@Instance` through `@System Probe`, by the `@Concept` it is an `@Instance` of.
+The owner looks for each `@Instance` with `@System Probe`. Filing the `@Instance` is all it takes to be included.
 
 ---
 
-## Relied On
+## What the Owner Can Count On
 
-The owner runs each `@Instance` it finds. An `@Instance` that cannot run is reported as a failure of that `@Instance`.
+Each `@Instance` provides what `### Aggregation` asks for. Everything else inside the `@Instance` is up to its author, who can give it any `@Skill`, code or tests the work needs.

@@ -1,23 +1,34 @@
 # Facet Hook
 
-A kind of file that an owner adds to `@The System`, so that any `@Concept` opts in by carrying one.
+Lets an owner give every `@Concept` a new kind of file to carry.
 
 ---
 
-## Offered
+## Offering a `@Facet Hook`
 
-The owner offers a `@Facet Hook` as a `@Variant` of `@Facet`. A `@Cultivar` outside the `@Codex` of `@Facet` files that `@Variant` through a `@Concept Shell`. The `@Spec` of the `@Variant` gives the form of the file.
+An owner offers a `@Facet Hook` by filing a new `@Variant` of `@Facet`. The `@Spec` of the `@Variant` says what belongs in the file and how to lay it out.
 
----
-
-## Carried
-
-Any `@Concept`, of any `@Concept Kind` and in any `@Cultivar`, carries a `@Facet Hook` by holding a file of that `@Facet` in its `@Concept - Folder`.
-
-`@System Probe` classifies the file by its name, and the owner finds each one by its `@Facet`.
+An owner in a `@Cultivar` other than `@CoGrove` files the `@Variant` through a `@Concept Shell`.
 
 ---
 
-## Relied On
+## Using a `@Facet Hook`
 
-The file becomes part of `@The System`: each tool that reads a `@Facet` knows it, and the owner reads every one it finds.
+Any `@Concept` can opt in by keeping a file of the new `@Facet` in its `@Concept - Folder`.
+
+### `@Example Block`
+
+The `@<Front Desk>` prints a timetable of every room in the building. Each room that opens to the public carries a file of its own.
+
+```
+<Reading Room> Opening Hours.mdai
+<Map Room> Opening Hours.mdai
+```
+
+---
+
+## What the Owner Can Count On
+
+The owner decides the layout of the whole file, so code can read each one without guessing. `@System Probe` recognizes the file by its name and can find every one in the `@Grove`.
+
+In return, everyone who works in `@The System` has one more kind of file to learn. An owner offers a `@Facet Hook` when a section would leave too much open.

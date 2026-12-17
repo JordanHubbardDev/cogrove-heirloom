@@ -1,37 +1,37 @@
 # Concept Hook
 
-How one `@Concept` extends another that never names it.
+Lets one `@Concept` extend what another does, without the other having to know about it.
 
 ---
 
 ## Owner and Contributor
 
-The `@Concept` a `@Concept Hook` extends is its owner. Each `@Concept` that extends the owner through the `@Concept Hook` is a contributor.
+The owner is the `@Concept` being extended. A contributor is a `@Concept` that extends the owner.
 
-The owner names none of its contributors. A contributor opts in on its own files and leaves the files of the owner as they are, so a `@Cultivar` can extend a `@Concept` of another `@Cultivar` without changing it.
-
----
-
-## Declared in Kind
-
-The owner declares a `@Concept Hook` in the same form that each contribution takes: a section for a section, a `@Concept` for a `@Concept`. A contract that outgrows that form belongs to a tighter `@Variant`.
+The owner says what it accepts and how it finds each contributor. Because the owner keeps no list of contributors, a `@Cultivar` can join a `@Grove` or leave it without anyone editing the owner.
 
 ---
 
-## Reliance
+## Room for the Hook
 
-Each `@Variant` of `@Concept Hook` says how far the owner relies on what it finds.
+An owner gives a `@Concept Hook` as much room as each contribution takes. When a contribution is one section, a section on the `@Spec` of the owner is enough to describe the `@Concept Hook`. When a contribution is a whole `@Concept`, the `@Concept Hook` is a `@Concept` too.
 
-An owner that relies on its contributors reads each one apart. A contribution that fails is reported as a failure of that contribution, and the owner still reads every other.
-
----
-
-## Carried and Offered
-
-Under an `@Mdai Heading` that is the `@Concept Reference` of a `@Variant` of `@Concept Hook`, each child `@Mdai Heading` says which way the file faces. A child `@Mdai Heading` that is a `@Concept Reference` names a `@Concept Hook` the file carries, defined elsewhere. A child `@Mdai Heading` in plain words defines a `@Concept Hook` the file offers.
+A description that outgrows its section is a sign that the contributions need more room as well.
 
 ---
 
-## Tier Threshold
+## When a Contribution Fails
 
-How far will the owner rely on each contribution, and how much does each contribution hold? Lean toward the loosest `@Variant` whose form carries the contribution.
+One broken contribution should cost `@The User` only that contribution. An owner that acts on its contributions handles each one separately, reports any that fail and carries on with the rest.
+
+---
+
+## Telling Use From Offer
+
+A file can use one `@Concept Hook` and offer another. Under an `@Mdai Heading` that names a `@Variant` of `@Concept Hook`, a `@Concept Reference` is something the file uses and plain words are something the file offers.
+
+---
+
+## Loosest Fit Threshold
+
+How much does the owner need to count on each contribution, and how much room does a contribution need? Lean toward the loosest `@Variant` that is enough. A loose one costs a contributor almost nothing to add, while a tight one brings files and rules that somebody has to keep up.

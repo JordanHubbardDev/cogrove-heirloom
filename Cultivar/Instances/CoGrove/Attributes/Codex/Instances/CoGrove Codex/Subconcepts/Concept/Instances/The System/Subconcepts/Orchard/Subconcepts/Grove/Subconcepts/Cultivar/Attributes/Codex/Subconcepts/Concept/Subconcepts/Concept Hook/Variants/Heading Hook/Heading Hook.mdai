@@ -1,12 +1,14 @@
 # Heading Hook
 
-An `@Mdai Body Section` that a contributor writes on its own `@Spec`, which the owner finds and acts on.
+Lets a `@Concept` answer an owner in one section of its own `@Spec`.
 
 ---
 
-## Offered
+## Offering a `@Heading Hook`
 
-The owner offers each `@Heading Hook` as a child `@Mdai Heading` of `` ## `@Heading Hook` `` on its own `@Spec`. The body of that child `@Mdai Heading` holds the contract: what a contributor writes in its `@Mdai Body Section` and, where code reads the contribution, the `@Function` that the `@Py Module` of the contributor offers.
+An owner lists what it offers under `` ## `@Heading Hook` `` on its own `@Spec`, giving each `@Heading Hook` an `@Mdai Heading` of its own. The text below tells a contributor what to write.
+
+When code reads the contributions, the text also describes the `@Function` that the owner will call on the `@Py Module` of each contributor.
 
 ### `@Example Block`
 
@@ -17,14 +19,14 @@ The owner offers each `@Heading Hook` as a child `@Mdai Heading` of `` ## `@Head
 
 ### Reports Overdue Loans
 
-What the contributor holds that can fall overdue. Its `@Py Module` has an `overdue` `@Function`, which takes no argument and gives each overdue `@<Loan>` as one line.
+Say what can fall overdue here and who has to be told. The `@<Front Desk>` calls `overdue` on the `@Py Module` each morning and expects one line for each overdue `@<Loan>`.
 ```
 
 ---
 
-## Carried
+## Using a `@Heading Hook`
 
-A contributor carries a `@Heading Hook` as an `@Mdai Body Section` on its own `@Spec`. The `@Mdai Heading` of that `@Mdai Body Section` is the `@Concept Reference` of the `@Heading Hook` it fills.
+A contributor answers with a section on its own `@Spec`. The `@Mdai Heading` of the section is the `@Concept Reference` of the `@Heading Hook`, so the owner can find the section and a reader can follow it back to what the owner asked for.
 
 ### `@Example Block`
 
@@ -33,19 +35,19 @@ A contributor carries a `@Heading Hook` as an `@Mdai Body Section` on its own `@
 
 ## `@<Front Desk> - Heading Hook - Reports Overdue Loans`
 
-A reference `@<Book>` left out past closing.
+A rare `@<Book>` is overdue if it is still out when the `@<Reading Room>` closes. The `@<Librarian>` on duty has to be told before going home.
 ```
 
 ---
 
 ## Name
 
-A `@Heading Hook` is named for what it says of the `@Concept` that carries it, as Reports Overdue Loans says of the Reading Room.
+The name of a `@Heading Hook` finishes a sentence about the contributor. "The Reading Room reports overdue loans" tells a reader what the section is for before they open the `@Spec` of the owner.
 
 ---
 
-## Relied On
+## What the Owner Can Count On
 
-The owner finds every contribution and acts on each. A contribution that is missing or malformed is a defect, and the owner or a check reports the defect instead of passing over it.
+The owner finds every section written for it and acts on each one. A section that leaves out what the owner asked for is a defect, and the owner reports it.
 
-The `@Mdai Heading` of each contribution is a `@Concept Reference`, so `@Mdai Linter` reports a contribution that no longer reaches its `@Heading Hook`.
+`@Mdai Linter` reports a section whose `@Mdai Heading` no longer leads to a `@Heading Hook`, so an owner can rename what it offers without silently losing a contributor.

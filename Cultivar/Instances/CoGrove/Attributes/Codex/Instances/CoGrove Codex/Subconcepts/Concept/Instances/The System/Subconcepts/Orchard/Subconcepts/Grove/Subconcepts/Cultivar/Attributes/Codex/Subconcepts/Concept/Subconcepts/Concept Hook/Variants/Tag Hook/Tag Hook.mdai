@@ -1,14 +1,16 @@
 # Tag Hook
 
-A `@Concept Reference` that an `@Mdai File` carries, so that whoever reads the `@Mdai File` treats the `@Mdai File` as the `@Concept` named there says.
+Tells whoever opens a file what to keep in mind about it.
 
 ---
 
-## Carried
+## Using a Tag
 
-An `@Mdai File` carries each tag as a child `@Mdai Heading` of `` ## `@Tag Hook` ``, and that child `@Mdai Heading` is the `@Concept Reference` of the tag. The body of the child `@Mdai Heading` is optional, and gives what the tag takes or why the `@Mdai File` carries it.
+A file lists its tags under `` ## `@Tag Hook` ``. Each tag is a `@Concept Reference` in an `@Mdai Heading` of its own, so a reader who does not recognize a tag can follow it to find out what it means.
 
-Any `@Mdai File` can carry a `@Tag Hook`, whatever its `@Facet`.
+The text below a tag can say why the file carries the tag or name something the tag needs. Many tags need no text at all.
+
+Any `@Mdai File` can carry a tag, whatever its `@Facet`.
 
 ### `@Example Block`
 
@@ -26,14 +28,14 @@ This came from an email `@The User` received.
 
 ---
 
-## Offered
+## Offering a Tag
 
-The `@Spec` of the `@Concept` that a tag names says what carrying the tag means. The owner offers nothing more.
+A `@Concept` can serve as a tag once its `@Spec` says what the tag asks of a reader.
 
 ---
 
-## Relied On by Nobody
+## What a Tag Can Promise
 
-A tag informs the judgment of whoever reads the `@Mdai File`. Nothing in `@The System` fails when a tag is missing or wrong.
+A tag works only when someone notices it. An `@Agent` that reads a tag decides what to do about it, and nothing in `@The System` catches a tag that is missing or wrong.
 
-An owner that comes to rely on a tag offers a `@Heading Hook` in its place.
+That makes a tag easy to add and unsafe to build on. An owner that starts to depend on a tag offers a `@Heading Hook` instead.
