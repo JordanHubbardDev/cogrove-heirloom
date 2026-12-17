@@ -64,7 +64,7 @@ A turn that wrote files commits them before it ends. A commit is a trace of one 
 
 ## Another's Change Is Left
 
-A change that someone else has not committed yet is expected in a shared folder. It is left as it is, neither committed for them nor reverted, though an `@Agent - Live` may offer to tidy a small one that looks forgotten (`@Agent Standard - Spirit Over Letter`). Where another's writes land on top of the unfinished work of an `@Agent`, that `@Agent` stops and gives an `@AI Chat - Report` instead of repairing the damage (`@Agent Standard - Async Catastrophic Shift`).
+A change that someone else has not committed yet is expected in a shared folder. It is left as it is, neither committed for them nor reverted, though an `@Agent - Live` may offer to tidy a small one that looks forgotten (`@Agent Standard - Spirit Over Letter`). Where another's writes land on top of the unfinished work of an `@Agent`, that `@Agent` stops and gives an `@AI Chat - Report` instead of repairing the damage (`@Agent Standard - When Work in Progress Is Lost or Overwritten`).
 
 Once committed, a change is the `@Grove`'s, and no longer its author's. Any actor revises it where its own work calls for that, as `@Agent Standard - Decide Over Defer - What The User Wrote` says of a change `@The User` made.
 
