@@ -12,7 +12,7 @@ pycli -C <primary grove path> retire_a_work_grove_py_script <name>
 	[--settled <token>]
 ```
 
-Run removal from a shell outside the `@Folder` of the `@Work Grove`. You can use `--list` from anywhere.
+You can use `--list` from anywhere, but run removal from a shell outside the `@Folder` of the `@Work Grove`.
 
 ---
 
@@ -58,11 +58,11 @@ str
 
 ### Exit 0
 
-`listed` or `retired`, with `name`, `work_grove_branch`, `work_grove` and `primary_grove_folder`.
+The result includes status `listed` or `retired` along with `name`, `work_grove_branch`, `work_grove` and `primary_grove_folder`.
 
 ### Exit 1
 
-For any other status, `error` contains the same message as `reason`. Some errors return only `{"error": <message>}`. These include an invalid `@Work Grove` name, a `@Grove - Primary` without a `@Staging Branch`, a name with nothing left to remove, a `@Folder` belonging to a `@Work Grove` on another `@Version Control Branch` or a git failure.
+For any other status, `error` contains the same message as `reason`. Errors that return only `{"error": <message>}` include an invalid `@Work Grove` name, a `@Grove - Primary` without a `@Staging Branch`, a name with nothing left to remove, a `@Folder` belonging to a `@Work Grove` on another `@Version Control Branch` or a git failure.
 
 ---
 
@@ -96,19 +96,19 @@ The `@Work Grove` and its `@Work Grove - Branch` are gone.
 
 #### Means
 
-The run is inside the `@Work Grove`. Nothing was removed. `reason` gives the `@Py CLI - Command - Line` to run instead.
+Nothing was removed because the run was inside the `@Work Grove`. The `reason` field gives the `@Py CLI - Command - Line` to run instead.
 
 ### merge_open
 
 #### Means
 
-A merge is open in the `@Work Grove`. Nothing was removed.
+A merge is open in the `@Work Grove`, so nothing was removed.
 
 ### uncommitted
 
 #### Means
 
-The `@Work Grove` holds uncommitted work. Nothing was removed.
+Nothing was removed because the `@Work Grove` holds uncommitted work.
 
 #### Keys
 
@@ -118,31 +118,31 @@ The `@Work Grove` holds uncommitted work. Nothing was removed.
 
 #### Means
 
-The `@Work Grove - Branch` holds commits the `@Staging Branch` lacks. Nothing was removed.
+The `@Work Grove - Branch` holds commits the `@Staging Branch` lacks, so nothing was removed.
 
 #### Keys
 
-`commits`, each `{"sha", "subject"}`.
+The `commits` list contains `{"sha", "subject"}` for each missing commit.
 
 ### unsettled
 
 #### Means
 
-An `@Artifact` differs and `--settled` was missing or its token did not match the current listing. Nothing was removed.
+Nothing was removed because an `@Artifact` differs and either `--settled` was missing or its token did not match the current listing.
 
 #### Keys
 
-The same `differences` and `settled` fields as in `listed`.
+The result includes the same `differences` and `settled` fields as `listed`.
 
 ### linked
 
 #### Means
 
-The `@Work Grove` holds a link to a `@Folder` outside it. Nothing was removed.
+The `@Work Grove` contains a link to a `@Folder` outside it, so nothing was removed.
 
 #### Keys
 
-`links`, each `{"path", "target"}`.
+The `links` list contains `{"path", "target"}` for each link to an outside folder.
 
 ### remove_refused
 

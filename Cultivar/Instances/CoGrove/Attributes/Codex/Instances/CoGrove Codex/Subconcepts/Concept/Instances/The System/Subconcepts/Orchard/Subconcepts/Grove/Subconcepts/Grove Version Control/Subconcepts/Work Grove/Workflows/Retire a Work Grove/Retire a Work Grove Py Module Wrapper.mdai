@@ -12,7 +12,7 @@ import retire_a_work_grove_py_module
 
 ## artifact_differences
 
-Lists each `@Artifact` that differs between the `@Work Grove` named `name` and the `@Grove - Primary`. The result includes a token for confirming that the listing is settled under `@Retire a Work Grove - Compare Before Closing`. The comparison runs from the `@Grove - Primary` or any `@Work Grove` and removes nothing.
+`artifact_differences` lists each `@Artifact` that differs between the `@Work Grove` named `name` and the `@Grove - Primary`. The result includes a token for confirming that the listing is settled under `@Retire a Work Grove - Compare Before Closing`. The comparison runs from the `@Grove - Primary` or any `@Work Grove` and removes nothing.
 
 ### Use
 
@@ -43,7 +43,7 @@ str
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+Set `root` to the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, or leave it at the default of `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -55,7 +55,7 @@ None
 
 ### Returns
 
-The `listed` result described in `@Retire a Work Grove Py Script Wrapper - Status Table`.
+`artifact_differences` returns the `listed` result described in `@Retire a Work Grove Py Script Wrapper - Status Table`.
 
 #### Type
 
@@ -63,13 +63,13 @@ dict
 
 ### Raises
 
-`RetireAWorkGroveError` if `name` is invalid for a `@Work Grove` or the `@Folder` of the `@Work Grove` is missing.
+`artifact_differences` raises `RetireAWorkGroveError` if `name` is invalid for a `@Work Grove` or the `@Folder` of the `@Work Grove` is missing.
 
 ---
 
 ## retire
 
-Removes the `@Work Grove` named `name` and deletes its `@Work Grove - Branch`, or reports what prevented `@Retire a Work Grove` from finishing.
+`retire` removes the `@Work Grove` named `name` and deletes its `@Work Grove - Branch`, or reports what prevented `@Retire a Work Grove` from finishing.
 
 ### Use
 
@@ -115,7 +115,7 @@ None
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or any `@Work Grove` other than the one being removed. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+Set `root` to the `@Folder` of the `@Grove - Primary` or any `@Work Grove` other than the one being removed. The default for `root` is `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -135,10 +135,10 @@ dict
 
 ### Raises
 
-`RetireAWorkGroveError` if `name` is invalid for a `@Work Grove`, the `@Grove - Primary` has no `@Staging Branch`, nothing exists under that name, the `@Folder` belongs to a `@Work Grove` on another `@Version Control Branch` or a git operation fails.
+`retire` raises `RetireAWorkGroveError` if `name` is invalid for a `@Work Grove`, the `@Grove - Primary` has no `@Staging Branch`, nothing exists under that name, the `@Folder` belongs to a `@Work Grove` on another `@Version Control Branch` or a git operation fails.
 
 ---
 
 ## RetireAWorkGroveError
 
-A `RuntimeError`.
+`RetireAWorkGroveError` is a `RuntimeError`.

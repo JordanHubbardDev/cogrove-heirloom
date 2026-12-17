@@ -14,7 +14,7 @@ A short slug names both the `@Folder` `.worktrees/<name>/` in the `@Grove - Prim
 
 ### `@Work Grove`
 
-Whether run from the `@Grove - Primary` or a `@Work Grove`, `git worktree add` creates a new `@Work Grove - Branch` at the `@Staging Branch`. `@Plant a Work Grove` refuses if the `@Grove - Primary` has no `@Staging Branch`. The new `@Work Grove` excludes Direct work that has yet to land.
+Whether run from the `@Grove - Primary` or a `@Work Grove`, `git worktree add` creates a new `@Work Grove - Branch` at the `@Staging Branch`, so the new `@Work Grove` excludes Direct work that has yet to land. `@Plant a Work Grove` refuses if the `@Grove - Primary` has no `@Staging Branch`.
 
 ### Copies
 
@@ -28,7 +28,7 @@ Whether run from the `@Grove - Primary` or a `@Work Grove`, `git worktree add` c
 
 ## A Trial
 
-`@Plant a Work Grove` also plants a `@Trial Work Grove`, by the same steps. `@Trial Work Grove - Starts From Here` names where it starts, and the `@Grove` each copy comes from.
+`@Plant a Work Grove` follows the same steps for a `@Trial Work Grove`. `@Trial Work Grove - Starts From Here` identifies the starting commit and the `@Grove` each copy comes from.
 
 ---
 
