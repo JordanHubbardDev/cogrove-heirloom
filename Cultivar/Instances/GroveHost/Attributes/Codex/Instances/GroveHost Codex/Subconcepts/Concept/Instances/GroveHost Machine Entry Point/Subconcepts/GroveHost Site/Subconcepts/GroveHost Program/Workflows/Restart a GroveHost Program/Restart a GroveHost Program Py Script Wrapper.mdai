@@ -1,6 +1,6 @@
 # Restart a GroveHost Program Py Script Wrapper
 
-Restart the `@GroveHost Program` of one `@Grove`, so it takes up code that changed under it.
+Restart the `@GroveHost Program` for one `@Grove` to load the updated code.
 
 ---
 
@@ -19,7 +19,7 @@ pycli restart_a_grovehost_program_py_script
 
 #### Description
 
-The folder name of the `@Grove`, as `Heirloom` or a folder inside `Groves/`.
+The folder name of the `@Grove`, either `Heirloom` or the name of a folder inside `Groves/`.
 
 #### Required
 
@@ -31,6 +31,10 @@ str
 
 ## Returns
 
-JSON. Exit 0: `primary_grove`, `unit`, and `running`, which is whether the unit runs once it has been restarted.
+On exit 0, the JSON object contains `primary_grove`, `unit` and `running`. The `running` field indicates whether the unit is running after the restart.
 
-Exit 1: `{ "error": "<message>" }`. It refuses in a `@Grove` inside `Groves/` and in a `@Work Grove`, giving the `@Py CLI - Command - Line` that runs it in the right folder, and outside an `@Orchard`. It refuses a `@Grove` the `@Orchard` does not hold, one whose `@GroveHost Program` the last sync did not run, and where the `@Operating System` does not restart the unit, in systemd's words.
+On exit 1, the script returns `{ "error": "<message>" }`.
+
+The script runs only in the `@Heirloom` of an `@Orchard`. In a `@Grove` inside `Groves/` or a `@Work Grove`, the error includes the `@Py CLI - Command - Line` to run in the `@Heirloom`. The script also refuses to run outside an `@Orchard`.
+
+The script reports an error if the `@Orchard` has no `@Grove` by that name or the last sync did not run a `@GroveHost Program` for that `@Grove`. If the `@Operating System` fails to restart the unit, the error includes the message from systemd.
