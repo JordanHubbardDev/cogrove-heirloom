@@ -56,7 +56,7 @@ To stop a `@GroveHost Program` at the next sync, leave only a stub in the `@Grov
 
 `@GroveHost` requests an `@Operating System Service - View` that lets a `@GroveHost Program` see its own `@Grove`. The `@GroveHost Program` sees no other `@Grove` and none of `@The User`'s files outside its own `@Grove`.
 
-A `@GroveHost Program` learns about other `@Grove`s only through a file the sync writes in its own `@Grove`. For example, the sync writes a list of every `@Grove` in the `@Orchard` for the `@Heirloom` to read.
+A `@GroveHost Program` learns about other `@Grove`s only through a file the sync writes in its own `@Grove`. The sync writes a list of every `@Grove` in the `@Orchard` for the `@Heirloom` to read.
 
 ---
 

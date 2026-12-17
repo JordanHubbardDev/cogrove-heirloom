@@ -18,7 +18,7 @@ A `@GroveHost Program` stays up with no one tending it. It comes back when it st
 
 ## Declaration
 
-A `@Grove` names its service and records its assigned port in the `@GroveHost Program Artifact`.
+A `@Grove` lists its service and its assigned port in the `@GroveHost Program Artifact`.
 
 ---
 
