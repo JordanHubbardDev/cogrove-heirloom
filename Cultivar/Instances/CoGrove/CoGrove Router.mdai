@@ -4,19 +4,19 @@
 
 ## Renaming a File, a `@Folder` or a `@Concept`
 
-Most names in a `@Grove` belong to a `@Concept`. `@Rename a Concept Skill Wrapper` has the new name reviewed, then gives it to everything that carries the old one, where `@Move Files` alone renames the one thing it is given.
+Most names in a `@Grove` belong to a `@Concept`. `@Rename a Concept Skill Wrapper` has the new name reviewed, then renames everything that carries the old name. `@Move Files` alone renames only the file or `@Folder` you specify.
 
 ---
 
 ## Renaming a `@Grove`
 
-The `@Machine`, and at times another `@Grove`, knows a `@Grove` by the path of its `@Folder`. `@Rename a Grove Skill Wrapper` finds what does before the `@Folder` is renamed, so that nothing goes quiet afterward.
+The `@Machine` and sometimes another `@Grove` rely on the path to a `@Grove`'s `@Folder`. Before renaming the `@Folder`, `@Rename a Grove Skill Wrapper` finds everything that relies on that path so nothing silently stops working.
 
 ---
 
 ## Suggesting a Name, or Taking One Up
 
-`@Review a Concept Name Skill Wrapper` reads a name the way someone does who has never opened what it names, and holds it to what its words already mean in `@The System`. Whoever thought of the name, or was told what it is for, can no longer read it that way.
+`@Review a Concept Name Skill Wrapper` tests what a name tells a first-time reader and whether its words mean the same thing elsewhere in `@The System`. Anyone who proposed the name or already knows what it stands for can no longer read it that way.
 
 ---
 
@@ -28,16 +28,16 @@ The `@Machine`, and at times another `@Grove`, knows a `@Grove` by the path of i
 
 ## Finding a File of the `@Grove` From Python
 
-`@Concept Py Module Wrapper - Concept` gives the path of a file from the name of its `@Concept`, and `@System Probe Py Module Wrapper - probe_system` gives every file of one kind, such as each `@Skill`. Both still find a file that has moved, where a path written into the code breaks and no rename mends it.
+`@Concept Py Module Wrapper - Concept` finds a file's path by the name of its `@Concept`. `@System Probe Py Module Wrapper - probe_system` finds all files of one kind, such as every `@Skill`. Both still find a file after it moves. A path written directly into the code breaks when the file moves, and no rename updates it.
 
 ---
 
 ## Installing a Package
 
-`@Install Dependencies` installs what each `@Dependency` declares, in every `@Grove` its `@Cultivar` goes to. A package that `pip` or `npm` installed without a declaration is lost when `.venv` or `package.json` is next rebuilt.
+In every `@Grove` that includes a `@Cultivar`, `@Install Dependencies` installs the packages declared in its `@Dependency`. An undeclared package installed with `pip` or `npm` disappears the next time `.venv` or `package.json` is rebuilt.
 
 ---
 
 ## Keeping a Setting of `@The User`
 
-An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of every commit, with each version there to go back to, and `@Set Up a Grove` asks for it in a `@Grove` that has none. `@Env File` keeps a secret.
+An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of every commit. `@The User` can return to any earlier version. If a `@Grove` lacks the `@Artifact`, `@Set Up a Grove` asks for it. `@Env File` keeps secrets.

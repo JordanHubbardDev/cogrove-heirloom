@@ -4,9 +4,9 @@
 
 ## Framing
 
-A body of work that a developer and their `@Agent`s tend together grows past what any reader takes in at once. Without a shape of its own it becomes a pile of files: it is unclear what belongs together, where a rule is written, where a reader can safely stop, and whose change is whose once several actors are at work.
+The work a developer and their `@Agent`s tend together grows beyond what anyone can take in at once. Without a clear structure, the files pile up. Readers struggle to tell which files belong together, where to find a rule and when they can safely stop reading. When several actors work at once, it also becomes hard to tell who changed what.
 
-`@CoGrove` gives the work a shape of its own. It grows as bounded wholes, in a shape that explains itself, inside a `@Grove` that stays whole however many actors work in it.
+`@CoGrove` organizes the work into bounded wholes. The structure explains itself, and the `@Grove` stays whole no matter how many actors work in it.
 
 ---
 
@@ -18,7 +18,15 @@ A `@Cultivar` can be treated as a bounded whole and assumed working until it nee
 
 ## Production
 
-`@The User` and each `@Agent` they work with tend a `@Grove` that stays whole as it grows. Planted from the `@Heirloom` or cloned, it is installed on a new `@Machine` and asks `@The User` only for what they alone hold, saying what it still lacks until it runs. Whoever opens it, cold or returning, finds any rule by walking to it, and takes up one `@Cultivar` without rereading the rest. New capability settles where it belongs, and each `@Cultivar` keeps its bounds as responsibilities move between them. `@The User` and several `@Agent`s work at once, and none loses work to another: each change stays its author's, shared history is never rewritten, and what breaks the shape is caught before it lands. What is new in the `@Heirloom` arrives when `@The User` asks, and what they changed on purpose stays theirs.
+`@The User` and each `@Agent` they work with tend a `@Grove` that stays whole as it grows.
+
+Whether planted from the `@Heirloom` or cloned, the `@Grove` installs on a new `@Machine`. It asks `@The User` only for what they alone can supply and tells them what is still missing until it runs.
+
+New and returning readers alike can find any rule by following the file tree. They can work on one `@Cultivar` without rereading the rest. Each new capability fits where it belongs, and each `@Cultivar` keeps its bounds as responsibilities move between them.
+
+`@The User` and several `@Agent`s can work at once without losing work to one another. Each change stays with its author. No one rewrites shared history. Changes that break the structure are caught before they land.
+
+The `@Grove` takes in updates from the `@Heirloom` when `@The User` asks and keeps the changes they made on purpose.
 
 ---
 

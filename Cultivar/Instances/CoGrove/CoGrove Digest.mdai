@@ -46,7 +46,7 @@ The name of each `@Concept` is unique across the `@Grove`. Every mention of a `@
 
 The `@Concept Kind` tells you how a `@Concept` relates to its parent. A `@Concept` might be a `@Variant` of its parent or a `@Workflow` its parent defines.
 
-The long paths in a `@Grove` spell out each relationship along the way, so you can tell a great deal about a `@Concept` just by reading its path.
+The long paths in a `@Grove` spell out each relationship along the way. You can trace a `@Concept` back through its parents just by reading its path.
 
 ##### An `@Instance` Travels and an `@Artifact` Stays
 
@@ -64,10 +64,10 @@ Follow `@Grove` or `@Facet` and you open the `@Spec` that defines it, just as yo
 
 #### `@System Probe`
 
-`@System Probe` lets you find a file by the role it plays in `@The System`. Where a file breaks the rules of the structure, `@System Probe` reports the error.
+`@System Probe` lets you find a file by the role it plays in `@The System`. If a file breaks a structural rule, `@System Probe` reports the error.
 
 #### `@Quality Gate`
 
-For every rule a `@Cultivar` has turned into a `@Quality Gate - Check`, the `@Quality Gate` tests the whole `@Grove`. The `@CoGrove IDE Extension` shows each `@Quality Gate - Finding` in the editor.
+The `@Quality Gate` tests the whole `@Grove` against every rule a `@Cultivar` has turned into a `@Quality Gate - Check`. The `@CoGrove IDE Extension` shows each `@Quality Gate - Finding` in the editor.
 
 It takes a review to tell whether the prose still holds true and fits together. A review can range from `@Review a Concept` to `@Review The System`.
