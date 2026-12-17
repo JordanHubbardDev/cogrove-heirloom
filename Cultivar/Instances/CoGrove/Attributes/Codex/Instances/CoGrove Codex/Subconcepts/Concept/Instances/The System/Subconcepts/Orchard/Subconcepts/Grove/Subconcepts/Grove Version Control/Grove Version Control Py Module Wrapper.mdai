@@ -12,7 +12,7 @@ import grove_version_control_py_module
 
 ## commit_writeset
 
-Under `@Commit a Writeset - The Writeset`, commit exactly the paths in `writeset` apart from `@Artifact` paths. Then pass the `@Artifact` paths to `@Artifact History Py Module Wrapper - commit_paths` with the same message. If that step fails, `commit_writeset` prints the error to stderr without raising an exception.
+Under `@Commit a Writeset - The Writeset`, `commit_writeset` commits exactly the paths in `writeset` apart from `@Artifact` paths, then passes the `@Artifact` paths to `@Artifact History Py Module Wrapper - commit_paths` with the same message. If the `@Artifact History` commit fails, `commit_writeset` prints the error to stderr without raising an exception.
 
 ### Use
 
@@ -29,7 +29,7 @@ commit_writeset(
 
 ##### Description
 
-Absolute paths. A folder stands for every change under it. A path that no longer exists commits its deletion, so a rename names both its old and its new path.
+Supply absolute paths, using a folder to include every change under it. A path that no longer exists commits its deletion, so include both the old and new paths for a rename.
 
 ##### Positional
 
@@ -49,7 +49,7 @@ str
 
 ### Returns
 
-The new commit's SHA, or the current `HEAD` SHA when every writeset path already matches `HEAD` or is an `@Artifact` (idempotent no-op).
+`commit_writeset` returns the new commit's SHA. When every path in `writeset` already matches `HEAD` or is an `@Artifact`, `commit_writeset` returns the current `HEAD` SHA without making a new commit in the `@Grove`.
 
 #### Type
 
@@ -80,7 +80,7 @@ commit(
 
 ##### Description
 
-A title no longer than `TITLE_LIMIT`, then a blank line before anything more.
+Start the message with a title no longer than `TITLE_LIMIT` and leave a blank line before any further text.
 
 ##### Required
 
@@ -102,7 +102,7 @@ list[str]
 
 ### Returns
 
-The result is `{"committed": <sha>}` with the SHA returned by `commit_writeset`. If `paths` includes an `@Artifact`, the result also includes `artifact_history`. Its `paths` list names the `@Artifact` paths. The other key is `committed` for the `@Artifact History` commit, `not_kept` in a `@Work Grove` or `error` on failure.
+The result is `{"committed": <sha>}` with the SHA returned by `commit_writeset`. When `paths` includes an `@Artifact`, the result also includes `artifact_history` with a `paths` list naming the `@Artifact` paths. The second key in `artifact_history` is `committed` for the `@Artifact History` commit, `not_kept` in a `@Work Grove` or `error` on failure.
 
 #### Type
 
@@ -166,7 +166,7 @@ int
 
 ## title_fault
 
-Return a reason to read aloud if `title` is invalid for a commit or a `@Landing`. Otherwise return `None`.
+`title_fault` returns a reason to read aloud if `title` is invalid for a commit or a `@Landing` and `None` otherwise.
 
 ### Use
 
@@ -198,7 +198,7 @@ str | None
 
 ## staging_branch_commit
 
-The commit the `@Staging Branch` holds, or `None` when the `@Version Control Repository` has no `@Staging Branch`.
+`staging_branch_commit` returns the commit the `@Staging Branch` holds or `None` when the `@Version Control Repository` has no `@Staging Branch`.
 
 ### Use
 
@@ -216,7 +216,7 @@ str | None
 
 ## landings
 
-Return the `commit` and `title` of each `@Landing` through `until`, newest first. Omit any `@Version Control - Merge` within a `@Staging Changeset`.
+Return the `commit` and `title` of each `@Landing` through `until`, newest first, omitting any `@Version Control - Merge` within a `@Staging Changeset`.
 
 ### Use
 
@@ -258,7 +258,7 @@ str
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to the folder where the code runs.
+Use the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, defaulting to the folder where the code runs.
 
 ##### Type
 
@@ -276,7 +276,7 @@ list[dict]
 
 ### Raises
 
-Raises `RuntimeError` if Git cannot read the range from `since` to `until`, as when either commit is missing from this `@Version Control Repository`.
+`landings` raises `RuntimeError` if Git cannot read the range from `since` to `until`, as when either commit is missing from this `@Version Control Repository`.
 
 ---
 
@@ -336,7 +336,7 @@ dict[int, str | None]
 
 ## stranded_artifacts
 
-When `HEAD` moves from `old_head` to `head`, Git moves only tracked files. Moving or renaming a `@Concept - Folder` can leave its `@Artifact`s behind. Return the sorted `@Grove - Path`s of the `Artifacts/` folders left on disk where the move removed all tracked files. Leave the folders in place.
+When `HEAD` moves from `old_head` to `head`, Git moves only tracked files, so moving or renaming a `@Concept - Folder` can leave its `@Artifact`s behind. `stranded_artifacts` returns the sorted `@Grove - Path`s of the `Artifacts/` folders left on disk where the move removed all tracked files, without moving the folders.
 
 ### Use
 
@@ -378,7 +378,7 @@ str
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to the folder where the code runs.
+Use the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, defaulting to the folder where the code runs.
 
 ##### Type
 
@@ -398,7 +398,7 @@ list[str]
 
 ## merge_turn
 
-A context manager that tries to acquire the folder's merge lock and yields whether it succeeded. Only one merge can run in a folder at a time. All `@Workflow`s that merge there, including `@Bring Staging In` and `@Sync a Grove`, share the lock.
+`merge_turn` is a context manager that tries to acquire the folder's merge lock and yields whether it succeeded. All `@Workflow`s that merge in a folder, including `@Bring Staging In` and `@Sync a Grove`, share the lock so only one merge can run there at a time.
 
 The `@Operating System` locks a file in the folder's own Git directory. Each `@Work Grove` has a lock separate from the `@Grove - Primary`, and `git status` never lists the file. The lock is released as soon as the process exits. If `merge_turn` yields false, the caller changes nothing and returns `merge_busy`.
 
@@ -416,7 +416,7 @@ merge_turn(
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to the folder where the code runs.
+Use the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, defaulting to the folder where the code runs.
 
 ##### Type
 
@@ -434,7 +434,7 @@ Iterator[bool]
 
 ### Raises
 
-`RuntimeError` outside a `@Version Control Repository`.
+`merge_turn` raises `RuntimeError` outside a `@Version Control Repository`.
 
 ---
 
@@ -478,7 +478,7 @@ dict
 
 Merge `commit` into the current `@Version Control Branch` of the `@Grove` with the protections in `@Bring Staging In`. The caller holds the folder's lock from `merge_turn` throughout the call.
 
-If the current `@Version Control Branch` already contains `commit`, `merge_in` does nothing. If the `@Version Control Branch` has no commits of its own, `merge_in` fast-forwards it.
+`merge_in` does nothing when the current `@Version Control Branch` already contains `commit`. If the current `@Version Control Branch` has no commits of its own, `merge_in` fast-forwards it.
 
 Before opening a merge, `merge_in` lists every file in `@Version Control - Add` and every uncommitted file that `commit` also changed. If untracked files block the merge, the refusal lists each path returned by `untracked_in_the_way`.
 
@@ -544,7 +544,7 @@ dict
 
 ##### Description
 
-Called without arguments when opening or concluding a merge. Returns the path of each generated file relative to the folder root.
+`generated_paths` is called without arguments when a merge opens or concludes and returns the path of each generated file relative to the folder root.
 
 ##### Required
 
@@ -556,7 +556,7 @@ Callable[[], set[str]]
 
 ##### Description
 
-Called without arguments while the merge is open. `regenerate` rewrites the generated files from the merged tree and returns the paths it wrote relative to the folder root. If `regenerate` raises an exception, the merge finishes with the local version of each conflicting generated file and the result explains why.
+Called without arguments while the merge is open, `regenerate` rewrites the generated files from the merged tree and returns the paths it wrote relative to the folder root. If `regenerate` raises an exception, the merge finishes with the local version of each conflicting generated file and the result explains why.
 
 ##### Required
 
@@ -596,7 +596,7 @@ None
 
 ##### Description
 
-The merge commit's message. Without one, git writes its own.
+Supply the merge commit's message or let git write its own.
 
 ##### Type
 
@@ -610,7 +610,7 @@ None
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to the folder where the code runs.
+Use the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, defaulting to the folder where the code runs.
 
 ##### Type
 
@@ -630,7 +630,7 @@ dict
 
 ### Raises
 
-If a Git operation fails or the two commits share no history, `merge_in` raises `RuntimeError`. If `merge_in` opened a merge, it first tries to abort it and says whether the abort succeeded.
+`merge_in` raises `RuntimeError` if a Git operation fails or the two commits share no history. Before raising the exception, `merge_in` tries to abort any merge it opened and says whether the abort succeeded.
 
 ---
 
@@ -669,7 +669,7 @@ dict
 
 ##### Description
 
-Called without arguments when opening or concluding a merge. Returns the path of each generated file relative to the folder root.
+`generated_paths` is called without arguments when a merge opens or concludes and returns the path of each generated file relative to the folder root.
 
 ##### Required
 
@@ -681,7 +681,7 @@ Callable[[], set[str]]
 
 ##### Description
 
-Called without arguments while the merge is open. `regenerate` rewrites the generated files from the merged tree and returns the paths it wrote relative to the folder root. If `regenerate` raises an exception, the merge finishes with the local version of each conflicting generated file and the result explains why.
+Called without arguments while the merge is open, `regenerate` rewrites the generated files from the merged tree and returns the paths it wrote relative to the folder root. If `regenerate` raises an exception, the merge finishes with the local version of each conflicting generated file and the result explains why.
 
 ##### Required
 
@@ -693,7 +693,7 @@ Callable[[], list[str]]
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to the folder where the code runs.
+Use the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, defaulting to the folder where the code runs.
 
 ##### Type
 
@@ -705,7 +705,7 @@ None
 
 ### Returns
 
-As `merge_in`: `brought_in` or `unresolved`.
+`conclude_merge_in` returns a result in the same format as `merge_in`, with status `brought_in` or `unresolved`.
 
 #### Type
 
@@ -713,7 +713,7 @@ dict
 
 ### Raises
 
-`RuntimeError` when no merge is open, or a git step fails.
+`conclude_merge_in` raises `RuntimeError` when no merge is open or a git step fails.
 
 ---
 
@@ -748,7 +748,7 @@ dict
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to the folder where the code runs.
+Use the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, defaulting to the folder where the code runs.
 
 ##### Type
 
@@ -760,7 +760,7 @@ None
 
 ### Returns
 
-`base`, with `ok` true and `status` `aborted`.
+`abort_merge_in` returns `base` with `ok` set to true and `status` set to `aborted`.
 
 #### Type
 
@@ -768,7 +768,7 @@ dict
 
 ### Raises
 
-`RuntimeError` when no merge is open, or git refuses the abort.
+`abort_merge_in` raises `RuntimeError` when no merge is open or git refuses the abort.
 
 ---
 
@@ -817,7 +817,7 @@ str
 
 ### Raises
 
-`ValueError` when `target_abs` is outside the `@Grove` `@Folder`.
+`format_commit_message` raises `ValueError` when `target_abs` is outside the `@Grove` `@Folder`.
 
 ---
 
@@ -848,7 +848,7 @@ Path
 
 ##### Description
 
-The destination path. It may already exist only for a change of case in the source name.
+The destination path may already exist only for a rename that changes the case of the source name and nothing else.
 
 ##### Required
 

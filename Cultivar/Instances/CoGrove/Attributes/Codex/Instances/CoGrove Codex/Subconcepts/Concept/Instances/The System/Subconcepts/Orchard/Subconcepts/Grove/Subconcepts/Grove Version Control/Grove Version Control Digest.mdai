@@ -4,7 +4,7 @@
 
 ## How Work Reaches the `@Main Branch`
 
-Under `@Grove Version Control`, work moves forward through stages, each with its own `@Version Control Branch`. Work done directly in the `@Grove - Primary` goes on the `@Dev Branch`. Each `@Work Grove` keeps its work on its own `@Work Grove - Branch`.
+Under `@Grove Version Control`, work moves forward through stages, each with its own `@Version Control Branch`. Work done directly in the `@Grove - Primary` goes on the `@Dev Branch`, and each `@Work Grove` keeps its work on its own `@Work Grove - Branch`.
 
 ### A `@Landing`
 
@@ -32,7 +32,7 @@ An `@Agent` stops and gives an `@AI Chat - Report` if someone interferes with it
 
 `@Grove Version Control Standard - Access Control` protects shared history from being rewritten. An `@Agent` never forces a `@Version Control - Push` or runs `git reset --hard`.
 
-An `@Agent` never runs `git checkout` or `git switch` in a `@Grove` where work is under way. Switching to another `@Version Control Branch` would change the files for everyone at once.
+An `@Agent` never runs `git checkout` or `git switch` in a `@Grove` where work is under way because switching to another `@Version Control Branch` would change the files for everyone at once.
 
 ### Working Apart
 
@@ -42,7 +42,7 @@ When an experiment could break the `@Grove`, an `@Agent` plants a `@Trial Work G
 
 ### Inside a `@Tended Codebase`
 
-A `@Tended Codebase` has its own rules for git. An `@Agent` commits inside a `@Tended Codebase` only when asked.
+A `@Tended Codebase` has its own rules for git, and an `@Agent` commits there only when asked.
 
 ---
 
@@ -68,7 +68,7 @@ Each `@Version Control - Merge` goes through `@Bring Staging In`, `@Make a Landi
 
 ### A Push
 
-`@Make a Landing` pushes a `@Staging Changeset`. `@Make a Release` pushes a `@Release`. `@Create a Remote Repository` makes the first push to a new `@Remote Repository`.
+`@Make a Landing` pushes a `@Staging Changeset`, and `@Make a Release` pushes a `@Release`. `@Create a Remote Repository` makes the first push to a new `@Remote Repository`.
 
 ### A Pull
 
@@ -80,4 +80,4 @@ In a `@Grove` in `@Orchard Groves`, `@Bring Staging In` brings in what has lande
 
 ### A `@Work Grove`
 
-`@Plant a Work Grove` creates a `@Work Grove` and its `@Work Grove - Branch` together. `@Retire a Work Grove` removes the `@Work Grove` and its `@Work Grove - Branch` together. `@Discard a Trial Work Grove` removes a `@Trial Work Grove` along with its `@Trial Work Grove - Branch`.
+`@Plant a Work Grove` creates a `@Work Grove` and its `@Work Grove - Branch` together, and `@Retire a Work Grove` removes both together. `@Discard a Trial Work Grove` removes a `@Trial Work Grove` along with its `@Trial Work Grove - Branch`.
