@@ -8,7 +8,7 @@
 
 ### Concurrent `@Agent`s
 
-For small changes and other general work, `@Agent`s can share a `@Version Control Branch`. No `@Agent` has to wait for another to finish, untangle unfinished changes or recover from them.
+For small changes and other general work, `@Agent`s can share a `@Version Control Branch` without having to wait for one another, untangle unfinished changes or recover from them.
 
 ### Concurrent `@Version Control Branch`s
 
@@ -20,7 +20,7 @@ One `@Version Control Branch` brings together work from several people on severa
 
 ### More than a Merge
 
-An `@Agent` judges how to bring changes from one `@Grove` into another without losing any work in the receiving `@Grove`. This holds however far the two `@Grove`s have diverged, even if each `@Grove` uses a different `@Version Control Repository`.
+However far two `@Grove`s have diverged, an `@Agent` judges how to bring changes from one into the other without losing any work in the receiving `@Grove`, even if each `@Grove` uses a different `@Version Control Repository`.
 
 ---
 

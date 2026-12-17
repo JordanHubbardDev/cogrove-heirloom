@@ -6,7 +6,7 @@ Each stage on the way to a `@Release` has its own `@Version Control Branch` in t
 
 ## How Work Moves Up
 
-Direct work goes to the `@Dev Branch`. Work in a `@Work Grove` goes to its `@Work Grove - Branch`.
+Direct work goes to the `@Dev Branch`, and work in a `@Work Grove` goes to its `@Work Grove - Branch`.
 
 A `@Staging Changeset` that passes the `@Quality Gate` reaches the `@Staging Branch` as a `@Landing`.
 

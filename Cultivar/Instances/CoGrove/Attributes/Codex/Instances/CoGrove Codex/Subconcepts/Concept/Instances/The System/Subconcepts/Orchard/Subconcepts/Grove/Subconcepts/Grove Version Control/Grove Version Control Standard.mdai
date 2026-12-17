@@ -4,7 +4,7 @@
 
 ## Access Control
 
-Each limit serves a purpose. In an unforeseen case, an `@Agent` decides what to do by considering what each limit protects. Within those limits, an `@Agent` may do whatever the task requires.
+In an unforeseen case, an `@Agent` decides what to do by considering the purpose of each limit and what it protects. Within the access limits, an `@Agent` may do whatever the task requires.
 
 ### Protected
 
@@ -14,7 +14,7 @@ Nobody rewrites or deletes history that others have or build on. A forced `@Vers
 
 #### A Folder in Use
 
-Switching the `@Version Control Branch` changes the files for everyone in the `@Grove` at once. An `@Agent` can switch only before any `@Agent` starts work in the `@Grove`. While the `@Grove` is in use, an `@Agent` never runs `git checkout` or `git switch`.
+Switching the `@Version Control Branch` changes the files for everyone in the `@Grove` at once, so an `@Agent` can switch only before any `@Agent` starts work in the `@Grove`. While the `@Grove` is in use, an `@Agent` never runs `git checkout` or `git switch`.
 
 ### Open to an `@Agent`
 
@@ -24,7 +24,7 @@ An `@Agent` may perform any other operation the task requires without asking per
 
 ## Left Undone by a Merge
 
-Git brings only tracked files into a `@Folder`. A `@Version Control - Merge`, a fast-forward and planting all leave the rest to be done separately.
+Git brings only tracked files into a `@Folder`, so a `@Version Control - Merge`, a fast-forward and planting all leave the rest to be done separately.
 
 ### What the Files Ask For
 
@@ -32,8 +32,8 @@ Git brings only tracked files into a `@Folder`. A `@Version Control - Merge`, a 
 
 ### Generated Files
 
-`@Sync Probe Caches` regenerates each generated file from the merged tree. Generated files are never merged.
+Generated files are never merged because `@Sync Probe Caches` regenerates them from the merged tree.
 
 ### Each `@Artifact` and the `@Env File`
 
-A `@Grove` ignores each `@Artifact` and the `@Env File`, so a merge carries neither. `@Artifact History` tracks each `@Artifact` only in the `@Grove - Primary`. A `@Work Grove` starts with its own copies. `@Retire a Work Grove Skill` brings each change made to an `@Artifact` in the `@Work Grove` back to the `@Grove - Primary`.
+A `@Grove` ignores each `@Artifact` and the `@Env File`, so a merge carries neither. `@Artifact History` tracks each `@Artifact` only in the `@Grove - Primary`. A `@Work Grove` starts with its own copies of the `@Artifact`s, and `@Retire a Work Grove Skill` brings each change to an `@Artifact` back to the `@Grove - Primary`.
