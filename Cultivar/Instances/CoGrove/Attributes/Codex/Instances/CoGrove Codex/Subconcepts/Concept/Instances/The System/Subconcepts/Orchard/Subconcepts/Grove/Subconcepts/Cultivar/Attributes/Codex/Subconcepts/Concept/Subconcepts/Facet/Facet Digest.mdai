@@ -2,6 +2,16 @@
 
 ---
 
+## Finding Information
+
+The `@Spec` shares the name of its `@Concept` and tells you what you can count on. To check whether a particular use of a `@Concept` follows the rules, read its `@Standard`. A `@Digest` can help when you know the rule but are unsure how it applies.
+
+To see how a file is laid out, look for a `@Template`. An `@Example` shows what the finished file looks like.
+
+The `@Executable Wrapper` tells a caller how to use an `@Executable`, what to supply and what to expect in return.
+
+---
+
 ## `@Facet` Routing
 
 Given a piece of information - which `@Facet` holds which information?
@@ -180,9 +190,15 @@ Anything derived from anything else.
 
 #### `@Digest`
 
-A `@Digest` restates what `@The System` already says, for the work of its `@Concept`. When the two conflict, `@The System` wins.
+A `@Digest` brings together what a reader could work out from the sources of its `@Concept`. When a `@Digest` disagrees with a source, the source wins.
 
-Because a `@Digest` comes from summarizing the levels above it, an issue found in one can be put right without much thought.
+##### Rule or Explanation Threshold
+
+Would a capable professional familiar with the rest of `@The System` still need to be told which choice to make? A rule that settles the choice for everyone belongs in the `@Standard`. When the answer already follows from the rules and examples, a `@Digest` can explain it to a newcomer or remind an `@Agent`.
+
+###### `@Example Block`
+
+A librarian needs to know that a renewal adds three weeks to the current due date. The `@<Loan Standard>` sets that rule. The `@<Loan Digest>` can explain why a `@<Reader>` loses no time by renewing early.
 
 ##### A New Rule Moves
 

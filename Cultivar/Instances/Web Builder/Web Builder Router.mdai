@@ -4,10 +4,10 @@
 
 ## Making a Web Page
 
-`@Create a Web Builder Site` starts a page from HTML, CSS and JavaScript that are already written, with no build step. The page can show what the `@Grove` holds at the moment it is opened, so nobody has to make it again when the `@Grove` changes.
+`@Create a Web Builder Site` starts with ready-made HTML, CSS and JavaScript that need no build step. A page can show current information from the `@Grove` each time it opens, so nobody has to remake the page when the `@Grove` changes.
 
 ---
 
 ## Adding a Web Endpoint
 
-`@Web Builder Site - Routes` makes an endpoint out of one `@Function`, with no server to write. `@Web Builder Route Server` already limits how much a `@Visitor` can send, and how often.
+With `@Web Builder Site - Routes`, one `@Function` defines an endpoint without requiring you to write a server. `@Web Builder Route Server` already limits how much a `@Visitor` can send and how often.

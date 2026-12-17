@@ -8,32 +8,32 @@ Allows live read and write to the `@Grove` from outside it, over the web.
 
 ### Runs What a `@Grove` Declares
 
-A `@GroveHost Program` is the service its `@Grove` declares, run as declared. `@GroveHost` knows nothing of what the service does, and a `@Grove` that declares none has none running.
+`@GroveHost` knows nothing about what the service does but runs it exactly as its `@Grove` declares it. A `@Grove` that declares no service runs no `@GroveHost Program`.
 
 ### Kept Running
 
-A `@GroveHost Program` stays up with no one tending it. It comes back when it stops and when the `@Machine` restarts, and on a `@Remote Machine` it runs with no one logged in.
+A `@GroveHost Program` stays up unattended and comes back when it stops or the `@Machine` restarts. On a `@Remote Machine`, a `@GroveHost Program` runs with no one logged in.
 
 ---
 
 ## Declaration
 
-`@GroveHost Program Artifact`, where a `@Grove` names the service it runs, and holds the port it is given.
+A `@Grove` lists its service and its assigned port in the `@GroveHost Program Artifact`.
 
 ---
 
 ## Service
 
-The service that the `## Declaration` names, which the `@GroveHost Program` runs.
+The `@GroveHost Program` runs the service named in the `## Declaration`.
 
 ---
 
 ## Port
 
-The port of the `@Machine` that the `@GroveHost Program` of one `@Grove` listens on.
+Each `@GroveHost Program` listens on a port assigned to its `@Grove` on the `@Machine`.
 
 ---
 
 ## Unit
 
-What keeps the `@GroveHost Program` of one `@Grove` running on the `@Machine`.
+Each unit keeps one `@Grove`'s `@GroveHost Program` running on the `@Machine`.

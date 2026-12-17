@@ -1,6 +1,6 @@
 # Prose Standard
 
-The one file you read to understand the rules and guidance for writing `@Prose`.
+A writer can find all the rules and guidance for `@Prose` in this one file.
 
 ---
 
@@ -12,15 +12,15 @@ The one file you read to understand the rules and guidance for writing `@Prose`.
 
 ## No Inert Truth
 
-Each statement changes what its reader does: an action they take, a boundary they keep, or a decision they make. A statement that is true but changes none of these is inert, and is left out however well it is written. Being true does not pay for the reading and the upkeep it costs.
+Each statement changes an action the reader takes, a boundary the reader respects or a decision the reader makes. A true statement that changes none of these is inert. A writer leaves out an inert statement however well written. Even the best sentence takes time to read and keep up to date.
 
 ### `@Example Block`
 
-A line in the `@<Loan Standard>`.
+The `@<Loan Standard>` sets the lending period.
 
 #### Bad
 
-Do not keep a statement because it is true. The `@<Front Desk>` lends for three weeks whatever other libraries do.
+Do not keep the second sentence just because it is true. The `@<Front Desk>` lends for three weeks whatever other libraries do.
 
 ```
 A `@<Loan>` lasts three weeks. Most libraries in the county lend for three weeks as well.
@@ -34,17 +34,17 @@ A `@<Loan>` lasts three weeks.
 
 ### Framing
 
-A recap, a summary at the end, or a sentence that only leads into the next one frames what the text says instead of saying it.
+A passage can do without a recap of what came before, a summary at the end or a sentence whose only job is to introduce the next one.
 
 ### The Obvious
 
-A statement of what the reader would do anyway, such as what happens in the default case, changes nothing.
+A direction to do what the reader would do anyway changes nothing. The default case often goes without saying.
 
 #### `@Example Block`
 
 ##### Bad
 
-Do not state the default case.
+Do not spell out an obvious default.
 
 ```
 If no changes were made, nothing is committed.
@@ -56,15 +56,15 @@ Cut the statement.
 
 ### What the Structure Says
 
-Where a file sits, which members a `@Folder` holds, what kind a thing is, and what its child files already say are all `@Information Through Context`. A sentence that says them again is inert while it is true, and wrong once the tree changes.
+Under `@Information Through Context`, the tree tells the reader where a file sits, what a `@Folder` holds and what kind of thing each member is. A sentence that repeats what the tree or a child file already says adds nothing while it is true and can become false as soon as the tree changes.
 
 #### `@Example Block`
 
-A line in the `@Spec` of a `@<Book>`.
+The `@Spec` of a `@<Book>` describes what every kind of `@<Book>` has in common.
 
 ##### Bad
 
-Do not say again what the tree already holds. A new kind leaves the sentence wrong, and nothing flags it.
+Do not list the kinds of `@<Book>` in the `@Spec`. As soon as someone adds a kind, the list is incomplete and nothing flags the omission.
 
 ```
 The kinds of `@<Book>` are `@<Novel>`, `@<Atlas>` and `@<Cookbook>`.
@@ -72,27 +72,27 @@ The kinds of `@<Book>` are `@<Novel>`, `@<Atlas>` and `@<Cookbook>`.
 
 ##### Good
 
-Cut the sentence. The `@Folder` of each `@Variant` lists every kind.
+Cut the sentence. Each `@Variant` of `@<Book>` has its own `@Folder`, so the tree already lists every kind.
 
 ### A Contrast With a Sibling
 
-A contrast with a sibling stays only where it changes where work belongs. Otherwise, the half that stands without the sibling is kept.
+A writer compares siblings only when the difference tells the reader where the work belongs. Where the comparison makes no difference, the writer keeps only the part that makes sense without the sibling.
 
 ### A Leftover Prohibition
 
-A prohibition left over from an old rule, or from a worry nobody has any longer, guards against nothing that can happen.
+A writer drops a prohibition when the rule that called for it is gone or the problem it guarded against is no longer a concern.
 
 ---
 
 ## Name the Concern
 
-Where a sentence needs a set, it names what the members share, not the members.
+A writer names a group by what its members have in common and leaves out the list of members.
 
 ### `@Example Block`
 
 #### Bad
 
-Do not list what the list was trying to say.
+Do not make the reader guess from a list what else to look for.
 
 ```
 Look for spelling errors, grammar mistakes, bad punctuation, etc.
@@ -108,42 +108,42 @@ Look for errors.
 
 ## No Counted Parts
 
-A sentence gives no count of the parts of something, whether it names them beside the count or not. A part that is added or renamed reaches each place that names it, and nothing carries it to the count.
+A sentence leaves out the number of parts, whether or not the sentence names them. Adding or renaming a part brings the writer back to the places that name the part. Nothing draws the same attention to a count.
 
 ### `@Example Block`
 
 #### Bad
 
-Do not count what the sentence goes on to name.
+Do not count the parts the sentence goes on to name.
 
 ```
 ## Structure of a `@<Book>`
-A `@<Book>` has three parts: a `@<Cover>`, its `@<Pages>` and a `@<Spine>`.
+The three parts of a `@<Book>` are a `@<Cover>`, `@<Pages>` and a `@<Spine>`.
 ```
 
 #### Good
 
 ```
 ## Structure of a `@<Book>`
-A `@<Book>` has a `@<Cover>`, its `@<Pages>` and a `@<Spine>`.
-A `@<Book>` is made of its parts: a `@<Cover>`, its `@<Pages>` and a `@<Spine>`.
+A `@<Book>` has a `@<Cover>`, `@<Pages>` and a `@<Spine>`.
+A `@<Cover>`, `@<Pages>` and a `@<Spine>` make up a `@<Book>`.
 ```
 
 ---
 
 ## Say It Whole
 
-Each sentence is ordinary, complete English that makes sense quoted alone. It names its own subject, even where the `@Mdai Heading` above it already does, and uses the verb that says what actually happens. Each noun names what it means. A pronoun points back only to a noun in its own sentence, and only where nothing else could be meant.
+Each sentence is a complete thought in ordinary English and makes sense quoted alone. A sentence names its subject even when the `@Mdai Heading` above it already does. The verb says what actually happens, and each noun names exactly what the writer means. A pronoun points back to a noun in the same sentence, and the reader can tell exactly which noun.
 
-A sentence keeps the words it needs to be read cold, however long that makes it.
+A sentence keeps every word a reader needs to understand it in isolation, however long the sentence becomes.
 
 ### `@Example Block`
 
-A step for whoever checks in returned books.
+The person checking in a returned book needs to know what to mark.
 
 #### Bad
 
-Do not leave a word for the reader to place. Someone at the desk knows which "it" is marked. An `@Agent` picks one, and nothing reports which.
+Do not leave the reader to guess whether to mark the book or the card. Someone at the desk knows which one to mark. An `@Agent` can guess wrong without anyone noticing.
 
 ```
 Check each returned book against its card. If it is damaged, set it aside and mark it.
@@ -151,21 +151,21 @@ Check each returned book against its card. If it is damaged, set it aside and ma
 
 #### Good
 
-Have every noun name what it means.
+Name the book and the card wherever a reader could mistake one for the other.
 
 ```
-Check each returned book against its card. Set a damaged book aside, and mark its card as damaged.
+Check each returned book against its card. Set each damaged book aside and mark "damaged" on its card.
 ```
 
 ### Hedges
 
-A hedge such as "likely" or "usually" stays where the claim is a matter of degree, because the hedge is what makes the statement true.
+When a claim is a matter of degree, the writer keeps the word that makes the claim true, such as "likely" or "usually".
 
 ---
 
 ## Hold True as Written
 
-Each statement holds as it is written, everywhere it reaches. A case that runs differently gets a statement of its own, and the first is worded so that it is true without that case, rather than taken back in part with "except".
+Each statement holds for every case it covers. When a case calls for a different rule, each rule says exactly when it applies. Neither rule needs an "except" to take back part of what it says.
 
 ### `@Example Block`
 
@@ -190,55 +190,57 @@ A `@<Loan>` made over the summer lasts six weeks.
 
 ## Use Positive Directions
 
-Each direction says what is expected. A "do not" still names the thing it forbids, and a list of them becomes most of what the reader takes in. A negative can clarify where the prohibition itself is the point: one line, set apart from the direction it qualifies.
+Each direction says what the reader is to do. Even a sentence that starts with "do not" draws attention to the very thing it forbids. After a long list of bans, the forbidden actions are what the reader remembers.
+
+When the prohibition itself is the point, a negative can help. A prohibition gets one line of its own, apart from the direction it qualifies.
 
 ### `@Example Block`
 
-A review instruction.
+A reviewer has to find a mistake in how a program behaves.
 
 #### Bad
 
-Do not write the prompt as a run of bans. The ban is the smallest part of each; everything after it is the behavior the line was meant to keep out of mind.
+Do not fill the prompt with bans. Most of the words in each ban describe the very behavior the writer wants the reviewer to put out of mind.
 
 ```
-Do not suggest blue, do not remark on purple, do not invent formulas, and do not praise the apples.
+Do not suggest a new color, do not comment on the layout, do not invent formulas and do not praise the design.
 ```
 
 #### Good
 
-Make the expected review the body of the prompt. A negative is one line, on its own, and only where naming the forbidden thing is the point.
+Describe the review the writer wants. Give a prohibition a line of its own only when the reviewer needs to know what is forbidden.
 
 ```
-Name the one behavior that is wrong, and the outcome it should have instead.
+Identify the one behavior that is wrong and say what should happen instead.
 
-One prohibition: leave formatting out.
+Leave formatting out of the review.
 ```
 
 ---
 
 ## Leave Unsaid What the Aim Covers
 
-Where the aim of a passage already covers something, the passage neither forbids it nor asks for it.
+When the aim of a passage already covers an action, the writer leaves the action to the reader's judgment without asking for it or forbidding it.
 
 ---
 
 ## Naming a `@Concept`
 
-Text that means a `@Concept` names it by its `@Concept Reference`, every time. The `@Concept Reference` is what tells the `@Concept` from the plain word, and a short form of the name is still the plain word. This is as true of the `@Concept` that a file belongs to as of any other, and as true of the twentieth mention in a file as of the first.
+Every mention of a `@Concept` takes its `@Concept Reference`, even in a file that belongs to the `@Concept` itself. The twentieth mention follows the same rule as the first. Only the `@Concept Reference` distinguishes a `@Concept` from an ordinary word. A shortened name still reads as an ordinary word.
 
-The prose around a `@Concept Reference` leans toward the singular and away from the possessive, wherever that reads just as well.
+Where the sentence reads just as well, the writer uses a `@Concept Reference` in the singular and avoids the possessive.
 
 ### Name the Way In
 
-Where a `@Concept` has more than one way in, and it matters which comes first, the text names that one.
+When a `@Concept` offers several ways to begin and the choice matters, the text names the one to use first.
 
 ### Reading a Heading Path
 
-A `@Concept Reference Standard - Format - Heading Path` is read loosely, the way a programmer reads `window.main()`. The last part is usually what the sentence names, and the parts before it say whose it is. A reader can skip those parts or keep them, whichever makes the sentence read naturally.
+A reader can read a `@Concept Reference Standard - Format - Heading Path` as loosely as a programmer reads `window.main()`. The last part usually names what the sentence is about. The earlier parts say what the last part belongs to, and the reader can skip them when the sentence sounds more natural without them.
 
 #### `@Example Block`
 
-The first of these reads as "follow the Reader Enjoyment Threshold". The second reads as "wait until the Book is returned".
+The first line reads as "Follow the Reader Enjoyment Threshold." The second line reads as "Wait until the Book is returned."
 
 ```
 Follow the `@<Book Condition> - Reader Enjoyment Threshold`.
@@ -247,26 +249,26 @@ Wait until the `@<Book> - Status - Is Returned`.
 
 ### Part of the Sentence
 
-A `@Concept Reference` is closer to a name in code than to a citation or a cross-reference. The text around it depends on what it names: the dependency is hard, the connection is direct, and the text would not make sense without it. Any `@Concept Reference` the text does not depend on in that way is one more for a reader to read around, and one more to replace when a name changes.
+A `@Concept Reference` works like a name in code. The sentence depends directly on what the `@Concept Reference` names and would make no sense without it. An unnecessary `@Concept Reference` gives the reader one more name to read around and the writer one more place to edit when the name changes.
 
 #### Prose Test
 
-Can the sentence be reworded so that the `@Concept Reference` fits naturally in its prose? If it can, the `@Concept Reference` is likely a good use, and it then stands where the plain words for its target would have stood.
+Can the writer phrase the sentence so that the `@Concept Reference` fits naturally where the plain words would go? A `@Concept Reference` that fits there probably belongs.
 
-If the `@Concept Reference` fits only when it is tacked on to a sentence that is already whole, it is likely a citation. It makes no difference where in the sentence it is put, or whether it is joined on by a parenthesis, by `per` or by `see`.
+A `@Concept Reference` that can only be added to an already complete sentence is probably a citation. The same test applies wherever the `@Concept Reference` appears in the sentence, even in parentheses or after `per` or `see`.
 
 #### Cut a Citation
 
-When the text stands without a citation, the citation is cut and the text stays.
+When a sentence stands on its own, the writer keeps the sentence and cuts the citation.
 
 #### Incorporate a Citation
 
-When the text needs a citation, the sentence is reworded so that the `@Concept Reference` becomes a part of it.
+When the sentence needs what the citation names, the writer makes the `@Concept Reference` part of the sentence.
 
 #### `@Concept Reference` Only
 
-When the text only restates the target, and the place needs what the target says, the text gives way to the `@Concept Reference` alone. The `@Concept Reference` is then the whole of its place, as an `@Mdai Heading - Body` or as a `@Comment`. A `@Concept Reference` added after other text is a citation.
+When a passage merely repeats material the reader needs here, a `@Concept Reference` to the original takes the place of the whole passage. The `@Concept Reference` then stands alone as the entire `@Mdai Heading - Body` or `@Comment`. A `@Concept Reference` appended to other text is a citation.
 
 #### Cut a Restatement
 
-When the text only restates the target, and the place stands without it, the text is cut along with its `@Concept Reference`. If the target already covers the place, nothing there has to say "this too".
+When the reader can do without a passage that merely repeats what the `@Concept Reference` points to, the writer cuts both the passage and the `@Concept Reference`. A rule that already applies here needs no sentence saying "this too".

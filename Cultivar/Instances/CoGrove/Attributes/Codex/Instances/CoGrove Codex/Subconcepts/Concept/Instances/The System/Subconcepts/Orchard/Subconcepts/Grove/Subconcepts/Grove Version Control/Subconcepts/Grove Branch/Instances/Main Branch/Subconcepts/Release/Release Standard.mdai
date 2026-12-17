@@ -4,13 +4,13 @@
 
 ## When One Is Due
 
-A `@Release` marks a moment worth looking back on, and not an interval. One is due when the headline of its `@Release - Page` comes easily.
+A `@Release` marks a moment worth looking back on, so no fixed schedule determines when to make one. A `@Release` is due when the headline for its `@Release - Page` comes easily.
 
 ---
 
 ## Writing the Page
 
-The `@Release - Page` is written for `@The User` looking back, and for whoever brings the `@Release` into a `@Grove` of their own. Either may read it without knowing a word of `@The System`, so it is in plain words, and a name that only `@The System` uses is explained or left out. It stays short however much the `@Release` holds, since each `@Staging Pull Request` has the detail.
+The `@Release - Page` is for `@The User` looking back and for anyone bringing the `@Release` into a `@Grove` of their own. The page uses plain words and explains or omits names unique to `@The System` so readers need no prior knowledge of `@The System`. Even a large `@Release` gets a short page because each `@Staging Pull Request` supplies the details.
 
 ### Headline
 
@@ -22,15 +22,15 @@ One short paragraph says what can be done now that could not be done before, and
 
 ### Action Needed
 
-Each step a reader takes by hand to bring the `@Release` in, gathered from the summary of each `@Landing`. Nothing is cut from this part. A `@Release` that asks for no step leaves the part out.
+The writer reads the summary of each `@Landing` and includes full instructions for every step the reader must take to bring in the `@Release`. If the reader has nothing to do, the writer omits the section.
 
 ### Landings
 
-One line for each `@Landing`, newest first: its version, its title, and the number of its `@Staging Pull Request`, which GitHub makes a link.
+The page lists each `@Landing` on its own line, newest first. Each line gives the version and title of the `@Landing` and the number of its `@Staging Pull Request`. GitHub turns each `@Staging Pull Request` number into a link.
 
 ### `@Example Block`
 
-The page of a `@Release` of `@<The Library>`, whose headline is "Borrow by phone".
+The headline for this `@Release - Page` from `@<The Library>` is "Borrow by phone".
 
 ```
 A reader can now renew or reserve a book with one call, so nobody has to come in just to keep one longer.
@@ -39,6 +39,6 @@ A reader can now renew or reserve a book with one call, so nobody has to come in
 Add a phone number to each reader's card. Cards made before this release have none.
 
 ## Landings
-- v3.2: Take reservations by phone (#41)
-- v3.1: Renew a loan by phone (#40)
+- v3.1.2: Take reservations by phone (#41)
+- v3.1.1: Renew a loan by phone (#40)
 ```

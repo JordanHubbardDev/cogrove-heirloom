@@ -12,11 +12,13 @@ import sync_heirloom_py_module
 
 ## sync_heirloom
 
-Bring the `@Heirloom` the code runs in up to date, per `@Sync Heirloom`. It refuses before any fetch where the folder is no `@Heirloom`, is on neither the `@Main Branch` nor the `@Staging Branch`, or has no `@Version Control - Remote` named `origin`.
+`sync_heirloom` updates the `@Heirloom` running this code through `@Sync Heirloom`. `sync_heirloom` stops before the fetch unless the folder is an `@Heirloom` on the `@Main Branch` or the `@Staging Branch` with a `@Version Control - Remote` named `origin`.
 
-It then fetches the `@Heirloom - Channel` through `@Version Control Py Module Wrapper - fetch`, which git's tags follow, and waits on the remote for no longer than 5 minutes. An `@Heirloom` that is not as cloned, or that holds a file git does not track at a path the newer one tracks, is refused there, with nothing moved. Otherwise `sync_heirloom` fast-forwards the `@Heirloom - Channel` with `git merge --ff-only --no-overwrite-ignore`.
+Next, `sync_heirloom` calls `@Version Control Py Module Wrapper - fetch` to fetch the `@Heirloom - Channel` and its tags, allowing the remote up to 5 minutes to respond.
 
-Once the `@Heirloom - Channel` has moved, `@Install What Arrived Py Module Wrapper - install_what_arrived` takes each step. Each step that runs a `@Py Script` runs it through `run_in_grove`, in a new process, so that the newer code is what runs.
+`sync_heirloom` requires an `@Heirloom` left as cloned even when the remote has nothing new. An untracked file at a path the newer `@Heirloom` tracks also blocks the update. If an update is available and neither condition applies, `sync_heirloom` fast-forwards the `@Heirloom - Channel` with `git merge --ff-only --no-overwrite-ignore`.
+
+After the `@Heirloom - Channel` advances, `@Install What Arrived Py Module Wrapper - install_what_arrived` runs the required steps. Each step that calls a `@Py Script` uses `run_in_grove` to start a new process so the updated code runs.
 
 ### Use
 
@@ -32,7 +34,7 @@ sync_heirloom(
 
 ##### Description
 
-What runs a `@Py Script` of the `@Grove` in a folder, called as `run_in_grove(<name>, root=<folder>, args=<words>)`. It returns what the `@Py Script` printed, as a dict, and raises `RuntimeError` where the `@Py Script` fails. Defaults to `@Create a Grove Py Module Wrapper - run_py_script`.
+The `@Function` that runs a `@Py Script` of the `@Grove` in the specified folder. The call `run_in_grove(<name>, root=<folder>, args=<words>)` returns the output of the `@Py Script` as a dict or raises `RuntimeError` if the `@Py Script` fails. The default for `run_in_grove` is `@Create a Grove Py Module Wrapper - run_py_script`.
 
 ##### Type
 
@@ -44,7 +46,7 @@ None
 
 ### Returns
 
-`ok`, `status`, and each key `@Sync Heirloom Py Script Wrapper - Returns - The Report` names for its status. `ok` is false on a refusal and on `unfinished`, and each of those carries `reason`, one passage to say aloud.
+The result includes `ok`, `status` and the keys listed for that status in `@Sync Heirloom Py Script Wrapper - Returns - The Report`. On refusal or `unfinished`, `ok` is false and `reason` gives an explanation you can read aloud.
 
 #### Type
 
@@ -52,4 +54,4 @@ dict
 
 ### Raises
 
-`RuntimeError` outside a `@Version Control Repository`, and when a git step on the `@Machine` fails. Where that happens after the `@Heirloom - Channel` has moved, the message says so and names both commits.
+`sync_heirloom` raises `RuntimeError` if called outside a `@Version Control Repository` or if a git operation fails on the `@Machine`. When the `@Heirloom - Channel` has already advanced, the error message says so and identifies the old and new commits.

@@ -1,27 +1,27 @@
 # Land a Work Grove
 
-Make the `@Landing` of a finished `@Work Grove` from inside it, with nothing done in the `@Grove - Primary`.
+Make the `@Landing` from inside the finished `@Work Grove`, leaving the `@Grove - Primary` untouched.
 
 ---
 
 ## What the `@Staging Branch` Brought
 
-`@Bring Staging In` can bring what is `@Grove Version Control Standard - Left Undone by a Merge`, and it is done in the `@Work Grove` before the `@Quality Gate` runs.
+Changes from `@Bring Staging In` may require work listed under `@Grove Version Control Standard - Left Undone by a Merge`. Before the `@Quality Gate` runs, the `@Agent` completes any work the merge left undone in the `@Work Grove`.
 
 ---
 
 ## A Stale Artifact
 
-Each `@Artifact` in a `@Work Grove` is a snapshot, taken at planting, of the one in the `@Grove - Primary`. Where the `@Quality Gate` fails on one the piece of work never touched, the copy in the `@Grove - Primary` is taken again.
+Each `@Artifact` in a `@Work Grove` is a snapshot of the copy in the `@Grove - Primary` at planting. If the `@Quality Gate` fails on an `@Artifact` the work never touched, the `@Agent` replaces the snapshot with a fresh copy from the `@Grove - Primary`.
 
 ---
 
 ## The `@Staging Branch` Moved Meanwhile
 
-Where the `@Staging Branch` moves while `@Land a Work Grove` runs, `@Make a Landing` stops as `@Make a Landing - The Staging Branch Stays Green` says, and `@Land a Work Grove` starts again from `@Bring Staging In`, as often as that happens.
+Each time the `@Staging Branch` moves during `@Land a Work Grove`, `@Make a Landing` stops under `@Make a Landing - The Staging Branch Stays Green` and `@Land a Work Grove` starts again with `@Bring Staging In`.
 
 ---
 
 ## Stands Alone
 
-It is called by name at any point in an `@AI Session`, and the `@AI Session` goes on afterwards. At the close of a `@Work Grove` it comes first, before `@Retire a Work Grove`.
+An `@Agent` can call `@Land a Work Grove` by name at any point in an `@AI Session` and continue the `@AI Session` afterward. To close a `@Work Grove`, the `@Agent` runs `@Land a Work Grove` before `@Retire a Work Grove`.

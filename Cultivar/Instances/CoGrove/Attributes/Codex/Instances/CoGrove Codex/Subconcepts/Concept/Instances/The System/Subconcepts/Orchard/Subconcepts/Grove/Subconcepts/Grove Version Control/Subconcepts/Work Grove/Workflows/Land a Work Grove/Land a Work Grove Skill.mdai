@@ -17,13 +17,13 @@
 
 #### Description
 
-The name of the `@Work Grove` to land. Its `@Folder` is `.worktrees/<name>/` in the `@Grove - Primary` `@Folder`.
+The name of the `@Work Grove` to land. The `@Work Grove` occupies `.worktrees/<name>/` inside the `@Grove - Primary`.
 
 ---
 
 ## Goal
 
-Carry the finished piece of work in the `@Work Grove` to its `@Landing`, from inside it. What landed before it is taken in and settled there, and nothing is done in the `@Grove - Primary`.
+Land the finished work from inside the `@Work Grove`, incorporating earlier changes and resolving conflicts there without touching the `@Grove - Primary`.
 
 ---
 
@@ -31,7 +31,7 @@ Carry the finished piece of work in the `@Work Grove` to its `@Landing`, from in
 
 ### Work Inside It
 
-The piece of work is done and committed in the `@Work Grove`. Each read, write and `@Command - Run` is made there, as `@Work Grove Standard - Working Inside` says.
+The work is complete and committed in the `@Work Grove`. Follow `@Work Grove Standard - Working Inside` for every read, write and `@Command - Run`.
 
 ---
 
@@ -39,25 +39,27 @@ The piece of work is done and committed in the `@Work Grove`. Each read, write a
 
 ### Take In What Landed Before It
 
-Run `@Bring Staging In Skill` in the `@Work Grove`. Settling what the `@Staging Branch` brought is the work of the `@Agent` closing the `@Work Grove`, so open and resolve a conflict without asking first (`@Bring Staging In Skill - The Steps - Resolve an Open Merge`). Bring one to `@The User` only where you cannot tell what each side meant.
+Run `@Bring Staging In Skill` in the `@Work Grove`. As the `@Agent` closing the `@Work Grove`, you are responsible for integrating changes from the `@Staging Branch`. Open and resolve conflicts without asking first, using `@Bring Staging In Skill - The Steps - Resolve an Open Merge`. Ask `@The User` about a conflict only if you cannot tell what each side intended.
 
-What arrived that is `@Grove Version Control Standard - Left Undone by a Merge` is done in the `@Work Grove` before the `@Quality Gate` runs there.
+In the `@Work Grove`, complete any work the incoming changes require under `@Grove Version Control Standard - Left Undone by a Merge` before the `@Quality Gate` runs.
 
 ### Make the `@Landing`
 
 Run `@Make a Landing Skill` in the `@Work Grove`.
 
-Where the `@Quality Gate` fails in an `@Artifact` the piece of work never touched, the `@Artifact` is a stale snapshot (`@Land a Work Grove - A Stale Artifact`). Copy it from the `@Grove - Primary` over the one in the `@Work Grove`, in place of repairing it.
+If the `@Quality Gate` fails on an `@Artifact` that this work never touched, treat the snapshot as stale under `@Land a Work Grove - A Stale Artifact`. Replace the snapshot in the `@Work Grove` with a fresh copy from the `@Grove - Primary` instead of repairing it.
 
-Where the `@Staging Branch` moved meanwhile, go back to `### Take In What Landed Before It`, as often as it moves.
+Each time the `@Staging Branch` moves during this process, return to `### Take In What Landed Before It`.
 
-Where `@Make a Landing` reports `fetched` as false, the `@Staging Branch` on this `@Machine` lacks the `@Landing` until `@Bring Staging In Skill`, run in the `@Work Grove`, fetches it. `@Retire a Work Grove` judges what would be lost against the `@Staging Branch` on this `@Machine`.
+When `@Make a Landing` reports `fetched` as false, the `@Staging Branch` on this `@Machine` still lacks the `@Landing`, so run `@Bring Staging In Skill` in the `@Work Grove` to fetch it. `@Retire a Work Grove` checks the local `@Staging Branch` to see what removing the `@Work Grove` would lose.
 
 ---
 
 ## Completeness Condition
 
-The `@Staging Branch` holds the `@Landing` of the `@Work Grove`, on this `@Machine` as well as on any `@Remote Repository`, with what landed before it settled as each side meant; or `@The User` knows what holds it back. They were asked only what took their judgment, nothing in the `@Grove - Primary` changed, and they have the commit of the `@Landing`.
+After a successful `@Landing`, the `@Staging Branch` holds the commit on this `@Machine` and on any `@Remote Repository`. The `@Landing` preserves the intent of both the earlier work and the changes from the `@Work Grove`. `@The User` has the commit of the `@Landing` or knows what still blocks the work.
+
+You asked `@The User` only for decisions that required their judgment and left the `@Grove - Primary` untouched.
 
 ---
 

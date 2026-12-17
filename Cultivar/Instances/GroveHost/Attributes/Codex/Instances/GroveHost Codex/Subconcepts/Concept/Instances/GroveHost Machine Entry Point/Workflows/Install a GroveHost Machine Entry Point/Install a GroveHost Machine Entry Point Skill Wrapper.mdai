@@ -14,10 +14,10 @@ Serve the `@Orchard` in a browser, at `localhost` or under a domain.
 
 ## Outcome
 
-A running `@GroveHost Machine Entry Point`, and the address of the `@Heirloom` on it.
+A running `@GroveHost Machine Entry Point` and the web address of the `@Heirloom`.
 
 ---
 
 ## Promise
 
-A working `@GroveHost Machine Entry Point` will be provided, with care for whatever is private on the `@Machine`. Where a run stops short, `@The User` will know what the `@Machine` still lacks.
+A working `@GroveHost Machine Entry Point` will be installed without exposing anything private on the `@Machine`. If installation stops early, `@The User` will know what remains to be done.

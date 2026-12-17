@@ -1,6 +1,6 @@
 # Insert a DaySteward Reminder Py Script Wrapper
 
-Set a reminder for an event, or one with a time of its own.
+Set a reminder with or without an event.
 
 ---
 
@@ -19,7 +19,13 @@ pycli insert_a_daysteward_reminder_py_script
 
 #### Description
 
-JSON object of the reminder, per `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. For an event: its `event_key`, and `minutes_before`, the minutes before its start. With no event: `fires_at`, an ISO-8601 time in `@Machine - Time`, and a `title`. Either takes a `title`, `body`, `opens` and `buttons` for its alert.
+A JSON object as described in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`.
+
+An event reminder requires `event_key` and either `minutes_before` or `fires_at`. Use `minutes_before` to count back from the start of the event or `fires_at` to set an exact time no later than the end of the event.
+
+For a reminder without an event, supply a `title` and `fires_at` as an ISO-8601 time in `@Machine - Time`.
+
+Both kinds of reminder accept `title`, `body`, `opens` and `buttons` for the alert.
 
 #### Required
 
@@ -31,13 +37,13 @@ json.loads
 
 ## Returns
 
-`{"reminder": <row>}`: the reminder as stored, with its `id`, the `fires_at` code worked out, and a `title` and a `body` only where it was given them.
+`{"reminder": <row>}` contains the stored reminder, including its `id` and the calculated time in `fires_at`. The row stores a value for `title` or `body` only when the reminder supplies that field.
 
 ---
 
 ## Event Invocation
 
-Ten minutes before an event `@The User` is going to.
+Remind `@The User` ten minutes before an event they plan to attend.
 
 ```
 pycli insert_a_daysteward_reminder_py_script --reminder "{\"event_key\": \"<key>\", \"minutes_before\": 10}"
@@ -47,7 +53,7 @@ pycli insert_a_daysteward_reminder_py_script --reminder "{\"event_key\": \"<key>
 
 ## Own Time Invocation
 
-A reminder with no event.
+Set a reminder without an event.
 
 ```
 pycli insert_a_daysteward_reminder_py_script --reminder "{\"fires_at\": \"<fires_at>\", \"title\": \"Call the dentist\"}"

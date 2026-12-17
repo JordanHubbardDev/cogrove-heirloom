@@ -245,7 +245,7 @@ def _versions(*, old: str, new: str) -> list[str]:
 		and version_control_py_module.is_ancestor(ancestor=commit, descendant=new)
 		and not version_control_py_module.is_ancestor(ancestor=commit, descendant=old)
 	]
-	return [f"{grove_version_control_py_module.RELEASE_TAG_LETTER}{number}" for number in sorted(passed)]
+	return [grove_version_control_py_module.release_tag(number) for number in sorted(passed)]
 
 
 def _artifacts_wanted(root: Path) -> dict:

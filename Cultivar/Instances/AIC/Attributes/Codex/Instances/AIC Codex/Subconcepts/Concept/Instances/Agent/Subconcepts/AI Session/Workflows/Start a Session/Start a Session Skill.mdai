@@ -59,3 +59,5 @@ The `@Grove` is up to date with the `@Staging Branch`, or `@The User` knows what
 ## Returns
 
 `@AI Chat - Recap`
+
+When the bundle gives a `version`, the `@AI Chat - Recap` mentions it in a few words, such as "We're at v0.2.3-alpha."

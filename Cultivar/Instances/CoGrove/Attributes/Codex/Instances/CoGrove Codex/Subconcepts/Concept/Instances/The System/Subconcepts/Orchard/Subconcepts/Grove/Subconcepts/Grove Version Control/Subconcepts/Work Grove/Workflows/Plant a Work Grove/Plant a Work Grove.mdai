@@ -1,43 +1,43 @@
 # Plant a Work Grove
 
-Plant a `@Work Grove` from the `@Staging Branch` in one run: every tracked file, each `@Artifact` it has a place for, installed and able to run, with nothing asked.
+Plant and install a `@Work Grove` from the `@Staging Branch` in one run without prompting. The `@Work Grove` is ready to run with every tracked file and each `@Artifact` it has a place for.
 
 ---
 
 ## Steps
 
-Each `@Py Script` runs through the `py_entry.py` of the `@Work Grove` under a Python outside any `.venv`, as in `@Create a Grove`, so the copy in the `@Work Grove` is what runs.
+As in `@Create a Grove`, Python outside any `.venv` runs the copy of each `@Py Script` in the `@Work Grove` through its own `py_entry.py`.
 
 ### Name
 
-A short slug, since it becomes the `@Folder` `.worktrees/<name>/` in the `@Grove - Primary` `@Folder` and the `@Work Grove - Branch` `work/<name>`.
+A short slug names both the `@Folder` `.worktrees/<name>/` in the `@Grove - Primary` and the `@Work Grove - Branch` `work/<name>`.
 
 ### `@Work Grove`
 
-`git worktree add` on a new `@Work Grove - Branch` at the `@Staging Branch`, whether it runs in the `@Grove - Primary` or in a `@Work Grove`. A `@Grove - Primary` with no `@Staging Branch` is refused. A `@Work Grove` starts from the `@Staging Branch` alone, so Direct work that has not landed is absent from it.
+Whether run from the `@Grove - Primary` or a `@Work Grove`, `git worktree add` creates a new `@Work Grove - Branch` at the `@Staging Branch`, so the new `@Work Grove` excludes Direct work that has yet to land. `@Plant a Work Grove` refuses if the `@Grove - Primary` has no `@Staging Branch`.
 
 ### Copies
 
-`.env`, and each `@Artifact` in the `@Grove - Primary` whose `@Concept` has a `@Folder` in the `@Staging Branch`. Which `@Artifact` exists is read from the `@Grove - Primary` `@Folder` on disk, and which `@Concept` has a `@Folder` from the `@Staging Branch` itself. Each is a copy, never a link, so removing the `@Work Grove` can reach nothing outside it.
+`@Plant a Work Grove` copies `.env` from the `@Grove - Primary` and looks there on disk for each `@Artifact`. An `@Artifact` is copied only if its `@Concept` has a `@Folder` in the `@Staging Branch`. Each file is a separate copy, never a link, so removing the `@Work Grove` cannot affect files outside it.
 
 ### Installs
 
-`@Install What Arrived` in the `@Work Grove`, with what `@Check a Grove` finds there reported as it reads. Data that git ignores is not copied, so each `@Cultivar` that keeps any starts fresh.
+`@Install What Arrived` runs in the `@Work Grove` and reports the findings of `@Check a Grove` as they stand. Each `@Cultivar` starts fresh with any data Git ignores because that data stays behind.
 
 ---
 
 ## A Trial
 
-`@Plant a Work Grove` also plants a `@Trial Work Grove`, by the same steps. `@Trial Work Grove - Starts From Here` names where it starts, and the `@Grove` each copy comes from.
+`@Plant a Work Grove` follows the same steps for a `@Trial Work Grove`. `@Trial Work Grove - Starts From Here` identifies the starting commit and the `@Grove` each copy comes from.
 
 ---
 
 ## Report
 
-The commit it started from, how far the `@Dev Branch` is ahead of the `@Staging Branch`, and each `@Artifact` left behind because that commit lacks its `@Concept`.
+`@Plant a Work Grove` returns the starting commit, the number of commits the `@Dev Branch` is ahead of the `@Staging Branch` and a list of each `@Artifact` left behind because the starting commit lacks its `@Concept`.
 
 ---
 
 ## Rerun
 
-A plant that fails halfway is finished by running it again with the same name. A rerun fills only what the `@Work Grove` lacks and overwrites nothing, so an edit made there survives it.
+If planting fails halfway, rerun `@Plant a Work Grove` with the same name to finish. A rerun adds only missing files and preserves every edit in the `@Work Grove`.

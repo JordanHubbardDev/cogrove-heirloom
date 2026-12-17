@@ -1,41 +1,41 @@
 # DaySteward Connector Source
 
-An account reached through a connector of the `@Coding Agent Harness`, under `@The User`'s own login.
+A `@DaySteward Connector Source` is an account that `@The User` connects through the `@Coding Agent Harness` with their own login.
 
 ---
 
 ## A Connector That Qualifies
 
-An account is a source once a connector of the `@Coding Agent Harness` reaches it under `@The User`'s own login. `@Coding Agent Harness - Connectors` says what a connector is, and `@Coding Agent Harness - Connectors - Turned On` where one is turned on. Turning a connector on is the sign-in itself, and `@The User` does it in their own account.
+`@Coding Agent Harness - Connectors` defines a connector. An account qualifies as a source once a connector of the `@Coding Agent Harness` can access it through the login of `@The User`. `@Coding Agent Harness - Connectors - Turned On` explains where `@The User` signs in with their own account to turn on the connector.
 
 ---
 
 ## The Source Is Personal, the Connector Is Shared
 
-The `@Artifact` of the source holds the preferences and the Sync State of one person, and is tracked by `@Artifact History`, never committed to the `@Grove`. The connector the source reads through is declared for the whole `@Grove`, in `@Grove Dependency Instance`, as `@Dependency - Connectors` writes one.
+The source `@Artifact` stores one person's preferences and `@DaySteward RegisterBook Source - Sync State`. `@Artifact History` tracks the `@Artifact`, which is never committed to the `@Grove`. The connector is declared for the whole `@Grove` in `@Grove Dependency Instance` using the format in `@Dependency - Connectors`.
 
 ### Setting Up Declares It
 
-Setting up a source declares each connector its `@Artifact` names that `@Grove Dependency Instance` does not declare yet. The declaration sets the connector up for each person of the `@Grove`, and `@The User` then turns it on in their own account.
+Setup adds each connector named in the source `@Artifact` to `@Grove Dependency Instance` unless already declared there. Declaring a connector makes it available to everyone in the `@Grove`, and `@The User` turns it on by signing in with their own account.
 
 ### Dropping Leaves It
 
-Dropping a source leaves each connector it names declared, since another person may read through it.
+Removing a source leaves its connector declarations intact because someone else may still use them.
 
 ### Chosen for Each `@Grove`
 
-`@DaySteward Dependency` declares no connector, since which accounts are read is chosen for each `@Grove`.
+`@DaySteward Dependency` declares no connectors because each `@Grove` chooses which accounts to read.
 
 ---
 
 ## What It Feeds
 
-The account yields whatever its connector reads: messages, events, or notes. The `@Artifact` of the account names each connector the account is read through, by its `@Coding Agent Harness - Connectors - Neutral Name`, and holds the preferences of `@The User` for the one `@DaySteward RegisterBook` it feeds. A connector that reads more than one kind is set up as one source for each kind `@The User` wants read.
+A connector can read messages, events or notes from an account. The account `@Artifact` lists each connector by its `@Coding Agent Harness - Connectors - Neutral Name` and stores the preferences of `@The User` for the one `@DaySteward RegisterBook` the source feeds. If a connector reads several kinds of content, each kind `@The User` wants has its own source.
 
 ---
 
 ## Reading
 
-The `@Agent` reads the account through the tools of its connector, and reads its events itself. A dispatched `@Agent` holds the connectors `@The User` has turned on, as an `@Agent` in `@AI Chat` with `@The User` does.
+The `@Agent` uses the connector's tools to read the account and reads the events itself. Both a dispatched `@Agent` and an `@Agent` in `@AI Chat` with `@The User` can use the connectors `@The User` has enabled.
 
-A connector that also sends is only read from during a sync.
+A sync only reads from the connector, even if the connector can also send.

@@ -1,11 +1,11 @@
 # Update a DaySteward Reminder
 
-Change a reminder that is still to fire.
+Change a reminder that has yet to fire.
 
 ---
 
 ## Body
 
-The reminder is checked whole, as it would stand after the change, by the rules `@Insert a DaySteward Reminder` checks a new reminder by. A change never leaves two reminders still to fire set for the same event at the same time, so the alert fires once.
+Before saving a change, `@Update a DaySteward Reminder` checks the entire proposed reminder against the rules that `@Insert a DaySteward Reminder` applies to a new one. The update cannot leave two pending reminders for the same event at the same time, so the alert fires only once.
 
-A reminder that has fired stays as it fired, since a reminder fires once. A new reminder set through `@Insert a DaySteward Reminder` reminds `@The User` again.
+A reminder fires once and cannot be changed after it fires. To remind `@The User` again, set a new reminder through `@Insert a DaySteward Reminder`.

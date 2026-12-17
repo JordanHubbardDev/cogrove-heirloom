@@ -14,10 +14,10 @@ Get a server to use however you like, put this `@Grove` on it, or both.
 
 ## Outcome
 
-A way in to a `@Remote Machine` under a short name you choose, `ssh <name>`, and an `@Artifact` of it that any later `@Agent` gets in by. Where you asked for it, this `@Grove` running there.
+`@The User` can connect to the `@Remote Machine` with `ssh <name>` using a short name they choose, and the `@Artifact` tells any later `@Agent` how to connect. If `@The User` requested deployment, this `@Grove` runs on the server.
 
 ---
 
 ## Promise
 
-You will be asked only for what you alone can do: what to rent, what to pay for, and what the world may see. No `@Grove` of yours goes there unless you ask for it.
+`@The User` will be asked to handle only what requires their involvement. `@The User` decides what to rent, what to pay for and what to make public. No `@Grove` will be deployed unless `@The User` asks.

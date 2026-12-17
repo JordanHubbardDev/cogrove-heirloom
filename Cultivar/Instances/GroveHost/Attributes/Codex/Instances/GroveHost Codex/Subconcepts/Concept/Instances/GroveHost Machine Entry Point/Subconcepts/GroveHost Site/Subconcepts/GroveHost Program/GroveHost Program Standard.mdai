@@ -4,62 +4,62 @@
 
 ## Declaration
 
-A `@Grove` holds one `@GroveHost Program - Declaration`. It names one `@Py Service` by its name on `pycli`, the arguments that service is started with, and the port the `@GroveHost Program` is given. A stub declares no `@GroveHost Program`.
+A `@Grove` holds one `@GroveHost Program - Declaration` listing the `pycli` name of one `@Py Service`, its startup arguments and the port assigned to the `@GroveHost Program`. A stub declares no `@GroveHost Program`.
 
 A `@Cultivar` that runs a `@GroveHost Program` declares it for the `@Grove`.
 
-A declaration is turned back, and its `@GroveHost Program` is not run, where its service is not named as `pycli` names one, `<name>_py_service`, or where its port is no port from 1024 up. Each argument is declared on a line of its own, so `@Declare a GroveHost Program` turns back an argument that holds a line break.
+The service name must follow the `pycli` pattern `<name>_py_service` and the port must be a valid port number of at least 1024. If either check fails, `@GroveHost` rejects the declaration and does not run the `@GroveHost Program`. Each argument goes on its own line, so `@Declare a GroveHost Program` rejects arguments that contain line breaks.
 
 ---
 
 ## Port
 
-The `@GroveHost Program` of a `@Grove` is given a port that no other `@Grove` of the `@Orchard` holds, by `@Declare a GroveHost Program`. Where two `@Grove`s declare one port, neither `@GroveHost Program` is run.
+`@Declare a GroveHost Program` assigns the `@GroveHost Program` a port that no other `@Grove` in the `@Orchard` holds. If two `@Grove`s declare the same port, neither `@GroveHost Program` runs.
 
 ---
 
 ## Service
 
-The `@GroveHost Machine Entry Point` passes each request under `/api/` to the port of the `@GroveHost Program`, and serves the `@GroveHost Site` of the `@Grove` for every other.
+The `@GroveHost Machine Entry Point` forwards requests under `/api/` to the port of the `@GroveHost Program` and serves the `@GroveHost Site` of the `@Grove` for every other request.
 
-Nothing in `@GroveHost` holds a service to what follows, so each is the service's own to keep.
+Each service must follow these rules because `@GroveHost` does not enforce them.
 
 ### This `@Machine` Alone
 
-The service is started with its arguments, then `--port` and the port. It listens on that port of `127.0.0.1` and on no other address. A request to the port itself passes neither the `@GroveHost Machine Entry Point` nor a password, so a service that listens more widely is open to whoever reaches that address.
+The service starts with its declared arguments followed by `--port` and the port number. The service listens on that port only at `127.0.0.1` because a request sent directly to the port bypasses the `@GroveHost Machine Entry Point` and its password check. If the service listens on another address, anyone who can reach that address can use the service.
 
 ### The Path Whole
 
-The service answers under `/api/`, and each path reaches it as it came, with `/api/` kept.
+The service answers requests under `/api/` and receives each path unchanged, including `/api/`.
 
 ### The Password in a Header
 
-Where its `@Grove` asks for a password, each request reaches the service with the `Authorization` header that holds that password, so the service logs no header.
+The service logs no headers. When a `@Grove` requires a password, every request reaches the service with that password in the `Authorization` header.
 
 ### Its Own Bounds
 
-The service bounds for itself how often a `@Visitor` sends, since the `@GroveHost Machine Entry Point` bounds nothing. Each request reaches the service from `127.0.0.1`, and the `@GroveHost Machine Entry Point` passes on the address of the `@Visitor` who sent it in the `X-Forwarded-For` header.
+The service limits how often a `@Visitor` can send requests because the `@GroveHost Machine Entry Point` sets no such limit. Every request comes from `127.0.0.1`, so the `@GroveHost Machine Entry Point` passes the address of the `@Visitor` in the `X-Forwarded-For` header.
 
 ---
 
 ## Unit
 
-Each `@GroveHost Program - Unit` is an `@Operating System Service`, and the `@GroveHost Program`s of an `@Orchard` are one `@Operating System Service - Kind`. It runs the `@Grove`'s own Python on the `py_entry.py` of the `@Grove`. Its `@Operating System Service - Words` are the service, each argument, then `--port` and the port.
+Each `@GroveHost Program - Unit` is an `@Operating System Service` that uses the `@Grove`'s own Python to run its `py_entry.py`. All `@GroveHost Program`s in an `@Orchard` share one `@Operating System Service - Kind`. The `@Operating System Service - Words` are the service name, each argument, then `--port` and the port number.
 
-`@Sync a GroveHost Machine Entry Point` runs a `@GroveHost Program` for each `@Grove` that is served and declares one. A `@GroveHost Program` whose declaration did not change is left as it runs, so whoever changes what a `@GroveHost Program` runs, its own code or a package it runs on, asks for `@Restart a GroveHost Program`.
+`@Sync a GroveHost Machine Entry Point` runs a `@GroveHost Program` for each `@Grove` that is served and declares one. The sync leaves a running `@GroveHost Program` alone when its declaration is unchanged, so ask for `@Restart a GroveHost Program` after changing the code of a `@GroveHost Program` or a package it uses.
 
-A `@Grove` takes its `@GroveHost Program` off by leaving its `@GroveHost Program - Declaration` a stub, and the next sync stops it.
+To stop a `@GroveHost Program` at the next sync, leave only a stub in the `@GroveHost Program - Declaration`.
 
 ---
 
 ## View of the Disk
 
-A `@GroveHost Program` sees its own `@Grove` and nothing else of `@The User`'s: no other `@Grove`, and no file outside it. That is the `@Operating System Service - View` `@GroveHost` asks for.
+`@GroveHost` requests an `@Operating System Service - View` that lets a `@GroveHost Program` see its own `@Grove`. The `@GroveHost Program` sees no other `@Grove` and none of `@The User`'s files outside its own `@Grove`.
 
-What a `@GroveHost Program` knows of another `@Grove` reaches it through a file the sync writes into its own `@Grove`, the way the `@Heirloom` reads each `@Grove` of the `@Orchard` from the list the sync writes there.
+A `@GroveHost Program` learns about other `@Grove`s only through a file the sync writes in its own `@Grove`. The sync writes a list of every `@Grove` in the `@Orchard` for the `@Heirloom` to read.
 
 ---
 
 ## `@Machine`
 
-A `@Machine` runs a `@GroveHost Program` once its `@GroveHost Machine Entry Point` is `@GroveHost Machine Entry Point - In Place`, since what the `@Operating System Service - Kind` needs in place is a part of it.
+A `@Machine` runs a `@GroveHost Program` once its `@GroveHost Machine Entry Point` is `@GroveHost Machine Entry Point - In Place`. The `@GroveHost Machine Entry Point` includes everything the `@Operating System Service - Kind` needs.

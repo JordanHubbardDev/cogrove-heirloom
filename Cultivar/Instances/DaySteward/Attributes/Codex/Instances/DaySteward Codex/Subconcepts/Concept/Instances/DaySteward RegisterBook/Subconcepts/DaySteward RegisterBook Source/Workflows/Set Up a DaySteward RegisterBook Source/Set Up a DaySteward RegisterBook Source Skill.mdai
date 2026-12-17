@@ -18,7 +18,7 @@ Source: <Source>
 
 #### Description
 
-The place to set up, as `@The User` names it: an account, a feed, a website, or a source a `@Cultivar` offers.
+The place `@The User` names, such as an account, a feed, a website or a source a `@Cultivar` offers.
 
 #### Required
 
@@ -34,7 +34,7 @@ Any `@Variant` of `@DaySteward RegisterBook`.
 
 #### Default
 
-The one `@The User` says the source feeds, once asked.
+Ask `@The User` which `@DaySteward RegisterBook` the source feeds.
 
 ---
 
@@ -46,7 +46,7 @@ The one `@The User` says the source feeds, once asked.
 
 ## Goal
 
-With `@The User`, make the source one that `@DaySteward` reads without them, and that brings in what they want from it.
+Work with `@The User` to set up the source so `@DaySteward` can read it unattended and bring in what they want.
 
 ---
 
@@ -54,13 +54,13 @@ With `@The User`, make the source one that `@DaySteward` reads without them, and
 
 ### Find Its `@Artifact`
 
-Look for the `@Artifact` of the source among those of `@DaySteward RegisterBook Source`. A source already set up for this `@DaySteward RegisterBook` keeps its `@Artifact`, and needs only its preferences refined with `@The User`. A place already set up as a source for another `@DaySteward RegisterBook` was connected then, and is set up here as a new source.
+Look for the source among the `@Artifact`s of `@DaySteward RegisterBook Source`. For a source that already feeds the requested `@DaySteward RegisterBook`, keep the source `@Artifact` and refine only the preferences with `@The User`. If the same place already feeds another `@DaySteward RegisterBook`, use the existing connection and set up a new source for the requested `@DaySteward RegisterBook`.
 
 ### Pick Its Kind
 
-Read `@DaySteward RegisterBook Source`, and pick the `@Variant` that reaches the source. Read the `@Spec` and the `@File Template` of that kind.
+Read `@DaySteward RegisterBook Source`, choose the `@Variant` that can read the source and read the `@Spec` and `@File Template` for that `@Variant`.
 
-Where no kind reaches the source, as with a provider that offers no connector `@The User` can turn on, say so, and offer what does reach it, such as the published feed of its calendar. Where they take nothing else, end there, with nothing written.
+If no `@Variant` can read the source, explain why and offer an alternative. A published calendar feed may work when the provider has no connector `@The User` can enable. If `@The User` declines the alternatives, stop without writing anything.
 
 ---
 
@@ -68,47 +68,51 @@ Where no kind reaches the source, as with a provider that offers no connector `@
 
 ### Connect It
 
-Do what the `@Spec` of the kind says setting up the source takes before it can be read, such as declaring a connector that the `@Grove` does not declare yet. Go on once `@The User` has logged in.
+Follow the setup instructions in the `@Spec` for the chosen `@Variant`. You may need to declare a connector the `@Grove` does not yet declare. Continue once `@The User` has signed in.
 
-Where the login waits on a new `@AI Session`, as a connector turned on after this `@AI Session` began can, end here. What was declared for the source stays declared, and running this `@Skill` again goes on from it.
+If signing in requires a new `@AI Session`, stop here and keep the source declarations so the next run of this `@Skill` can resume from them. Signing in may require a new `@AI Session` when a connector was enabled after the current `@AI Session` began.
 
 ### Raise What a Sync Takes
 
-Each permission `@Sync DaySteward RegisterBooks Skill` names under its `@AI Risk Acceptance` `@Mdai Heading` is taken by every later read of the source. Raise each one whose `@Artifact` is absent, as `@AI Risk Acceptance - A Point Is Raised Once - Raised Ahead` describes.
+Every later read uses the permissions listed under the `@AI Risk Acceptance` `@Mdai Heading` in `@Sync DaySteward RegisterBooks Skill`. Raise each permission that lacks an `@Artifact` with `@The User` as described in `@AI Risk Acceptance - A Point Is Raised Once - Raised Ahead`.
 
 ### Write Its `@Artifact`
 
-Write the `@Artifact` under `Artifacts/` of the kind, from its `@File Template`.
+Write the `@Artifact` in the `Artifacts/` folder of the chosen `@Variant` using its `@File Template`.
 
 #### Name
 
-Settle the name with `@The User`: what they call the place, unique across the `@Cultivar - Ecosystem`, with nothing a filename cannot hold. A place set up for more than one `@DaySteward RegisterBook` takes a name for each, such as `Zoom Meetings` and `Zoom Notes`. The source keeps this name.
+Agree with `@The User` on a name they use for the place. The source name must be unique across the `@Cultivar - Ecosystem` and valid as a filename. For a place that feeds more than one `@DaySteward RegisterBook`, give each source its own name, such as `Zoom Meetings` and `Zoom Notes`. Each source keeps its name.
 
 #### Secrets
 
-An address can be a secret, as a feed's is. Have `@The User` paste it into the `@Artifact` themselves, and keep it out of `@AI Chat`.
+A source address, such as a feed address, can be secret. Have `@The User` paste the address directly into the `@Artifact` and keep it out of `@AI Chat`.
 
 #### Preferences
 
-Read the `@Artifact` of the `@DaySteward RegisterBook` the source feeds, and ask `@The User` what they want from this source beyond or against `@DaySteward RegisterBook - General Rules`. Write it in their own words under the preferences `@Mdai Body Section - Title` of that `@DaySteward RegisterBook`, the one preferences `@Mdai Body Section` the `@Artifact` holds.
+Read the `@Artifact` of the `@DaySteward RegisterBook` the source feeds. Ask `@The User` how their preferences for this source should add to or override the `@DaySteward RegisterBook - General Rules` and write the preferences in their own words. Give the source `@Artifact` just one preferences `@Mdai Body Section`, using the `@Mdai Body Section - Title` for the `@DaySteward RegisterBook` the source feeds.
 
-For messages, ask where a first read starts: with the source's history, or fresh from now.
+For messages, ask `@The User` whether the first read should include the source’s history or start fresh from now.
 
 ### Run the First Read
 
-For a source of messages that starts fresh, note the start with no read: `@Command - Run` `@Sync a DaySteward RegisterBook Source Py Script Wrapper` with `--open`, then with `--read` and `{}`.
+When `@The User` chooses to start fresh with a message source, mark the starting time without reading any messages. `@Command - Run` `@Sync a DaySteward RegisterBook Source Py Script Wrapper` with `--open`, then with `--read` and `{}`.
 
-For any other, dispatch `@Sync a DaySteward RegisterBook Source Skill` on the source through `@Dispatch an Agent Py Script Wrapper`. Give the dispatch a `--timeout` under the longest your harness gives one `@Command - Run`. The read runs as each later read does, so a failure here is one every later read would meet.
+For every other first read, dispatch `@Sync a DaySteward RegisterBook Source Skill` for this source through `@Dispatch an Agent Py Script Wrapper`. Set `--timeout` below the maximum time the `@Coding Agent Harness` allows for one `@Command - Run`. The first read runs just like later reads, so a failure here would recur on each later read.
 
-Write each matter and each note from its reply, as `@DaySteward Correspondence Matter - Writing` and `@DaySteward Note - Writing` describe. Then close the read: `@Command - Run` `@Sync a DaySteward RegisterBook Source Py Script Wrapper` with `--read` and the JSON the reply gives. If `--read` refuses it, correct a slip you can see, and otherwise note the read as failed with `--error`.
+Write each matter and note from the reply as described in `@DaySteward Correspondence Matter - Writing` and `@DaySteward Note - Writing`. To close the read, `@Command - Run` `@Sync a DaySteward RegisterBook Source Py Script Wrapper` with `--read` and the JSON from the reply. Correct any obvious mistake in JSON that `--read` rejects. If `--read` rejects the JSON and you see no obvious mistake, use `--error` to mark the read as failed.
 
-Show `@The User` what the read brought in. Where it brought in too much or too little, change the preferences with them.
+Show `@The User` what the first read brought in and adjust the preferences together if the read brought in too much or too little.
 
 ---
 
 ## Completeness Condition
 
-`@The User` has seen what the first read brought in, and it is what they want from the source: their preferences for the `@DaySteward RegisterBook` it feeds are in their own words, and bring in nothing they would rather not see. Each permission a sync takes has been put to them, and their answer is written down. What the `@Spec` of the source's kind says setting up the source takes is done. No secret of theirs passed through `@AI Chat`. The first read is closed, with each matter and note it brought in written, or is noted as failed with why. They know each login or answer still open.
+`@The User` has seen the results of the first read and received what they want from the source. The source preferences for the chosen `@DaySteward RegisterBook` use the words of `@The User` and exclude what they prefer to leave out.
+
+Every permission the sync needs has been raised with `@The User` and their answers are in writing. You completed the setup required by the `@Spec` for the chosen `@Variant`. No secret passed through `@AI Chat`.
+
+You closed the first read after writing each matter and note, or marked the read as failed and explained why. `@The User` knows which sign-ins or answers are still needed.
 
 ---
 

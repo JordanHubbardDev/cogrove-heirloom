@@ -4,7 +4,7 @@
 
 ## Instructions
 
-The shape of the `@Artifact` of one website, under the name `@The User` gives the place. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+Use this format for one website and give the `@Artifact` the name `@The User` chose for the place. Code adds the `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` shown here.
 
 ---
 
@@ -13,13 +13,13 @@ The shape of the `@Artifact` of one website, under the name `@The User` gives th
 ```mdai
 # [ The name `@The User` gives the place. ]
 
-[ What the place is, in a line. ]
+[ Describe the place in one line. ]
 
 ---
 
 ## Pages
 
-### [ What the page lists, such as "Weekly Schedule". One `@Mdai Heading` for each page. ]
+### [ Give each page its own `@Mdai Heading` named for what the page lists, such as "Weekly Schedule". ]
 
 [ The page's address. ]
 
@@ -27,5 +27,5 @@ The shape of the `@Artifact` of one website, under the name `@The User` gives th
 
 ## DaySteward Calendar Preferences
 
-[ What `@The User` follows from this place and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+[ Say what `@The User` follows from this place and what to leave out. Specify how far ahead to include events, which events to group for a single approval and when to offer a reminder. ]
 ```

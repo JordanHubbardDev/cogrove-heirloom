@@ -14,10 +14,10 @@ Release this `@Grove` to the server it runs on: deploy it, or go live.
 
 ## Outcome
 
-The `@Grove` on its `@Remote Machine` running what the `@Main Branch` holds.
+On the `@Remote Machine`, the `@Grove` runs the latest commit on the `@Main Branch`.
 
 ---
 
 ## Promise
 
-You will see what is about to go live, and nothing will until you say yes. Where it cannot go live, what runs there now will be left running, and you will know why.
+`@The User` will see the proposed changes before deployment, and nothing will go live without their approval. If the update cannot proceed, the current version will keep running and `@The User` will know why.

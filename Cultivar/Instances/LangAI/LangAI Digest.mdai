@@ -8,7 +8,7 @@
 
 ### Each `@Language` Adds Only Its Differences
 
-The `@Cultivar` of a `@Language`, such as `@Py` or `@Mdai`, starts from `@LangAI` and says only what is different there. A rule that more than one of them needs is moved up into `@LangAI`.
+The `@Cultivar` of a `@Language`, such as `@Py` or `@Mdai`, starts from `@LangAI` and describes only what differs in that `@Language`. A rule that more than one `@Language` needs moves into `@LangAI`.
 
 ### `@Prose` and `@Code` Are Both Run
 
@@ -16,11 +16,11 @@ The `@Cultivar` of a `@Language`, such as `@Py` or `@Mdai`, starts from `@LangAI
 
 #### `@Expression Modality` Belongs to the Statement, Not the File
 
-`@Prose` and `@Code` are each an `@Expression Modality`, and one file can hold both. A `@Comment` is `@Prose`, even in a `@Code File`, and is held to what is asked of `@Prose`.
+`@Prose` and `@Code` are each an `@Expression Modality`, and one file can hold both. Even in a `@Code File`, a `@Comment` is `@Prose` and follows the same rules as any other `@Prose`.
 
 #### `@Prose Standard`
 
-A statement has to change what its reader does. Being true is not enough for it to stay.
+Even a true statement belongs in a file only if it changes what the reader does.
 
 #### `@House Voice`
 
@@ -28,23 +28,23 @@ Every file reads as if the same writer wrote it, whether that was `@The User` or
 
 #### `@Code Standard`
 
-`@Code` connects directly. When something is replaced, everything that used it changes too, and nothing stays behind to redirect from the old to the new.
+`@Code` connects directly, so replacing something means changing everything that used it and leaving nothing behind to redirect from the old to the new.
 
 ### An `@Executable` Is Anything a Host Runs
 
-An interpreter runs a `@Py Script`, and an `@Agent` runs a `@Skill`. Each is an `@Executable`, and each tells its caller what it takes and what it gives in the same form.
+A `@Py Script` run by an interpreter and a `@Skill` run by an `@Agent` are both `@Executable`s and use the same format to describe their inputs and results to callers.
 
 #### The `@Executable Wrapper` Is for the Caller
 
-The host runs the `@Executable Source`. A caller reads the `@Executable Wrapper` beside it, and never needs to open the source. An `@Executable Source` with no `@Executable Wrapper` is not offered to anyone else.
+The host runs the `@Executable Source`, while the caller reads the `@Executable Wrapper` beside it and never needs to open the source. An `@Executable Source` with no `@Executable Wrapper` is not offered to anyone else.
 
 #### The `@Executable Module` Holds the Logic
 
-The logic of a `@Concept` lives in its `@Executable Module`, where other code can import it. An `@Executable Script`, which runs once, and an `@Executable Service`, which keeps running, are ways in from outside.
+The logic of a `@Concept` lives in its `@Executable Module`, where other code can import it. Outside callers can use an `@Executable Script` that runs once or an `@Executable Service` that keeps running.
 
 #### An `@Executable Test` Starts as a Story
 
-An `@Executable Test` is written from a story of someone using the `@Concept`, so it is also a place to learn what the code is for.
+An `@Executable Test` starts with a story about someone using the `@Concept`, so readers can learn what the code is for.
 
 ### `@Linter` and `@Editor Tool`
 

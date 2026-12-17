@@ -103,6 +103,10 @@ Which `@Grove` the `@AI Session` is in. In the `@Grove - Primary` on the `@Dev B
 
 On the `@Dev Branch`: the `@Bring Staging In Py Module Wrapper - bring_staging_in` result, never `opened`. A `busy` one is asked for again, for up to twenty seconds, before it is given. One status comes from `@Start a Session` itself: `failed`, when it raised. Its `reason` is also a warning, as is a `merge_open` reason.
 
+#### version
+
+On the `@Dev Branch`: the current version of the `@Grove`, such as `v0.2.3-alpha`, as `@Grove Version Control Py Module Wrapper - current_version` gives it once `@Bring Staging In` has run. Null when the `@Grove` has none.
+
 #### work_groves
 
 On the `@Dev Branch`: `{"name", "kind", "work_grove_branch", "path"}` for each open `@Work Grove`, `kind` as `folder` gives it, empty when none is.

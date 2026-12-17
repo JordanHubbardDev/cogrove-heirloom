@@ -1,33 +1,33 @@
 # Remote Machine
 
-Gives `@The User` a server to use as freely as the `@Machine` they sit at, where a program keeps running with nobody logged in.
+A `@Remote Machine` is a server `@The User` can use as freely as their `@Machine - Local`. Programs on a `@Remote Machine` can keep running with nobody logged in.
 
 ---
 
 ## Way In
 
-What lets someone reach a `@Remote Machine` over the network and work on it. Whoever has a way in can change anything there, and nobody else can.
+A `## Way In` lets someone connect to a `@Remote Machine` over the network and work on it. Anyone with a `## Way In` can change anything on the server, and nobody else can.
 
 ---
 
-## Open to Whatever `@The User` Asks
+## What an `@Agent` Can Do
 
-An `@Agent` with a `## Way In` can do whatever `@The User` asks for on a `@Remote Machine`, and needs no `@Workflow` made for it. No `@Grove` has to run there.
-
----
-
-## Nothing Arrives by Itself
-
-A `@Grove` is put on a `@Remote Machine` only when `@The User` asks for it, and a later `@Release` reaches that `@Grove` only when someone with a `## Way In` brings it.
+An `@Agent` with a `## Way In` can do whatever `@The User` asks on a `@Remote Machine`, even if the task has no `@Workflow` and the server runs no `@Grove`.
 
 ---
 
-## Holds a `@Grove` as Released
+## Who Deploys a `@Grove`
 
-A `@Grove` that runs on a `@Remote Machine` holds what was released and nothing newer, and no work is made in it. Each `@Artifact` there, and whatever else git does not carry, belongs to that `@Remote Machine` alone.
+A `@Grove` is deployed to a `@Remote Machine` only when `@The User` asks. Each later `@Release` reaches the server copy of the `@Grove` only when someone with a `## Way In` deploys it.
 
 ---
 
-## Known to the Next `@Agent`
+## The Server Copy of a `@Grove`
 
-The `@Artifact` of a `@Remote Machine` tells an `@Agent` that has never been there how to get in, what is there, and whose account it is on. Each `@Grove` that uses a `@Remote Machine` keeps an `@Artifact` of its own for it, whether or not that `@Grove` runs there.
+The server copy of a `@Grove` holds and runs only released work, and all development takes place in other copies. Each `@Artifact` belongs to the `@Remote Machine` alone, as does everything else git leaves untracked.
+
+---
+
+## What the Next `@Agent` Needs to Know
+
+The `@Artifact` for a `@Remote Machine` tells a new `@Agent` how to connect, what the server already hosts and who owns the account. Each `@Grove` that uses the server keeps its own `@Artifact`, even if the `@Grove` runs elsewhere.

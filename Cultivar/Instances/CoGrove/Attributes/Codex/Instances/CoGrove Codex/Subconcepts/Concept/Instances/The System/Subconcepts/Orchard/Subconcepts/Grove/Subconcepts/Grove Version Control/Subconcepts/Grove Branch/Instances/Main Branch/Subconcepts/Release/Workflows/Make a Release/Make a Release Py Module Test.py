@@ -17,7 +17,7 @@ import make_a_release_py_script
 # Scenario
 # ---------------------------------------------------------------------------
 
-# A `@Grove` on the `@Dev Branch`, whose first commit is tagged `v0`, with the
+# A `@Grove` on the `@Dev Branch`, whose first commit is tagged `v0.0`, with the
 # `@Main Branch` and the `@Staging Branch` at that commit. A test makes each `@Landing`
 # as `@Make a Landing` does, one merge commit that carries its title.
 #
@@ -31,7 +31,7 @@ import make_a_release_py_script
 # Smoke
 # ---------------------------------------------------------------------------
 
-# A first, a second and a third `@Landing` were made since `v0`, and the `@Make a Release - Report` is read.
+# A first, a second and a third `@Landing` were made since `v0.0`, and the `@Make a Release - Report` is read.
 def test_the_report_names_each_landing_and_the_version_and_moves_nothing(
 	remote_grove: Path, github: _GitHub
 ) -> None:
@@ -45,14 +45,14 @@ def test_the_report_names_each_landing_and_the_version_and_moves_nothing(
 	assert (result["main_branch"], result["staging_branch"]) == (main_branch, staging_branch)
 	assert [landing["title"] for landing in result["landings"]] == ["third", "second", "first"]
 	assert result["landings"][0]["commit"] == staging_branch
-	assert (result["last_release"], result["stands_at"], result["version"]) == ("v0", "v0.3", "v1")
+	assert (result["last_release"], result["stands_at"], result["version"]) == ("v0.0", "v0.0.3-pre-alpha", "v0.1")
 	assert (result["remote_quality_gate"], result["run"]) == ("green", "https://github.com/t/grove/actions/runs/1")
 	assert result["remarks"] == []
 	# Nothing moved, on the remote or on the `@Machine`, and GitHub was only read.
 	assert _head(github.bare, ref="main") == main_branch
 	assert _head(remote_grove, ref="main") == main_branch
-	assert _tags(github.bare) == ["v0"]
-	assert _tags(remote_grove) == ["v0"]
+	assert _tags(github.bare) == ["v0.0"]
+	assert _tags(remote_grove) == ["v0.0"]
 	assert {asked["method"] for asked in github.asked} == {"GET"}
 
 
@@ -71,17 +71,17 @@ def test_make_a_release_moves_the_main_branch_onto_the_commit_the_staging_branch
 	result = _release(staging_branch)
 	assert (result["ok"], result["status"]) == (True, "released")
 	assert (result["main_branch"], result["staging_branch"]) == (staging_branch, staging_branch)
-	assert (result["version"], result["last_release"], result["stands_at"]) == ("v1", "v1", "v1.0")
+	assert (result["version"], result["last_release"], result["stands_at"]) == ("v0.1", "v0.1", "v0.1.0-pre-alpha")
 	# The changelog is each `@Landing` between the two tags.
 	assert [landing["title"] for landing in result["landings"]] == ["second", "first"]
 	assert _head(github.bare, ref="main") == staging_branch
-	assert _head(github.bare, ref="refs/tags/v1") == staging_branch
+	assert _head(github.bare, ref="refs/tags/v0.1") == staging_branch
 	# The `@Main Branch` took no commit of its own, and was not forced.
 	assert github.moves == [{"sha": staging_branch, "force": False}]
 	# The `@Main Branch` and the tag on this `@Machine` followed by a fetch, and the folder stayed as it was.
 	assert result["fetched"] is True
 	assert _head(remote_grove, ref="main") == staging_branch
-	assert _head(remote_grove, ref="refs/tags/v1") == staging_branch
+	assert _head(remote_grove, ref="refs/tags/v0.1") == staging_branch
 	assert _git("symbolic-ref", "--short", "HEAD", root=remote_grove).strip() == "dev"
 	assert _head(remote_grove) == dev_branch
 
@@ -93,9 +93,9 @@ def test_a_remote_release_has_a_page_that_carries_its_title_and_notes(
 	_land(remote_grove, name="first")
 	_land(remote_grove, name="second")
 	result = _release(_push(remote_grove))
-	assert result["page"] == "https://github.com/t/grove/releases/tag/v1"
-	assert github.pages == [{"tag_name": "v1", "name": f"v1: {_TITLE}", "body": _NOTES}]
-	assert [landing["version"] for landing in result["landings"]] == ["v0.2", "v0.1"]
+	assert result["page"] == "https://github.com/t/grove/releases/tag/v0.1"
+	assert github.pages == [{"tag_name": "v0.1", "name": f"v0.1: {_TITLE}", "body": _NOTES}]
+	assert [landing["version"] for landing in result["landings"]] == ["v0.0.2", "v0.0.1"]
 
 
 # The yes is acted on with no title, or with no notes.
@@ -111,7 +111,7 @@ def test_a_remote_release_with_nothing_for_its_page_moves_nothing(
 	assert (result["ok"], result["status"]) == (False, "no_page")
 	assert missing in result["reason"]
 	assert github.moves == []
-	assert _tags(github.bare) == ["v0"]
+	assert _tags(github.bare) == ["v0.0"]
 
 
 # GitHub refuses the page after the tag is made.
@@ -125,7 +125,7 @@ def test_a_page_github_refuses_does_not_take_the_release_back(
 	assert (result["ok"], result["status"], result["page"]) == (True, "released", None)
 	assert "Validation Failed" in result["page_error"]
 	assert result["fetched"] is True
-	assert _head(github.bare, ref="refs/tags/v1") == staging_branch
+	assert _head(github.bare, ref="refs/tags/v0.1") == staging_branch
 
 
 # The commit is given as the `@Make a Release - Report` prints it, or by its first characters.
@@ -151,12 +151,12 @@ def test_make_a_release_asked_for_another_commit_than_the_staging_branch_holds_m
 	assert (result["ok"], result["status"]) == (False, "staging_branch_moved")
 	assert reported in result["reason"] and staging_branch in result["reason"]
 	assert _head(github.bare, ref="main") == main_branch
-	assert _tags(github.bare) == ["v0"]
+	assert _tags(github.bare) == ["v0.0"]
 	assert github.moves == []
 
 
 # The flag is given something that is no commit id.
-@pytest.mark.parametrize("asked_for", ["", "yes", "v1", "abc", "staging"])
+@pytest.mark.parametrize("asked_for", ["", "yes", "v0.1", "abc", "staging"])
 def test_make_a_release_that_names_no_commit_is_refused_before_anything_is_read(
 	remote_grove: Path, github: _GitHub, asked_for: str
 ) -> None:
@@ -174,9 +174,9 @@ def test_nothing_landed_since_the_last_release_is_refused(
 	staging_branch = _push(remote_grove)
 	result = _release(staging_branch)
 	assert (result["ok"], result["status"]) == (False, "refused")
-	assert "since `v0`" in result["reason"]
-	assert (result["stands_at"], result["version"], result["landings"]) == ("v0.0", None, [])
-	assert _tags(github.bare) == ["v0"]
+	assert "since `v0.0`" in result["reason"]
+	assert (result["stands_at"], result["version"], result["landings"]) == ("v0.0.0-pre-alpha", None, [])
+	assert _tags(github.bare) == ["v0.0"]
 	assert github.moves == []
 
 
@@ -196,9 +196,9 @@ def test_a_remote_quality_gate_that_is_not_green_stops_make_a_release(
 		result = _release(asked_for)
 		assert (result["ok"], result["status"]) == (False, status)
 		# The `@Make a Release - Report` is still whole.
-		assert (result["version"], result["stands_at"]) == ("v1", "v0.1")
+		assert (result["version"], result["stands_at"]) == ("v0.1", "v0.0.1-pre-alpha")
 	assert _head(github.bare, ref="main") == main_branch
-	assert _tags(github.bare) == ["v0"]
+	assert _tags(github.bare) == ["v0.0"]
 	assert github.moves == []
 	if remote_quality_gate is None:
 		assert "no run of the `@Remote Quality Gate`" in result["reason"]
@@ -263,7 +263,7 @@ def test_a_main_branch_that_holds_a_commit_the_staging_branch_lacks_is_reported_
 		# What landed is still named.
 		assert [landing["title"] for landing in result["landings"]] == ["first"]
 	assert _head(github.bare, ref="main") == parted
-	assert _tags(github.bare) == ["v0"]
+	assert _tags(github.bare) == ["v0.0"]
 	assert github.moves == []
 
 
@@ -299,12 +299,12 @@ def test_a_release_made_elsewhere_is_read_from_the_remote(
 	_land(remote_grove, name="first")
 	staging_branch = _push(remote_grove)
 	_git("update-ref", "refs/heads/main", staging_branch, root=github.bare)
-	_git("tag", "v1", staging_branch, root=github.bare)
+	_git("tag", "v0.1", staging_branch, root=github.bare)
 	result = make_a_release_py_module.make_a_release()
 	assert result["status"] == "refused"
 	assert "nothing to release" in result["reason"]
-	assert (result["last_release"], result["stands_at"]) == ("v1", "v1.0")
-	assert _tags(remote_grove) == ["v0"]
+	assert (result["last_release"], result["stands_at"]) == ("v0.1", "v0.1.0-pre-alpha")
+	assert _tags(remote_grove) == ["v0.0"]
 
 
 # GitHub refuses the tag after the `@Main Branch` has moved.
@@ -319,17 +319,17 @@ def test_a_release_whose_tag_is_refused_is_finished_by_running_make_a_release_ag
 	assert "GitHub answered 422: Reference already exists" in result["reason"]
 	assert result["main_branch"] == staging_branch
 	assert _head(github.bare, ref="main") == staging_branch
-	assert _tags(github.bare) == ["v0"]
+	assert _tags(github.bare) == ["v0.0"]
 	# The `@Make a Release - Report` says the `@Release` is half made, and still names what it holds.
 	github.refuse_tag = False
 	report = make_a_release_py_module.make_a_release()
 	assert report["status"] == "ready"
 	assert "half made" in report["remarks"][0]
-	assert (report["version"], report["stands_at"]) == ("v1", "v0.1")
+	assert (report["version"], report["stands_at"]) == ("v0.1", "v0.0.1-pre-alpha")
 	again = _release(staging_branch)
 	assert again["status"] == "released"
-	assert _head(github.bare, ref="refs/tags/v1") == staging_branch
-	assert _head(remote_grove, ref="refs/tags/v1") == staging_branch
+	assert _head(github.bare, ref="refs/tags/v0.1") == staging_branch
+	assert _head(remote_grove, ref="refs/tags/v0.1") == staging_branch
 
 
 # GitHub refuses to move the `@Main Branch`.
@@ -345,7 +345,7 @@ def test_a_move_github_refuses_makes_no_tag_and_gives_what_github_said(
 	assert "Update is not a fast forward" in result["reason"]
 	assert result["main_branch"] == main_branch
 	assert _head(github.bare, ref="main") == main_branch
-	assert _tags(github.bare) == ["v0"]
+	assert _tags(github.bare) == ["v0.0"]
 
 
 # The number the `@Release` would take is on a tag made by a raw `git tag`, at a commit the `@Staging Branch` does not hold.
@@ -357,10 +357,10 @@ def test_a_number_already_taken_by_a_tag_at_a_commit_the_staging_branch_does_not
 	elsewhere = _git(
 		"commit-tree", "main^{tree}", "-p", "main", "-m", "elsewhere", root=github.bare
 	).strip()
-	_git("tag", "v1", elsewhere, root=github.bare)
+	_git("tag", "v0.1", elsewhere, root=github.bare)
 	result = _release(staging_branch)
 	assert (result["ok"], result["status"]) == (False, "refused")
-	assert "`v1`" in result["reason"]
+	assert "`v0.1`" in result["reason"]
 	assert github.moves == []
 
 
@@ -430,37 +430,51 @@ def test_the_token_appears_in_nothing_the_py_script_prints(
 
 # A `@Grove` with no tag of a `@Release` is refused, since its count has nowhere to start.
 def test_a_grove_with_no_release_tag_is_refused(grove: Path) -> None:
-	_git("tag", "-d", "v0", root=grove)
+	_git("tag", "-d", "v0.0", root=grove)
 	_land(grove, name="first")
 	result = make_a_release_py_module.make_a_release()
 	assert (result["ok"], result["status"]) == (False, "refused")
-	assert "`v0`" in result["reason"]
+	assert "`v0.0`" in result["reason"]
 	assert _tags(grove) == []
 
 
-# A first, a second and a third `@Landing` were made since `v0`.
-def test_three_landings_since_v0_stand_at_v0_3_and_release_as_v1(grove: Path) -> None:
+# A first, a second and a third `@Landing` were made since `v0.0`.
+def test_three_landings_since_v0_0_stand_at_v0_0_3_and_release_as_v0_1(grove: Path) -> None:
 	for name in ("first", "second", "third"):
 		_land(grove, name=name)
 	result = make_a_release_py_module.make_a_release()
-	assert (result["last_release"], result["stands_at"], result["version"]) == ("v0", "v0.3", "v1")
+	assert (result["last_release"], result["stands_at"], result["version"]) == ("v0.0", "v0.0.3-pre-alpha", "v0.1")
 
 
 # The `@Grove` is released, and a `@Staging Changeset` lands after it.
-def test_after_a_release_the_grove_stands_at_v1_0_and_counts_from_there(grove: Path) -> None:
+def test_after_a_release_the_grove_stands_at_v0_1_0_and_counts_from_there(grove: Path) -> None:
 	_land(grove, name="first")
 	_land(grove, name="second")
 	released = _release(_head(grove, ref="staging"))
-	assert (released["version"], released["stands_at"]) == ("v1", "v1.0")
+	assert (released["version"], released["stands_at"]) == ("v0.1", "v0.1.0-pre-alpha")
 	after = make_a_release_py_module.make_a_release()
 	assert after["status"] == "refused"
 	assert "nothing to release" in after["reason"]
-	assert (after["last_release"], after["stands_at"], after["version"]) == ("v1", "v1.0", None)
+	assert (after["last_release"], after["stands_at"], after["version"]) == ("v0.1", "v0.1.0-pre-alpha", None)
 	_land(grove, name="third")
 	later = make_a_release_py_module.make_a_release()
 	assert later["status"] == "ready"
-	assert (later["last_release"], later["stands_at"], later["version"]) == ("v1", "v1.1", "v2")
+	assert (later["last_release"], later["stands_at"], later["version"]) == ("v0.1", "v0.1.1-pre-alpha", "v0.2")
 	assert [landing["title"] for landing in later["landings"]] == ["third"]
+
+
+# `@The User` asks for a major `@Release`, and the next one after it is minor again.
+def test_a_major_release_raises_the_major_number_and_starts_the_minor_over(grove: Path) -> None:
+	_land(grove, name="first")
+	assert make_a_release_py_module.make_a_release()["version"] == "v0.1"
+	assert make_a_release_py_module.make_a_release(major=True)["version"] == "v1.0"
+	staging_branch = _head(grove, ref="staging")
+	released = make_a_release_py_module.make_a_release(release=staging_branch, major=True)
+	assert (released["version"], released["stands_at"]) == ("v1.0", "v1.0.0-pre-alpha")
+	assert _head(grove, ref="refs/tags/v1.0") == staging_branch
+	_land(grove, name="second")
+	later = make_a_release_py_module.make_a_release()
+	assert (later["last_release"], later["stands_at"], later["version"]) == ("v1.0", "v1.0.1-pre-alpha", "v1.1")
 
 
 # A `@Staging Changeset` holds a merge of its own, as one `@Bring Staging In` made.
@@ -476,7 +490,7 @@ def test_a_merge_inside_a_staging_changeset_is_not_counted_as_a_landing(grove: P
 	).strip()
 	_git("update-ref", "refs/heads/staging", landing, root=grove)
 	result = make_a_release_py_module.make_a_release()
-	assert result["stands_at"] == "v0.1"
+	assert result["stands_at"] == "v0.0.1-pre-alpha"
 	assert [landing["title"] for landing in result["landings"]] == ["one-changeset"]
 
 
@@ -485,12 +499,12 @@ def test_only_a_tag_of_a_number_is_a_release_and_one_with_a_message_still_counts
 	grove: Path,
 ) -> None:
 	_land(grove, name="first")
-	_git("tag", "v1-book", "staging", root=grove)
+	_git("tag", "v0.1-book", "staging", root=grove)
 	_git("tag", "version-two", "staging", root=grove)
-	assert make_a_release_py_module.make_a_release()["last_release"] == "v0"
-	_git("tag", "-a", "v1", "-m", "its own message", "staging", root=grove)
+	assert make_a_release_py_module.make_a_release()["last_release"] == "v0.0"
+	_git("tag", "-a", "v0.1", "-m", "its own message", "staging", root=grove)
 	result = make_a_release_py_module.make_a_release()
-	assert (result["last_release"], result["stands_at"]) == ("v1", "v1.0")
+	assert (result["last_release"], result["stands_at"]) == ("v0.1", "v0.1.0-pre-alpha")
 
 
 # `@Make a Release`, in a `@Grove` with no remote.
@@ -503,7 +517,7 @@ def test_without_a_remote_the_report_moves_nothing_and_asks_nobody(grove: Path) 
 	assert (result["ok"], result["status"], result["remote"]) == (True, "ready", False)
 	assert "remote_quality_gate" not in result
 	assert _head(grove, ref="main") == main_branch
-	assert _tags(grove) == ["v0"]
+	assert _tags(grove) == ["v0.0"]
 
 
 # A `@Release - Local Release` is made.
@@ -515,9 +529,9 @@ def test_without_a_remote_the_main_branch_moves_on_the_machine_and_is_tagged_the
 	assert (result["ok"], result["status"]) == (True, "released")
 	assert "fetched" not in result
 	assert _head(grove, ref="main") == staging_branch
-	assert _head(grove, ref="refs/tags/v1") == staging_branch
+	assert _head(grove, ref="refs/tags/v0.1") == staging_branch
 	# The tag is the commit itself, and the folder stayed as it was.
-	assert _git("cat-file", "-t", "refs/tags/v1", root=grove).strip() == "commit"
+	assert _git("cat-file", "-t", "refs/tags/v0.1", root=grove).strip() == "commit"
 	assert _git("symbolic-ref", "--short", "HEAD", root=grove).strip() == "dev"
 	assert _head(grove) == dev_branch
 	assert _git("status", "--porcelain", root=grove) == ""
@@ -532,7 +546,7 @@ def test_without_a_remote_a_main_branch_that_parted_is_not_moved(grove: Path) ->
 	assert (result["ok"], result["status"]) == (False, "refused")
 	assert "lacks" in result["reason"]
 	assert _head(grove, ref="main") == parted
-	assert _tags(grove) == ["v0"]
+	assert _tags(grove) == ["v0.0"]
 
 
 # The `@Main Branch` is open here, as it should be in neither the `@Grove` nor a
@@ -547,7 +561,7 @@ def test_without_a_remote_a_main_branch_open_in_a_folder_is_not_moved_under_it(
 	assert (result["ok"], result["status"]) == (False, "refused")
 	assert "git did not move" in result["reason"]
 	assert _head(grove, ref="main") == main_branch
-	assert _tags(grove) == ["v0"]
+	assert _tags(grove) == ["v0.0"]
 
 
 # The `@Grove` was never given a `@Staging Branch`.
@@ -620,7 +634,7 @@ def grove(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 	(root / ".gitignore").write_text(".env\n", encoding="utf-8")
 	_git("add", ".gitignore", root=root)
 	_git("commit", "-q", "-m", "root", root=root)
-	_git("tag", "v0", root=root)
+	_git("tag", "v0.0", root=root)
 	_git("branch", "staging", root=root)
 	_git("switch", "-q", "-c", "dev", root=root)
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", root)

@@ -136,6 +136,11 @@ def _tend_folder(payload: dict, *, warnings: list[str]) -> None:
 	if work_groves is not None:
 		payload["work_groves"] = work_groves
 	payload["bring_staging_in"] = _bring_staging_in(warnings=warnings)
+	# Read once the `@Staging Branch` is up to date, so each `@Landing` it brought is counted.
+	try:
+		payload["version"] = grove_version_control_py_module.current_version()
+	except Exception as exc:
+		warnings.append(f"Reading the version of this `@Grove` failed: {_said(exc)}")
 
 
 def _kind_of(version_control_branch: str | None) -> str:
