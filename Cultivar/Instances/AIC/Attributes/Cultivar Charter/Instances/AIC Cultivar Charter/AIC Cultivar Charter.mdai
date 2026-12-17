@@ -18,7 +18,9 @@ An AI can do real work, but it is an unsteady partner. Each sitting starts with 
 
 ## Production
 
-`@The User` gives work to an `@Agent` and gets back work they would keep. Whatever model or harness does it, the `@Agent` arrives cold, finds in the `@Grove` how the work is done and where it stands, notices what is wrong, and recovers. It decides what is its to decide, and brings to `@The User` only what is theirs: their intent, and the risks they choose to accept, asked once. Each piece of work reaches an `@Agent` with the ability it needs, in `@AI Chat` or dispatched with nobody there, and is trusted as far as its role allows. `@The User` can step into any of it at any time, read what an `@Agent` wrote as easily as their own, and know where their work stands. A new model, harness or technique is taken in where it lands, and every `@Cultivar` that gives work to an `@Agent` goes on as before.
+`@The User` gives work to an `@Agent` and gets back work they would keep. Whatever model or harness does it, the `@Agent` arrives cold, finds in the `@Grove` how the work is done and where it stands, notices what is wrong, and recovers. The `@Agent` makes the decisions its role allows. The `@Agent` asks `@The User` only about their intent and which risks they accept, raising each risk just once.
+
+Each piece of work goes to an `@Agent` capable of doing it, whether in `@AI Chat` or dispatched with nobody there. Each `@Agent` is trusted as far as its role allows. `@The User` can step into any of it at any time, read what an `@Agent` wrote as easily as their own, and know where their work stands. A new model, harness or technique is taken in where it lands, and every `@Cultivar` that gives work to an `@Agent` goes on as before.
 
 ---
 

@@ -46,7 +46,7 @@ Once a stranger's words are on file in a `@Grove`, an `@Agent` can mistake them 
 
 ### Work Happens in an `@AI Session`
 
-An `@AI Session` is one sitting of an `@Agent`. When `@The User` and an `@Agent` talk during an `@AI Session`, they do so in `@AI Chat`.
+An `@AI Session` is one sitting of an `@Agent`. When `@The User` and an `@Agent` talk during an `@AI Session`, they use `@AI Chat`.
 
 #### What Has to Last Is Kept in the `@Grove`
 
@@ -58,6 +58,6 @@ Work left for later goes on a `@Backlog Item`. A `@Backlog Item` gives whoever t
 
 ### A `@Coding Agent Harness` Can Change
 
-A `@Coding Agent Harness` is the software an `@Agent` runs in. The only `@Coding Agent Harness` that `@The System` supports is `@Claude Code Harness`.
+A `@Coding Agent Harness` is the software an `@Agent` runs in. `@The System` supports only `@Claude Code Harness`.
 
 The rest of `@The System` asks for what it needs in general terms, so a change of model or `@Coding Agent Harness` calls for changes in just one place.

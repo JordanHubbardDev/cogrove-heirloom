@@ -4,16 +4,16 @@
 
 ## Explaining Something to a Reader
 
-`@Break it Down Skill` explains a subject to a reader who has none of the context around it, whether that is `@The User` or whoever will read a file. The explanation quotes the subject, shows it at work, and compares it to something the reader already has.
+`@Break it Down Skill` explains a subject to `@The User` or a file's reader without assuming any context. The explanation quotes the subject, shows it at work and compares it to something the reader already knows.
 
 ---
 
 ## Code That Needs an AI
 
-`@Dispatch an Agent` has an `@Agent` carry out a `@Skill` and gives the code its reply, with no API key to keep and no model to pick.
+Code uses `@Dispatch an Agent` to have an `@Agent` carry out a `@Skill` and return its reply. The caller has no API key to keep or model to pick.
 
 ---
 
 ## Trouble Nobody Would Think to Check For
 
-A `@Concept` that raises its trouble through `@Start a Session - Raised Problems` has it put before the `@Agent` at the start of each `@AI Session`, until the trouble is gone.
+When a `@Concept` raises a problem through `@Start a Session - Raised Problems`, the `@Agent` sees it at the start of each `@AI Session` until the problem is gone.
