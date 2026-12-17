@@ -10,7 +10,7 @@ It covers what differs from one `@Machine` to the next, and what it takes to get
 
 ### A `@Machine` Can Be Any Computer
 
-A `@Grove` can be on the computer `@The User` sits at, or on a server with nobody at it, and `@Machine` means either one. Where it matters which, the first is the `@Machine - Local`, and the second is a `@Remote Machine`.
+A `@Machine` can be the computer `@The User` sits at or a server with nobody at it. A `@Grove` can run on either. When the distinction matters, the first is the `@Machine - Local` and the second is a `@Remote Machine`.
 
 `@The System` takes a `@Machine` as it finds it. `@MachineAI` names each part that `@The System` works through, from a `@Folder` up to the `@Operating System`, and what the part does is left to the `@Machine`.
 
@@ -20,27 +20,27 @@ A `@Grove` can be on the computer `@The User` sits at, or on a server with nobod
 
 ##### A Job Is Asked For in the Same Words Everywhere
 
-Each `@Operating System` has its own way to show a notification, or to keep a program running. Each of these is an `@Operating System - Job`: another `@Cultivar` asks for it by what it needs done, and leaves the how to `@MachineAI`.
+Each `@Operating System` has its own way to show a notification or keep a program running. For each `@Operating System - Job`, another `@Cultivar` says what it needs done and leaves the details to `@MachineAI`.
 
-Asking works everywhere, and the job may not. `@MachineAI` can have no way yet to do a job on one `@Operating System`, and a job that is not done says so.
+A `@Cultivar` can request the same job everywhere. `@MachineAI` reports any job it cannot complete, including a job it does not yet support on a particular `@Operating System`.
 
 #### `@IDE`
 
-The `@IDE` is the editor `@The User` works in. `@The System` is built for one, and leaves it to `@IDE` to say which.
+The `@IDE` is the editor `@The User` works in. `@IDE` names the one editor `@The System` supports.
 
 ### `@Version Control` Is git, Whatever It Is Used For
 
-`@Version Control` holds what is true of git, and of GitHub, in any project. How a `@Grove` puts them to use is `@Grove Version Control`, which is a part of `@CoGrove`.
+`@Version Control` describes how git and GitHub work in any project. `@Grove Version Control`, part of `@CoGrove`, describes how a `@Grove` uses them.
 
 ### `@Remote Machine`
 
-A `@Remote Machine` is a server `@The User` has a way in to, and is theirs to use for anything. An `@Agent` can work there as it does here, whether or not the `@Remote Machine` holds a `@Grove`.
+A `@Remote Machine` is a server `@The User` can access and use for any purpose. An `@Agent` can work there as it does here, whether or not the `@Remote Machine` hosts a `@Grove`.
 
-`@Set Up a Remote Machine` opens the way in, and puts a `@Grove` there if `@The User` wants one.
+`@Set Up a Remote Machine` gives `@The User` access to the server and deploys a `@Grove` there if they ask.
 
 #### A `@Grove` There Runs What Was Released
 
-No work is made in a `@Grove` on a `@Remote Machine`. It is given what was released, and nothing else: its `@Artifact`s, secrets and data are its own.
+A `@Grove` on a `@Remote Machine` receives and runs only released work. All development happens elsewhere. The server copy keeps its own `@Artifact`s, secrets and data.
 
 #### A `@Release` Does Not Arrive by Itself
 

@@ -4,19 +4,19 @@
 
 ## Asking git Something From Code
 
-`@Version Control Py Module Wrapper` already asks git what code tends to need, such as which files are uncommitted or whether a merge would conflict, and each path comes back whole, however many spaces it holds.
+`@Version Control Py Module Wrapper` answers common questions about git, such as which files are uncommitted or whether a merge would conflict. It returns each path intact, even when the path contains spaces.
 
 ---
 
 ## Reaching the `@Operating System` From Code
 
-An `@Operating System - Job`, such as showing a notification or keeping a program running, takes the same call on every `@Operating System`, and says so where it could not be done.
+Code can request an `@Operating System - Job`, such as showing a notification or keeping a program running, with the same call on every `@Operating System`. The result tells the caller if the job could not be done.
 
 ---
 
 ## Something on a Server
 
-The `@Artifact` of `@Remote Machine` says how to get in to a server of `@The User`, and what is already there. `@Set Up a Remote Machine` opens a way in where there is none, and puts the `@Grove` there if `@The User` wants it.
+The `@Artifact` for a `@Remote Machine` tells you how to connect to a server belonging to `@The User` and what the server already hosts. `@Set Up a Remote Machine` sets up access if needed and deploys the `@Grove` only if `@The User` wants it.
 
 ---
 
