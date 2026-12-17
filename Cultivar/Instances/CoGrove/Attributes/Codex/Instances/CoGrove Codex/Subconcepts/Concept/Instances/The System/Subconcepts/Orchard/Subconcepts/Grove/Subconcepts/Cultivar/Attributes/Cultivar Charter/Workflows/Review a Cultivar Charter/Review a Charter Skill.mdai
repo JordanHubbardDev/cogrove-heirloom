@@ -1,11 +1,11 @@
-# Review a Cultivar Charter Skill
+# Review a Charter Skill
 
 ---
 
 ## Use
 
 ```
-`@Review a Cultivar Charter Skill`
+`@Review a Charter Skill`
 `@Cultivar Charter`: <Cultivar Charter>
 Notes: <Notes>
 ```
