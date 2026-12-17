@@ -50,11 +50,11 @@ An `@AI Session` is one sitting of an `@Agent`. When `@The User` and an `@Agent`
 
 #### What Has to Last Is Kept in the `@Grove`
 
-The next `@Agent` should be able to pick up the work from the `@Grove` without asking `@The User` to recount the last `@AI Session`. `@Start a Session` brings an `@Agent` up to date before work begins. `@End a Session` looks back over the work for anything left undone.
+The next `@Agent` should be able to pick up the work from the `@Grove` without asking `@The User` to recount the last `@AI Session`. `@Start a Session` brings an `@Agent` up to date before work begins, and `@End a Session` looks back over the work for anything left undone.
 
 #### `@Backlog Item`
 
-Work left for later goes on a `@Backlog Item`. A `@Backlog Item` gives whoever takes up the work all they need to get started.
+A `@Backlog Item` records work left for later and gives whoever takes it up everything they need to get started.
 
 ### A `@Coding Agent Harness` Can Change
 
