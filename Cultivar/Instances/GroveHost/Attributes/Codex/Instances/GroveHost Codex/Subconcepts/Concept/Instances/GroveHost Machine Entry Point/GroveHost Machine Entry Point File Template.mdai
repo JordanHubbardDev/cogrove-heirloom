@@ -15,5 +15,5 @@
 
 ## Address
 
-[ Use `localhost` to serve the `@Orchard` only on this `@Machine`. To serve it on the internet, enter the bare domain name. ]
+[ Use `localhost` to serve the `@Orchard` only on this `@Machine` or the bare domain name to serve it on the internet. ]
 ```

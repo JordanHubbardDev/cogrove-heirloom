@@ -1,6 +1,6 @@
 # GroveHost Machine Entry Point
 
-Lets every `@Grove` on a `@Machine` share one web server.
+The `@GroveHost Machine Entry Point` lets every `@Grove` on a `@Machine` share one web server.
 
 ---
 
@@ -48,7 +48,7 @@ A `## Site Config` is a file generated for one `@GroveHost Site` from what its `
 
 ### Folder
 
-The folder that holds each `## Site Config`.
+One folder holds all the `## Site Config` files for the `@GroveHost Machine Entry Point`.
 
 ---
 

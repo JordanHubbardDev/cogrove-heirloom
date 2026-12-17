@@ -41,7 +41,7 @@ str
 
 ##### Description
 
-The `@Grove - Primary` `@Folder` or the `@Folder` of a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+`root` is the `@Grove - Primary` `@Folder` or the `@Folder` of a `@Work Grove` and defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -81,7 +81,7 @@ orchard_address(
 
 ##### Description
 
-The `@Grove` `@Folder - Root`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+`root` is the `@Grove` `@Folder - Root` and defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -105,7 +105,7 @@ If the `@GroveHost Machine Entry Point Artifact` is missing, is a stub or has no
 
 ## main_config
 
-Return the full text of Caddy's `@GroveHost Machine Entry Point Standard - Main Config` for the `@Orchard` at `address`. Use the local configuration for `localhost` and the domain configuration for every other `address`.
+Return the full text of Caddy's `@GroveHost Machine Entry Point Standard - Main Config` for the `@Orchard` at `address`, using the local configuration for `localhost` and the domain configuration for every other `address`.
 
 ### Use
 
@@ -157,7 +157,7 @@ main_config_path(
 
 ##### Description
 
-The folder Caddy's config sits in. Defaults to `/etc/caddy`.
+`config_folder` holds Caddy's configuration and defaults to `/etc/caddy`.
 
 ##### Type
 
@@ -193,7 +193,7 @@ site_config_folder(
 
 ##### Description
 
-The folder Caddy's config sits in. Defaults to `/etc/caddy`.
+`config_folder` holds Caddy's configuration and defaults to `/etc/caddy`.
 
 ##### Type
 
@@ -257,7 +257,7 @@ str
 
 ##### Description
 
-The folder that stands for `/`. Defaults to `/`.
+`system_folder` stands for `/` and defaults to `/`.
 
 ##### Type
 
@@ -275,7 +275,7 @@ list[dict]
 
 ### Raises
 
-Raises the same exceptions as `@Operating System Service Py Module Wrapper - install_files`.
+`machine_files` raises the same exceptions as `@Operating System Service Py Module Wrapper - install_files`.
 
 ---
 

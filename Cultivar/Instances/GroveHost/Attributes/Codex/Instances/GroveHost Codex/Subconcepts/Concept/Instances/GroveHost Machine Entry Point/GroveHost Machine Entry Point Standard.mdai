@@ -10,7 +10,7 @@ A `@Machine` holds one `@GroveHost Machine Entry Point`, which serves one `@Orch
 
 ## Operates from `@Heirloom`
 
-The `@GroveHost Machine Entry Point` serves the whole `@Orchard`, so `@GroveHost` manages it from the `@Heirloom`. Every `@Grove` includes `@GroveHost`. Outside the `@Heirloom`, `@GroveHost` holds only the declarations of its own `@Grove`.
+The `@GroveHost Machine Entry Point` serves the whole `@Orchard`, so `@GroveHost` manages it from the `@Heirloom`. Every `@Grove` includes `@GroveHost`, but outside the `@Heirloom`, `@GroveHost` holds only the declarations of its own `@Grove`.
 
 ---
 
@@ -28,13 +28,13 @@ The `@Heirloom` sets the `@GroveHost Machine Entry Point - Address` for the whol
 
 ## Main Config
 
-The `@GroveHost Machine Entry Point - Main Config` is `/etc/caddy/Caddyfile`. It imports each `@GroveHost Machine Entry Point - Site Config` from the `@GroveHost Machine Entry Point - Site Config - Folder`. The final site block returns 404 for any hostname no `@Grove` claims.
+The `@GroveHost Machine Entry Point - Main Config` at `/etc/caddy/Caddyfile` imports each `@GroveHost Machine Entry Point - Site Config` from the `@GroveHost Machine Entry Point - Site Config - Folder`. The final site block returns 404 for any hostname no `@Grove` claims.
 
 When the `@GroveHost Machine Entry Point - Address` is `localhost`, the `@GroveHost Machine Entry Point - Main Config` disables automatic HTTPS and binds Caddy only to `127.0.0.1`. For `localhost`, each `@GroveHost Machine Entry Point - Site Config` begins with `http://`.
 
 When the `@GroveHost Machine Entry Point - Address` is a domain, each `@GroveHost Machine Entry Point - Site Config` begins with the hostname alone. Caddy serves the `@GroveHost Site` over HTTPS and automatically obtains and renews its certificate through ports 80 and 443 without asking for a domain key.
 
-The original configuration from the package stays alongside the `@GroveHost Machine Entry Point - Main Config` as `Caddyfile.as-installed`. Later runs leave `Caddyfile.as-installed` untouched.
+The original configuration from the package stays alongside the `@GroveHost Machine Entry Point - Main Config` as `Caddyfile.as-installed`, which later runs leave untouched.
 
 ---
 
@@ -90,4 +90,4 @@ When the `@GroveHost Machine Entry Point - Address` is `localhost`, Caddy listen
 
 ### Ports
 
-Ports 80 and 443 are open to every address. The `@GroveHost Machine Entry Point - Main Config` must be in place before either port opens. If the provider runs a firewall outside the `@Remote Machine`, `@The User` opens both ports in the provider's control panel so the `@Machine` stores no provider token.
+Ports 80 and 443 are open to every address, but the `@GroveHost Machine Entry Point - Main Config` must be in place before either port opens. If the provider runs a firewall outside the `@Remote Machine`, `@The User` opens both ports in the provider's control panel so the `@Machine` stores no provider token.
