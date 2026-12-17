@@ -54,7 +54,7 @@ The new `@Remote Repository` needs both the `@Main Branch` and the `@Staging Bra
 
 `@Create a Remote Repository` always creates a private `@Remote Repository` on the account that owns the token. Only `@The User` decides whether to make it public and makes that change on GitHub.
 
-Unless `@The User` chooses another name, the `@Remote Repository` takes the hostname form of `@Grove - Name`. If the account already uses that name, `@Create a Remote Repository` returns GitHub's own refusal. It tries no other name because `@The User` would not expect a repository under a name they never chose.
+Unless `@The User` chooses another name, the `@Remote Repository` takes the hostname form of `@Grove - Name`. If the account already uses that name, `@Create a Remote Repository` returns GitHub's own refusal. It tries no other name because `@The User` would not expect a `@Remote Repository` under a name they never chose.
 
 ---
 

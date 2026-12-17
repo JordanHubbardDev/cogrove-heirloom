@@ -32,7 +32,7 @@ The first line is the title. Start with a verb such as "Add", "Move" or "Cut" an
 
 If the title leaves the reader wondering why, leave a blank line and explain in a few sentences.
 
-Do not retell what the files now say.
+Do not use the body to retell what the files now say.
 
 ### `@Example Block`
 
