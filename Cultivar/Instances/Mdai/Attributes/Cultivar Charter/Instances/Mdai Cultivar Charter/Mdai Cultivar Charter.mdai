@@ -4,9 +4,9 @@
 
 ## Framing
 
-Plain markdown wasn't built for an `@Agent` to read at scale. The `@Agent` re-derives structure from prose in every `@AI Session`, and authors re-explain what shape each file has.
+Plain Markdown was never designed for an `@Agent` to read at scale. In every `@AI Session`, the `@Agent` has to infer the structure of each file from the prose, and authors have to explain it again.
 
-`@Mdai` extends markdown so authored work carries its own shape — the `@Agent` follows each `@Concept Reference` instead of re-parsing.
+`@Mdai` extends Markdown so the syntax shows how each file is organized. An `@Agent` can follow each `@Concept Reference` without having to work out the structure again.
 
 ---
 
@@ -24,4 +24,4 @@ A suite of language tools makes `@Mdai` a fully supported structured markup lang
 
 ## Dream
 
-`@Mdai` is the lingua franca of structured AI work: rich prompt systems gain the named, lintable structure of software without losing the directness of Markdown. However large the corpus grows, an `@Agent` can enter through any name and know where it stands.
+`@Mdai` is the common language of structured AI work. Rich prompt systems gain the named, lintable structure of software without losing the directness of Markdown. However large the collection grows, an `@Agent` can start at any name and know where it stands.

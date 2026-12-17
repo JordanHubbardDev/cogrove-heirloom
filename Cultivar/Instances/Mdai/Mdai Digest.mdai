@@ -24,11 +24,11 @@ An `@Agent` often sees only the `@Mdai Preamble` before deciding whether to open
 
 An `@Mdai File` uses a `@Heading List` in place of a bulleted list and an `@Mdai Table` in place of a pipe table. A `@Concept Reference` can point to a single item in a `@Heading List` or a single cell in an `@Mdai Table` because each has its own `@Mdai Heading`.
 
-Other recurring kinds of content have an `@Mdai Structure` of their own, such as an `@Example Block` or a `@Threshold` for a decision that calls for judgment.
+Other recurring kinds of content have their own `@Mdai Structure`, such as an `@Example Block` or a `@Threshold` for a decision that calls for judgment.
 
 ### `@Code` Reads an `@Mdai File` Too
 
-An `@Agent` reads a `@Py Script Wrapper` to learn how to call a `@Py Script`. The `@Py Script` reads the same `@Py Script Wrapper` to decide which arguments to accept, so there is only one set of argument definitions to keep up to date.
+An `@Agent` reads a `@Py Script Wrapper` to learn how to call a `@Py Script`. The `@Py Script` reads the same `@Py Script Wrapper` to decide which arguments to accept. The author maintains one set of argument definitions.
 
 ### Tools
 
