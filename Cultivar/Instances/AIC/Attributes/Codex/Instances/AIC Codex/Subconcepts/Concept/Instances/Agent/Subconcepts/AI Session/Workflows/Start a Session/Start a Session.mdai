@@ -20,7 +20,7 @@ Each `@AI Session` in an installed `@Grove` opens with `@Start a Session`, which
 
 All that an `@Agent` reads first reaches it in one bundle, so that none of it is skipped.
 
-The bundle carries each file, or part of one, that passes `@Start a Session Standard - Preload Threshold`, the `README.md` of the `@Grove` and its `@Grove Charter`, the `@User Profile`, the name of each `@Operating System` the `@Machine` is on, the state of each `@Tended Codebase`, each problem a `@Concept` raises here, and which `@Folder` the `@AI Session` is in.
+The bundle carries each file, or part of one, that passes `@Start a Session Standard - Preload Threshold`.
 
 ---
 
