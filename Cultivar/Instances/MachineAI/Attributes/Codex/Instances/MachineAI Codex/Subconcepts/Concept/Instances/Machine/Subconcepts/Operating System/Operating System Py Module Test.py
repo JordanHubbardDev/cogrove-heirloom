@@ -11,23 +11,23 @@ from mdai_file_py_module import MdaiFile
 from operating_system_py_module import SystemRecord
 
 
-def _record(name: str, *, detection: tuple[str, ...] = (), amends: str | None = None) -> SystemRecord:
+def _record(name: str, *, detection: tuple[str, ...] = (), parent: str | None = None) -> SystemRecord:
 	tests = MdaiFile.from_text(f"# {name}\n\n---\n\n## Detection\n\n" + "\n".join(detection) + "\n")
 	return SystemRecord(
 		name=name,
 		detection=tests.key_block("Detection"),
-		amends=amends,
+		parent=parent,
 		text=f"# {name}\n",
 	)
 
 
 FAMILY = _record("Family")
-DISTRO = _record("Distro", amends="Family")
-INSIDE = _record("Inside", detection=("env INSIDE_NAME",), amends="Distro")
-VERSION = _record("Version", detection=("platform linux", "env VERSION_MARK"), amends="Distro")
+DISTRO = _record("Distro", parent="Family")
+INSIDE = _record("Inside", detection=("env INSIDE_NAME",), parent="Distro")
+VERSION = _record("Version", detection=("platform linux", "env VERSION_MARK"), parent="Distro")
 OTHER = _record("Other", detection=("platform win32",))
-NAMED = _record("Named", detection=("release ID=named",), amends="Family")
-HOSTED = _record("Hosted", detection=("kernel hosted-by",), amends="Distro")
+NAMED = _record("Named", detection=("release ID=named",), parent="Family")
+HOSTED = _record("Hosted", detection=("kernel hosted-by",), parent="Distro")
 RECORDS = [DISTRO, FAMILY, HOSTED, INSIDE, NAMED, OTHER, VERSION]
 
 
@@ -44,15 +44,15 @@ def _names(
 	return [record.name for record in carried], warnings
 
 
-def test_a_match_carries_each_instance_it_amends() -> None:
+def test_a_match_carries_each_parent_above_it() -> None:
 	assert _names({"INSIDE_NAME": "x"}, platform="linux") == (["Inside", "Distro", "Family"], [])
 
 
-def test_an_instance_with_no_base_is_carried_alone() -> None:
+def test_an_instance_with_no_parent_is_carried_alone() -> None:
 	assert _names({}, platform="win32") == (["Other"], [])
 
 
-def test_two_matches_share_their_base_once() -> None:
+def test_two_matches_share_their_parent_once() -> None:
 	names, warnings = _names({"INSIDE_NAME": "x", "VERSION_MARK": "1"}, platform="linux")
 	assert names == ["Inside", "Distro", "Family", "Version"]
 	assert warnings == []
@@ -133,6 +133,17 @@ def test_a_kernel_test_that_names_no_text_is_unknown() -> None:
 	)
 	assert [record.name for record in carried] == ["Other"]
 	assert warnings == ["Bare: unknown detection test 'kernel'"]
+
+
+def test_the_parent_of_a_filed_instance_is_the_one_it_is_a_variant_of() -> None:
+	parents = {record.name: record.parent for record in operating_system_py_module.system_records()}
+	assert parents == {
+		"Mac OS": "Unix OS",
+		"Ubuntu OS": "Unix OS",
+		"Unix OS": None,
+		"WSL OS": "Ubuntu OS",
+		"Windows OS": None,
+	}
 
 
 def test_the_filed_instances_resolve_under_wsl_on_ubuntu_alone_and_on_windows() -> None:

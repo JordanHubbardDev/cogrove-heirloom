@@ -6,4 +6,4 @@ Lets an `@Mdai File` cleanly inherit and grow from a base.
 
 ## Base
 
-The base is one whole file, named by its stem. Whoever reads the amending file, an `@Agent` or code, finds the base from that file alone, and finds the base of the base the same way.
+The base is one whole file, named by its stem. Whoever reads the amending file finds the base from that file alone.
