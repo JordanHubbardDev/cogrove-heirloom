@@ -14,7 +14,7 @@ import check_a_grovehost_machine_entry_point_py_module
 
 Check the `@GroveHost Machine Entry Point` for `orchard` at `address` without writing anything or running anything as root. Return `ok`, `orchard`, `address`, `main_config`, `main_config_path`, `grovehost_machine_entry_point_site_config_folder`, `machine_files` and `checks`.
 
-`machine_files` comes from `@GroveHost Machine Entry Point Py Module Wrapper - machine_files`. Each entry in `checks` has the form `{ "name", "status", "detail" }`. The `status` is either `ok` or `lacking`. The report sets `ok` to true only when every check passes.
+`machine_files` comes from `@GroveHost Machine Entry Point Py Module Wrapper - machine_files`. Each entry in `checks` has the form `{ "name", "status", "detail" }`, with `status` either `ok` or `lacking`. The report sets `ok` to true only when every check passes.
 
 ### Use
 
@@ -59,7 +59,7 @@ str
 
 ##### Description
 
-The folder passed to `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path`. It contains Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`.
+The folder passed to `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path` contains Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`.
 
 ##### Type
 
@@ -87,7 +87,7 @@ None
 
 ##### Description
 
-The account name of `@The User`. Defaults to the account running the check.
+`user` is the account name of `@The User` and defaults to the name of the account running the check.
 
 ##### Type
 
@@ -135,4 +135,4 @@ The check looks for the `@GroveHost Machine Entry Point - Site Config - Folder` 
 
 ### Each File Beside Caddy's Config
 
-Each file in `machine_files` has a check with the same name. If `@Operating System Service Py Module Wrapper - install_file_lacks` reports a problem, the check returns `lacking` with the reason. If the files cannot be generated for `orchard`, `user` or this `@Operating System`, `machine_files` is empty and a single `machine files` check returns `lacking` with the reason.
+Each file in `machine_files` has a check with the same name. The check returns `lacking` with the reason if `@Operating System Service Py Module Wrapper - install_file_lacks` reports a problem. If the files cannot be generated for `orchard`, `user` or this `@Operating System`, `machine_files` is empty and a single `machine files` check returns `lacking` with the reason.
