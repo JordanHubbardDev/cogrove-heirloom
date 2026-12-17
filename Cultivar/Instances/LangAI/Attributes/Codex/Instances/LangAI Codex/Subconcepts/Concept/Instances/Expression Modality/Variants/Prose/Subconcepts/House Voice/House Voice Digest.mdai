@@ -8,38 +8,88 @@ Each voice here can be told apart from the `@House Voice`, and is rewritten into
 
 ### Conversational
 
-Speaks to the reader as a colleague would, with "we", slang, or casual asides.
+Speaks to the reader as a colleague would, with "we", slang or casual asides.
 
 #### `@Example Block`
 
 ##### Bad
 
 ```
-Don't let returns stack up at the desk, we end up hunting for books later. It's lazy.
+At the `@<Front Desk>`, we put each `@<Book>` back on its shelf as soon as we check it in so we don't have to hunt through the returns later.
 ```
 
 ##### Good
 
 ```
-During down hours, each returned `@<Book>` goes back on its shelf, so the workload stays manageable for each employee.
+The `@<Front Desk>` shelves each `@<Book>` immediately after check-in to avoid searching through the returns later.
 ```
 
 ### Assistant
 
-The voice of a general-purpose assistant writing documentation: a dash that opens an aside, parentheses, and words borrowed from product writing.
+Describes ordinary work in the language of a product announcement, often with a dash or parentheses to explain what the work involves.
 
 #### `@Example Block`
 
 ##### Bad
 
 ```
-The Front Desk owns the returns lifecycle — intake, triage (damage, holds) and reshelving — delivering a seamless, first-class experience for readers.
+The `@<Front Desk>` manages the entire returns process — from checking in each `@<Book>` and inspecting it for damage to putting it back on the shelf.
 ```
 
 ##### Good
 
 ```
-The `@<Front Desk>` takes each returned `@<Book>`, checks it for damage, and puts it back on its shelf.
+The `@<Front Desk>` checks in each returned `@<Book>`, looks for damage and puts it back on its shelf.
+```
+
+### Choppy
+
+Gives each piece of a thought a sentence of its own, leaving the reader to put the pieces back together. Even a very short sentence can carry a whole rule.
+
+#### One Thought in Pieces `@Example Block`
+
+##### Bad
+
+```
+A `@<Reader>` can renew a `@<Loan>` if nobody else is waiting for the `@<Book>`. The limit is two renewals. A renewal can be made in person or by phone.
+```
+
+##### Good
+
+```
+As long as nobody else is waiting for the `@<Book>`, a `@<Reader>` can renew the `@<Loan>` twice, in person or by phone.
+```
+
+#### A Whole Rule `@Example Block`
+
+```
+A `@<Loan>` lasts three weeks.
+```
+
+### Conditional
+
+Walks the reader through each case in turn even when the same rule covers them all. Replacing "if" with "when" still leaves the reader to work out what the cases have in common.
+
+When the reader has to choose between actions, starting each sentence with "if" can make the choice easy to find.
+
+#### One Rule `@Example Block`
+
+##### Bad
+
+```
+If a `@<Reader>` loses a `@<Book>`, the `@<Reader>` must replace it. If a `@<Reader>` destroys a `@<Book>`, the `@<Reader>` must replace it.
+```
+
+##### Good
+
+```
+A `@<Reader>` who loses or destroys a `@<Book>` must replace it.
+```
+
+#### Different Actions `@Example Block`
+
+```
+If the `@<Book>` can be repaired, send it to the `@<Bindery>`. If the `@<Book>` is beyond repair, order a replacement.
 ```
 
 ### Circumlocution

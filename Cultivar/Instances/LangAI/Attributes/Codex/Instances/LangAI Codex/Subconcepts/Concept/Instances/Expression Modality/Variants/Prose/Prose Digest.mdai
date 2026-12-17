@@ -6,6 +6,122 @@
 
 A prose pass is not the place to close a gap between a `@Spec`, its `@Executable Wrapper` and the code. Gaps are expected.
 
+A sentence can read better and give the reader different instructions. Compare who does what in each version, when they do it and how much choice they have. Could someone following the original do something the revision rules out, or the other way around?
+
+### `@Example Block`
+
+The `@<Front Desk>` accepts renewals in person and by phone.
+
+#### Bad
+
+Do not make one way to renew sound compulsory.
+
+```
+To renew a `@<Loan>`, call the `@<Front Desk>`.
+```
+
+#### Good
+
+Keep both ways open to the `@<Reader>`.
+
+```
+A `@<Reader>` can renew a `@<Loan>` at the `@<Front Desk>` or by phone.
+```
+
+---
+
+## Say It Whole
+
+An `@Agent` may find a sentence through a search and read it alone. Try quoting the sentence as `@Prose Standard - Say It Whole` suggests. When the reader would have to look back, decide whether to join the sentence to the one before it or repeat the name the reader needs.
+
+### One Thought `@Example Block`
+
+#### Bad
+
+Do not leave half a comparison for the reader to piece together.
+
+```
+A `@<Book>` without illustrations usually takes a day to print. One with many can take a week.
+```
+
+#### Good
+
+Keep both halves of the comparison in one sentence.
+
+```
+A `@<Book>` without illustrations usually takes a day to print, while one with many illustrations can take a week.
+```
+
+### Two Thoughts `@Example Block`
+
+#### Bad
+
+Do not leave the reader to guess which person is responsible for the `@<Loan>`.
+
+```
+A `@<Reader>` can borrow a `@<Book>` for a neighbor who is ill. The `@<Loan>` still belongs to them.
+```
+
+#### Good
+
+Keep the two rules separate and name the person responsible for the `@<Loan>`.
+
+```
+A `@<Reader>` can borrow a `@<Book>` for a neighbor who is ill. The `@<Loan>` still belongs to the `@<Loan - Holder>`, the `@<Reader>` whose card was used.
+```
+
+---
+
+## Joining Sentences
+
+The word joining two statements can make a claim of its own. Before joining two facts with "because" or "so", check that one really does explain the other.
+
+### `@Example Block`
+
+The posted hours give the opening and closing times without explaining why they were chosen.
+
+#### Bad
+
+Do not supply a reason from the timing alone.
+
+```
+The `@<Book Drop>` opens at six because `@<The Library>` closes at six.
+```
+
+#### Good
+
+Say what happens at six.
+
+```
+The `@<Book Drop>` opens at six, when `@<The Library>` closes.
+```
+
+---
+
+## Giving a Reason
+
+A reader can judge whether a rule serves its purpose once they know how someone might act under it. When the original gives only the conclusion, a prose pass leaves the missing reason for the author to supply.
+
+### `@Example Block`
+
+`@<The Library>` charges no late fees because a `@<Reader>` short of money may delay a return to put off paying.
+
+#### Bad
+
+Do not leave the reader to work out how a fine could discourage a return.
+
+```
+A late fee can work against the aim of getting an overdue `@<Book>` back.
+```
+
+#### Good
+
+Show what a `@<Reader>` might do and why.
+
+```
+A `@<Reader>` who cannot afford a fine may put off returning the very `@<Book>` the fine is meant to bring back.
+```
+
 ---
 
 ## Default Mode
