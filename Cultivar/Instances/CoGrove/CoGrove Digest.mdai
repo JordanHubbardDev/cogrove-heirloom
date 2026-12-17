@@ -4,62 +4,70 @@
 
 ## `@CoGrove`
 
-`@CoGrove` gives `@The System` its shape, so that what `@The User` and an `@Agent` build together can keep growing without turning into a pile of files.
+`@CoGrove` gives each part of `@The System` a place so that `@The User` and an `@Agent` can keep their work in order as it grows.
 
-Each `@Grove` sits in an `@Orchard`, each `@Cultivar` in a `@Grove`, and each `@Concept` in a `@Cultivar`. `@CoGrove` is itself a `@Cultivar`, built in the same shape it defines.
+Each `@Grove` sits in an `@Orchard`, each `@Cultivar` in a `@Grove`, and each `@Concept` in a `@Cultivar`. `@CoGrove` is itself a `@Cultivar` and follows the same rules it lays down.
 
-### `@AI Worldview` Says Why
+### How an `@AI Worldview` Shapes `@The System`
 
-An `@AI Worldview` is a way of thinking about AI, such as `@AI as a Collaborator`. Each `@AI Worldview Tenet` follows from one, and `@The System` would be built another way without it.
+An `@AI Worldview` is a way of thinking about AI, such as `@AI as a Collaborator`. Each `@AI Worldview Tenet` follows from an `@AI Worldview` and shapes the design of `@The System`.
 
 ### A `@Grove` Is Whole on Its Own
 
-A `@Grove` is one application, with its own full copy of the code and prose that run it, `@CoGrove` included. Changing how `@The System` works in one `@Grove` leaves every other `@Grove` as it was.
+A `@Grove` is one application with its own full copy of the `@Code` and `@Prose` that run it, including `@CoGrove`. Changing how `@The System` works in one `@Grove` leaves every other `@Grove` as it was.
 
 #### `@Heirloom`
 
-The `@Heirloom` is the `@Grove` that `@The Publisher` passes down, and that every planted `@Grove` descends from. It is left as it was cloned, and what is new in it reaches another `@Grove` only when `@The User` asks.
+The `@Heirloom` is the `@Grove` that `@The Publisher` passes down. Every planted `@Grove` descends from the `@Heirloom`.
 
-#### Many Actors at Once
+`@The User` leaves the `@Heirloom` as they cloned it. A `@Grove` takes in changes from the `@Heirloom` only when `@The User` asks.
 
-`@The User` and more than one `@Agent` work in a `@Grove` at the same time, and `@Grove Version Control` is how they build on each other's work without losing their own. A contained piece of work can be made apart from the rest in a `@Work Grove`, which ends once that work lands.
+#### Working Together
 
-### A `@Cultivar` Is Bounded, but Not Alone
+`@The User` and more than one `@Agent` can work in the same `@Grove` at once. `@Grove Version Control` lets each build on the work of the others without losing their own.
 
-Everything in a `@Cultivar` serves one purpose, and a `@Cultivar` is assumed to be working until it needs attention, so nobody has to take in a whole `@Grove` to work on one part of it.
+A `@Work Grove` keeps one self-contained piece of work apart from the rest. The `@Work Grove` ends when the work lands.
 
-A `@Cultivar` still runs only beside its peers. Its `@Dependency` names each one it uses, and two of them can rely on each other.
+### How a `@Cultivar` Fits Into a `@Grove`
+
+Everything in a `@Cultivar` serves one purpose. You can assume each `@Cultivar` works until it needs attention, so you can work on one part of a `@Grove` without having to understand the whole.
+
+A `@Cultivar` runs only alongside its peers in a `@Cultivar - Ecosystem`. Each `@Cultivar` names the others it uses in its `@Dependency`. A `@Cultivar` can depend on another that depends on it in turn.
 
 #### `@Cultivar Charter` and `@Codex`
 
-The `@Cultivar Charter` says what a `@Cultivar` is for, and the `@Codex` holds every `@Concept` it is made of.
+The `@Cultivar Charter` says what a `@Cultivar` is for. The `@Codex` holds every `@Concept` that makes up the `@Cultivar`.
 
 ### A `@Concept` Is One Idea Under One Name
 
-A `@Concept` shares its name with no other in the `@Grove`. Prose that means a `@Concept` names it with a `@Concept Reference`, so whoever meets a term can open it, and `@Rename a Concept` can reach every mention.
+The name of each `@Concept` is unique across the `@Grove`. Every mention of a `@Concept` in prose takes the form of a `@Concept Reference`. You can open a `@Concept` wherever you meet its name, and `@Rename a Concept` can update every mention.
 
-#### `@Concept Kind` Ties It to Its Parent
+#### What a Path Tells You
 
-A `@Concept` sits under its parent as one `@Concept Kind`, such as a `@Variant` or a `@Workflow`. The long paths in a `@Grove` are those ties written out, so where a `@Concept` sits already says much of what it is.
+The `@Concept Kind` tells you how a `@Concept` relates to its parent. A `@Concept` might be a `@Variant` of its parent or a `@Workflow` its parent defines.
 
-##### An `@Instance` Travels, an `@Artifact` Stays
+The long paths in a `@Grove` spell out each relationship along the way, so you can tell a great deal about a `@Concept` just by reading its path.
 
-An `@Instance` and an `@Artifact` are each one thing of the kind their parent defines. An `@Instance` is committed, and goes wherever its `@Cultivar` goes. An `@Artifact` belongs to `@The User`, and stays on their `@Machine`.
+##### An `@Instance` Travels and an `@Artifact` Stays
+
+An `@Instance` and an `@Artifact` each represent one thing of the kind their parent defines. An `@Instance` is committed and travels with its `@Cultivar`. An `@Artifact` belongs to `@The User` and stays on their `@Machine`.
 
 #### Each File Plays a `@Facet`
 
-A `@Concept` is spread across files, and the `@Facet` each file plays settles what belongs in it, and how much authority it has. A `@Spec` has the most: it says what the `@Concept` promises, and the code is held to it. A `@Digest`, such as this one, gives way to whatever it was drawn from.
+The files of a `@Concept` each play a `@Facet`. The `@Facet` determines what belongs in a file and how much authority the file has.
+
+The `@Spec` has the most authority. The code has to keep every promise the `@Spec` makes for the `@Concept`. When a `@Digest` like this one disagrees with a source, the source wins.
 
 ### The Structure Describes Itself
 
-What a `@Grove` is, or a `@Facet`, is written in a `@Spec` of its own, and is found and opened like any other.
+Follow `@Grove` or `@Facet` and you open the `@Spec` that defines it, just as you would for any other `@Concept`.
 
 #### `@System Probe`
 
-`@System Probe` works out what each file is, so that a file can be found by the role it plays, and one that breaks the shape is noticed.
+`@System Probe` lets you find a file by the role it plays in `@The System`. Where a file breaks the rules of the structure, `@System Probe` reports the error.
 
 #### `@Quality Gate`
 
-The `@Quality Gate` holds a whole `@Grove` to each rule that a `@Cultivar` has made mechanical, and `@CoGrove IDE Extension` shows each `@Quality Gate - Finding` in the editor.
+For every rule a `@Cultivar` has turned into a `@Quality Gate - Check`, the `@Quality Gate` tests the whole `@Grove`. The `@CoGrove IDE Extension` shows each `@Quality Gate - Finding` in the editor.
 
-Whether the prose is still true, and still fits together, takes a review, from `@Review a Concept` up to `@Review The System`.
+It takes a review to tell whether the prose still holds true and fits together. A review can range from `@Review a Concept` to `@Review The System`.
