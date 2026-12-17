@@ -12,7 +12,7 @@
 
 ## Goal
 
-With `@The User`, give the `@Orchard` of this `@Machine` its `@GroveHost Machine Entry Point`, so that the `@Heirloom` opens at its address. Open nothing private on the `@Machine` to get there.
+Work with `@The User` to install the `@GroveHost Machine Entry Point` for this `@Orchard` so the `@Heirloom` opens at its address. Protect private data on the `@Machine` throughout installation.
 
 ---
 
@@ -20,31 +20,31 @@ With `@The User`, give the `@Orchard` of this `@Machine` its `@GroveHost Machine
 
 ### Learn What Goes on the `@Machine`
 
-Read `@GroveHost Machine Entry Point` and `@GroveHost Machine Entry Point Standard`. Go on when you could say what each part of a `@GroveHost Machine Entry Point` is for, and what has to hold on the `@Machine` before that part is put in place.
+Read `@GroveHost Machine Entry Point` and `@GroveHost Machine Entry Point Standard`. Continue once you can explain what each part does and what the `@Machine` needs before you can install it.
 
 ### Read the Report
 
-`@Command - Run` `@Check a GroveHost Machine Entry Point Py Script Wrapper`. It reads and changes nothing, so run it as often as the work needs. What it returns beside its checks is what the install puts in place: the main config, and each of `machine_files` at its path. Tell `@The User` what it finds lacking before anything on the `@Machine` is changed.
+`@Command - Run` `@Check a GroveHost Machine Entry Point Py Script Wrapper`. Run the check as often as needed. The check reads the current settings without changing anything. The report includes the check results, the main configuration to install and the contents and destination of each file in `machine_files`. Before changing anything on the `@Machine`, tell `@The User` what the report found missing.
 
-Where it refuses, the refusal says what comes first: the folder to run it in, or a `@GroveHost Machine Entry Point - Address` to settle with `@The User` and write per `@GroveHost Machine Entry Point File Template`. Outside an `@Orchard` there is nothing to install.
+If the error message names a different folder, run the check there. If the check needs a `@GroveHost Machine Entry Point - Address`, agree on one with `@The User` and save it using `@GroveHost Machine Entry Point File Template`. Outside an `@Orchard` there is nothing to install.
 
 ### Where It Ends Early
 
-At each of these, nothing is in place yet but `caddy` itself. Tell `@The User` what the `@Machine` waits on, and end there.
+In either case below, install nothing beyond `caddy` itself. Tell `@The User` what the `@Machine` still needs and stop.
 
 #### No Runner
 
-The `service` check finds that the `@Operating System` answers for no service, or that there is none of Caddy's once `caddy` is on the `@Machine` (`@GroveHost Machine Entry Point Standard - Runner`).
+The `service` check finds that the `@Operating System` cannot run services or that the Caddy service is missing even after `caddy` is installed. Either condition prevents the `@GroveHost Machine Entry Point Standard - Runner` from starting.
 
 #### A Domain That Points Elsewhere
 
-Where the `@GroveHost Machine Entry Point - Address` is a domain, a name under it points somewhere other than this `@Machine`. The domain is `@The User`'s to point first (`@GroveHost Machine Entry Point Standard - Under a Domain - Domain`).
+Stop if the `@GroveHost Machine Entry Point - Address` is a domain and any name under it points elsewhere. Under `@GroveHost Machine Entry Point Standard - Under a Domain - Domain`, `@The User` must first point each name to this `@Machine`.
 
 ### Settle Root
 
-Most of what the report finds lacking is cleared as root, which `@Grove Access` covers. The `@Operating System` `@Instance` of the `@Machine`, and each `@Instance` it amends, says how this `@Machine` gives an `@Agent` root.
+Most fixes in the report require root access under `@Grove Access`. To find out how an `@Agent` can get root access on this `@Machine`, read the applicable `@Operating System` `@Instance` and each `@Instance` it amends.
 
-Where the `@Artifact` of `@Grove Access` keeps root to `@The User`, or the `@Operating System` gives an `@Agent` none, give `@The User` each `@Command - Line` that takes root, and wait for each.
+If the `@Artifact` for `@Grove Access` reserves root access for `@The User` or the `@Operating System` denies it to an `@Agent`, give `@The User` each `@Command - Line` that requires root access. Wait for `@The User` to run each one before continuing.
 
 ---
 
@@ -52,47 +52,49 @@ Where the `@Artifact` of `@Grove Access` keeps root to `@The User`, or the `@Ope
 
 ### Put It in Place
 
-Clear each thing the report finds lacking, until its `ok` is true. `@GroveHost Machine Entry Point Standard` says how each part stands once it is in place, and what has to hold before it.
+Fix the problems in the report until `ok` is true. Follow `@GroveHost Machine Entry Point Standard` for the prerequisites and final configuration of each part.
 
-Then `@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper`, which serves each `@Grove` of the `@Orchard` and gives the address of each, and check that the address of the `@Heirloom` loads. Where the `@GroveHost Machine Entry Point - Address` is a domain, the address of the `@Heirloom` may not load until its certificate arrives.
+Then `@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper` to serve each `@Grove` in the `@Orchard` and get its address. Check that the `@Heirloom` opens at its address. When the `@GroveHost Machine Entry Point - Address` is a domain, the `@Heirloom` may not load until Caddy receives its certificate.
 
 #### Caddy Comes First
 
-Where `caddy` is lacking, `@Install a Grove Skill` puts it on the `@Machine` before anything else, as the `@Operating System` `@Instance` of the `@Machine` has it. Read the report again after, since a `@Machine` with no `caddy` also shows no service of Caddy's.
+If `caddy` is missing, install it first with `@Install a Grove Skill` as described in the `@Operating System` `@Instance` for this `@Machine`. Run the check again after installation. Until `caddy` is installed, the report also lists the Caddy service as missing.
 
 #### Each File Beside Caddy's Config
 
-Put each of `machine_files` in place as root, the way `@Operating System Service Standard` says for this `@Operating System`. Caddy's service is started again after, so that it runs in its view of the disk.
+As root, install each file in `machine_files` at the path in the report. Follow `@Operating System Service Standard` for this `@Operating System`. Restart the Caddy service afterward so it uses its configured view of the disk.
 
 #### The Home Folder
 
-Caddy reaches the `@Orchard` through its view of the disk, so the home folder is opened to no other account. Where an earlier install opened it, by `o+x` or wider, close it to the mode the `@Operating System` gave it, once Caddy's service runs in its view of the disk.
+Caddy can reach the `@Orchard` through its view of the disk. Keep the home folder closed to other accounts. If an earlier installation granted access with `o+x` or broader permissions, wait until the Caddy service uses its configured view of the disk, then restore the permissions set by the `@Operating System`.
 
 #### A `@GroveHost Program` Under the Systemd of `@The User`
 
-An earlier install left each `@GroveHost Program` as a unit of `@The User`'s own systemd, named `grovehost-<Url Name>.service`. Turn each one off and stop it, remove its file, and have their systemd read its units again. The sync that follows starts each from the template. Lingering is no longer asked for, and is `@The User`'s to keep or turn off.
+An earlier installation may have left a systemd user unit named `grovehost-<Url Name>.service` for each `@GroveHost Program`. Disable and stop each such unit, remove its file and reload the systemd user manager for `@The User`. The next sync starts each `@GroveHost Program` from the service template. Lingering is no longer required. Leave the decision to keep or disable lingering to `@The User`.
 
 #### What Is `@The User`'s
 
-On a `@Remote Machine`, `@The User` opens the firewall of their provider.
+On a `@Remote Machine`, `@The User` opens the required ports in the provider's firewall.
 
 #### Public Under a Domain
 
-Where the `@GroveHost Machine Entry Point - Address` is a domain, the sync puts each `@Grove` of the `@Orchard` on the internet, and the name of each in the public certificate logs. Tell `@The User` which `@Grove`s it will show, and under what names, before it runs.
+When the `@GroveHost Machine Entry Point - Address` is a domain, the sync publishes every `@Grove` in the `@Orchard` on the internet. The name of each published `@Grove` appears in public certificate logs. Before running the sync, tell `@The User` which `@Grove`s will be public and under what names.
 
 #### A Service Already Running
 
-A running service still holds the config it started on, and the report reads the file alone. Start it again once the `@GroveHost Machine Entry Point - Main Config` and the view of Caddy are in place.
+The report checks the configuration on disk. A running service still uses the configuration it loaded at startup. Restart Caddy once the `@GroveHost Machine Entry Point - Main Config` and the service's view of the disk are in place.
 
 ---
 
 ## Completeness Condition
 
-The report finds nothing lacking, and the `@Heirloom` opens at its address, which `@The User` now has. Each part stands as `@GroveHost Machine Entry Point Standard` has it, Caddy's service runs in its view of the disk, and the home folder is as closed as the `@Operating System` made it. Nothing private on the `@Machine` was opened on the way, and the config the package came with is kept beside the one that took its place. Root was used only as `@The User` allowed, and what was theirs to do, they did.
+All checks pass. `@The User` has the address of the `@Heirloom`, and the `@Heirloom` opens there. Each part meets `@GroveHost Machine Entry Point Standard`. The Caddy service uses its configured view of the disk and the home folder retains the permissions set by the `@Operating System`.
 
-No `@GroveHost Program` runs under the systemd of `@The User`, and each one the sync runs, runs from the template. Where the `@GroveHost Machine Entry Point - Address` is a domain, `@The User` knew before the first sync which `@Grove`s it would show, and under what names.
+The installation exposed nothing private on the `@Machine`. The original configuration from the package remains beside its replacement. You used root access only as `@The User` allowed. `@The User` completed each task reserved for them.
 
-Where the install ended early, or waits on them, they know what the `@Machine` still lacks, and that running it again goes on from there.
+No `@GroveHost Program` runs under the systemd user manager for `@The User`. Each `@GroveHost Program` that the sync runs uses the service template. When the `@GroveHost Machine Entry Point - Address` is a domain, `@The User` knew before the first sync which `@Grove`s would be public and under what names.
+
+If installation stopped early or is waiting for `@The User`, they know what the `@Machine` still needs and that the next run will resume where installation stopped.
 
 ---
 
