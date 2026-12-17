@@ -6,7 +6,7 @@ A website whose pages list events.
 
 ## What It Feeds
 
-A `@DaySteward Page Source` is for a place that publishes its events only on its website as a list or schedule. The source feeds only `@DaySteward Calendar`.
+A `@DaySteward Page Source` is a place that publishes its events only on its website, as a list or schedule. It feeds only `@DaySteward Calendar`.
 
 ---
 
