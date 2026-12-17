@@ -1,25 +1,21 @@
 # Grove Charter
 
-What a `@Grove` is meant to become, so that whoever works in it can tell which way is forward.
+The direction `@The User` sets for one application, in the form of a `@Charter`.
 
 ---
 
 ## Contract
 
-A `@Grove Charter` is true of its `@Grove` alone, and everything the `@Grove` holds can be judged against it.
-
-### Apart From Each `@Charter`
-
-A `@Charter` says what its `@Cultivar` is for in any `@Grove`. A `@Grove Charter` says what one `@Grove` is for, which none of its `@Cultivar`s can say, since another `@Grove` can hold the same ones for another purpose.
+Two `@Grove`s can use the same `@Cultivar`s for different purposes. The `@Grove Charter` speaks for the application as a whole. The `@Charter` of a `@Cultivar` speaks for the package wherever it is used.
 
 ---
 
 ## Body
 
-A `@Grove Charter` carries the four `@Horizon` altitudes, each as an `@Mdai Body Section`.
+The `@Grove Charter` follows `@Charter File Template` with `Grove Charter Instance` as its `@Mdai File Title`.
 
 ---
 
 ## Earns Its Place
 
-The `README.md` says what a `@Grove` is for, to someone who has not opened it. A `@Grove` carries a `@Grove Charter` once there is more to say than that: what problem it answers, what has to keep working, what complete would look like, or how far it could go.
+When `@The User` wants to say more about where the application is headed than the promise in `README.md` conveys, a `@Grove Charter` gives the next `@Agent` that direction.

@@ -1,19 +1,23 @@
 # Charter
 
-What a `@Cultivar` is for: the grounding document the rest of it reads against.
+What the promise of a `@Concept` means at each `@Horizon`, so that whoever works on it can tell which way is forward.
 
 ---
 
-## Contract
+## Authority
 
-A `@Charter` is true of its `@Cultivar` alone, and the rest of the `@Cultivar` can be judged against it.
+`@Facet Standard - Hierarchy - Secondary Authority`
+
+---
+
+## When to Write One
+
+The `@Spec` says what someone can count on from the `@Concept`. A `@Charter` earns its place when people who agree on that promise could still disagree about what would count as fulfilling it.
+
+When a part of the work has a direction of its own, the `@Charter` belongs beside the `@Spec` of that part.
 
 ---
 
 ## Body
 
-A Charter carries the four `@Horizon` altitudes, each as an `@Mdai Body Section`. Each `@Mdai Body Section` captures the `@Cultivar` at that altitude per `@Horizon`; edit licensing per altitude lives at `@Horizon`.
-
-No `@Mdai Definition`. The Horizons are the content; the filename is enough for the `@Mdai Preamble`.
-
-A Charter can grow `@Cultivar Feature` siblings. Each Feature is a capability slice with its own four-`@Horizon` read, so the standing assessment of the `@Cultivar` composes — the whole at the Charter level, the slices at the Feature level. Features are added when a capability earns its own Charter-shaped reading; the Charter alone is fine when the `@Cultivar` is a single coherent intent.
+Each `@Horizon` takes one `@Mdai Body Section`. The `@Charter` holds the direction `@The User` sets for the `@Concept`, however far along the work is.

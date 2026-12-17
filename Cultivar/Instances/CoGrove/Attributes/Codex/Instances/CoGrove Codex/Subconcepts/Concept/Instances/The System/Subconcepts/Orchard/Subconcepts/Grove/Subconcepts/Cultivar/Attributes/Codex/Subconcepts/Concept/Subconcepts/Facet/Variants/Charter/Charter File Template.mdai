@@ -4,14 +4,14 @@
 
 ## Instructions
 
-Omit `@Mdai Definition`. Fill each altitude per `@Horizon` and `@Horizon Standard`.
+Use the name of the `@Concept` whose promise the `@Charter` develops. Omit the `@Mdai Definition`. Write each `@Horizon` as `@Horizon Standard` describes.
 
 ---
 
 ## Format
 
 ```mdai
-# [ Cultivar Name ] Cultivar Charter
+# [ `@Concept - Name` ] Charter
 
 ---
 

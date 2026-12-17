@@ -6,7 +6,7 @@
 
 ```
 `@Review a Charter Skill`
-`@Charter`: <Cultivar Charter>
+`@Charter`: <Charter>
 Notes: <Notes>
 ```
 
@@ -18,19 +18,19 @@ Notes: <Notes>
 
 #### Description
 
-The `@Charter` to review, with each `@Cultivar Feature` it holds.
+The `@Charter` to review.
 
 #### Required
 
 #### Values
 
-An `@Instance` of `@Charter`.
+A `@Concept Reference` to the file that holds the `@Charter`.
 
 ### Notes
 
 #### Description
 
-What brought `@The User` to the charter. It is where they start, and the charter holds what they settle on.
+What brought `@The User` to the `@Charter`, such as a `@Horizon` that no longer says what they mean.
 
 #### Values
 
@@ -40,19 +40,19 @@ Prose.
 
 ## Goal
 
-With `@The User`, make the `@Charter` say what its `@Cultivar` is for at each `@Horizon`, truly enough that the rest of the `@Cultivar` can be judged against it.
+With `@The User`, make the `@Charter` clear enough for someone who knows the promise of the `@Concept` to judge how fully it is kept.
 
 ---
 
 ## Preparation
 
-### Learn What a Charter Asks
+### Learn What a `@Charter` Asks
 
-Read `@Charter`, `@Horizon`, `@Horizon Standard` and `@Cultivar Feature`. Go on when you could tell a strong `@Horizon` from a weak one, and say what makes the difference.
+Read `@Charter`, `@Horizon`, and `@Horizon Standard`. Go on when you could tell a strong `@Horizon` from a weak one, and say what makes the difference.
 
-### Learn the `@Cultivar`
+### Learn the `@Concept`
 
-Read the `@Charter` and each `@Cultivar Feature`, then the `@Spec` of its `@Cultivar`, its `@Cultivar - Instance Digest`, and what it holds. Go on when you could say what problem the `@Cultivar` exists for, and where the charter says otherwise, or less.
+Read the `@Spec` and `@Charter` of the `@Concept` together. Look at how people use the `@Concept`. Go on when you can say what problem it answers and where the `@Charter` says otherwise or leaves the answer unclear.
 
 ---
 
@@ -60,7 +60,7 @@ Read the `@Charter` and each `@Cultivar Feature`, then the `@Spec` of its `@Cult
 
 ### Plan the Round
 
-The charter is the word of `@The User` on what the `@Cultivar` is for, and `@Horizon` says when each altitude is open to change.
+Start with what brought `@The User` here. Weigh each change against the promise in the `@Spec` and the conditions under which the `@Horizon` changes.
 
 #### Check In
 
@@ -76,7 +76,7 @@ Write what the round agreed. You can change whatever the work needs.
 
 ## Completeness Condition
 
-`@The User` reads each `@Horizon` and finds what they mean the `@Cultivar` to be, said as they would keep it. Each one keeps `@Horizon Standard`, reads false of any other `@Cultivar`, and stays true however this one comes to be built. Each `@Cultivar Feature` holds a read the charter alone would lose. Where any of this is not yet so, the `@AI Chat - Report` says why.
+`@The User` recognizes the direction they want for this `@Concept` at each `@Horizon`. The `@Charter` meets `@Horizon Standard` and would still guide the work if the implementation changed. Where a question remains, the `@AI Chat - Report` says what still needs deciding.
 
 ---
 

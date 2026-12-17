@@ -2,15 +2,9 @@
 
 ---
 
-## Subject
-
-Each rule here is said of a `@Cultivar`, and holds the same of a `@Cultivar Feature` and of a `@Grove`.
-
----
-
 ## Width
 
-The four altitudes describe one `@Cultivar`. Where Dream calls for a different underlying issue, or a different ownership boundary, that is a decision about Framing.
+The four altitudes describe one `@Concept`. Where Dream calls for a different underlying issue, or a different ownership boundary, that is a decision about Framing.
 
 ---
 
@@ -70,33 +64,33 @@ The sentence pins the *kind* of help. It lists no parts, and names neither the f
 
 ### Complete Operating State
 
-No core step is left for the consumer to invent. Complete is scoped by the promise of the `@Cultivar`, and not by everything it might ever become: a foundation need not contain every application library, and an internal product need not be public.
+No core step is left for the consumer to invent. Complete is scoped by the promise of the `@Concept`, and not by everything it might ever become: a foundation need not contain every application library, and an internal product need not be public.
 
 ### Complete, Not Perfect
 
 Production can contain friction, defects, awkward edges, human approvals, and future improvements. Those imperfections do not leave the promise unfinished.
 
-Human involvement is not evidence of incompleteness. A `@Cultivar` can understand and act across the whole of its work while judgment, approval, platform limits, or collaboration keep a person in control.
+Human involvement is not evidence of incompleteness. A `@Concept` can understand and act across the whole of its work while judgment, approval, platform limits, or collaboration keep a person in control.
 
 ### Target, Not Status
 
-Production is the correct complete operating state for the `@Cultivar`, whether or not the `@Cultivar` meets it today. A truthful Production can expose substantial missing work.
+Production is the correct complete operating state for the `@Concept`, whether or not the `@Concept` meets it today. A truthful Production can expose substantial missing work.
 
 ### Standing Bar for Shipping
 
-When a change breaks the promise, the `@Cultivar` has fallen below Production until the promise is restored.
+When a change breaks the promise, the `@Concept` has fallen below Production until the promise is restored.
 
 ### Qualitative Language
 
-Subjective language is load-bearing. Words such as "easy," "clean," "dependable," "trusted," "adaptable," "right," and "coherent" ask for judgment in the current context and uses of the `@Cultivar`. Each is chosen for the consumers, uses, failures, and changes the `@Cultivar` actually expects.
+Subjective language is load-bearing. Words such as "easy," "clean," "dependable," "trusted," "adaptable," "right," and "coherent" ask for judgment in the current context and uses of the `@Concept`. Each is chosen for the consumers, uses, failures, and changes the `@Concept` actually expects.
 
 ### The Full Promise Is Visible
 
-The statement makes clear what enters, who or what uses the `@Cultivar`, what complete outcome leaves, and any transfer central to the promise. It need not enumerate every internal step.
+The statement makes clear what enters, who or what uses the `@Concept`, what complete outcome leaves, and any transfer central to the promise. It need not enumerate every internal step.
 
-Named stages can establish the span of the promise without prescribing its implementation. The audience or consumer promise comes first, and machinery explains how the `@Cultivar` sustains it only when that boundary would otherwise be unclear.
+Named stages can establish the span of the promise without prescribing its implementation. The audience or consumer promise comes first, and machinery explains how the `@Concept` sustains it only when that boundary would otherwise be unclear.
 
-Normal failure belongs to the promise where trust requires it. Recurring work does not fail invisibly, changing data remains recoverable, and continuity survives each transfer the `@Cultivar` promises.
+Normal failure belongs to the promise where trust requires it. Recurring work does not fail invisibly, changing data remains recoverable, and continuity survives each transfer the `@Concept` promises.
 
 ### Journey, Not Inventory
 
@@ -106,21 +100,21 @@ A component list can contain the right span in the wrong form. A claim such as "
 
 ### Ready for Its Intended Consumers
 
-Minimum Working State can be useful to one local consumer. Production accounts for the real consumer set implied by Framing: other humans, multiple applications, multiple parents, or another relationship specific to the `@Cultivar`.
+Minimum Working State can be useful to one local consumer. Production accounts for the real consumer set implied by Framing: other humans, multiple applications, multiple parents, or another relationship specific to the `@Concept`.
 
-A `@Cultivar` need not serve every kind of consumer. A language base works across language layers, shared infrastructure across each `@Cultivar` that consumes it, and a product across the audience experience it promises.
+A `@Concept` need not serve every kind of consumer. A language base works across language layers, shared infrastructure across each `@Cultivar` that consumes it, and a product across the audience experience it promises.
 
 ### Complete Ownership Boundary
 
-Completeness does not mean centralizing the whole of the work in one `@Cultivar`. A shared foundation owns the common concerns completely, while the consuming application owns what is genuinely its own. A service boundary absorbs its external machinery without taking ownership of the consumer's product.
+Completeness does not mean centralizing the whole of the work in one `@Concept`. A shared foundation owns the common concerns completely, while the consuming application owns what is genuinely its own. A service boundary absorbs its external machinery without taking ownership of the consumer's product.
 
-The statement can span a transfer between one `@Cultivar` and another when the transfer itself is part of the promise. It remains clear what this `@Cultivar` carries, and where the responsibility of another begins.
+The statement can span a transfer between one `@Concept` and another when the transfer itself is part of the promise. It remains clear what this `@Concept` carries, and where the responsibility of another begins.
 
-### Particular to the `@Cultivar`
+### Particular to the `@Concept`
 
-Production preserves the issue of Framing at the scale of shipping. Swapping its nouns does not produce an equally valid Production for a different `@Cultivar`.
+Production preserves the issue of Framing at the scale of shipping. Swapping its nouns does not produce an equally valid Production for a different `@Concept`.
 
-One `@Cultivar` structurally similar to another can still have a different meaning of completeness: storage must survive data change, scheduling must survive operational failure, a language floor must fit its consumers, and a coordinator must preserve the relationships it governs.
+One `@Concept` structurally similar to another can still have a different meaning of completeness: storage must survive data change, scheduling must survive operational failure, a language floor must fit its consumers, and a coordinator must preserve the relationships it governs.
 
 ---
 
@@ -130,9 +124,9 @@ One `@Cultivar` structurally similar to another can still have a different meani
 
 More coverage, fewer defects, another consumer, and unfinished capability belong to Production.
 
-### Particular to the `@Cultivar`
+### Particular to the `@Concept`
 
-Dream is particular enough that swapping one `@Cultivar - Name` for another does not preserve the statement.
+Dream is particular enough that swapping one `@Concept - Name` for another does not preserve the statement.
 
 ### A Generative Tension
 
@@ -148,11 +142,11 @@ Lending disappears as a chore without disappearing from view.
 
 Dream often makes machinery stop competing with the work. The disappearance preserves intent, legibility, control, and ownership.
 
-Autonomy is a valid Dream when the `@Cultivar` carries the judgment needed to act well, which is enough to choose and deliver good work. Human absence or automation alone is not.
+Autonomy is a valid Dream when the `@Concept` carries the judgment needed to act well, which is enough to choose and deliver good work. Human absence or automation alone is not.
 
 ### Image Must Earn Its Place
 
-Metaphor is optional. An image is used when it compresses the true aspiration of the `@Cultivar` and continues to produce accurate decisions. Plain qualitative language is better than a decorative slogan.
+Metaphor is optional. An image is used when it compresses the true aspiration of the `@Concept` and continues to produce accurate decisions. Plain qualitative language is better than a decorative slogan.
 
 An image does not license a false ownership model.
 
@@ -160,7 +154,7 @@ An image does not license a false ownership model.
 
 ##### Bad
 
-Do not let the image claim what the `@Cultivar` does not own.
+Do not let the image claim what the `@Concept` does not own.
 
 ```
 `@<Lending Desk>` is the library.
@@ -178,9 +172,9 @@ Dream can be unreachable, and still exerts specific pressure: it states what bec
 
 ### Intrinsic Before External
 
-Adoption, recognition, scale, speed, and automation can demonstrate full reach, and none is a sufficient aspiration by itself. They are consequences or measurements, and not the ideal character of the `@Cultivar`.
+Adoption, recognition, scale, speed, and automation can demonstrate full reach, and none is a sufficient aspiration by itself. They are consequences or measurements, and not the ideal character of the `@Concept`.
 
-The aspiration begins with the changed relationship between the `@Cultivar` and its work, consumers, or surroundings.
+The aspiration begins with the changed relationship between the `@Concept` and its work, consumers, or surroundings.
 
 ### Relationship Over Mechanism
 

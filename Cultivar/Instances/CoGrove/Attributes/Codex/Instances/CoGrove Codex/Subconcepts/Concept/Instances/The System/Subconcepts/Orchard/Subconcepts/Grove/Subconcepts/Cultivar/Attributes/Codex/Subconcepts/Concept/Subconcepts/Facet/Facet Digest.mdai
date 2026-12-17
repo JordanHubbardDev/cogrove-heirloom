@@ -6,6 +6,8 @@
 
 The `@Spec` shares the name of its `@Concept` and tells you what you can count on. To check whether a particular use of a `@Concept` follows the rules, read its `@Standard`. A `@Digest` can help when you know the rule but are unsure how it applies.
 
+To see where a `@Concept` is headed, read its `@Charter` when it has one.
+
 To see how a file is laid out, look for a `@Template`. An `@Example` shows what the finished file looks like.
 
 The `@Executable Wrapper` tells a caller how to use an `@Executable`, what to supply and what to expect in return.
@@ -95,6 +97,12 @@ The `@Spec` also says, "The title is on the cover, so the `@<Book>` has a title.
 ##### A `@Threshold` Sits Inline
 
 A `@Threshold` sits inside a file of the `@Concept` whose decision it gates. That file is most often the `@Standard`.
+
+#### `@Charter`
+
+"What would it take to fulfill the promise?"
+
+A `@Spec` can promise that a `@<Library>` lends books. The `@Charter` might say that a neighbor can borrow a book even when the library has only one shelf, that every resident can get a book from any branch when the service is complete, and that someday getting the right book could be as easy as asking a friend.
 
 #### `@Narrative`
 
@@ -216,4 +224,4 @@ A `@Facet` at this level sits outside the `@Facet Standard - Hierarchy`.
 
 A `@Scratch` holds working notes beside the `@Spec`. 
 
-Important information that does not fit any `@Facet - Schema` may go in one. 
+Important information that does not fit any `@Facet - Schema` may go in one.
