@@ -274,21 +274,18 @@ class _Orchard:
 
 	@property
 	def heirloom(self) -> Path:
-		return self.orchard / "Heirloom"
+		return orchard_py_module.heirloom_folder(self.orchard)
 
 	@property
 	def sandbox(self) -> Path:
-		return self.orchard / "Groves/Sandbox"
+		return orchard_py_module.groves_folder(self.orchard) / "Sandbox"
 
 
 # The `@Orchard` as the Scenario tells it.
 @pytest.fixture
-def orchard(tmp_path: Path) -> _Orchard:
+def orchard(tmp_path: Path, stage_orchard) -> _Orchard:
 	staged = _Orchard(orchard=tmp_path / "home/robin/Orchard")
-	for grove in (staged.heirloom, staged.sandbox):
-		grove.mkdir(parents=True)
-		for marker in orchard_py_module.GROVE_MARKERS:
-			(grove / marker).write_text("", encoding="utf-8")
+	stage_orchard(staged.orchard, ("Sandbox",))
 	return staged
 
 

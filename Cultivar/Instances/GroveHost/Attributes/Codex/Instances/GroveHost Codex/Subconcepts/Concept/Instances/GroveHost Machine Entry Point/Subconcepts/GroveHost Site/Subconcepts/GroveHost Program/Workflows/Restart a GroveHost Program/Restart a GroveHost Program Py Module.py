@@ -7,21 +7,13 @@ import operating_system_service_py_module
 import orchard_py_module
 
 
-def _grove_named(orchard: Path, *, name: str) -> Path:
-	groves = orchard_py_module.orchard_groves(orchard)
-	target = next((folder for folder in groves if folder.name == name), None)
-	if target is None:
-		raise ValueError(f"{orchard} holds no `@Grove` named `{name}`: {', '.join(folder.name for folder in groves)}")
-	return target
-
-
 def restart_grovehost_program(
 	*,
 	orchard: Path,
 	primary_grove: str,
 	run: Callable[..., subprocess.CompletedProcess[str]] | None = None,
 ) -> dict:
-	target = _grove_named(orchard, name=primary_grove)
+	target = orchard_py_module.grove_named(orchard, name=primary_grove)
 	kind = grovehost_program_py_module.service_kind(orchard)
 	if not operating_system_service_py_module.service_is_kept(kind, grove=target):
 		raise ValueError(

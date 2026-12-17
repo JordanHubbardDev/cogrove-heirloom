@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 import py_bootstrap
+import orchard_py_module
 import grovehost_arrival_py_module
 
 
@@ -16,8 +17,8 @@ _UNIT = "grovehost-program@Bakery.service"
 
 class _Served:
 	def __init__(self, orchard: Path) -> None:
-		self.heirloom = orchard / "Heirloom"
-		self.bakery = orchard / "Groves/Bakery"
+		self.heirloom = orchard_py_module.heirloom_folder(orchard)
+		self.bakery = orchard_py_module.groves_folder(orchard) / "Bakery"
 		self.entry_point = True
 		self.unit: str | None = None
 		self.started: list[str] = []

@@ -118,9 +118,81 @@ Path
 
 ---
 
+## groves_folder
+
+Where a new `@Grove` is planted or cloned in `orchard`. Append its `@Grove - Name` to get the destination. The folder need not exist.
+
+### Use
+
+```
+groves_folder(
+	<orchard>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `orchard_place` and `orchard_of` return it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
+## charter_path
+
+Where the optional `@Charter` of `orchard` belongs (`@Orchard Standard - What the Machine Is For`). The file need not exist.
+
+### Use
+
+```
+charter_path(
+	<orchard>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `orchard_place` and `orchard_of` return it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
 ## orchard_groves
 
-Each `@Grove` of an `@Orchard`: the `@Heirloom`'s folder, then each folder inside `Groves/`, by name. Each is listed only where `is_grove` answers yes, that of the `@Heirloom` among them.
+List the `@Heirloom` first, then the immediate children of `groves_folder(orchard)` by name. Include each folder only where `is_grove` answers yes.
 
 ### Use
 
@@ -151,6 +223,59 @@ Path
 #### Type
 
 list[Path]
+
+---
+
+## grove_named
+
+Find a `@Grove` by name among those `orchard_groves` lists, including the `@Heirloom`.
+
+### Use
+
+```
+grove_named(
+	<orchard>,
+	name=<name>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `orchard_place` and `orchard_of` return it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+#### name
+
+##### Description
+
+The exact `@Folder` name of the `@Grove`.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+Path
+
+### Raises
+
+`ValueError` when no listed `@Grove` has that name. The message names the ones present.
 
 ---
 
@@ -198,7 +323,7 @@ str
 
 ## INSIDE_GROVES
 
-The place of a `@Grove` inside `Groves/`, whether it was planted or cloned.
+The place of a `@Grove` inside `groves_folder(orchard)`, whether it was planted or cloned.
 
 ### Type
 

@@ -6,6 +6,7 @@ from pathlib import Path
 
 
 import py_bootstrap
+import orchard_py_module
 
 import check_a_grove_py_module
 
@@ -199,8 +200,8 @@ def test_git_gives_a_clone_the_fetch_that_makes_each_version_control_branch_it_l
 
 
 def test_git_passes_a_heirloom_on_the_main_branch_or_the_staging_branch_and_never_on_the_dev_branch(tmp_path: Path) -> None:
-	heirloom = tmp_path / "Orchard/Heirloom"
-	planted = tmp_path / "Orchard/Groves/Sandbox"
+	heirloom = orchard_py_module.heirloom_folder(tmp_path / "Orchard")
+	planted = orchard_py_module.groves_folder(tmp_path / "Orchard") / "Sandbox"
 	for folder in (heirloom, planted):
 		folder.mkdir(parents=True)
 		_git("init", "-q", "--initial-branch=main", root=folder)

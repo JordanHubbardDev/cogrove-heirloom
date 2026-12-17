@@ -92,8 +92,8 @@ def test_validate_destination_refuses_nesting_and_clutter(tmp_path: Path) -> Non
 
 
 def test_copy_tracked_leaves_ignored_and_untracked_files_behind(tmp_path: Path) -> None:
-	source = _make_committed_grove(tmp_path / "Heirloom")
-	destination = tmp_path / "Groves/Sandbox"
+	source = _make_committed_grove(tmp_path / "Source")
+	destination = tmp_path / "Copies/Sandbox"
 	copied = create_a_grove_py_module.copy_tracked(source=source, destination=destination)
 	assert copied == 5
 	assert (destination / "tracked.txt").read_text(encoding="utf-8") == "kept"
@@ -105,7 +105,7 @@ def test_copy_tracked_leaves_ignored_and_untracked_files_behind(tmp_path: Path) 
 
 
 def test_require_clean_refuses_untracked_and_modified_but_not_ignored(tmp_path: Path) -> None:
-	source = _make_committed_grove(tmp_path / "Heirloom")
+	source = _make_committed_grove(tmp_path / "Source")
 	(source / "untracked.txt").rename(source / "in progress.txt")
 	with pytest.raises(create_a_grove_py_module.CreateAGroveError, match=r"\?\? in progress\.txt"):
 		create_a_grove_py_module._require_clean(source)
@@ -233,9 +233,9 @@ def test_plant_is_given_no_origin_and_names_its_source_upstream(tmp_path: Path, 
 
 
 def test_plant_from_the_heirloom_names_no_upstream(tmp_path: Path, monkeypatch) -> None:
-	heirloom = _make_committed_grove(tmp_path / "Orchard/Heirloom")
-	sandbox = tmp_path / "Orchard/Groves/Sandbox"
-	sandbox.parent.mkdir()
+	heirloom = _make_committed_grove(orchard_py_module.heirloom_folder(tmp_path / "Orchard"))
+	sandbox = orchard_py_module.groves_folder(tmp_path / "Orchard") / "Sandbox"
+	sandbox.parent.mkdir(parents=True)
 	_plant(heirloom, sandbox=sandbox, monkeypatch=monkeypatch)
 	assert _read("remote", root=sandbox) == ""
 
@@ -410,8 +410,8 @@ def test_plant_refuses_a_name_that_makes_no_hostname(tmp_path: Path) -> None:
 
 
 def test_plant_refuses_a_hostname_another_grove_of_the_orchard_holds(tmp_path: Path) -> None:
-	heirloom = _make_committed_grove(tmp_path / "Orchard/Heirloom").resolve()
-	groves = heirloom.parent / "Groves"
+	heirloom = _make_committed_grove(orchard_py_module.heirloom_folder(tmp_path / "Orchard")).resolve()
+	groves = orchard_py_module.groves_folder(tmp_path / "Orchard")
 	planted = _make_grove(groves / "Tea Shop")
 	for name, holder in (("heirloom", heirloom), ("tea_shop", planted), ("TEA-SHOP", planted)):
 		with pytest.raises(
@@ -423,17 +423,17 @@ def test_plant_refuses_a_hostname_another_grove_of_the_orchard_holds(tmp_path: P
 
 
 def test_plant_goes_ahead_past_a_folder_of_its_hostname_that_is_no_grove(tmp_path: Path, monkeypatch) -> None:
-	heirloom = _make_committed_grove(tmp_path / "Orchard/Heirloom")
+	heirloom = _make_committed_grove(orchard_py_module.heirloom_folder(tmp_path / "Orchard"))
 	# A folder left in `@Orchard Groves`, with a file in it and neither marker.
-	leftover = tmp_path / "Orchard/Groves/tea_shop"
+	leftover = orchard_py_module.groves_folder(tmp_path / "Orchard") / "tea_shop"
 	leftover.mkdir(parents=True)
 	(leftover / "tracked.txt").write_text("kept", encoding="utf-8")
-	planted = _plant(heirloom, sandbox=tmp_path / "Orchard/Groves/Tea Shop", monkeypatch=monkeypatch)
+	planted = _plant(heirloom, sandbox=orchard_py_module.groves_folder(tmp_path / "Orchard") / "Tea Shop", monkeypatch=monkeypatch)
 	assert planted["name"] == "Tea Shop"
 
 
 def test_plant_refuses_a_grove_at_the_destination_as_a_folder_in_the_way(tmp_path: Path) -> None:
-	heirloom = _make_committed_grove(tmp_path / "Orchard/Heirloom")
-	standing = _make_grove(tmp_path / "Orchard/Groves/Sandbox")
+	heirloom = _make_committed_grove(orchard_py_module.heirloom_folder(tmp_path / "Orchard"))
+	standing = _make_grove(orchard_py_module.groves_folder(tmp_path / "Orchard") / "Sandbox")
 	with pytest.raises(create_a_grove_py_module.CreateAGroveError, match="exists and is not empty"):
 		create_a_grove_py_module.plant(standing, source=heirloom)

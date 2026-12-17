@@ -33,7 +33,7 @@ import orchard_py_module
 # link to its own.
 def test_the_directory_lists_each_grove_with_its_address(orchard: Path) -> None:
 	_sync(orchard, address="localhost")
-	assert orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard / "Heirloom") == {
+	assert orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard_py_module.heirloom_folder(orchard)) == {
 		"groves": [
 			{"name": "Heirloom", "address": "http://heirloom.localhost"},
 			{"name": "Bakery", "address": "http://bakery.localhost"},
@@ -53,7 +53,7 @@ def test_the_directory_lists_each_grove_with_its_address(orchard: Path) -> None:
 # address that `@Remote Machine` serves its `@Grove` under.
 def test_each_address_is_the_one_this_machine_serves(orchard: Path) -> None:
 	_sync(orchard, address="noors-orchard.example")
-	listed = orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard / "Heirloom")
+	listed = orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard_py_module.heirloom_folder(orchard))
 	assert [grove["address"] for grove in listed["groves"]] == [
 		"https://heirloom.noors-orchard.example",
 		"https://bakery.noors-orchard.example",
@@ -65,18 +65,18 @@ def test_each_address_is_the_one_this_machine_serves(orchard: Path) -> None:
 # serves it has run, which `@Create a Grove` runs.
 def test_a_grove_created_today_is_listed_once_the_sync_serves_it(orchard: Path) -> None:
 	_sync(orchard, address="localhost")
-	_plant(orchard / "Groves/Seed Swap")
+	_plant(orchard_py_module.groves_folder(orchard) / "Seed Swap")
 	seed_swap = {"name": "Seed Swap", "address": "http://seed-swap.localhost"}
-	assert seed_swap not in orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard / "Heirloom")["groves"]
+	assert seed_swap not in orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard_py_module.heirloom_folder(orchard))["groves"]
 	_sync(orchard, address="localhost")
-	assert seed_swap in orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard / "Heirloom")["groves"]
+	assert seed_swap in orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard_py_module.heirloom_folder(orchard))["groves"]
 
 
 # The list holds the address of each `@Grove` alone, and the route passes on a
 # name and a link, which is all the page shows.
 def test_the_route_passes_on_a_name_and_an_address_alone(orchard: Path) -> None:
 	_sync(orchard, address="localhost")
-	listed = orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard / "Heirloom")
+	listed = orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard_py_module.heirloom_folder(orchard))
 	assert list(listed) == ["groves"]
 	assert all(sorted(grove) == ["address", "name"] for grove in listed["groves"])
 
@@ -84,9 +84,9 @@ def test_the_route_passes_on_a_name_and_an_address_alone(orchard: Path) -> None:
 # ...But a `@Grove` cloned by a raw `git clone` has a name that makes no hostname, and it is
 # listed with no address to link to.
 def test_a_grove_whose_name_makes_no_hostname_has_no_address(orchard: Path) -> None:
-	_plant(orchard / "Groves/Café")
+	_plant(orchard_py_module.groves_folder(orchard) / "Café")
 	_sync(orchard, address="localhost")
-	listed = orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard / "Heirloom")
+	listed = orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard_py_module.heirloom_folder(orchard))
 	assert {"name": "Café", "address": None} in listed["groves"]
 
 
@@ -95,7 +95,7 @@ def test_a_grove_whose_name_makes_no_hostname_has_no_address(orchard: Path) -> N
 def test_a_grove_with_no_list_is_refused(orchard: Path) -> None:
 	_sync(orchard, address="localhost")
 	with pytest.raises(ValueError, match="holds no list of the `@Grove`s of its `@Orchard`") as refused:
-		orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard / "Groves/Bakery")
+		orchard_directory_web_builder_site_py_module.get_groves({}, root=orchard_py_module.groves_folder(orchard) / "Bakery")
 	assert "Sync a GroveHost Machine Entry Point" in str(refused.value)
 
 
@@ -133,8 +133,5 @@ def _sync(orchard: Path, *, address: str) -> None:
 
 
 @pytest.fixture
-def orchard(tmp_path: Path) -> Path:
-	staged = tmp_path / "Orchard"
-	for grove in ("Heirloom", "Groves/Bakery", "Groves/Reading List"):
-		_plant(staged / grove)
-	return staged
+def orchard(tmp_path: Path, stage_orchard) -> Path:
+	return stage_orchard(tmp_path / "Orchard", ("Bakery", "Reading List"))

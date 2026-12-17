@@ -28,7 +28,6 @@ import work_grove_py_module
 _BUNDLE_RELATIVE = ".cache/start-a-session.json"
 _TENDED_CODEBASES_RELATIVE = "Tended Codebases"
 _README = "README.md"
-_ORCHARD_CHARTER = "Orchard Charter.mdai"
 _GROVE_CHARTER = "Grove Charter"
 _WORK_GROVE = "work_grove"
 _TRIAL_WORK_GROVE = "trial_work_grove"
@@ -110,7 +109,7 @@ def _raised_problems() -> list[str]:
 
 def _bundle_orchard_charter(orchard: Path, *, files: dict[str, str], warnings: list[str]) -> None:
 	# The `@Orchard - Repository` holds this file outside the reach of the `@System Probe` of any `@Grove`.
-	path = orchard / _ORCHARD_CHARTER
+	path = orchard_py_module.charter_path(orchard)
 	try:
 		text = path.read_text(encoding="utf-8")
 	except FileNotFoundError:
