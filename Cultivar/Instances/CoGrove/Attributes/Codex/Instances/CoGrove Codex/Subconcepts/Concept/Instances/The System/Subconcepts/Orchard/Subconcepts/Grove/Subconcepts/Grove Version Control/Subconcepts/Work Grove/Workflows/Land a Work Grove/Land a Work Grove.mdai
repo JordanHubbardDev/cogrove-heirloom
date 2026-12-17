@@ -6,7 +6,7 @@ Make the `@Landing` from inside the finished `@Work Grove`, leaving the `@Grove 
 
 ## What the `@Staging Branch` Brought
 
-In the `@Work Grove`, the `@Agent` completes any work the changes from `@Bring Staging In` require under `@Grove Version Control Standard - Left Undone by a Merge` before the `@Quality Gate` runs.
+Changes from `@Bring Staging In` may require work listed under `@Grove Version Control Standard - Left Undone by a Merge`. Before the `@Quality Gate` runs, the `@Agent` completes any work the merge left undone in the `@Work Grove`.
 
 ---
 

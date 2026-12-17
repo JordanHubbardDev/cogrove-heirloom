@@ -58,7 +58,7 @@ For an event reminder, give the key of an Attending `@DaySteward Event` that has
 
 #### minutes_before
 
-With `event_key`, give `minutes_before` as a whole number of 0 or more to fire the reminder that many minutes before the event starts.
+To count back from the start of an event, supply `event_key` and set `minutes_before` to a whole number of minutes, 0 or more.
 
 #### fires_at
 

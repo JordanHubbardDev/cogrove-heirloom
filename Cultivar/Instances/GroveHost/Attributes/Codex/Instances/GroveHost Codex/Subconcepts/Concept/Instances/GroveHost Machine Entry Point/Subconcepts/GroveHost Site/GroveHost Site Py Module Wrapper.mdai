@@ -103,7 +103,7 @@ Each dictionary has the keys `{ "grove", "root", "address", "served", "reason", 
 
 `grove` is the folder name of the `@Grove` and `root` is the path to that folder. The `address` is `http://<name>.localhost` or `https://<name>.<domain>`, or `None` if the name cannot form a hostname.
 
-`served` indicates whether `@GroveHost` can serve the `@Grove` as declared. For a served `@Grove`, `folder` is the path to the declared folder or, when no folder is declared, to the folder in the `@Heirloom` that contains the `@GroveHost Site - Assets Table - Placeholder Page`. For an unserved `@Grove`, `folder` is `None` and `reason` explains why.
+`served` indicates whether `@GroveHost` can serve the `@Grove` as declared. When `served` is true, `folder` points to the declared folder or, by default, to the folder in the `@Heirloom` that contains the `@GroveHost Site - Assets Table - Placeholder Page`. When `served` is false, `folder` is `None` and `reason` explains why.
 
 `password` indicates only whether the `@Grove` requires a password.
 
