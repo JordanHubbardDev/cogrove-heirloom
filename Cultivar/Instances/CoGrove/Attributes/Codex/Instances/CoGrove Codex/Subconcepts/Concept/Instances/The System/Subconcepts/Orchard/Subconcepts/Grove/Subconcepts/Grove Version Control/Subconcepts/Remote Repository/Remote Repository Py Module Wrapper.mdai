@@ -12,7 +12,7 @@ import remote_repository_py_module
 
 ## open_remote
 
-Returns the GitHub owner, name and sign-in token for the `@Remote Repository` of this `@Grove`. `open_remote` reads the owner and name from the `origin` address exactly as stored in git. It uses `@Remote Repository - The Token`, which `gh auth token` returns for `github.com`. The call reads only from this `@Machine` and sends nothing.
+`open_remote` returns the GitHub owner, name and sign-in token for the `@Remote Repository` of this `@Grove`. The owner and name come from the `origin` address exactly as stored in git. For `@Remote Repository - The Token`, `open_remote` uses the value `gh auth token` returns for `github.com`. The call reads only from this `@Machine` and sends nothing.
 
 ### Use
 
@@ -28,13 +28,13 @@ github_forge_py_module.Remote
 
 ### Raises
 
-`NotGitHub` if the `origin` address is outside `github.com`. `NoToken` if `gh` is missing from PATH or fails to return a single token for `github.com`, as when signed out. The `NoToken` message includes `LOGIN_LINE`.
+`open_remote` raises `NotGitHub` for an `origin` address outside `github.com`. If `gh` is missing from PATH or fails to return a single token for `github.com`, as when signed out, `open_remote` raises `NoToken` with `LOGIN_LINE` in the message.
 
 ---
 
 ## signed_in
 
-Returns whether `gh auth status` succeeds for `github.com`. Because `gh` checks with GitHub, the result is false if GitHub no longer accepts the login. The result is also false if `gh` is missing from PATH or does not respond within 20 seconds. `signed_in` prints nothing.
+`signed_in` returns whether `gh auth status` succeeds for `github.com` and prints nothing. Because `gh` checks with GitHub, `signed_in` returns false if GitHub no longer accepts the login. The result is also false if `gh` is missing from PATH or does not respond within 20 seconds.
 
 ### Use
 
@@ -52,7 +52,7 @@ bool
 
 ## create_repository
 
-Creates a private `@Remote Repository` named `name` on the account that owns the token for this `@Grove`. Returns a `@GitHub Forge Py Module Wrapper - Remote` with the owner from GitHub's response. The call requests a private `@Remote Repository` and rejects a response that does not confirm it is private. Local git settings stay unchanged. The call neither adds `origin` nor pushes anything.
+`create_repository` creates a private `@Remote Repository` named `name` on the account that owns the token for this `@Grove` and returns a `@GitHub Forge Py Module Wrapper - Remote` with the owner from GitHub's response. The call requests a private `@Remote Repository` and rejects a response that does not confirm it is private. `create_repository` leaves local git settings unchanged, adds no `origin` and pushes nothing.
 
 ### Use
 
@@ -90,7 +90,7 @@ github_forge_py_module.Remote
 
 ## set_merge_settings
 
-Applies `@Remote Repository - How It Is Set`. The settings allow merge commits, disable squash and rebase merges and delete the `@Staging Changeset - Branch` after its `@Staging Pull Request` merges. `set_merge_settings` reads the current settings first and sends an update only if needed. After an update, it verifies the settings in GitHub's response.
+`set_merge_settings` applies `@Remote Repository - How It Is Set` to allow merge commits, disable squash and rebase merges and delete the `@Staging Changeset - Branch` after its `@Staging Pull Request` merges. After reading the current settings, `set_merge_settings` sends an update only if needed and verifies any update in GitHub's response.
 
 ### Use
 
@@ -128,7 +128,7 @@ bool
 
 ## check_make_a_landing_access
 
-Checks whether the token lets `@Make a Landing` read `@Staging Pull Request`s and runs of the `@Remote Quality Gate` on GitHub. The checks change nothing. They make no attempt to write, so they cannot establish whether the token can open or merge a `@Staging Pull Request`.
+`check_make_a_landing_access` checks whether the token lets `@Make a Landing` read `@Staging Pull Request`s and runs of the `@Remote Quality Gate` on GitHub. The checks change nothing and attempt no writes, so they cannot establish whether the token can open or merge a `@Staging Pull Request`.
 
 ### Use
 
@@ -152,7 +152,7 @@ github_forge_py_module.Remote
 
 ### Returns
 
-Each read has an entry with `reads`, `ok`, `said` and `permission`. The value of `reads` is "any `@Staging Pull Request`" or "the runs of the `@Remote Quality Gate`". If `ok` is false, `said` contains the refusal message and `permission` names the permission GitHub specified for the call. Both fields are null on success. An unreachable GitHub also produces an entry with `ok` false.
+Each read has an entry with `reads`, `ok`, `said` and `permission`. The value of `reads` is "any `@Staging Pull Request`" or "the runs of the `@Remote Quality Gate`". If `ok` is false, `said` contains the refusal message and `permission` names the permission GitHub specified for the call. On success, `said` and `permission` are both null. An unreachable GitHub also produces an entry with `ok` false.
 
 #### Type
 
@@ -336,7 +336,7 @@ str
 
 ## behind_by
 
-Returns GitHub's count of commits on the `@Staging Branch` missing from `commit`. A count of `0` means none are missing. The `@Remote Repository` must already contain `commit`.
+`behind_by` returns GitHub's count of commits on the `@Staging Branch` missing from `commit`, with `0` meaning none are missing. The `@Remote Repository` must already contain `commit`.
 
 ### Use
 
@@ -381,7 +381,7 @@ int
 
 ## open_staging_pull_request
 
-Opens a `@Staging Pull Request` on the `@Remote Repository` for the `@Staging Changeset - Branch` named `name`. If one is already open, the call updates it instead. In either case, `title` supplies the title and `summary` supplies the body.
+`open_staging_pull_request` opens a `@Staging Pull Request` on the `@Remote Repository` for the `@Staging Changeset - Branch` named `name` or updates the existing `@Staging Pull Request` if one is already open. In either case, `title` supplies the title and `summary` supplies the body.
 
 ### Use
 
@@ -446,7 +446,7 @@ dict
 
 ## read_remote_quality_gate
 
-Reads the `@Remote Quality Gate` once without waiting. `read_remote_quality_gate` checks the run triggered by the push of the commit to the `@Staging Branch`. `wait_for_remote_quality_gate` checks the run triggered by the `@Staging Pull Request` for a `@Staging Changeset`.
+`read_remote_quality_gate` reads the `@Remote Quality Gate` once without waiting, checking the run triggered by the push of the commit to the `@Staging Branch`. `wait_for_remote_quality_gate` checks the run triggered by the `@Staging Pull Request` for a `@Staging Changeset`.
 
 ### Use
 
@@ -483,7 +483,7 @@ str
 
 ### Returns
 
-The fields `state`, `run`, `conclusion` and `failed_steps` have the same meanings as in `wait_for_remote_quality_gate`, with two differences. If the `@Remote Repository` has no run for the commit, `state` is `missing`. If the run has yet to finish, `state` is `running`.
+The fields `state`, `run`, `conclusion` and `failed_steps` have the same meanings as in `wait_for_remote_quality_gate`, with two differences. The value of `state` is `missing` when the `@Remote Repository` has no run for the commit and `running` when the run has yet to finish.
 
 #### Type
 
@@ -497,7 +497,7 @@ dict
 
 ## wait_for_remote_quality_gate
 
-Checks the `@Remote Quality Gate` run for `commit` every 10 seconds and reports the outcome. If no run appears within 60 seconds, `wait_for_remote_quality_gate` closes and reopens the `@Staging Pull Request` once. If no run appears within another 120 seconds, the wait ends. The overall wait never exceeds the time limit in `@Remote Quality Gate - When It Runs`.
+`wait_for_remote_quality_gate` checks the `@Remote Quality Gate` run for `commit` every 10 seconds and reports the outcome. If no run appears within 60 seconds, `wait_for_remote_quality_gate` closes and reopens the `@Staging Pull Request` once. The wait ends if no run appears within another 120 seconds. The overall wait never exceeds the time limit in `@Remote Quality Gate - When It Runs`.
 
 `wait_for_remote_quality_gate` writes one line to stderr when the wait begins, one when the run appears and one when it reopens the `@Staging Pull Request`.
 
@@ -551,7 +551,7 @@ str
 
 `state`, `reopened`, `run`, `conclusion` and `failed_steps`.
 
-The value of `state` is `green` for a successful run and `red` for any other completed run. If no run appeared, `state` is `not_started`. If the run was still in progress when the wait ended, `state` is `running`.
+The value of `state` is `green` for a successful run and `red` for any other completed run. When the wait ends, `state` is `not_started` if no run appeared or `running` if the run is still in progress.
 
 `reopened` indicates whether the `@Staging Pull Request` was closed and reopened. `run` is the GitHub address of the run or null if there is no address. `conclusion` is the outcome GitHub reports or null if there is no outcome.
 
