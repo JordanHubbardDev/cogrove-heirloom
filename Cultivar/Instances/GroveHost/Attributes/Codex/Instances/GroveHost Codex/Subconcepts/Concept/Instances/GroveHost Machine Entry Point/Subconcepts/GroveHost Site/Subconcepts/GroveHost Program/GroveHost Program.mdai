@@ -8,11 +8,11 @@ Allows live read and write to the `@Grove` from outside it, over the web.
 
 ### Runs What a `@Grove` Declares
 
-`@GroveHost` runs the service exactly as its `@Grove` declares it. `@GroveHost` knows nothing of what the service does. A `@Grove` that declares no service runs no `@GroveHost Program`.
+`@GroveHost` knows nothing about what the service does but runs it exactly as its `@Grove` declares it. A `@Grove` that declares no service runs no `@GroveHost Program`.
 
 ### Kept Running
 
-A `@GroveHost Program` stays up with no one tending it. It comes back when it stops and when the `@Machine` restarts, and on a `@Remote Machine` it runs with no one logged in.
+A `@GroveHost Program` stays up unattended and comes back when it stops or the `@Machine` restarts. On a `@Remote Machine`, a `@GroveHost Program` runs with no one logged in.
 
 ---
 

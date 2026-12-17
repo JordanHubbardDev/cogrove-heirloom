@@ -4,7 +4,7 @@
 
 ## Declaration
 
-A `@Grove` holds one `@GroveHost Program - Declaration`. The declaration lists the `pycli` name of one `@Py Service`, its startup arguments and the port assigned to the `@GroveHost Program`. A stub declares no `@GroveHost Program`.
+A `@Grove` holds one `@GroveHost Program - Declaration` listing the `pycli` name of one `@Py Service`, its startup arguments and the port assigned to the `@GroveHost Program`. A stub declares no `@GroveHost Program`.
 
 A `@Cultivar` that runs a `@GroveHost Program` declares it for the `@Grove`.
 
@@ -20,13 +20,13 @@ The service name must follow the `pycli` pattern `<name>_py_service` and the por
 
 ## Service
 
-The `@GroveHost Machine Entry Point` forwards each request under `/api/` to the port of the `@GroveHost Program`. For every other request, the `@GroveHost Machine Entry Point` serves the `@GroveHost Site` of the `@Grove`.
+The `@GroveHost Machine Entry Point` forwards requests under `/api/` to the port of the `@GroveHost Program` and serves the `@GroveHost Site` of the `@Grove` for every other request.
 
 Each service must follow these rules because `@GroveHost` does not enforce them.
 
 ### This `@Machine` Alone
 
-The service starts with its declared arguments followed by `--port` and the port number. The service listens on that port only at `127.0.0.1`. A request sent directly to the port bypasses the `@GroveHost Machine Entry Point` and its password check. If the service listens on another address, anyone who can reach that address can use the service.
+The service starts with its declared arguments followed by `--port` and the port number. The service listens on that port only at `127.0.0.1` because a request sent directly to the port bypasses the `@GroveHost Machine Entry Point` and its password check. If the service listens on another address, anyone who can reach that address can use the service.
 
 ### The Path Whole
 
@@ -34,7 +34,7 @@ The service answers requests under `/api/` and receives each path unchanged, inc
 
 ### The Password in a Header
 
-If a `@Grove` requires a password, each request reaches the service with the password in the `Authorization` header. The service therefore logs no headers.
+If a `@Grove` requires a password, each request reaches the service with the password in the `Authorization` header, so the service logs no headers.
 
 ### Its Own Bounds
 
@@ -44,9 +44,9 @@ The service limits how often a `@Visitor` can send requests because the `@GroveH
 
 ## Unit
 
-Each `@GroveHost Program - Unit` is an `@Operating System Service`. All `@GroveHost Program`s in an `@Orchard` share one `@Operating System Service - Kind`. Each unit uses the `@Grove`'s own Python to run its `py_entry.py`. The `@Operating System Service - Words` are the service name, each argument, then `--port` and the port number.
+Each `@GroveHost Program - Unit` is an `@Operating System Service` that uses the `@Grove`'s own Python to run its `py_entry.py`. All `@GroveHost Program`s in an `@Orchard` share one `@Operating System Service - Kind`. The `@Operating System Service - Words` are the service name, each argument, then `--port` and the port number.
 
-`@Sync a GroveHost Machine Entry Point` runs a `@GroveHost Program` for each `@Grove` that is served and declares one. The sync leaves a running `@GroveHost Program` alone if its declaration has not changed. After changing the code of a `@GroveHost Program` or a package it uses, ask for `@Restart a GroveHost Program`.
+`@Sync a GroveHost Machine Entry Point` runs a `@GroveHost Program` for each `@Grove` that is served and declares one. The sync leaves a running `@GroveHost Program` alone when its declaration is unchanged, so ask for `@Restart a GroveHost Program` after changing the code of a `@GroveHost Program` or a package it uses.
 
 To stop a `@GroveHost Program` at the next sync, leave only a stub in the `@GroveHost Program - Declaration`.
 
