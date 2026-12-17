@@ -20,7 +20,7 @@ The `@Cultivar` of a `@Language`, such as `@Py` or `@Mdai`, starts from `@LangAI
 
 #### `@Prose Standard`
 
-A statement has to change what its reader does. Being true is not enough for it to stay.
+Even a true statement belongs in a file only if it changes what the reader does.
 
 #### `@House Voice`
 
@@ -28,15 +28,15 @@ Every file reads as if the same writer wrote it, whether that was `@The User` or
 
 #### `@Code Standard`
 
-`@Code` connects directly. When something is replaced, everything that used it changes too, and nothing stays behind to redirect from the old to the new.
+`@Code` connects directly, so replacing something means changing everything that used it and leaving nothing behind to redirect from the old to the new.
 
 ### An `@Executable` Is Anything a Host Runs
 
-An interpreter runs a `@Py Script`, and an `@Agent` runs a `@Skill`. Both are `@Executable`s and use the same format to describe their inputs and results to callers.
+A `@Py Script` run by an interpreter and a `@Skill` run by an `@Agent` are both `@Executable`s and use the same format to describe their inputs and results to callers.
 
 #### The `@Executable Wrapper` Is for the Caller
 
-The host runs the `@Executable Source`. A caller reads the `@Executable Wrapper` beside it, and never needs to open the source. An `@Executable Source` with no `@Executable Wrapper` is not offered to anyone else.
+The host runs the `@Executable Source`, while the caller reads the `@Executable Wrapper` beside it and never needs to open the source. An `@Executable Source` with no `@Executable Wrapper` is not offered to anyone else.
 
 #### The `@Executable Module` Holds the Logic
 

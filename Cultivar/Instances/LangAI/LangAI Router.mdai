@@ -10,4 +10,4 @@
 
 ## Making a File Read Better
 
-`@Review Prose in a File Skill Wrapper` improves the wording without changing the meaning. Each time it rewords an `@Mdai Heading`, it updates every file that names the `@Mdai Heading`.
+`@Review Prose in a File Skill Wrapper` improves the wording without changing the meaning and updates every file that names an `@Mdai Heading` it rewords.
