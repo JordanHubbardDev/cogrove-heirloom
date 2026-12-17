@@ -12,7 +12,7 @@
 
 ## Goal
 
-Deploy the released version of this `@Grove` to its `@Remote Machine` once `@The User` approves the changes. Verify that the `@Grove` runs.
+Once `@The User` approves the changes, deploy the released version of this `@Grove` to its `@Remote Machine` and verify that the `@Grove` runs.
 
 ---
 
@@ -20,7 +20,7 @@ Deploy the released version of this `@Grove` to its `@Remote Machine` once `@The
 
 ### Identify the Server
 
-Find the connection details in the `@Artifact` for the `@Remote Machine` in this `@Grove`. If the `@Grove` lists several servers, ask `@The User` which one to update. If the `@Grove` has no such `@Artifact`, run `@Set Up a Remote Machine Skill` first.
+Find the connection details in the `@Artifact` for the `@Remote Machine` in this `@Grove`. Ask `@The User` which server to update if the `@Grove` lists several. If the `@Grove` has no such `@Artifact`, run `@Set Up a Remote Machine Skill` first.
 
 Use `ssh <name> 'bash -lc "<command line>"'` to run a `@Command - Line` on the `@Remote Machine`. If the server refuses SSH access from this `@Machine`, stop. Someone who already has access can grant it to `@The User`.
 
@@ -30,7 +30,7 @@ Use `ssh <name> 'bash -lc "<command line>"'` to run a `@Command - Line` on the `
 
 ### Make a `@Release` if Needed
 
-Run `@Make a Release Skill` if `@The User` asked for a `@Release` or wants to deploy an unreleased `@Landing` from the `@Staging Branch`. Continue even if there is nothing to release. The `@Remote Machine` may still be running an older version.
+Run `@Make a Release Skill` if `@The User` asked for a `@Release` or wants to deploy an unreleased `@Landing` from the `@Staging Branch`. The `@Remote Machine` may still be running an older version, so continue even if there is nothing to release.
 
 ### Show What Would Change
 
@@ -38,15 +38,15 @@ In the server copy of the `@Grove`, use `@Version Control - Fetch` and compare t
 
 Read each `@Dependency` on `origin/main` to see whether the `@Remote Machine` needs a newer version of a `@Command`. Tell `@The User` when an upgrade will affect other `@Grove`s on the same server.
 
-Show `@The User` the title of each `@Landing` and explain what you need to install. Wait for approval before making changes. If `@The User` already approved the same `@Landing`s in the `@Make a Release - Report` and nothing else has changed, that approval still applies.
+Show `@The User` the title of each `@Landing`, explain what you need to install and wait for approval before making changes. If `@The User` already approved the same `@Landing`s in the `@Make a Release - Report` and nothing else has changed, that approval still applies.
 
 ### Update the Server Copy
 
-Install any required `@Command` upgrades first. Otherwise the installation could fail after git updates the files, leaving the `@Grove` with new files and old packages.
+Install any required `@Command` upgrades first. Without those upgrades, the installation could fail after git updates the files, leaving the `@Grove` with new files and old packages.
 
 In the server copy of the `@Grove`, run `git merge --ff-only origin/main` on the `@Main Branch`. If git refuses, leave the server copy intact. Explain to `@The User` what changed on the server and recommend whether to bring those changes back to the `@Machine - Local` for a `@Landing` or discard them.
 
-After the update, run `pycli install_what_arrived_py_script` on the `@Remote Machine`. Resolve each step that returns a `reason`. The server copy stays on the `@Main Branch`, so leave the warning about the `@Dev Branch` alone.
+After the update, run `pycli install_what_arrived_py_script` on the `@Remote Machine` and resolve each step that returns a `reason`. The server copy stays on the `@Main Branch`, so leave the warning about the `@Dev Branch` alone.
 
 ### Verify the Deployment
 

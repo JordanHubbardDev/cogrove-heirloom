@@ -1,6 +1,6 @@
 # Sync a Remote Machine
 
-Update this `@Grove` on a `@Remote Machine` to the latest commit on the `@Main Branch`. If `@The User` wants a `@Release`, make one first.
+Update this `@Grove` on a `@Remote Machine` to the latest commit on the `@Main Branch`, making a `@Release` first if `@The User` wants one.
 
 ---
 
