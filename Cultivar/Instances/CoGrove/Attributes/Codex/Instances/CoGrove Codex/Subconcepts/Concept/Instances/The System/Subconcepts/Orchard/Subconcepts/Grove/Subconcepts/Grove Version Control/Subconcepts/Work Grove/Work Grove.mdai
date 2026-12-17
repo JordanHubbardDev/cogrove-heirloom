@@ -18,7 +18,7 @@ A `@Work Grove` keeps one task separate from all other work until it lands as a 
 
 ## Works as the `@Grove` Does
 
-An `@Agent` needs to know only which `@Work Grove` to use. The same rules apply as in the `@Grove`, with the differences listed in `@Work Grove Standard - What Differs`. Any other difference is a defect.
+An `@Agent` needs to know only which `@Work Grove` to use. A `@Work Grove` follows the same rules as the `@Grove` except for the differences listed in `@Work Grove Standard - What Differs`. Any other difference is a defect.
 
 ---
 

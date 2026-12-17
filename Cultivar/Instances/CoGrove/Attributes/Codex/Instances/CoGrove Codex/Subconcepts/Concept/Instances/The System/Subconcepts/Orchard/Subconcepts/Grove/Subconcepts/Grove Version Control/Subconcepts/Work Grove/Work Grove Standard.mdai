@@ -4,7 +4,7 @@
 
 ## `@Work Grove` Threshold
 
-Can an `@Agent` finish the work as one self-contained task in about twenty to thirty minutes? When in doubt, favor a `@Work Grove`. A small fix is Direct work. A task is also Direct work if it is too large for the `@Agent` closing the `@Work Grove` to decide which changes to bring back.
+Can an `@Agent` finish the work as one self-contained task in about twenty to thirty minutes? When in doubt, favor a `@Work Grove`. Direct work includes small fixes and tasks too large for the `@Agent` closing the `@Work Grove` to decide which changes to bring back.
 
 ---
 
@@ -42,11 +42,11 @@ An `@Agent` assigned a `@Work Grove` reads, writes, searches and commits inside 
 
 ### Paths
 
-A path from the editor points to whichever copy of the file is open. The `@Agent` uses the corresponding path inside its `@Work Grove`. `@Commit a Writeset` checks only the copy in the `@Work Grove` and succeeds even if that copy is unchanged, so an edit to the wrong copy can go unnoticed.
+A path from the editor points to whichever copy of the file is open, so the `@Agent` uses the corresponding path inside its `@Work Grove`. An edit to the wrong copy can go unnoticed because `@Commit a Writeset` checks only the copy in the `@Work Grove` and succeeds even if that copy is unchanged.
 
 ### Search
 
-The `@Agent` specifies the path of the `@Work Grove` in each search. Otherwise the search finds the copy in the `@Grove - Primary`. A search inside the `@Work Grove` may show a relative path that omits the `@Work Grove` prefix.
+The `@Agent` specifies the path of the `@Work Grove` in each search because the search would otherwise find the copy in the `@Grove - Primary`. A search inside the `@Work Grove` may show a relative path that omits the `@Work Grove` prefix.
 
 ### Where Each Run Starts
 
