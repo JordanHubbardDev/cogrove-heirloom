@@ -12,7 +12,11 @@ import grovehost_arrival_py_module
 
 ## install
 
-The steps of `@GroveHost Arrival`, each run in the `@Heirloom` of the `@Orchard` (`@GroveHost Machine Entry Point Standard - Operates from Heirloom`). `grovehost_sites` is `@Sync a GroveHost Machine Entry Point`. `grovehost_program` is `@Restart a GroveHost Program` for this `@Grove`, where that sync reports a unit for it that it did not start or restart itself, and then carries `unit`. It is held where `grovehost_sites` fails.
+Runs the steps of `@GroveHost Arrival` in the `@Heirloom` of the `@Orchard`, as required by `@GroveHost Machine Entry Point Standard - Operates from Heirloom`.
+
+The `grovehost_sites` step runs `@Sync a GroveHost Machine Entry Point Py Script`. If `grovehost_sites` fails, `grovehost_program` returns the state `held`.
+
+If `@Sync a GroveHost Machine Entry Point Py Script` succeeds and reports a unit for this `@Grove`, the `grovehost_program` result includes `unit`. If the successful sync neither started nor restarted the reported unit, `grovehost_program` runs `@Restart a GroveHost Program Py Script` for this `@Grove`.
 
 ### Use
 
@@ -28,7 +32,7 @@ install(
 
 ##### Description
 
-What runs a `@Py Script` of a `@Grove` in its folder. Defaults to `@Create a Grove Py Module Wrapper - run_py_script`.
+A `@Function` that runs a `@Py Script` in the folder of its `@Grove`. Defaults to `@Create a Grove Py Module Wrapper - run_py_script`.
 
 ##### Type
 

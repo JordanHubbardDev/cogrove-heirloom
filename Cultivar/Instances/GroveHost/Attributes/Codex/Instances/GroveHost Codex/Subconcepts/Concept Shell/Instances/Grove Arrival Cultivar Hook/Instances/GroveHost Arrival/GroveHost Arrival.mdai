@@ -1,15 +1,15 @@
 # GroveHost Arrival
 
-`@GroveHost`'s `@Grove Arrival Cultivar Hook` `@Instance`: each `@GroveHost Site` of the `@Orchard` is served as it is now declared, and the `@GroveHost Program` of the `@Grove` runs the code that arrived.
+When new work arrives, the `@Grove Arrival Cultivar Hook` for `@GroveHost` updates each `@GroveHost Site` in the `@Orchard` to match its current declaration and makes sure the `@GroveHost Program` for this `@Grove` runs the new code.
 
 ---
 
 ## Whatever Arrived
 
-Nothing tells which files a `@GroveHost Site` or a `@GroveHost Program` rests on, so any work that arrives is taken to call for both.
+`@GroveHost Arrival` treats every change as a reason to run both steps because it cannot tell which files a `@GroveHost Site` or a `@GroveHost Program` depends on.
 
 ---
 
 ## Where There Is Nothing to Serve
 
-A `@Grove` in an `@Orchard` with no entry point (`@GroveHost Machine Entry Point - In Place`), one in no `@Orchard`, and a `@Work Grove` need neither step.
+A `@Work Grove` and a `@Grove` outside an `@Orchard` need neither step. A `@Grove` inside an `@Orchard` needs neither step until the `@GroveHost Machine Entry Point - In Place` condition holds.
