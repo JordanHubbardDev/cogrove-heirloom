@@ -14,7 +14,7 @@ import restart_a_grovehost_program_py_module
 
 Restarts the `@GroveHost Program` for the `@Grove` named by `primary_grove` without prompting for a password.
 
-The returned dictionary contains `primary_grove`, `unit` and `running`. The `unit` is the name returned by `@Operating System Service Py Module Wrapper - service_name`. The `running` field indicates whether `@Operating System Service Py Module Wrapper - service_runs` found the unit running after the restart.
+The returned dictionary contains `primary_grove`, `unit` and `running`. `@Operating System Service Py Module Wrapper - service_name` supplies the `unit` name, and `running` indicates whether `@Operating System Service Py Module Wrapper - service_runs` found the unit running after the restart.
 
 ### Use
 
