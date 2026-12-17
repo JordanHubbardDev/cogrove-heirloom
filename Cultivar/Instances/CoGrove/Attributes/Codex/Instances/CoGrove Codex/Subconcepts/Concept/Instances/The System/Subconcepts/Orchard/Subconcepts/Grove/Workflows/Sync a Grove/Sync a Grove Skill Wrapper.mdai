@@ -18,30 +18,30 @@ Source: <Source>
 
 #### Description
 
-The `@Grove` to sync, by its folder. It is a `@Grove` inside the `Groves/` folder of an `@Orchard`.
+The folder of the `@Grove` to sync. The `@Grove` must be inside `Groves/` in an `@Orchard`.
 
 #### Default
 
-The `@Grove` the `@AI Session` is in.
+The `@Grove` where the current `@AI Session` runs.
 
 ### Source
 
 #### Description
 
-The folder or the link to bring new work from.
+The folder or link to the source of the new work.
 
 #### Default
 
-The one `@Sync a Grove - Where It Comes From` gives.
+The source specified by `@Sync a Grove - Where It Comes From`.
 
 ---
 
 ## Outcome
 
-A `@Landing` of what is new in the source.
+A `@Landing` that brings in the new work from the source.
 
 ---
 
 ## Promise
 
-What the source brings and what `@The User` has made will be fitted together with an understanding of both, and each judgment will be clear to them.
+The sync will combine the incoming changes with the work of `@The User` in a way that respects the intent of both. Each decision will be explained to `@The User`.
