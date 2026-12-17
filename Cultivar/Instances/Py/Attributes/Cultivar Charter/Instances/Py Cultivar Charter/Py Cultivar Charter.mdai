@@ -4,7 +4,7 @@
 
 ## Framing
 
-A `@Cultivar` has to maintain its technical environment as well as build its product. That upkeep must be direct, flexible, and close to `@The System`.
+Besides building its product, a `@Cultivar` has to maintain its technical environment in a way that stays direct, flexible and close to `@The System`.
 
 An AI-managed `@Cultivar` inherits a shared Python layer from `@Py`, so it can start work without designing that layer itself.
 
