@@ -12,9 +12,9 @@ import daysteward_feed_source_py_module
 
 ## read_feed
 
-`read_feed` fetches one `@DaySteward Feed Source` at the address in its `@Artifact`. It expands repeating events into individual occurrences, assigns each occurrence a key and writes the results to a file under `.cache/`.
+`read_feed` fetches one `@DaySteward Feed Source` at the address in its `@Artifact`, expands repeating events into individual occurrences, assigns each occurrence a key and writes the results to a file under `.cache/`.
 
-The returned dictionary contains `{file, source, from, to, events, held, unreadable}`. The `file` field is the `@Grove - Path` of the output file. The `source` field names the feed and `from` and `to` mark the span read. The `events` count covers all occurrences read and `held` counts those already in `@DaySteward Calendar`. The `unreadable` count covers those that could not be read.
+`read_feed` returns a dictionary containing `{file, source, from, to, events, held, unreadable}`. The `file` field gives the `@Grove - Path` of the output file, `source` names the feed, and `from` and `to` mark the span read. The `events` count covers all occurrences read, `held` counts those already in `@DaySteward Calendar`, and `unreadable` counts occurrences that could not be read.
 
 The `days` argument sets the length of the span, which starts at midnight at the start of today in `@Machine - Time`. An occurrence falls within the span if it starts before the span ends and has not ended by the time the span begins.
 
@@ -67,9 +67,9 @@ dict
 
 ### Raises
 
-`ValueError` if `days` is not a whole number of at least 1, if no `@Artifact` has the supplied name or if the `@Artifact` lacks an address.
+`read_feed` raises `ValueError` if `days` is not a whole number of at least 1, no `@Artifact` has the supplied name or the named `@Artifact` lacks an address.
 
-`read_feed` also raises `ValueError` if the address uses a scheme other than http, https, webcal or webcals, if the fetch fails, if the feed exceeds 10 MB or if the response is not a calendar.
+`read_feed` also raises `ValueError` for an address scheme other than http, https, webcal or webcals, a failed fetch, a feed over 10 MB or a response that is not a calendar.
 
 ### File
 
@@ -77,9 +77,9 @@ The file at `@DaySteward RegisterBook Source Py Module Wrapper - read_file_path`
 
 #### events
 
-The file lists occurrences in order by `starts_at`, then `title`. Each entry contains `{key, title, starts_at, ends_at, all_day, location, description, cancelled, repeats, held}`.
+The file lists occurrences in order by `starts_at`, then `title`, with `{key, title, starts_at, ends_at, all_day, location, description, cancelled, repeats, held}` for each occurrence.
 
-The `key` combines the source name with the event UID. For a repeating event, the key also includes the time originally scheduled for the occurrence, so rescheduling an occurrence leaves its key intact. If the event has no UID, `read_feed` combines the source name and title with the start time, using the original recurrence time for a moved occurrence.
+The `key` combines the source name with the event UID. For a repeating event, the key also includes the time originally scheduled for the occurrence, so rescheduling an occurrence leaves its key intact. For an event without a UID, `read_feed` combines the source name and title with the start time, using the original recurrence time for a moved occurrence.
 
 The fields `starts_at`, `ends_at`, `all_day` and `cancelled` follow the `@Database Table` for `@DaySteward Event`, with true and false in place of `1` and `0`. `read_feed` converts times with a time zone to `@Machine - Time` and treats floating times as `@Machine - Time`. An event with a date but no time lasts all day and ends at midnight after its last day. If the feed specifies no end, `ends_at` has no value.
 

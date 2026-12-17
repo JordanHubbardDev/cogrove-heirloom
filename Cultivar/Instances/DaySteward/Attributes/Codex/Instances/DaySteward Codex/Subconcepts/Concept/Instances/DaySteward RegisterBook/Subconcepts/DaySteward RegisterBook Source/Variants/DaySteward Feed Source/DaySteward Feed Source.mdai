@@ -1,24 +1,24 @@
 # DaySteward Feed Source
 
-A published calendar feed, such as ICS.
+A `@DaySteward Feed Source` is a published calendar feed, such as ICS.
 
 ---
 
 ## What It Feeds
 
-A feed is a calendar its owner publishes at an address. A feed supplies only `@DaySteward Calendar`. Set up a group that publishes a calendar as a feed.
+A calendar feed published by its owner at an address supplies only `@DaySteward Calendar`. Set up a group that publishes a calendar as a feed.
 
 ---
 
 ## Address
 
-The address alone may grant access to a feed, as with a private Google Calendar link. Only the `@Artifact` for the feed stores its address. Code never writes or prints the address.
+The address alone may grant access to a feed, as with a private Google Calendar link. Only the `@Artifact` for the feed stores its address, and code never writes or prints the address.
 
 ---
 
 ## Reading
 
-`@DaySteward Feed Source Py Script` fetches the feed, expands repeating events into individual occurrences over the requested days and assigns each occurrence a key. `@DaySteward Feed Source Py Script` writes the occurrences to a file and returns its path. The `@Agent` reads the file and identifies which events to include.
+`@DaySteward Feed Source Py Script` fetches the feed, expands repeating events into individual occurrences over the requested days and assigns each occurrence a key. `@DaySteward Feed Source Py Script` writes the occurrences to a file and returns its path. The `@Agent` reads the file of occurrences to identify which events to include.
 
 ---
 
