@@ -20,11 +20,11 @@ A `@Cultivar` can be treated as a bounded whole and assumed working until it nee
 
 `@The User` and each `@Agent` they work with tend a `@Grove` that stays whole as it grows.
 
-Whether planted from the `@Heirloom` or cloned, the `@Grove` installs on a new `@Machine`. It asks `@The User` only for what they alone can supply and tells them what is still missing until it runs.
+Whether planted from the `@Heirloom` or cloned, the `@Grove` installs on a new `@Machine`. Until the `@Grove` runs, it tells `@The User` what is still missing and asks only for what they alone can supply.
 
-New and returning readers alike can find any rule by following the file tree. They can work on one `@Cultivar` without rereading the rest. Each new capability fits where it belongs, and each `@Cultivar` keeps its bounds as responsibilities move between them.
+New and returning readers alike can find any rule by following the file tree and work on one `@Cultivar` without rereading the rest. Each new capability fits where it belongs, and each `@Cultivar` keeps its bounds as responsibilities move between them.
 
-`@The User` and several `@Agent`s can work at once without losing work to one another. Each change stays with its author. No one rewrites shared history. Changes that break the structure are caught before they land.
+`@The User` and several `@Agent`s can work at once without losing work to one another. Each change stays with its author, and no one rewrites shared history. Changes that break the structure are caught before they land.
 
 The `@Grove` takes in updates from the `@Heirloom` when `@The User` asks and keeps the changes they made on purpose.
 

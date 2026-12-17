@@ -18,25 +18,25 @@ A `@Grove` is one application with its own full copy of the `@Code` and `@Prose`
 
 #### `@Heirloom`
 
-The `@Heirloom` is the `@Grove` that `@The Publisher` passes down. Every planted `@Grove` descends from the `@Heirloom`.
+Every planted `@Grove` descends from the `@Heirloom`, the `@Grove` that `@The Publisher` passes down.
 
 `@The User` leaves the `@Heirloom` as they cloned it. A `@Grove` takes in changes from the `@Heirloom` only when `@The User` asks.
 
 #### Working Together
 
-`@The User` and more than one `@Agent` can work in the same `@Grove` at once. `@Grove Version Control` lets each build on the work of the others without losing their own.
+`@The User` and more than one `@Agent` can work in the same `@Grove` at once. With `@Grove Version Control`, everyone working in a `@Grove` can build on the work of others without losing their own.
 
-A `@Work Grove` keeps one self-contained piece of work apart from the rest. The `@Work Grove` ends when the work lands.
+A `@Work Grove` keeps one self-contained piece of work apart from the rest and ends when that work lands.
 
 ### How a `@Cultivar` Fits Into a `@Grove`
 
 Everything in a `@Cultivar` serves one purpose. You can assume each `@Cultivar` works until it needs attention, so you can work on one part of a `@Grove` without having to understand the whole.
 
-A `@Cultivar` runs only alongside its peers in a `@Cultivar - Ecosystem`. Each `@Cultivar` names the others it uses in its `@Dependency`. A `@Cultivar` can depend on another that depends on it in turn.
+A `@Cultivar` runs only alongside its peers in a `@Cultivar - Ecosystem`. Each `@Cultivar` names the others it uses in its `@Dependency`. Two `@Cultivar`s can depend on each other.
 
 #### `@Cultivar Charter` and `@Codex`
 
-The `@Cultivar Charter` says what a `@Cultivar` is for. The `@Codex` holds every `@Concept` that makes up the `@Cultivar`.
+The `@Cultivar Charter` says what a `@Cultivar` is for, and the `@Codex` holds every `@Concept` that makes up the `@Cultivar`.
 
 ### A `@Concept` Is One Idea Under One Name
 
@@ -46,17 +46,17 @@ The name of each `@Concept` is unique across the `@Grove`. Every mention of a `@
 
 The `@Concept Kind` tells you how a `@Concept` relates to its parent. A `@Concept` might be a `@Variant` of its parent or a `@Workflow` its parent defines.
 
-The long paths in a `@Grove` spell out each relationship along the way. You can trace a `@Concept` back through its parents just by reading its path.
+The long paths in a `@Grove` spell out each relationship, so you can trace a `@Concept` back through its parents just by reading its path.
 
 ##### An `@Instance` Travels and an `@Artifact` Stays
 
-An `@Instance` and an `@Artifact` each represent one thing of the kind their parent defines. An `@Instance` is committed and travels with its `@Cultivar`. An `@Artifact` belongs to `@The User` and stays on their `@Machine`.
+An `@Instance` and an `@Artifact` each represent one thing of the kind their parent defines. An `@Instance` is committed and travels with its `@Cultivar`, while an `@Artifact` belongs to `@The User` and stays on their `@Machine`.
 
 #### Each File Plays a `@Facet`
 
-The files of a `@Concept` each play a `@Facet`. The `@Facet` determines what belongs in a file and how much authority the file has.
+Each file of a `@Concept` plays a `@Facet` that determines what belongs in the file and how much authority the file has.
 
-The `@Spec` has the most authority. The code has to keep every promise the `@Spec` makes for the `@Concept`. When a `@Digest` like this one disagrees with a source, the source wins.
+The `@Spec` has the most authority, and the code has to keep every promise the `@Spec` makes for the `@Concept`. When a `@Digest` like this one disagrees with a source, the source wins.
 
 ### The Structure Describes Itself
 
@@ -64,7 +64,7 @@ Follow `@Grove` or `@Facet` and you open the `@Spec` that defines it, just as yo
 
 #### `@System Probe`
 
-`@System Probe` lets you find a file by the role it plays in `@The System`. If a file breaks a structural rule, `@System Probe` reports the error.
+`@System Probe` lets you find a file by the role it plays in `@The System` and reports an error if a file breaks a structural rule.
 
 #### `@Quality Gate`
 
