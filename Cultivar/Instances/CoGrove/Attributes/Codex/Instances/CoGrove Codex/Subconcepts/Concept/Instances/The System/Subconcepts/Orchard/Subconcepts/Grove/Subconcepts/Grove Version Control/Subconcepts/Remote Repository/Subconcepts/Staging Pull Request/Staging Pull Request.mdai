@@ -6,17 +6,17 @@ A `@Staging Pull Request` is the `@Version Control Forge - Pull Request` for a `
 
 ## One `@Staging Changeset`
 
-A `@Staging Pull Request` shows the title, summary, commits and diff of one `@Staging Changeset`. Only the title and summary need writing because GitHub lists the commits. For a `@Landing - Remote Landing`, `@Make a Landing` opens a `@Staging Pull Request` for each `@Staging Changeset` by default. `@The User` need not enable it.
+A `@Staging Pull Request` shows the title, summary, commits and diff of one `@Staging Changeset`. Only the title and summary need writing because GitHub lists the commits. For a `@Landing - Remote Landing`, `@Make a Landing` opens a `@Staging Pull Request` for each `@Staging Changeset` by default, without `@The User` having to enable it.
 
 ---
 
 ## Merged With a Merge Commit
 
-The merge commit for a `@Staging Pull Request` is its `@Landing`. The commit title combines the title of the `@Staging Changeset` with the `@Staging Pull Request` number at the end. GitHub links the number to the `@Staging Pull Request`. The summary of the `@Staging Changeset` becomes the commit message.
+The merge commit for a `@Staging Pull Request` is its `@Landing`. The commit title starts with the title of the `@Staging Changeset` and ends with the `@Staging Pull Request` number, which GitHub links to the `@Staging Pull Request`. The summary of the `@Staging Changeset` becomes the commit message.
 
 `@Make a Landing` merges only when the `@Remote Quality Gate` is green, the `@Staging Changeset` still contains every commit on the `@Staging Branch` and nobody has pushed anything more to the `@Staging Changeset`.
 
-By default, `@Make a Landing` merges without waiting for `@The User`. Approval comes at `@Make a Release - On the User's Word`.
+By default, `@Make a Landing` merges without waiting for `@The User` because approval comes at `@Make a Release - On the User's Word`.
 
 ---
 

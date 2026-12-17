@@ -47,7 +47,7 @@ Every result includes `grove`, the name of the `@Grove`. Once the `@Remote Repos
 
 `steps` lists each `step` and its `state` in order. The steps are `repository`, `origin`, `main_branch`, `staging_branch`, `tags`, `settings`, `token` and `github_forge_branch_protection`.
 
-A `state` of `done` means this run completed the step. A step marked `already` was complete when this run began and was skipped. The step that stopped the run has `state` set to `failed`. Each following step is `waiting`.
+A `state` of `done` means this run completed the step. A step marked `already` was complete when this run began and was skipped. The step that stopped the run has `state` set to `failed`, and every following step is `waiting`.
 
 The failed step includes `reason` in git's or GitHub's own words. Its `permission` field names the permission GitHub required for the refused call or is null if GitHub named none.
 
@@ -55,7 +55,7 @@ The failed step includes `reason` in git's or GitHub's own words. Its `permissio
 
 `github_forge_branch_protection` is null until the run checks whether GitHub offers `@GitHub Forge - Branch Protection` for this `@Remote Repository`. The `offered` field gives the answer. If GitHub does not offer protection, `said` contains its explanation.
 
-`notes` contains complete sentences for `@The User`. They explain whether GitHub offers `@GitHub Forge - Branch Protection` on this account, what the token could read and how the `@Remote Quality Gate` uses the account’s allowance of minutes.
+The `notes` field explains in complete sentences for `@The User` whether GitHub offers `@GitHub Forge - Branch Protection` on this account, what the token could read and how the `@Remote Quality Gate` uses the account’s allowance of minutes.
 
 Neither stdout nor stderr includes the token of the `@Grove`.
 
@@ -77,25 +77,25 @@ This run created the `@Remote Repository` and completed every step. The next `@L
 
 #### Means
 
-An earlier run created the `@Remote Repository` but stopped before finishing. This run completed the remaining steps. Each previously completed step is marked `already`.
+An earlier run created the `@Remote Repository` but stopped before setup finished. This run completed the remaining steps and marked each previously completed step `already`.
 
 ### heirloom
 
 #### Means
 
-The folder is the `@Heirloom`. It stays as cloned, without a remote of its own. Nothing was created.
+The folder is the `@Heirloom`, so nothing was created. The `@Heirloom` stays as cloned, without a remote of its own.
 
 ### has_remote
 
 #### Means
 
-This `@Grove` already has an `origin` unrelated to any unfinished run of `@Create a Remote Repository`. Nothing was created or pushed.
+Nothing was created or pushed because this `@Grove` already has an `origin` unrelated to any unfinished run of `@Create a Remote Repository`.
 
 ### version_control_branch_missing
 
 #### Means
 
-The folder lacks the `@Main Branch`, the `@Staging Branch` or both. The `missing` field lists which. Nothing was created.
+Nothing was created because the folder lacks the `@Main Branch`, the `@Staging Branch` or both. The `missing` field names each `@Version Control Branch` the folder lacks.
 
 ### bad_name
 
@@ -107,7 +107,7 @@ GitHub would not accept the supplied name unchanged, or the name differs from th
 
 #### Means
 
-On this `@Machine`, `gh` returned no token. This can happen if `gh` is missing or nobody has signed in. The `reason` field names `gh auth login --scopes workflow`. Nothing was created.
+On this `@Machine`, `gh` returned no token, as can happen when `gh` is missing or nobody has signed in. The `reason` field names `gh auth login --scopes workflow`. Nothing was created.
 
 ### name_taken
 
@@ -125,6 +125,6 @@ GitHub refused to create the `@Remote Repository`, could not be reached or retur
 
 #### Means
 
-The `@Remote Repository` was created, but a later step failed. The `steps` field shows which steps finished and which remain. The `reason` field summarizes the same information in a sentence. The run leaves the `@Remote Repository` as it is. A retry completes the remaining steps without repeating completed work.
+The `@Remote Repository` was created, but a later step failed. The `steps` field shows which steps finished and which remain, and `reason` summarizes the same information in a sentence. The run leaves the `@Remote Repository` as it is. A retry completes the remaining steps without repeating completed work.
 
 A retry looks for the same `@Remote Repository`. If it no longer exists, as when `@The User` deleted it on GitHub, use `git` directly to restore the `@Grove` to its state without a remote. Run `git config --unset create-a-remote-repository.made` followed by `git remote remove origin`.
