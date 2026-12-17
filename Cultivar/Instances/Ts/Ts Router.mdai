@@ -4,4 +4,4 @@
 
 ## Getting Something From Python in TypeScript
 
-`@Pycli Invoke` runs a `@Py Script` and returns its JSON already parsed, with no process to spawn, and throws one typed error however the run fails.
+`@Pycli Invoke` starts the process for the caller, runs a `@Py Script` and returns its parsed JSON. Every failure raises the same type of error.

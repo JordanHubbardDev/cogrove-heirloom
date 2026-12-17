@@ -4,9 +4,9 @@
 
 ## Framing
 
-Much of the value of a `@Cultivar` is made real where people and other systems encounter it. The web's native ground is JavaScript; a `@Cultivar` needs a durable way to manage that as a `@Grove`'s surface grows.
+Much of the value of a `@Cultivar` comes from how people and other systems interact with it. JavaScript is native to the web, so a `@Cultivar` needs a lasting way to manage JavaScript as the `@Grove` expands its interfaces.
 
-`@Ts` gives an AI-managed `@Cultivar` a shared TypeScript floor to inherit, so its language layer begins as known ground rather than another design problem.
+An AI-managed `@Cultivar` inherits a shared TypeScript layer from `@Ts`, so it can start work without designing that layer itself.
 
 ---
 
@@ -18,7 +18,7 @@ A `@Cultivar` can inherit a working TypeScript layer.
 
 ## Production
 
-`@Ts` is an adaptable foundation for building and shipping TypeScript across the `@Grove`. Its libraries and tooling map cleanly onto each implementation's technical environment, carrying common concerns without taking ownership of the application.
+`@Ts` is an adaptable foundation for building and shipping TypeScript across the `@Grove`. Its libraries and tools fit each implementation's technical environment and handle shared concerns without taking over the application.
 
 ---
 
