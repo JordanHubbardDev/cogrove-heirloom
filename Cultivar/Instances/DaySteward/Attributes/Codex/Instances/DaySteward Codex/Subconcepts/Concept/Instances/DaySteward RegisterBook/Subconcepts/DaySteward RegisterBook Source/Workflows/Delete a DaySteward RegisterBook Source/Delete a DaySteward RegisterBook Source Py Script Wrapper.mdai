@@ -19,7 +19,7 @@ pycli delete_a_daysteward_registerbook_source_py_script
 
 #### Description
 
-The name of the source `@Artifact`. Proceed only after `@The User` confirms that deleting the source will also delete its events.
+`--source` takes the name of the source `@Artifact`. Proceed only after `@The User` confirms that deleting the source will also delete its events.
 
 #### Required
 

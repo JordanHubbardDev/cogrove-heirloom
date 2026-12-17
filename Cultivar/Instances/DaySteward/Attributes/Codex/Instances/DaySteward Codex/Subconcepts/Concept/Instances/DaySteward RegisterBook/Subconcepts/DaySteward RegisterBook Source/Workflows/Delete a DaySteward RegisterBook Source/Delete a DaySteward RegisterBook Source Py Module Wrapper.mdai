@@ -12,7 +12,7 @@ import delete_a_daysteward_registerbook_source_py_module
 
 ## delete_source
 
-Removes one source as described in `@Delete a DaySteward RegisterBook Source`. For each `@DaySteward Event` from that source in `@DaySteward Calendar`, `delete_source` removes the reminders that have yet to fire and then deletes the event. The result is `{source, events, reminders, record}`, with the source name, the counts of events and reminders removed and the former path of the `@Artifact`.
+`delete_source` removes one source as described in `@Delete a DaySteward RegisterBook Source`. For each `@DaySteward Event` from the source in `@DaySteward Calendar`, `delete_source` removes the reminders that have yet to fire and then deletes the event. `delete_source` returns `{source, events, reminders, record}`, with the source name, the counts of events and reminders removed and the former path of the `@Artifact`.
 
 `delete_source` removes the folder of the source `@Artifact` last so the caller can retry if an earlier step fails.
 
@@ -48,4 +48,4 @@ dict
 
 ### Raises
 
-`ValueError` if no source `@Artifact` has that name or the `@Artifact` lacks its own `@Concept - Folder` under an `Artifacts/` collector.
+`delete_source` raises `ValueError` if no source `@Artifact` has the supplied name or the `@Artifact` lacks its own `@Concept - Folder` under an `Artifacts/` collector.
