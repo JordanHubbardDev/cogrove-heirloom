@@ -12,11 +12,11 @@ Setup starts where the last run stopped and skips any work already done, whether
 
 ### What `@The User` Pays For Is Theirs
 
-`@The User` rents the `@Remote Machine` in their own browser, on their own account. No key to that account reaches an `@Agent` or the `@Remote Machine`.
+`@The User` rents the `@Remote Machine` in their own browser, on their own account, and no key to that account reaches an `@Agent` or the `@Remote Machine`.
 
 ### No `@Grove` Goes Unasked
 
-Setting up access alone installs nothing on the `@Remote Machine`. If `@The User` asks to deploy this `@Grove`, the server uses a GitHub deploy key that can read only the `@Remote Repository` for this `@Grove`. The key cannot push changes.
+Setting up access alone installs nothing on the `@Remote Machine`. If `@The User` asks to deploy this `@Grove`, the server uses a GitHub deploy key that can read only the `@Remote Repository` for this `@Grove` and cannot push changes.
 
 ---
 

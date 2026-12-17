@@ -14,7 +14,7 @@ Get a server to use however you like, put this `@Grove` on it, or both.
 
 ## Outcome
 
-`@The User` can connect to the `@Remote Machine` with `ssh <name>` using a short name they choose. The `@Artifact` tells any later `@Agent` how to connect. If `@The User` requested deployment, this `@Grove` runs on the server.
+`@The User` can connect to the `@Remote Machine` with `ssh <name>` using a short name they choose, and the `@Artifact` tells any later `@Agent` how to connect. If `@The User` requested deployment, this `@Grove` runs on the server.
 
 ---
 
