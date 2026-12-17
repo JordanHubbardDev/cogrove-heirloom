@@ -12,7 +12,7 @@ import grovehost_machine_entry_point_py_module
 
 ## heirloom_orchard
 
-The `@Folder - Root` of the `@Orchard` whose `@Heirloom` is the `@Grove` at `root`, which is the one place a `@Py Script` of `@GroveHost` acts (`@GroveHost Machine Entry Point Standard - Operates from Heirloom`).
+Return the `@Folder - Root` of the `@Orchard` whose `@Heirloom` is at `root`. Under `@GroveHost Machine Entry Point Standard - Operates from Heirloom`, a `@GroveHost` `@Py Script` runs only in the `@Heirloom`.
 
 ### Use
 
@@ -29,7 +29,7 @@ heirloom_orchard(
 
 ##### Description
 
-The `@Py CLI - Command` of the `@Py Script` or `@Py Service` that asks, with each argument it was given, as a refusal gives it back.
+The `@Py CLI - Command` of the calling `@Py Script` or `@Py Service`, including all arguments, as it should appear in a refusal.
 
 ##### Required
 
@@ -59,13 +59,13 @@ Path
 
 ### Raises
 
-`ValueError` in a `@Grove` in `@Orchard Groves`, giving `py_cli_command` as it runs in the `@Heirloom` through `pycli -C`; in a `@Work Grove` of the `@Heirloom`, giving it as it runs in the `@Grove` it sits in; and outside an `@Orchard`, saying there is no entry point. `RuntimeError` outside a `@Version Control Repository`.
+In a `@Grove` inside `@Orchard Groves`, `heirloom_orchard` raises `ValueError` and shows how to run `py_cli_command` in the `@Heirloom` with `pycli -C`. In a `@Work Grove` of the `@Heirloom`, the `ValueError` shows how to run `py_cli_command` in the `@Grove - Primary`. Outside an `@Orchard`, the `ValueError` says there is no entry point. Outside a `@Version Control Repository`, `heirloom_orchard` raises `RuntimeError`.
 
 ---
 
 ## orchard_address
 
-Where the `@Orchard` is served, as `@GroveHost Machine Entry Point Artifact` of the `@Grove` at `root` holds it: `localhost`, or a domain.
+Read the `@GroveHost Machine Entry Point Artifact` in the `@Grove` at `root` and return the address that serves the `@Orchard`, either `localhost` or a domain.
 
 ### Use
 
@@ -99,13 +99,13 @@ str
 
 ### Raises
 
-`ValueError` where `@GroveHost Machine Entry Point Artifact` is missing, is a stub, or holds nothing under `Address`, naming `@GroveHost Machine Entry Point File Template`; and where what it holds is neither `localhost` nor a domain of two labels or more.
+If the `@GroveHost Machine Entry Point Artifact` is missing, is a stub or has no address under `Address`, `orchard_address` raises `ValueError` and names the `@GroveHost Machine Entry Point File Template`. An address other than `localhost` must be a domain with at least two labels or `orchard_address` raises `ValueError`.
 
 ---
 
 ## main_config
 
-The whole text of Caddy's main config for an `@Orchard` served at `address`, per `@GroveHost Machine Entry Point Standard - Main Config`: the one for `localhost`, and for any other `address`, the one for a domain.
+Return the full text of Caddy's `@GroveHost Machine Entry Point Standard - Main Config` for the `@Orchard` at `address`. Use the local configuration for `localhost` and the domain configuration for every other `address`.
 
 ### Use
 
@@ -213,7 +213,7 @@ Path
 
 ## machine_files
 
-Each file the install writes beside Caddy's config, as `{ "name", "path", "text" }`: what `@Operating System Service Py Module Wrapper - view_file` gives for the service of Caddy, which sees `orchard` and only reads it, then each that `@Operating System Service Py Module Wrapper - install_files` gives for `@GroveHost Program Py Module Wrapper - service_kind`.
+Return each file installed alongside Caddy's configuration as `{ "name", "path", "text" }`. The first file, from `@Operating System Service Py Module Wrapper - view_file`, gives the Caddy service read-only access to `orchard`. The remaining files come from `@Operating System Service Py Module Wrapper - install_files` for the kind returned by `@GroveHost Program Py Module Wrapper - service_kind`.
 
 ### Use
 
@@ -245,7 +245,7 @@ Path
 
 ##### Description
 
-The name of the account of `@The User`.
+The account name of `@The User`.
 
 ##### Required
 
@@ -275,13 +275,13 @@ list[dict]
 
 ### Raises
 
-As `@Operating System Service Py Module Wrapper - install_files` raises.
+Raises the same exceptions as `@Operating System Service Py Module Wrapper - install_files`.
 
 ---
 
 ## CADDY_SERVICE
 
-The name the package of Caddy gives its service.
+The service name assigned by the Caddy package.
 
 ### Type
 

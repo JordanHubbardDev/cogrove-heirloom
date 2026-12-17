@@ -55,13 +55,13 @@ json.loads
 
 ## Returns
 
-On success, the script exits with code 0 and returns `primary_grove`, `declaration` (the path of the file written), `service`, `arguments` and `port` as JSON. The script starts nothing. `@Sync a GroveHost Machine Entry Point Py Script` runs what each `@Grove` declares.
+On success, `@Declare a GroveHost Program Py Script` exits with code 0 and returns `primary_grove`, `declaration` (the path of the file written), `service`, `arguments` and `port` as JSON. A declaration starts nothing. `@Sync a GroveHost Machine Entry Point Py Script` runs what each `@Grove` declares.
 
-On refusal, the script writes nothing, returns `{ "error": "<message>" }` as JSON and exits with code 1.
+On refusal, `@Declare a GroveHost Program Py Script` writes nothing, returns `{ "error": "<message>" }` as JSON and exits with code 1.
 
-The script refuses to run outside an `@Orchard`. In a `@Grove` inside `Groves/` or in a `@Work Grove`, the script refuses and prints the `@Py CLI - Command - Line` to run in the right folder.
+`@Declare a GroveHost Program Py Script` refuses to run outside an `@Orchard`. In a `@Grove` inside `Groves/` or in a `@Work Grove`, the refusal includes the `@Py CLI - Command - Line` to run in the right folder.
 
-The script refuses if the `@Orchard` has no `@Grove` of that name or if the `@Grove` needs a new port and none is free at or above 18100. Under `@GroveHost Program Standard - Declaration`, the script rejects service names that do not match the `pycli` pattern `<name>_py_service` and arguments that contain line breaks. The script does not check whether the named service exists in the `@Grove - Primary`.
+`@Declare a GroveHost Program Py Script` refuses if the `@Orchard` has no `@Grove` of that name or if the `@Grove` needs a new port and none is free at or above 18100. Under `@GroveHost Program Standard - Declaration`, a service name that does not match the `pycli` pattern `<name>_py_service` or an argument that contains a line break also leads to refusal. `@Declare a GroveHost Program Py Script` does not check whether the named service exists in the `@Grove - Primary`.
 
 ---
 

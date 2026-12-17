@@ -1,6 +1,6 @@
 # Check a GroveHost Machine Entry Point
 
-Report what this `@Machine` still lacks of its `@GroveHost Machine Entry Point`, and change nothing.
+Report which parts of the `@GroveHost Machine Entry Point` this `@Machine` still lacks without changing anything.
 
 ---
 
@@ -8,4 +8,4 @@ Report what this `@Machine` still lacks of its `@GroveHost Machine Entry Point`,
 
 ### Says What It Lacks
 
-Whether the `@GroveHost Machine Entry Point` is `@GroveHost Machine Entry Point - In Place` can be asked at any time, and where it is not, the answer names each part the `@Machine` lacks.
+You can check at any time whether the `@GroveHost Machine Entry Point` is `@GroveHost Machine Entry Point - In Place`. The report names each missing part.
