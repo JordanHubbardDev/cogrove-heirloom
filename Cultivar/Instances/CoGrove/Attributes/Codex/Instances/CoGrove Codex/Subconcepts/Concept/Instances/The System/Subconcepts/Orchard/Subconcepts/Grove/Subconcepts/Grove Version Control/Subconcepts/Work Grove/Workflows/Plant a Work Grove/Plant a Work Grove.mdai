@@ -34,7 +34,7 @@ Whether run from the `@Grove - Primary` or a `@Work Grove`, `git worktree add` c
 
 ## Report
 
-The report identifies the starting commit, says how many commits the `@Dev Branch` is ahead of the `@Staging Branch` and lists each `@Artifact` left behind because the starting commit lacks its `@Concept`.
+`@Plant a Work Grove` returns the starting commit, the number of commits the `@Dev Branch` is ahead of the `@Staging Branch` and a list of each `@Artifact` left behind because the starting commit lacks its `@Concept`.
 
 ---
 

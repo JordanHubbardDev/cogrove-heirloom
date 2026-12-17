@@ -12,7 +12,7 @@ At the close of an `@AI Session`, `@End a Session` offers `@Make a Landing`. Onc
 
 ### A `@Release`
 
-Only `@The User` decides when the `@Main Branch` moves. An `@Agent` runs `@Make a Release` only when `@The User` asks for a `@Release`. `@Make a Release` moves nothing until `@The User` approves the `@Make a Release - Report`, then advances the `@Main Branch` to the commit the `@Staging Branch` holds.
+Only `@The User` decides when the `@Main Branch` moves. An `@Agent` runs `@Make a Release` only when `@The User` asks for a `@Release`. `@Make a Release` waits for `@The User` to approve the `@Make a Release - Report` before advancing the `@Main Branch` to the approved `@Staging Branch` commit.
 
 ### Where the Work Lands
 
