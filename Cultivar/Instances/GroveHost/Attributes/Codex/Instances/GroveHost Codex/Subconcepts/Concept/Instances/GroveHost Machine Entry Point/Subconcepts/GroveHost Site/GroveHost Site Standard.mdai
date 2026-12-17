@@ -34,7 +34,7 @@ Every symbolic link in the declared folder must point inside that folder.
 
 ## Dotfiles Are Hidden
 
-A `@GroveHost Site` hides dotfiles and every file inside a dot-folder. Hiding files is a courtesy. Anyone with access to the site may still see anything in the declared folder.
+A `@GroveHost Site` hides dotfiles and every file inside a dot-folder. Hiding files is a courtesy. Anyone with access to the `@GroveHost Site` may still see anything in the declared folder.
 
 ---
 
@@ -50,7 +50,7 @@ When a `@Grove` runs a `@GroveHost Program`, the `@GroveHost Site` does not show
 
 ## Hostname
 
-The `@GroveHost Site - Hostname` combines the `@Concept - Url Name` of the `@Grove` with the `@GroveHost Machine Entry Point - Address` of the `@Orchard`. For example, `My Grove` becomes `my-grove` and opens at `my-grove.localhost` or `my-grove.<domain>`, depending on the address. The bare domain belongs to no `@Grove`.
+The `@GroveHost Site - Hostname` combines the `@Concept - Url Name` of the `@Grove` with the `@GroveHost Machine Entry Point - Address` of the `@Orchard`. `My Grove` becomes `my-grove` and opens at `my-grove.localhost` or `my-grove.<domain>`, depending on the address. The bare domain belongs to no `@Grove`.
 
 A cloned or renamed `@Grove` may have a name that breaks `@Grove - Name`. Any such name yields no hostname, so `@GroveHost` does not serve the `@Grove`.
 
