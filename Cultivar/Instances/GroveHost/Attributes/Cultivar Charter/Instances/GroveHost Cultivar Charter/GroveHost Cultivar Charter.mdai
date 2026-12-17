@@ -4,24 +4,26 @@
 
 ## Framing
 
-What `@The User` builds in a `@Grove` is reached only through its files and `@AI Chat` with an `@Agent`, by whoever sits at the `@Machine` it is on. Reaching it from a browser, by a `@Visitor` or by other software takes what belongs to the `@Machine` and to no one `@Grove`: its ports, its names, and the line between what is shown and everything else it holds. A `@Grove` that settled these alone would settle them against its neighbors, and again on each `@Machine`.
+At first, only someone at the `@Machine` can reach what `@The User` builds in a `@Grove`. The way in is through the files of the `@Grove` and `@AI Chat` with an `@Agent`. Letting a `@Visitor` reach it in a browser or letting other software use it raises questions for the whole `@Machine`. How will the `@Grove`s share its ports and names? Where is the line between what they show and everything else the `@Machine` holds? Left to settle these questions alone, each `@Grove` would compete with its neighbors and face the same questions on every `@Machine`.
 
-`@GroveHost` keeps one entry point for the `@Orchard`, and a `@Grove` says what it shows there. What stands behind the entry point stays the `@Grove`'s own.
+`@GroveHost` keeps one entry point for the `@Orchard`. Each `@Grove` says what it shows there. What stands behind the entry point stays the `@Grove`'s own.
 
 ---
 
 ## Minimum Working State
 
-A `@Visitor` can open a `@Grove` in a browser, at a name of its own, and see what it says it shows.
+A `@Visitor` can open a `@Grove` by name in a browser and see what the `@Grove` declares.
 
 ---
 
 ## Production
 
-What a `@Grove` shows can be said once, trusted to answer at a name of its own, and understood when it does not. That holds for a folder of files and for a `@GroveHost Program`, for a `@Visitor` in a browser and for other software, and the same on a `@Machine - Local` as on a `@Remote Machine`. A `@Grove` has its name from the day it is created, and `@The User` settles whether anyone opens it or only the `@Visitor`s they choose. What a `@Grove` did not say it shows stays out of reach, whatever else the `@Machine` holds. `@The User` sets up either kind of `@Orchard` with their `@Agent`, without technical help.
+A `@Grove` declares once what it shows. `@The User` can count on the `@Grove` to answer at a name of its own. If the `@Grove` does not answer, `@The User` can tell why. That holds for a folder of files and for a `@GroveHost Program`, for a `@Visitor` in a browser and for other software, on a `@Machine - Local` and on a `@Remote Machine`.
+
+A `@Grove` has its name from the day it is created. `@The User` decides whether anyone can open the `@Grove` or only the `@Visitor`s they choose. Everything the `@Grove` leaves undeclared stays out of reach, whatever else the `@Machine` holds. `@The User` sets up either kind of `@Orchard` with their `@Agent`, without technical help.
 
 ---
 
 ## Dream
 
-Where a `@Grove` sits stops mattering. Saying what it shows is all that stands between what `@The User` builds and whoever they want to reach it, and the one question left to them is who. However far a `@Grove` reaches, `@The User` still sees exactly what of theirs is showing.
+Where a `@Grove` sits stops mattering. Once `@The User` says what the `@Grove` shows, the only question left is who should see it. However far a `@Grove` reaches, `@The User` still knows exactly which parts of their work are visible.
