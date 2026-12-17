@@ -14,7 +14,7 @@ import plant_a_work_grove_py_module
 
 Plant the `@Work Grove` named `name` from the `@Staging Branch`. `@Work Grove Py Module Wrapper - work_grove_folder` supplies the path and `@Work Grove Py Module Wrapper - work_grove_branch` supplies the `@Work Grove - Branch`.
 
-Copy `.env` from the `@Grove - Primary`. For each `@Artifact` that `@Work Grove Py Module Wrapper - artifact_files` lists there, copy it if its `@Concept` has a `@Folder` in the starting commit.
+Copy `.env` from the `@Grove - Primary`. From the list that `@Work Grove Py Module Wrapper - artifact_files` returns for the `@Grove - Primary`, copy each `@Artifact` whose `@Concept` has a `@Folder` in the starting commit.
 
 With `trial` set to `True`, plant a `@Trial Work Grove` on the `@Trial Work Grove - Branch` returned by `trial_work_grove_branch`. The `@Grove` at `root` supplies both the starting commit (`HEAD`) and the files to copy.
 
@@ -64,7 +64,7 @@ False
 
 ##### Description
 
-The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+Set `root` to the `@Folder` of the `@Grove - Primary` or a `@Work Grove`, or leave it at the default of `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -84,10 +84,10 @@ dict
 
 `plant` raises `PlantAWorkGroveError` before writing anything if `name` is invalid for a `@Work Grove`, the `@Grove - Primary` lacks the `@Staging Branch` needed for an ordinary `@Work Grove`, the expected `@Version Control Branch` exists without its `@Work Grove` or something else occupies the `@Folder`.
 
-If a step fails after the `@Work Grove` exists, `PlantAWorkGroveError` includes the error from that step and explains how to finish by rerunning `plant`. If `check_a_grove_py_script` returns `ok` as false, `plant` reports the result without raising an exception.
+`PlantAWorkGroveError` includes the error from any step that fails after the `@Work Grove` exists and explains how to finish by rerunning `plant`. If `check_a_grove_py_script` returns `ok` as false, `plant` reports the result without raising an exception.
 
 ---
 
 ## PlantAWorkGroveError
 
-A `RuntimeError`.
+`PlantAWorkGroveError` is a `RuntimeError`.

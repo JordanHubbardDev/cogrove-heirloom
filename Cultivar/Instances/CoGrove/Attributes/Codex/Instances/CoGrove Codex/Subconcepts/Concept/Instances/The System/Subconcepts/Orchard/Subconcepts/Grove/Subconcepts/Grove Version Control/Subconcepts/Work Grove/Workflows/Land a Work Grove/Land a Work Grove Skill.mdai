@@ -23,7 +23,7 @@ The name of the `@Work Grove` to land. The `@Work Grove` occupies `.worktrees/<n
 
 ## Goal
 
-Land the finished work from inside the `@Work Grove`. Incorporate earlier changes and resolve conflicts there, leaving the `@Grove - Primary` untouched.
+Land the finished work from inside the `@Work Grove`, incorporating earlier changes and resolving conflicts there without touching the `@Grove - Primary`.
 
 ---
 
@@ -51,7 +51,7 @@ If the `@Quality Gate` fails on an `@Artifact` that this work never touched, tre
 
 Each time the `@Staging Branch` moves during this process, return to `### Take In What Landed Before It`.
 
-If `@Make a Landing` reports `fetched` as false, run `@Bring Staging In Skill` in the `@Work Grove` to fetch the `@Landing`. Until then, the `@Staging Branch` on this `@Machine` lacks the `@Landing`. `@Retire a Work Grove` checks that local `@Staging Branch` to see what removing the `@Work Grove` would lose.
+When `@Make a Landing` reports `fetched` as false, the `@Staging Branch` on this `@Machine` still lacks the `@Landing`, so run `@Bring Staging In Skill` in the `@Work Grove` to fetch it. `@Retire a Work Grove` checks the local `@Staging Branch` to see what removing the `@Work Grove` would lose.
 
 ---
 
