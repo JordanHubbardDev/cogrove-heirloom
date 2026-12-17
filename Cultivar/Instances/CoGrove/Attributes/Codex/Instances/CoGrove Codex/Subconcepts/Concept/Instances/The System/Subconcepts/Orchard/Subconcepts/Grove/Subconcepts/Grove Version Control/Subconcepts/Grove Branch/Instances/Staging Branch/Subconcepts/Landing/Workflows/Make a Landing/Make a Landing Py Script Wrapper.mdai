@@ -13,7 +13,7 @@ pycli make_a_landing_py_script
 	[--summary <summary>]
 ```
 
-It runs `@Install Dependencies` and then the `@Quality Gate`, which takes minutes, and a `@Landing - Remote Landing` then waits for the `@Remote Quality Gate`. Progress of each goes to stderr.
+`@Make a Landing Py Script` runs `@Install Dependencies` and then the `@Quality Gate`, which takes minutes. For a `@Landing - Remote Landing`, `@Make a Landing Py Script` then waits for the `@Remote Quality Gate`. Progress for each step goes to stderr.
 
 ---
 
@@ -23,7 +23,7 @@ It runs `@Install Dependencies` and then the `@Quality Gate`, which takes minute
 
 #### Description
 
-The name of the `@Staging Changeset`. Needed in the `@Grove - Primary`, and left out in a `@Work Grove`, whose `@Staging Changeset` is named by the `@Work Grove - Branch`.
+The name of the `@Staging Changeset` is required in the `@Grove - Primary`. Omit the name in a `@Work Grove`, where the `@Work Grove - Branch` names the `@Staging Changeset`.
 
 #### Type
 
@@ -31,7 +31,7 @@ str
 
 #### Values
 
-Any name git takes for a `@Version Control Branch`, but that of the `@Main Branch`, the `@Staging Branch` or the `@Dev Branch`. In a `@Work Grove`, the `@Work Grove - Branch` alone.
+Git must accept the name for a `@Version Control Branch`. The names of the `@Main Branch`, `@Staging Branch` and `@Dev Branch` are reserved. In a `@Work Grove`, only the `@Work Grove - Branch` name is valid.
 
 ### title
 
@@ -59,15 +59,15 @@ str
 
 ### Exit 0
 
-The `@Make a Landing Py Module Wrapper - make_a_landing` result: `landed` or `nothing_waiting`.
+The result from `@Make a Landing Py Module Wrapper - make_a_landing` has status `landed` or `nothing_waiting`.
 
 ### Exit 1
 
-The same result with `error` set to its `reason`, for every other status, and no `@Landing` was made. Otherwise `{"error": <message>}` alone, as when the `@Version Control Repository` has no `@Staging Branch`.
+For every other status, `@Make a Landing Py Script` adds `error` to the result from `@Make a Landing Py Module Wrapper - make_a_landing` and sets it to the value of `reason`. No `@Landing` was made. If the call fails without returning a status, as when the `@Version Control Repository` has no `@Staging Branch`, the output is `{"error": <message>}` alone.
 
 ### The Remote
 
-On a `@Landing - Remote Landing`, a result carries `name` once the `@Staging Changeset` is pushed, and `staging_pull_request`, its address on GitHub, once one is open. Once the wait for the `@Remote Quality Gate` is over, it carries `reopened` and `run`, each as `@Remote Repository Py Module Wrapper - wait_for_remote_quality_gate - Returns` gives it. The token of the `@Grove` is in nothing printed, on stdout or stderr.
+For a `@Landing - Remote Landing`, the result includes `name` after the push and `staging_pull_request` with the GitHub address once the `@Staging Pull Request` opens. When the wait for the `@Remote Quality Gate` ends, the result includes `reopened` and `run` as defined in `@Remote Repository Py Module Wrapper - wait_for_remote_quality_gate - Returns`. Neither stdout nor stderr includes the token of the `@Grove`.
 
 ---
 
@@ -81,7 +81,7 @@ On a `@Landing - Remote Landing`, a result carries `name` once the `@Staging Cha
 
 The `@Staging Branch` now holds the `@Landing`. `staging_branch` is its commit, and `name` is the name of the `@Staging Changeset`.
 
-On a `@Landing - Remote Landing`, `fetched` says whether the `@Staging Branch` on this `@Machine` followed that of the `@Remote Repository`. When it is false, `fetch_error` says why in git's own words, and the `@Landing` stands.
+For a `@Landing - Remote Landing`, `fetched` indicates whether this `@Machine` updated its `@Staging Branch` to match the `@Remote Repository`. If `fetched` is false, `fetch_error` explains why in git's own words. The `@Landing` still stands.
 
 ### nothing_waiting
 
@@ -89,7 +89,7 @@ On a `@Landing - Remote Landing`, `fetched` says whether the `@Staging Branch` o
 
 #### Means
 
-The `@Staging Branch` already holds every commit of the `@Version Control Branch` this `@Grove` is on. Neither the install nor the `@Quality Gate` ran.
+The `@Staging Branch` already contains every commit on the current `@Version Control Branch` of this `@Grove`. Neither the install nor the `@Quality Gate` ran.
 
 ### refused
 
@@ -97,77 +97,77 @@ The `@Staging Branch` already holds every commit of the `@Version Control Branch
 
 `reason` says what held `@Make a Landing` back.
 
-Before the install ran, it is a `@Trial Work Grove`, an open merge, files `git status` lists, given as `uncommitted`, a remote and a `gh` that gives no token, or a remote that is not on GitHub. Nothing was pushed.
+Before installation, `@Make a Landing` refuses to proceed in a `@Trial Work Grove`, during an open merge or when `git status` lists files. The `uncommitted` field lists those files. A `@Remote Repository` outside GitHub or a `@Remote Repository` for which `gh` returns no token also stops the run before installation. Nothing was pushed.
 
-After the `@Quality Gate` ran, GitHub refused a call or the merge, could not be reached, or answered in a shape that was not expected, or no run of the `@Remote Quality Gate` came. The `@Staging Changeset` is pushed, and its `@Staging Pull Request` may be open.
+After the `@Quality Gate` ran, GitHub refused a call or the merge, could not be reached or returned an unexpected response. A refusal at this stage can also mean that the `@Remote Quality Gate` never started. The `@Staging Changeset` was pushed and the `@Staging Pull Request` may be open.
 
 ### behind
 
 #### Means
 
-Before the install ran, the `@Version Control Branch` this `@Grove` is on lacks something the `@Staging Branch` holds.
+Before installation, the current `@Version Control Branch` of this `@Grove` lacks changes on the `@Staging Branch`.
 
-After the `@Quality Gate` ran, on a `@Landing - Remote Landing`, the `@Staging Changeset` is behind the `@Staging Branch` of the `@Remote Repository` because another `@Landing` was made there. The `@Staging Changeset` is pushed by then.
+For a `@Landing - Remote Landing`, a `behind` result after the `@Quality Gate` means another `@Landing` advanced the `@Staging Branch` on the `@Remote Repository`. The `@Staging Changeset` was already pushed and is now behind.
 
 ### unnamed
 
 #### Means
 
-The `@Staging Changeset` was given no `name`, `title` or `summary` where `## Arguments Table` needs one, a `name` that is none of its Values, or a `title` too long, and `reason` says which. Neither the install nor the `@Quality Gate` ran.
+The `reason` field identifies a missing `name`, `title` or `summary` required by the `## Arguments Table`, an invalid `name` or a `title` that is too long. Neither the install nor the `@Quality Gate` ran.
 
 ### install_failed
 
 #### Means
 
-`@Install Dependencies` failed, and `reason` ends in what the install said. The `@Quality Gate` did not run, and nothing was pushed.
+`@Install Dependencies` failed. The `reason` field ends with the output from the install. The `@Quality Gate` did not run and nothing was pushed.
 
 ### install_changed
 
 #### Means
 
-`@Install Dependencies` wrote files that the `@Staging Changeset` does not hold, as it does where a declaration changed and no install followed. `uncommitted` lists each one, and each one stays in the `@Grove`. The `@Quality Gate` did not run, and nothing was pushed.
+`@Install Dependencies` wrote files missing from the `@Staging Changeset`. This can happen if a declaration changed without a subsequent install. The `uncommitted` field lists the files, which remain in the `@Grove`. The `@Quality Gate` did not run and nothing was pushed.
 
 ### red
 
 #### Means
 
-The `@Quality Gate` failed. `findings` lists each `error` `@Quality Gate - Finding` as `@Quality Gate Py Module Wrapper - run - Returns - findings` gives it.
+The `@Quality Gate` failed. The `findings` field lists each `@Quality Gate - Finding` of severity `error` in the format specified by `@Quality Gate Py Module Wrapper - run - Returns - findings`.
 
 ### changed
 
 #### Means
 
-`HEAD` moved, a file changed, or a merge opened while the `@Quality Gate` ran. `uncommitted` lists what `git status` lists now.
+`HEAD` moved, a file changed, or a merge opened while the `@Quality Gate` ran. The `uncommitted` field lists the files that `git status` shows now.
 
 ### push_refused
 
 #### Means
 
-On a `@Landing - Local Landing`, git refused to move the `@Staging Branch`: it moved meanwhile, or a `@Grove` has it open.
+For a `@Landing - Local Landing`, git refused to advance the `@Staging Branch` because it had moved in the meantime or a `@Grove` had it checked out.
 
 ### not_pushed
 
 #### Means
 
-Git did not push the `@Staging Changeset` to the remote, and `reason` gives git's own words. A name the remote already holds with other commits is refused this way. No `@Staging Pull Request` was opened.
+Git failed to push the `@Staging Changeset` to the `@Remote Repository`. The `reason` field explains why in git's own words. Git refuses the push if the `@Remote Repository` already uses the name for other commits. No `@Staging Pull Request` was opened.
 
 ### remote_quality_gate_running
 
 #### Means
 
-The run of the `@Remote Quality Gate` had not ended when the wait did. A run made again finds the same `@Staging Pull Request` and reads the same run.
+The wait ended while the `@Remote Quality Gate` was still running. Running `@Make a Landing` again finds the same `@Staging Pull Request` and checks the same run.
 
 ### remote_quality_gate_red
 
 #### Means
 
-The run of the `@Remote Quality Gate` ended in anything but success, given as `conclusion`. `failed_steps` lists each step that failed as `@Remote Repository Py Module Wrapper - wait_for_remote_quality_gate - Returns` gives it. It is empty when GitHub names no failed step, as it may where it would not run the `@Remote Quality Gate` at all.
+The `@Remote Quality Gate` finished without success. The `conclusion` field gives the outcome. The `failed_steps` field lists each failed step in the format specified by `@Remote Repository Py Module Wrapper - wait_for_remote_quality_gate - Returns`. If GitHub names no failed step, `failed_steps` is empty. This can happen when GitHub refuses to run the `@Remote Quality Gate` at all.
 
 ---
 
 ## Invocation
 
-In the `@Grove`, where the `@Staging Changeset` is given its name.
+In the `@Grove - Primary`, supply the name of the `@Staging Changeset`.
 
 ```
 pycli make_a_landing_py_script --name shorter-book-titles --title "Cut each book title to one line" --summary "A longer title ran off the cover."
