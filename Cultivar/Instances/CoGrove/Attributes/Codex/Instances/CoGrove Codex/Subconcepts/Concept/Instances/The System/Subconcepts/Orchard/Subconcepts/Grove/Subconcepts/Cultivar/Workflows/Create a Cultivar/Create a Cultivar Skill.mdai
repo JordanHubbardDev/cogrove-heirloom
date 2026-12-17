@@ -61,7 +61,7 @@ With `@The User`, turn an idea into a built `@Cultivar` that does what they mean
 
 ### Learn What a `@Cultivar` Asks
 
-Read `@Cultivar`, `@Cultivar Standard`, `@Cultivar Filesystem Template`, `@Cultivar Charter`, `@Horizon` and `@Horizon Standard`. Read `@New Cultivar Form`, `@New Cultivar Form Standard` and `@New Cultivar Form File Template`. Go on when you could say what earns a `@Cultivar` its place, and where each part of a form lands once it is built.
+Read `@Cultivar`, `@Cultivar Standard`, `@Cultivar Filesystem Template`, `@Charter`, `@Horizon` and `@Horizon Standard`. Read `@New Cultivar Form`, `@New Cultivar Form Standard` and `@New Cultivar Form File Template`. Go on when you could say what earns a `@Cultivar` its place, and where each part of a form lands once it is built.
 
 ### Learn Where It Stands
 
@@ -105,7 +105,7 @@ Once every section has landed, delete the form, and run `@Run a Quality Gate Pas
 
 ## Completeness Condition
 
-The `@Cultivar` stands in the `@Cultivar - Ecosystem`, with a `@Cultivar Charter` that says in the words of `@The User` what it is for. Each `@Concept` that `@Horizon - Minimum Working State` needs is built and works, and each outside system it relies on was tested before anything depended on it. Each Prerequisite landed in the `@Cultivar` it changed. Nothing was built that could be adopted from outside the `@Grove`, and nothing was built that the planning review would cut.
+The `@Cultivar` stands in the `@Cultivar - Ecosystem`, with a `@Charter` that says in the words of `@The User` what it is for. Each `@Concept` that `@Horizon - Minimum Working State` needs is built and works, and each outside system it relies on was tested before anything depended on it. Each Prerequisite landed in the `@Cultivar` it changed. Nothing was built that could be adopted from outside the `@Grove`, and nothing was built that the planning review would cut.
 
 The form is gone, and each thing it held landed where its slot says, went to a `@Backlog Item`, or was cut with `@The User`. The `@Quality Gate` passes, and the `@AI Chat - Response` names each `@Backlog Item` the form left. Where the work stopped early, the committed form holds everything settled so far.
 

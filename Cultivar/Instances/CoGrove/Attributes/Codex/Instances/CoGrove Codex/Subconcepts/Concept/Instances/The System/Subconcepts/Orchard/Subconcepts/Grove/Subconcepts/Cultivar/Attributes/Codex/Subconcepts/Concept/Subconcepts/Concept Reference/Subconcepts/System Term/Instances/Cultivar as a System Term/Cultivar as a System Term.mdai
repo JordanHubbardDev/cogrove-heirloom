@@ -13,7 +13,7 @@
 `@Cultivar`, where the sentence is true of one bounded whole among its peers.
 `@Cultivar - Ecosystem`, where it is each `@Cultivar` of one `@Grove` together.
 `@Cultivar - Name`, where it is the name of one.
-`@Cultivar Charter`, where it is what one is for.
+`@Charter`, where it is what one is for.
 `@New Cultivar Form`, where it is the outline of one not yet created.
 `@System Probe`, where it is the tool that finds each file by what it is.
 `@Folder`, where it is the folder one sits in, written as the `@Folder` of the `@Cultivar`.

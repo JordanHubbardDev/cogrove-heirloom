@@ -6,7 +6,7 @@
 
 ```
 `@Review a Charter Skill`
-`@Cultivar Charter`: <Cultivar Charter>
+`@Charter`: <Cultivar Charter>
 Notes: <Notes>
 ```
 
@@ -14,17 +14,17 @@ Notes: <Notes>
 
 ## Arguments Table
 
-### `@Cultivar Charter`
+### `@Charter`
 
 #### Description
 
-The `@Cultivar Charter` to review, with each `@Cultivar Feature` it holds.
+The `@Charter` to review, with each `@Cultivar Feature` it holds.
 
 #### Required
 
 #### Values
 
-An `@Instance` of `@Cultivar Charter`.
+An `@Instance` of `@Charter`.
 
 ### Notes
 
@@ -40,7 +40,7 @@ Prose.
 
 ## Goal
 
-With `@The User`, make the `@Cultivar Charter` say what its `@Cultivar` is for at each `@Horizon`, truly enough that the rest of the `@Cultivar` can be judged against it.
+With `@The User`, make the `@Charter` say what its `@Cultivar` is for at each `@Horizon`, truly enough that the rest of the `@Cultivar` can be judged against it.
 
 ---
 
@@ -48,11 +48,11 @@ With `@The User`, make the `@Cultivar Charter` say what its `@Cultivar` is for a
 
 ### Learn What a Charter Asks
 
-Read `@Cultivar Charter`, `@Horizon`, `@Horizon Standard` and `@Cultivar Feature`. Go on when you could tell a strong `@Horizon` from a weak one, and say what makes the difference.
+Read `@Charter`, `@Horizon`, `@Horizon Standard` and `@Cultivar Feature`. Go on when you could tell a strong `@Horizon` from a weak one, and say what makes the difference.
 
 ### Learn the `@Cultivar`
 
-Read the `@Cultivar Charter` and each `@Cultivar Feature`, then the `@Spec` of its `@Cultivar`, its `@Cultivar - Instance Digest`, and what it holds. Go on when you could say what problem the `@Cultivar` exists for, and where the charter says otherwise, or less.
+Read the `@Charter` and each `@Cultivar Feature`, then the `@Spec` of its `@Cultivar`, its `@Cultivar - Instance Digest`, and what it holds. Go on when you could say what problem the `@Cultivar` exists for, and where the charter says otherwise, or less.
 
 ---
 

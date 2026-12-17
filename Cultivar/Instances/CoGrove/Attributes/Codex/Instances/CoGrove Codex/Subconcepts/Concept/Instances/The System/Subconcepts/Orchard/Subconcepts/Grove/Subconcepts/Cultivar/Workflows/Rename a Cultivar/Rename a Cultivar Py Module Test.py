@@ -20,7 +20,7 @@ import version_control_py_module
 # a new name, Gizmo Emporium, and each test below reads what that rename left
 # behind, or a rename that was refused.
 #
-# Its `@Cultivar Charter` and its Codex are each a `@Concept` of the shop
+# Its `@Charter` and its Codex are each a `@Concept` of the shop
 # named for it.
 #
 # The Fancy Gadget and the Backroom Widget are not named for the shop. Nor
@@ -62,7 +62,7 @@ def test_a_renamed_cultivar_takes_the_name_on_its_folder_its_spec_and_its_mdai_f
 	assert _text(emporium / "Gizmo Emporium.mdai").startswith("# Gizmo Emporium\n")
 
 
-#     ...And so does each `@Concept` named for the shop: its `@Cultivar Charter`
+#     ...And so does each `@Concept` named for the shop: its `@Charter`
 #        and its Codex. No file of the shop is left under the old name, and
 #        none is lost.
 def test_each_concept_named_for_the_cultivar_takes_the_new_name(emporium: Path) -> None:
@@ -82,7 +82,7 @@ def test_a_concept_not_named_for_the_cultivar_is_left_as_it_was(emporium: Path) 
 
 #     ...And each `@Concept Reference` to what was renamed follows it: the
 #        one in the Fancy Gadget to the shop, the one in the shop to its
-#        `@Cultivar Charter`, and the one in the Repair Stall to the shop,
+#        `@Charter`, and the one in the Repair Stall to the shop,
 #        from another `@Cultivar`.
 def test_each_concept_reference_to_what_was_renamed_follows_it(emporium: Path) -> None:
 	gadget = f"{_CONCEPTS}/Fancy Gadget/Fancy Gadget.mdai"
@@ -96,7 +96,7 @@ def test_each_concept_reference_to_what_was_renamed_follows_it(emporium: Path) -
 
 #     ...And each file and each folder that takes the name is moved by a
 #        commit of its own, and nothing is left for us to commit. That is
-#        six moves: a file and a folder each for the `@Cultivar Charter` and
+#        six moves: a file and a folder each for the `@Charter` and
 #        the Codex, the `@Spec` of the shop, and the shop's folder. One commit more
 #        follows the last move, and holds each Probe Cache output.
 def test_each_move_of_a_rename_is_a_commit_of_its_own(emporium: Path, the_rename: dict) -> None:
