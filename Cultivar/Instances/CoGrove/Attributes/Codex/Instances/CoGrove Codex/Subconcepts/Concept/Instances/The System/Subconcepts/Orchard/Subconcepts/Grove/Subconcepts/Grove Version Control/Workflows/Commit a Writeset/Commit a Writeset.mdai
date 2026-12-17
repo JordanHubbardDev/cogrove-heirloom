@@ -16,7 +16,7 @@ A mechanical `@Py Script` commits exactly the paths it wrote, under a templated 
 
 ### Artifacts
 
-`@Commit a Writeset` commits each listed `@Artifact` path to `@Artifact History` and the remaining paths to the `@Grove`, using the same message for both commits. The commit to the `@Grove` comes first and stands even if the `@Artifact History` commit fails. An `@Artifact` does not move `HEAD` in the `@Grove`, so the result says what happened to each one. If the `@Artifact History` commit fails, the error appears in the result and on stderr. The next `@Start a Session` picks up the `@Artifact`.
+`@Commit a Writeset` commits each listed `@Artifact` path to `@Artifact History` and the remaining paths to the `@Grove`, using the same message for both commits. The commit to the `@Grove` comes first and stands even if the `@Artifact History` commit fails. An `@Artifact` does not move `HEAD` in the `@Grove`, so the result says what happened to each one. If the `@Artifact History` commit fails, the error appears in the result and on stderr, and the next `@Start a Session` picks up the `@Artifact`.
 
 ---
 
@@ -26,7 +26,7 @@ Write the message in the `@House Voice` for someone reading the history without 
 
 ### Title
 
-Use the first line for the title. Start the title with a verb such as "Add", "Move" or "Cut" and say what changed in at most 72 characters because GitHub cuts off longer titles. Most commits need only a title.
+Use the first line for a title that says what changed, starting with a verb such as "Add", "Move" or "Cut". Keep the title to 72 characters at most because GitHub cuts off longer titles. Most commits need only a title.
 
 ### Body
 

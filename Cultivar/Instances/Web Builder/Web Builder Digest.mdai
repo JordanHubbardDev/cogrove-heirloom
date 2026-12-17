@@ -8,7 +8,7 @@ With `@Web Builder`, a `@Grove` can share what it holds with anyone who has a br
 
 ### A `@Web Builder Site` Is Plain Files
 
-A browser opens the files of a `@Web Builder Site` exactly as they were written. Each `@Web Builder Site` starts with a copy of the same `@Web Builder Site - Starter Site`, so anyone who has worked on one can find their way around the next, however different `@The User` has made them look.
+A browser opens the files of a `@Web Builder Site` exactly as they were written. Each `@Web Builder Site` starts with a copy of the same `@Web Builder Site - Starter Site`. Anyone who has worked on one `@Web Builder Site` can find their way around the next, however different `@The User` has made them look.
 
 #### `@Create a Web Builder Site`
 
