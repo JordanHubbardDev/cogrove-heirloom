@@ -12,7 +12,7 @@ The sync finds every `@Grove` in the `@Orchard` without asking for a list. After
 
 ### A Fault Stays Where It Is
 
-If `@GroveHost` cannot serve a `@Grove`, the sync skips that `@Grove` and serves the rest. If the `@GroveHost Machine Entry Point` rejects the proposed changes, the sync changes nothing and `@GroveHost` continues serving each `@Grove` as before.
+The sync skips any `@Grove` that `@GroveHost` cannot serve and serves the rest. If the `@GroveHost Machine Entry Point` rejects the proposed changes, the sync changes nothing and `@GroveHost` continues serving each `@Grove` as before.
 
 ### No Root
 
@@ -20,4 +20,4 @@ The sync needs only the permissions `@The User` already has. Once the `@GroveHos
 
 ### Says What It Found
 
-The sync reports the address of each `@Grove`, whether `@GroveHost` serves it and whether it answered. The report gives the same details for each `@GroveHost Program` and explains why any `@Grove` or `@GroveHost Program` could not be served.
+For each `@Grove` and each `@GroveHost Program`, the sync reports the address, whether `@GroveHost` serves it and whether it answered. The sync explains why any `@Grove` or `@GroveHost Program` could not be served.

@@ -16,11 +16,11 @@ pycli sync_a_grovehost_machine_entry_point_py_script
 
 On exit 0, the JSON object includes `ok`, `detail`, `orchard`, `address`, `grovehost_machine_entry_point_site_config_folder`, `written`, `removed`, `units` and `groves`.
 
-`ok` is true only if the sync applied the configuration changes and Caddy reloaded. If Caddy rejects a new `@GroveHost Machine Entry Point - Site Config` during validation, nothing changes. If validation or reload fails, `ok` is false and `detail` includes the message from Caddy.
+`ok` is true only if the sync applied the configuration changes and Caddy reloaded. When validation or reload fails, `ok` is false and `detail` includes the message from Caddy. If Caddy rejects a new `@GroveHost Machine Entry Point - Site Config` during validation, nothing changes.
 
 `written` and `removed` list the names of the `@GroveHost Machine Entry Point - Site Config` files the sync wrote and removed, respectively.
 
-`units` contains lists of unit names under `written`, `removed`, `started` and `restarted`. If the sync left all `@GroveHost Program`s untouched because validation failed, `units` is `null`.
+`units` contains lists of unit names under `written`, `removed`, `started` and `restarted`. When validation fails, the sync leaves all `@GroveHost Program`s untouched and `units` is `null`.
 
 `groves` lists each `@Grove` as `{ "grove", "root", "address", "served", "reason", "folder", "password", "service", "port", "grovehost_program_reason", "status", "answered", "unit", "running", "port_answered" }`.
 
