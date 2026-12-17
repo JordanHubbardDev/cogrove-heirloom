@@ -10,7 +10,7 @@ Fast-forward the `@Heirloom - Channel` of this `@Heirloom` to the commit on the 
 pycli sync_heirloom_py_script
 ```
 
-`@Sync Heirloom Py Script` takes no arguments. Run it in the folder of the `@Heirloom`. From another folder, use `pycli -C "<Heirloom>"` to run it there. The fetch uses the existing git login on this `@Machine`. `@Sync Heirloom Py Script` reads no token.
+`@Sync Heirloom Py Script` takes no arguments and runs in the folder of the `@Heirloom`. From another folder, use `pycli -C "<Heirloom>"` to run `@Sync Heirloom Py Script` in the `@Heirloom`. The fetch uses the existing git login on this `@Machine`, so `@Sync Heirloom Py Script` reads no token.
 
 If many changes have landed, the fetch and the installation that follows can each take several minutes.
 
@@ -30,9 +30,9 @@ For every other status, the result also includes `error` with the same value as 
 
 Every result except `not_a_heirloom` includes `heirloom`, `version_control_branch` and `head`. The `heirloom` field names the folder. The `version_control_branch` field names the current `@Version Control Branch` or is null for a detached `HEAD`. The `head` field identifies the local commit at the end of the run. Once the remote responds, `remote` identifies its commit for the `@Heirloom - Channel`.
 
-The `synced` and `unfinished` results describe the update. The `was` field identifies the previous local commit. The `commits` and `files` fields count the incoming commits and the files they changed.
+In the `synced` and `unfinished` results, `was` identifies the local commit before the update. The `commits` and `files` fields count the incoming commits and the files they changed.
 
-`landings` lists the `commit` and `title` of each incoming `@Landing`, newest first. `versions` lists the tags of the `@Release`s that the `@Heirloom - Channel` passed, oldest first. The list is empty if the update crossed no `@Release`.
+`landings` lists the `commit` and `title` of each incoming `@Landing`, newest first. `versions` lists the tags of the `@Release`s that the `@Heirloom - Channel` passed, oldest first, and is empty if the update crossed no `@Release`.
 
 `stranded_artifacts` lists each `Artifacts/` folder left on disk where the update removed all tracked files. `artifacts_wanted` lists each `@Artifact` that `@The System` names but the updated `@Heirloom` lacks. Each path in `artifacts_wanted` is relative to the root of the `@Heirloom`. If a template could not be read, `artifacts_wanted` is empty and `artifacts_error` explains why.
 
@@ -40,7 +40,7 @@ The `steps` field follows `@Install What Arrived Py Script Wrapper - Returns`. E
 
 `findings` lists the `name`, `status` and `detail` of each check from `@Check a Grove` that is new or changed after the `@Heirloom - Channel` advances and whose status is not `ok`. If the checks did not run before the update, `findings` includes every check whose status is not `ok`.
 
-`left_changed` lists each tracked file a step left changed. Those changes would block the next sync.
+`left_changed` lists each tracked file a step left changed. Changes to tracked files would block the next sync.
 
 ---
 
@@ -64,13 +64,13 @@ All fields in `### The Report` that describe the update.
 
 #### Means
 
-The local and remote commits for the `@Heirloom - Channel` already match. Nothing changed and no step ran.
+The local and remote commits for the `@Heirloom - Channel` already match, so nothing changed and no step ran.
 
 ### unfinished
 
 #### Means
 
-The `@Heirloom - Channel` advanced, but at least one step is `failed` or `held`. Nothing was rolled back. Running `@Sync Heirloom Py Script` again will not retry the step. Use the `command_line` for that step.
+The `@Heirloom - Channel` advanced and nothing was rolled back, but at least one step is `failed` or `held`. Use the `command_line` for each unfinished step because running `@Sync Heirloom Py Script` again will not retry it.
 
 #### Keys
 
@@ -110,7 +110,7 @@ The fetch failed and nothing changed. The `@Machine` may be offline or git may b
 
 #### Means
 
-The `@Heirloom` is on neither the `@Main Branch` nor the `@Staging Branch`. It has another `@Version Control Branch` checked out or none at all. Nothing changed.
+The `@Heirloom` is on neither the `@Main Branch` nor the `@Staging Branch`. With another `@Version Control Branch` checked out or none at all, `@Sync Heirloom Py Script` changed nothing.
 
 #### Keys
 
@@ -120,7 +120,7 @@ The `@Heirloom` is on neither the `@Main Branch` nor the `@Staging Branch`. It h
 
 #### Means
 
-Git has no remote named `origin` for this folder. Nothing changed.
+Nothing changed because git has no remote named `origin` for this folder.
 
 #### Keys
 
