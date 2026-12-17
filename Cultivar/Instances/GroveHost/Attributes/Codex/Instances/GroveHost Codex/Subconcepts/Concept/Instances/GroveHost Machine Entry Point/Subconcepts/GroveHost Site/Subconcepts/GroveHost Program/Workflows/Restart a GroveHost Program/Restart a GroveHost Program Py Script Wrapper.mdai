@@ -33,8 +33,8 @@ str
 
 On exit 0, the JSON object contains `primary_grove`, `unit` and `running`. The `running` field indicates whether the unit is running after the restart.
 
-On exit 1, the script returns `{ "error": "<message>" }`.
+On exit 1, the JSON object is `{ "error": "<message>" }`.
 
-The script runs only in the `@Heirloom` of an `@Orchard`. In a `@Grove` inside `Groves/` or a `@Work Grove`, the error includes the `@Py CLI - Command - Line` to run in the `@Heirloom`. The script also refuses to run outside an `@Orchard`.
+`@Restart a GroveHost Program Py Script` runs only in the `@Heirloom` of an `@Orchard`. In a `@Grove` inside `Groves/` or a `@Work Grove`, the error includes the `@Py CLI - Command - Line` to run in the `@Heirloom`. A call outside an `@Orchard` also fails.
 
-The script reports an error if the `@Orchard` has no `@Grove` by that name or the last sync did not run a `@GroveHost Program` for that `@Grove`. If the `@Operating System` fails to restart the unit, the error includes the message from systemd.
+A restart fails if the `@Orchard` has no `@Grove` by that name or the last sync did not run a `@GroveHost Program` for that `@Grove`. If the `@Operating System` fails to restart the unit, the error includes the message from systemd.
