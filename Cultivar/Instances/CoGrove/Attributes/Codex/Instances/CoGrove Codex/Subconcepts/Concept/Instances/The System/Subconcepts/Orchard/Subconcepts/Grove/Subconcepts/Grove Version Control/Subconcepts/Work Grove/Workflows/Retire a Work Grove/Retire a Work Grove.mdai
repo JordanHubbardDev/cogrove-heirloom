@@ -1,57 +1,61 @@
 # Retire a Work Grove
 
-Remove a `@Work Grove` and its `@Work Grove - Branch` once the `@Staging Branch` holds its `@Staging Changeset` and nothing in it would be lost.
+Remove a `@Work Grove` and its `@Work Grove - Branch` once the `@Staging Branch` contains its `@Staging Changeset` and removal would lose no work.
 
 ---
 
 ## Where It Runs
 
-From the `@Grove - Primary`, or from any `@Work Grove` but the one it removes. A removal would leave a shell inside that one standing in a `@Folder` that is gone, so a run from inside is refused and says where to run instead.
+Removal can run from the `@Grove - Primary` or any other `@Work Grove`. A run inside the `@Work Grove` being removed would leave the shell in a deleted `@Folder`, so `@Retire a Work Grove` refuses and says where to run instead.
 
 ---
 
 ## Nothing Is Lost
 
-Removing a `@Work Grove` deletes everything in it, each `@Artifact` included, and `@Artifact History` keeps nothing from a `@Work Grove` to bring one back. A `@Work Grove` with uncommitted work, an open merge, or a commit the `@Staging Branch` lacks is refused. So is one holding a link to a `@Folder` outside it, since a removal could delete through the link. Nothing is ever forced.
+Removing a `@Work Grove` deletes everything in it, including each `@Artifact`. `@Artifact History` keeps no copies from a `@Work Grove`.
+
+`@Retire a Work Grove` refuses removal if the `@Work Grove` has uncommitted work, an open merge or a commit missing from the `@Staging Branch`. A link to a `@Folder` outside the `@Work Grove` also blocks removal because following the link could delete files outside the `@Work Grove`. Nothing is ever forced.
 
 ---
 
 ## Compare Before Closing
 
-Each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary` is listed by its path, with what differs: held by the `@Grove - Primary` alone, held by the `@Work Grove` alone, or changed. The listing decides nothing about any `@Artifact`: the retire is refused while any differs, until the closing `@Agent` passes back the listing it accounted for as settled. A listing that changed since it was read is read again.
+The listing gives the path of each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary`. Each entry says whether the `@Artifact` exists only in the `@Grove - Primary`, exists only in the `@Work Grove` or differs between the two.
 
-The listing can be had alone, removing nothing, which is what `@Retire a Work Grove Skill` settles from.
+The listing alone cannot settle a difference. If any `@Artifact` differs, `@Retire a Work Grove` refuses removal until the `@Agent` confirms that every difference in the current listing is settled. If the listing changes, the `@Agent` reads it again.
+
+`@Retire a Work Grove Skill` uses the option to list differences without removing anything.
 
 ---
 
 ## Each Difference Is Settled
 
-Where the side of the `@Grove - Primary` holds the work, it is settled already: an edit made there, an `@Artifact` filed there while the piece of work was under way, or one the plant left behind because the `@Staging Branch` lacked its `@Concept`.
+When the `@Grove - Primary` already has the intended changes, the difference is settled. The `@Artifact` may have been edited or added there while work was underway. Planting may also have skipped the `@Artifact` because its `@Concept` was missing from the `@Staging Branch`.
 
-Where the side of the `@Work Grove` holds the work, it is carried into the `@Grove - Primary`. A copy that is a pure upgrade of the one there is copied over it. Where the one there has changed as well, the change of the piece of work is made on top of that text.
+The closing `@Agent` brings changes from the `@Work Grove` into the `@Grove - Primary`. If the copies differ only by the intended changes, the `@Agent` replaces the copy in the `@Grove - Primary` with the one from the `@Work Grove`. If the copy in the `@Grove - Primary` has also changed, the `@Agent` applies the changes from the `@Work Grove` to that updated text.
 
-Where neither is clear, `@The User` says which copy holds the work.
+If it is unclear which copy contains the intended work, `@The User` decides.
 
 ---
 
 ## What Waits for the `@Dev Branch`
 
-A copy can name what only the `@Landing` brings, such as a `@Concept` the piece of work moved or renamed. It is carried into the `@Grove - Primary` once the `@Dev Branch` there holds the `@Landing`. What the `@Landing` asks to be done by hand elsewhere is said in its summary, as `@Make a Landing Skill` writes it.
+An `@Artifact` can depend on changes in the `@Landing`, such as a moved or renamed `@Concept`. The closing `@Agent` brings the copy into the `@Grove - Primary` only once the `@Dev Branch` there contains the `@Landing`. In the summary of the `@Landing`, `@Make a Landing Skill` lists any steps someone must take elsewhere.
 
 ---
 
 ## The `@Version Control Branch`
 
-The `@Work Grove - Branch` is deleted after it is checked against the `@Staging Branch` itself, since git's own check is against another `@Version Control Branch`.
+Before deleting the `@Work Grove - Branch`, `@Retire a Work Grove` checks that the `@Staging Branch` contains its commits. Git checks against a different `@Version Control Branch`.
 
 ---
 
 ## A Removal Git Cannot Finish
 
-When a process holds a file inside the `@Work Grove` open, git unregisters it and deletes all it can. What is left is named, and left for whoever holds it open to close.
+If a process keeps a file open inside the `@Work Grove`, git unregisters the `@Work Grove` and deletes what it can. `@Retire a Work Grove` lists the remaining files and leaves them in place. Whoever has the files open closes them.
 
 ---
 
 ## Rerun
 
-A retire left half done is finished by running it again with the same name.
+Running `@Retire a Work Grove` again with the same name finishes an interrupted removal.

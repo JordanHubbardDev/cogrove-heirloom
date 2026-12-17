@@ -1,6 +1,6 @@
 # Retire a Work Grove Py Script Wrapper
 
-Remove a `@Work Grove` and delete its `@Work Grove - Branch` once nothing in it would be lost, or list each `@Artifact` in it that differs from the one in the `@Grove - Primary`.
+Remove a `@Work Grove` and its `@Work Grove - Branch` when no work would be lost, or list differences between its `@Artifact`s and those in the `@Grove - Primary`.
 
 ---
 
@@ -12,7 +12,7 @@ pycli -C <primary grove path> retire_a_work_grove_py_script <name>
 	[--settled <token>]
 ```
 
-Run it from a shell whose `@Folder` is outside the `@Work Grove`. `--list` runs from anywhere.
+Run removal from a shell outside the `@Folder` of the `@Work Grove`. You can use `--list` from anywhere.
 
 ---
 
@@ -36,7 +36,7 @@ str
 
 #### Description
 
-List each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary`, and remove nothing.
+List each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary` without removing anything.
 
 #### Type
 
@@ -46,7 +46,7 @@ bool
 
 #### Description
 
-The `settled` token of the listing whose every `@Artifact` the closing `@Agent` accounted for.
+The `settled` token from the listing in which the closing `@Agent` has accounted for every `@Artifact`.
 
 #### Type
 
@@ -62,7 +62,7 @@ str
 
 ### Exit 1
 
-Every other status, with `error` set to its `reason`. Otherwise `{"error": <message>}` alone: a name that is no name a `@Work Grove` can take, a `@Grove - Primary` with no `@Staging Branch`, nothing of that name, a `@Folder` that is a `@Work Grove` on another `@Version Control Branch`, or a git failure.
+For any other status, `error` contains the same message as `reason`. Some errors return only `{"error": <message>}`. These include an invalid `@Work Grove` name, a `@Grove - Primary` without a `@Staging Branch`, a name with nothing left to remove, a `@Folder` belonging to a `@Work Grove` on another `@Version Control Branch` or a git failure.
 
 ---
 
@@ -78,7 +78,7 @@ Nothing was removed.
 
 #### Keys
 
-`differences`, each `{"artifact", "differs"}`, where `differs` is `primary_grove_only`, `work_grove_only` or `changed`, and a changed one adds `files`, each `{"path", "differs"}`. `settled`, the token for this listing, or `null` when nothing differs.
+Each entry in `differences` has the form `{"artifact", "differs"}`. The value of `differs` is `primary_grove_only`, `work_grove_only` or `changed`. An entry marked `changed` also includes `files`, a list of `{"path", "differs"}` entries. The `settled` token identifies this listing and is `null` when nothing differs.
 
 ### retired
 
@@ -90,7 +90,7 @@ The `@Work Grove` and its `@Work Grove - Branch` are gone.
 
 #### Keys
 
-`removed`, whether a registered `@Work Grove` was removed this run. `work_grove_branch_deleted`, the commit the `@Work Grove - Branch` held, or `null` when it was already gone.
+`removed` says whether this run removed a registered `@Work Grove`. `work_grove_branch_deleted` identifies the last commit on the `@Work Grove - Branch` or is `null` if the `@Work Grove - Branch` was already gone.
 
 ### inside
 
@@ -128,11 +128,11 @@ The `@Work Grove - Branch` holds commits the `@Staging Branch` lacks. Nothing wa
 
 #### Means
 
-An `@Artifact` differs and no `--settled` was passed, or the token passed is not this listing's. Nothing was removed.
+An `@Artifact` differs and `--settled` was missing or its token did not match the current listing. Nothing was removed.
 
 #### Keys
 
-`differences` and `settled`, as `listed` gives them.
+The same `differences` and `settled` fields as in `listed`.
 
 ### linked
 
@@ -154,7 +154,7 @@ Git refused the removal and removed nothing.
 
 #### Means
 
-The `@Folder` is no longer a `@Work Grove` of the `@Grove - Primary`, and still holds files: what a process held open when git removed the rest. The `@Work Grove - Branch` was deleted when it was still there and the `@Staging Branch` held it.
+The `@Folder` is no longer registered as a `@Work Grove` of the `@Grove - Primary`. A process kept files open in the `@Folder` while git removed the rest. If the `@Work Grove - Branch` still existed and the `@Staging Branch` contained its commits, the `@Work Grove - Branch` was deleted.
 
 #### Keys
 
