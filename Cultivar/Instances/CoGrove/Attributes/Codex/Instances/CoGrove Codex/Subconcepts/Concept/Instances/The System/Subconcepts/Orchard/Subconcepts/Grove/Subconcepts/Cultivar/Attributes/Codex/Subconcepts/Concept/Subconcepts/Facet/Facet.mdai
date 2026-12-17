@@ -18,12 +18,6 @@ One `@Facet` can be a `@Variant` of another, which makes a `@Variant - Family`. 
 
 ---
 
-## Authority Flow
-
-`@Facet Standard - Hierarchy`
-
----
-
 ## Schema
 
 The `@Concept - Folder` of the `@Facet` itself, where it defines itself.

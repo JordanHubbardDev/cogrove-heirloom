@@ -20,30 +20,6 @@ A style guide for novels governs each novel printed under it, on whichever shelf
 
 ---
 
-## Authority Flow
-
-Under `@Intent Over Implementation`, each level of a `@Concept` works within the bounds set above it. When two levels disagree, the higher one settles what the lower one must do.
-
-The role a part plays in the whole determines its authority there. A `@Grove` planted from another is an output of its source and has a purpose of its own.
-
-### Top
-
-The highest authority defines what the whole promises.
-
-### Secondary Authority
-
-Secondary authority governs how the whole keeps its promise, however the work is built.
-
-### Content
-
-The content is the work that carries out the promise.
-
-### Output
-
-An output is what the work produces. A fault in the output can show where the work falls short. The promise still holds.
-
----
-
 ## Name
 
 A `@Concept - Name` is unique across the whole `@Cultivar - Ecosystem`. 

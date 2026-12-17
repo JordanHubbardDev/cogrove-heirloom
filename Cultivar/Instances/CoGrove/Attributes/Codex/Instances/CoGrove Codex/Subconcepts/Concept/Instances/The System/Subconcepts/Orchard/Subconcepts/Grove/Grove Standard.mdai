@@ -4,7 +4,7 @@
 
 ## Hierarchy
 
-`@Concept - Authority Flow` applies to the parts of a `@Grove`. Inside each `@Cultivar`, `@Cultivar Standard - Hierarchy` ranks its parts.
+`@Concept Standard - Hierarchy` applies to the parts of a `@Grove`. Inside each `@Cultivar`, `@Cultivar Standard - Hierarchy` ranks its parts.
 
 ### Top
 

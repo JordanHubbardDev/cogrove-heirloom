@@ -26,7 +26,7 @@ The name of one `@Facet` can end in the name of another, the way `@File Template
 
 ## Hierarchy
 
-The `@Spec` of a `@Facet` or its `@Facet - Family` gives the place of the file in `@Concept - Authority Flow`.
+The `@Spec` of a `@Facet` or its `@Facet - Family` gives the place of the file in `@Concept Standard - Hierarchy`.
 
 ### Top
 

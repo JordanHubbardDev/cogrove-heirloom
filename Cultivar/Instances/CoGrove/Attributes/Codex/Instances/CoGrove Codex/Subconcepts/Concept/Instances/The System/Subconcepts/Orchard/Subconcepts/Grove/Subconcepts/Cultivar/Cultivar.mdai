@@ -30,12 +30,6 @@ A `@Cultivar` runs only in a `@Cultivar - Ecosystem`, where each name it uses re
 
 ---
 
-## Authority Flow
-
-`@Cultivar Standard - Hierarchy`
-
----
-
 ## `@Instance` `@Digest`
 
 Introduces a `@Cultivar` to someone new to it, in one quick read. It shows what no other file of the `@Cultivar` shows: how the parts come together to do what the whole is for.

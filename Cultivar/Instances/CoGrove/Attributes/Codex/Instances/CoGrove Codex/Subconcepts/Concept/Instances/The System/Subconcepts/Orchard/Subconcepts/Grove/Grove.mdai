@@ -38,12 +38,6 @@ A path in a `@Grove` starts from the `@Grove` `@Folder - Root`, so it reads the 
 
 ---
 
-## Authority Flow
-
-`@Grove Standard - Hierarchy`
-
----
-
 ## Cache
 
 `.cache/` at the `@Grove` `@Folder - Root` is where a `@Cultivar` keeps what it writes for one `@Grove` on one `@Machine`.
