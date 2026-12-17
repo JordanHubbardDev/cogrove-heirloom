@@ -4,9 +4,9 @@
 
 ## Instructions
 
-The `@Artifact` takes a name of its own, such as the one `@The User` calls the `@Remote Machine` by. It names where a password or a key is kept, and never holds one.
+Give the `@Artifact` its own name, such as the name `@The User` uses for the `@Remote Machine`. Record where to find a password or key. Never include the password or key itself.
 
-The SSH name is defined in the SSH config of one `@Machine - Local`, which no `@Grove` carries, so Way In holds all it takes to define it again on another.
+The SSH shortcut stays on the `@Machine - Local` when a `@Grove` moves. In the Way In section, include everything needed to recreate the shortcut on another `@Machine - Local`.
 
 ---
 
@@ -23,11 +23,11 @@ The SSH name is defined in the SSH config of one `@Machine - Local`, which no `@
 
 ### SSH Name
 
-[ The name `~/.ssh/config` gives it, as `ssh <name>` takes it. ]
+[ The short name from `~/.ssh/config` to use in `ssh <name>`. ]
 
 ### Host
 
-[ Its IP address or hostname. ]
+[ The IP address or hostname of the server. ]
 
 ### Account
 
@@ -41,17 +41,17 @@ The SSH name is defined in the SSH config of one `@Machine - Local`, which no `@
 
 ## This `@Grove` There
 
-[ Where this `@Grove` sits there, as a whole path, and the address a `@Visitor` opens it at, where it has one. | Omit where this `@Grove` does not run there. ]
+[ The full path to this `@Grove` on the server and the web address a `@Visitor` can open, if any. | Omit if this `@Grove` does not run on this server. ]
 
 ---
 
 ## What Else Is There
 
-[ Each other thing `@The User` uses it for, and where it sits. | Omit where there is none. ]
+[ Each other use `@The User` makes of the server and the location of the files or services involved. | Omit if there are no other uses. ]
 
 ---
 
 ## Accounts
 
-[ The company it is rented from and the one the domain is held at, and whose account each is on. ]
+[ The server provider, the domain registrar and the owner of each account. ]
 ```
