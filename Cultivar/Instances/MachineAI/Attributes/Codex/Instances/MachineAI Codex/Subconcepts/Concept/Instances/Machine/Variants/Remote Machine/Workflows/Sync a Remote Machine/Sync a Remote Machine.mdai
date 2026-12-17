@@ -1,6 +1,6 @@
 # Sync a Remote Machine
 
-Bring this `@Grove` on a `@Remote Machine` to what its `@Main Branch` holds, with a `@Release` first where `@The User` wants one.
+Update this `@Grove` on a `@Remote Machine` to the latest commit on the `@Main Branch`. If `@The User` wants a `@Release`, make one first.
 
 ---
 
@@ -8,15 +8,15 @@ Bring this `@Grove` on a `@Remote Machine` to what its `@Main Branch` holds, wit
 
 ### Only What Was Released
 
-A `@Remote Machine` is given the `@Main Branch` and nothing else.
+Only the `@Main Branch` is deployed to the `@Remote Machine`.
 
 ### Seen Before It Moves
 
-`@The User` sees what the `@Remote Machine` would gain before anything there changes.
+`@The User` sees what the update will add before anything changes on the `@Remote Machine`.
 
 ### Nothing There Is Lost
 
-The `@Grove` there moves by a fast-forward alone. Where a file was edited or a commit was made there, git refuses the move and leaves both as they were.
+Git updates the server copy of the `@Grove` only by fast-forward. If anyone edited a file or made a commit on the server, git refuses the update and leaves the files and commits intact.
 
 ---
 
@@ -24,4 +24,4 @@ The `@Grove` there moves by a fast-forward alone. Where a file was edited or a c
 
 ### `@Grove Access`
 
-For what a `@Release` needs installed on the `@Remote Machine`.
+An `@Agent` uses `@Grove Access` to install the software a `@Release` needs on the `@Remote Machine`.
