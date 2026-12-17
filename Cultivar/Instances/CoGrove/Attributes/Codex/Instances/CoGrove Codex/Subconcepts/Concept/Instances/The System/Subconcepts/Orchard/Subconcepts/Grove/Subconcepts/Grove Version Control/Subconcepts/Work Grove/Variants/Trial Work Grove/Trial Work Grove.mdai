@@ -12,7 +12,7 @@ A `@Trial Work Grove` is a `@Work Grove` an `@Agent` plants for an experiment an
 
 ## Branch
 
-The `## Branch` is named `trial/<name>` and never lands.
+The `## Branch` of a `@Trial Work Grove` is named `trial/<name>` and never lands.
 
 ---
 
@@ -24,7 +24,7 @@ When an experiment could break the `@Grove` it works in, an `@Agent` plants a `@
 
 ## Starts From Here
 
-A `@Trial Work Grove` starts at `HEAD` in the `@Grove` it was planted from and includes every commit up to that point, even Direct work that has yet to reach the `@Staging Branch`. Planting also copies `.env` and each `@Artifact` from the same `@Grove`. Uncommitted work stays behind, so the `@Agent` uses `@Commit a Writeset` to commit its own work before planting.
+A `@Trial Work Grove` starts at `HEAD` in the `@Grove` it was planted from. Every commit up to `HEAD` goes into the `@Trial Work Grove`, even Direct work that has yet to reach the `@Staging Branch`. Planting a `@Trial Work Grove` also copies `.env` and each `@Artifact` from the original `@Grove`. Uncommitted work stays behind, so the `@Agent` uses `@Commit a Writeset` to commit its own work before planting.
 
 ---
 

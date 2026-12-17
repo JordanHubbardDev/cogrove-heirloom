@@ -12,7 +12,7 @@
 
 ### It Ends
 
-The `@Agent` that planted a `@Trial Work Grove` must use `@Discard a Trial Work Grove` to remove it as soon as the `@Agent` has what it needs and no later than the end of its `@AI Session`. Removal deletes everything in the `@Trial Work Grove`.
+As soon as the `@Agent` has what it needs, it uses `@Discard a Trial Work Grove` to remove the `@Trial Work Grove` it planted. The `@Agent` must remove the `@Trial Work Grove` by the end of its `@AI Session`. Removal deletes everything in the `@Trial Work Grove`.
 
 ### Nothing Is Synced
 
