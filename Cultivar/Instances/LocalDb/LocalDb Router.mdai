@@ -4,7 +4,7 @@
 
 ## Keeping Data to Look Up Later
 
-A `@LocalDb Table` gives a `@Concept` a `@Database Table` of its own, and `@LocalDb Records` reads and writes it, with no SQL to write.
+A `@Concept` declares its own `@Database Table` in a `@LocalDb Table`. With `@LocalDb Records`, you can read and write the data without writing SQL.
 
 ---
 

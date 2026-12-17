@@ -4,13 +4,13 @@
 
 ## `@LocalDb`
 
-`@LocalDb` gives any `@Concept` a place on the `@Machine` to keep what it gathers as data, so that finding one thing doesn't mean reading through every file.
+A `@Concept` can use `@LocalDb` to store data on the `@Machine` and find what it needs without reading every file.
 
 ### A `@LocalDb Table` Is Not a `@Database Table`
 
-A `@LocalDb Table` is the `@Facet` where a `@Concept` declares what it keeps, and a `@Database Table` is where the data itself is. The `@LocalDb Table` is committed, and travels with its `@Cultivar`. The `@Database Table` stays on the `@Machine`, and is never part of a commit.
+A `@LocalDb Table` is the `@Facet` where a `@Concept` declares what it keeps. The `@Database Table` stores the data. The `@LocalDb Table` is committed and travels with its `@Cultivar`. The `@Database Table` stays on the `@Machine` and never enters a commit.
 
-The two are tied by name: a `@Database Table` is called what its `@Concept` is called.
+Each `@Database Table` takes its name from its `@Concept`.
 
 #### `@LocalDb Migrate`
 
@@ -22,12 +22,12 @@ An `@Agent` or `@Py Module` reads and writes a `@Database Table` through `@Local
 
 #### Many Callers, One at a Time
 
-`@LocalDb Connection` lets one caller into the database at a time, and a write lands whole or not at all.
+`@LocalDb Connection` lets one caller into the database at a time. Each write succeeds in full or changes nothing.
 
 ### A `@Grove` Has One `@LocalDb Data`
 
-Every `@Database Table` in a `@Grove` is kept in the same `@LocalDb Data`, whichever `@Cultivar` declared it. A `@Work Grove` has a `@LocalDb Data` of its own, which starts out empty.
+All `@Database Table`s in a `@Grove` share one `@LocalDb Data`, regardless of which `@Cultivar` declared them. A `@Work Grove` has its own `@LocalDb Data`, which starts out empty.
 
 #### `@LocalDb Data Backup` Is the Way Back
 
-Git holds no copy of `@LocalDb Data`, so `@LocalDb Data Backup` keeps copies of its own. `@Local Cron` takes one each day, for as long as the `@Local Cron Switch` is on.
+Git keeps no copy of `@LocalDb Data`, so `@LocalDb Data Backup` saves copies for recovery. While the `@Local Cron Switch` is on, `@Local Cron` takes a backup each day.
