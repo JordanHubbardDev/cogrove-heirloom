@@ -32,7 +32,7 @@ Every file reads as if the same writer wrote it, whether that was `@The User` or
 
 ### An `@Executable` Is Anything a Host Runs
 
-An interpreter runs a `@Py Script`, and an `@Agent` runs a `@Skill`. Each is an `@Executable`, and each tells its caller what it takes and what it gives in the same form.
+An interpreter runs a `@Py Script`, and an `@Agent` runs a `@Skill`. Both are `@Executable`s and use the same format to describe their inputs and results to callers.
 
 #### The `@Executable Wrapper` Is for the Caller
 
