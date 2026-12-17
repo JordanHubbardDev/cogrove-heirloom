@@ -14,7 +14,7 @@
 
 ### Say What It Does
 
-Use the `@GroveHost Cultivar Charter` to explain `@GroveHost` to `@The User`. Explain that `@The User` decides where to serve the `@Orchard` and what this `@Grove` will show.
+Use the `@GroveHost Cultivar Charter` to explain `@GroveHost` to `@The User` and make clear that they decide where to serve the `@Orchard` and what this `@Grove` will show.
 
 ### Read the Place
 
@@ -26,13 +26,13 @@ Use `@Orchard - Place` to determine whether this `@Grove` is the `@Heirloom`, si
 
 Ask `@The User` to choose the `@GroveHost Machine Entry Point - Address` for the `@Orchard` on this `@Machine`. With `localhost`, only this `@Machine` can reach the `@Orchard`. For public access, use a domain that belongs to `@The User` and points to this `@Machine`. Use `@GroveHost Machine Entry Point File Template` to fill in `@GroveHost Machine Entry Point Artifact`.
 
-Then offer to run `@Install a GroveHost Machine Entry Point Skill`. Run it only if `@The User` agrees.
+Offer to run `@Install a GroveHost Machine Entry Point Skill` and run it only if `@The User` agrees.
 
 If `@The User` wants to postpone setup of the `@GroveHost Machine Entry Point`, write a stub for `@GroveHost Machine Entry Point Artifact` as described in `@Artifact Standard - Filling`.
 
 #### In a `@Grove` Inside `@Orchard Groves`
 
-Write a stub for `@GroveHost Machine Entry Point Artifact`. Under `@GroveHost Machine Entry Point Standard - Address`, only the address in the `@Heirloom` applies.
+Under `@GroveHost Machine Entry Point Standard - Address`, only the address in the `@Heirloom` applies, so write a stub for `@GroveHost Machine Entry Point Artifact`.
 
 #### Outside an `@Orchard`
 
@@ -40,7 +40,7 @@ Write a stub for `@GroveHost Machine Entry Point Artifact`. Tell `@The User` tha
 
 ### Settle the `@GroveHost Site`
 
-Run `@Check a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/`, `@Check a GroveHost Machine Entry Point Py Script` refuses to run and returns the `@Py CLI - Command - Line` to use in the `@Heirloom`. Run that `@Py CLI - Command - Line`.
+Run `@Check a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/`, `@Check a GroveHost Machine Entry Point Py Script` refuses to run, so run the `@Py CLI - Command - Line` it returns for the `@Heirloom`.
 
 The `@Orchard` has a `@GroveHost Machine Entry Point` when `ok` is true in the report. Treat any other refusal as a missing `@GroveHost Machine Entry Point`, including a refusal outside an `@Orchard` or when the `@Artifact` is a stub.
 
@@ -54,7 +54,7 @@ Write a stub for `@GroveHost Site Artifact`.
 
 ### Settle the `@GroveHost Program`
 
-If this `@Grove` already has a `@GroveHost Program Artifact`, leave it unchanged. Otherwise, write a stub. Under `@GroveHost Program Standard - Declaration`, a stub declares no `@GroveHost Program`.
+Leave any existing `@GroveHost Program Artifact` in this `@Grove` unchanged and write a stub only if the `@Artifact` is missing. Under `@GroveHost Program Standard - Declaration`, a stub declares no `@GroveHost Program`.
 
 ### Response
 

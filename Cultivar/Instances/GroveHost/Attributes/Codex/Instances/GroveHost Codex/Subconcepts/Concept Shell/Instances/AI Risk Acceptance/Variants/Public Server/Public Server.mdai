@@ -1,6 +1,6 @@
 # Public Server
 
-An `@Agent` sets up a `@Machine` to serve anyone on the internet. This includes a `@GroveHost Machine Entry Point` with a domain as its `@GroveHost Machine Entry Point - Address`, each `@GroveHost Site` it serves and each `@GroveHost Program` behind it.
+An `@Agent` sets up a `@Machine` to serve anyone on the internet. The setup includes a `@GroveHost Machine Entry Point` with a domain as its `@GroveHost Machine Entry Point - Address`, each `@GroveHost Site` it serves and each `@GroveHost Program` behind it.
 
 ---
 
@@ -14,9 +14,9 @@ A `@GroveHost Program` handles requests from anyone under `/api/` and runs as `@
 
 ## Way Back
 
-Closing ports 80 and 443 in the provider's panel takes every page and every `@GroveHost Program` off the internet. No `@Agent` on the `@Machine` reopens those ports.
+Closing ports 80 and 443 in the provider's panel takes every page and every `@GroveHost Program` off the internet, and no `@Agent` on the `@Machine` reopens those ports.
 
-For each `@Grove`, `@Operating System Service Py Module Wrapper - service_name` returns the unit name `grovehost-program@<instance>.service`. Running `systemctl stop` on that unit stops the `@GroveHost Program` immediately without root until the `@Machine` restarts.
+For each `@Grove`, `@Operating System Service Py Module Wrapper - service_name` returns the unit name `grovehost-program@<instance>.service`. Running `systemctl stop` with the unit name of a `@GroveHost Program` stops it immediately without root until the `@Machine` restarts.
 
 From their own account, `@The User` revokes and replaces every login stored on the `@Machine`.
 
