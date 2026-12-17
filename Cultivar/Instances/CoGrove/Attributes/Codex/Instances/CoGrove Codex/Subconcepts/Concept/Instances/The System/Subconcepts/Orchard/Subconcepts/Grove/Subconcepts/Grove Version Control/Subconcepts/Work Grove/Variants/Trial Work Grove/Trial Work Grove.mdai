@@ -1,6 +1,6 @@
 # Trial Work Grove
 
-A `@Work Grove` an `@Agent` plants to try something in, and throws away.
+A `@Trial Work Grove` is a `@Work Grove` an `@Agent` plants for an experiment and then discards.
 
 ---
 
@@ -18,18 +18,18 @@ A `@Work Grove` an `@Agent` plants to try something in, and throws away.
 
 ## Planted by Judgment
 
-Any `@Agent` plants a `@Trial Work Grove`, with no one telling it to, when trying a thing out could break the `@Grove` it works in. In the `@Trial Work Grove` it breaks what it likes.
+Any `@Agent` can plant a `@Trial Work Grove` on its own initiative when an experiment could break the `@Grove` it works in. The `@Agent` is free to break anything in the `@Trial Work Grove`.
 
 ---
 
 ## Starts From Here
 
-A `@Trial Work Grove` starts at the `HEAD` of the `@Grove` it is planted from, so it holds each commit that `@Grove` holds, Direct work the `@Staging Branch` lacks included. `.env` and each `@Artifact` are copied from there. Uncommitted work stays behind, so an `@Agent` runs `@Commit a Writeset` on its own first.
+A `@Trial Work Grove` starts at `HEAD` in the `@Grove` it was planted from. The `@Trial Work Grove` includes every commit up to that point, even Direct work that has yet to reach the `@Staging Branch`. The `@Trial Work Grove` also gets a copy of `.env` and each `@Artifact` from the same `@Grove`. Uncommitted work stays behind, so the `@Agent` uses `@Commit a Writeset` to commit its own work before planting.
 
 ---
 
 ## Never Lands
 
-A `@Trial Work Grove` holds no work of its own to land, and `@Make a Landing` refuses in it.
+A `@Trial Work Grove` has no work of its own to land. `@Make a Landing` refuses to run in a `@Trial Work Grove`.
 
-What a `@Trial Work Grove` proves leaves it as ordinary work: the `@Agent` writes the lesson, or the file proven correct, in the `@Grove` its work belongs in, and commits it there, through `@Commit a Writeset`.
+The `@Agent` writes what it learned or the file it verified in the `@Grove` where the work belongs. The `@Agent` commits that work there with `@Commit a Writeset`.

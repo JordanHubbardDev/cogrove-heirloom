@@ -6,19 +6,19 @@ Remove a `@Trial Work Grove` and its `@Trial Work Grove - Branch`, with all they
 
 ## Everything Goes
 
-A discard checks nothing a trial holds. Uncommitted work, each commit on the `@Trial Work Grove - Branch`, and each `@Artifact` are deleted, with no history to bring one back.
+`@Discard a Trial Work Grove` deletes uncommitted work, every commit on the `@Trial Work Grove - Branch` and every `@Artifact` without checking for work to keep. No history remains to restore what was discarded.
 
 ---
 
 ## A Trial Alone
 
-A `@Work Grove` on any `@Version Control Branch` but the `@Trial Work Grove - Branch` of its name is refused and left as it is.
+If a `@Work Grove` is not on the `@Trial Work Grove - Branch` that matches its name, `@Discard a Trial Work Grove` refuses and leaves the `@Work Grove` untouched.
 
 ---
 
 ## Nothing Outside It
 
-A trial holding a link to a folder outside it is refused until the link is removed, since a removal could delete through the link.
+If a `@Trial Work Grove` links to a folder outside it, removal could delete files through the link. `@Discard a Trial Work Grove` refuses to proceed until the link is removed.
 
 ---
 

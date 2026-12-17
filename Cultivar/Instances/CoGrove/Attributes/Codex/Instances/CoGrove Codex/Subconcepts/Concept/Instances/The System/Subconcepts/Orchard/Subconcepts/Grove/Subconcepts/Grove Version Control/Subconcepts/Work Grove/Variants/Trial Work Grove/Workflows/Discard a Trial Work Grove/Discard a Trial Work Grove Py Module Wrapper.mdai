@@ -12,7 +12,7 @@ import discard_a_trial_work_grove_py_module
 
 ## discard
 
-Remove the `@Trial Work Grove` named `name` and delete its `@Trial Work Grove - Branch`, per `@Discard a Trial Work Grove`, or say what holds it back.
+Use `@Discard a Trial Work Grove` to remove the `@Trial Work Grove` named `name` and delete its `@Trial Work Grove - Branch`, or report why the removal could not be completed.
 
 ### Use
 
@@ -29,7 +29,7 @@ discard(
 
 ##### Description
 
-The trial's name.
+The name of the `@Trial Work Grove`.
 
 ##### Positional
 
@@ -43,7 +43,7 @@ str
 
 ##### Description
 
-The `@Grove` `@Folder`, that of the `@Grove - Primary` or of any `@Work Grove` but the `@Trial Work Grove` removed. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+The `@Folder` of the `@Grove - Primary` or any `@Work Grove` other than the `@Trial Work Grove` being removed. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -55,7 +55,7 @@ None
 
 ### Returns
 
-`ok`, `status`, `name`, `trial_work_grove_branch`, `work_grove`, `primary_grove_folder`, and the keys `@Discard a Trial Work Grove Py Script Wrapper - Status Table` names for its status. `ok` is false on a refusal, which also carries `reason`, one sentence to say aloud.
+The result includes `ok`, `status`, `name`, `trial_work_grove_branch`, `work_grove`, `primary_grove_folder` and the keys listed for that status in `@Discard a Trial Work Grove Py Script Wrapper - Status Table`. On refusal, `ok` is false and `reason` explains why in one sentence to read aloud.
 
 #### Type
 
@@ -63,7 +63,7 @@ dict
 
 ### Raises
 
-`DiscardATrialWorkGroveError` when `name` is no name a `@Work Grove` can take, nothing of that name exists, its `@Folder` is a `@Work Grove` on another `@Version Control Branch`, or a git step fails.
+Raises `DiscardATrialWorkGroveError` if `name` is invalid for a `@Work Grove`, neither the `@Folder` nor the `@Trial Work Grove - Branch` exists, the `@Work Grove` in that `@Folder` is not on the expected `@Trial Work Grove - Branch`, or a Git operation fails.
 
 ---
 
