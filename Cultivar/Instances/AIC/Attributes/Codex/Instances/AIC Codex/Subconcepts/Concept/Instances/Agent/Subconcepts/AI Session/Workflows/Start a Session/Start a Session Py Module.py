@@ -28,6 +28,7 @@ import work_grove_py_module
 _BUNDLE_RELATIVE = ".cache/start-a-session.json"
 _TENDED_CODEBASES_RELATIVE = "Tended Codebases"
 _README = "README.md"
+_ORCHARD_CHARTER = "Orchard Charter.mdai"
 _GROVE_CHARTER = "Grove Charter"
 _WORK_GROVE = "work_grove"
 _TRIAL_WORK_GROVE = "trial_work_grove"
@@ -107,6 +108,23 @@ def _raised_problems() -> list[str]:
 	return [problem for concept in concepts for problem in _problems_of(concept)]
 
 
+def _bundle_orchard_charter(orchard: Path, *, files: dict[str, str], warnings: list[str]) -> None:
+	# The `@Orchard - Repository` holds this file outside the reach of the `@System Probe` of any `@Grove`.
+	path = orchard / _ORCHARD_CHARTER
+	try:
+		text = path.read_text(encoding="utf-8")
+	except FileNotFoundError:
+		return
+	except (OSError, UnicodeError) as exc:
+		warnings.append(f"Reading {path} failed: {_said(exc)}")
+		return
+	if text.strip():
+		if path.stem in files:
+			warnings.append(f"Could not include {path} because the bundle already holds {path.stem!r}.")
+			return
+		files[path.stem] = text
+
+
 def _tend_folder(payload: dict, *, warnings: list[str]) -> None:
 	try:
 		version_control_branch = version_control_py_module.current_version_control_branch()
@@ -119,6 +137,8 @@ def _tend_folder(payload: dict, *, warnings: list[str]) -> None:
 	root = py_bootstrap.GROVE_FOLDER_ROOT
 	# Told before the `@Version Control Branch` is weighed, since an `@Heirloom` is on the `@Main Branch` or the `@Staging Branch`.
 	payload["orchard"] = {"place": place, "path": None if orchard is None else str(orchard)}
+	if orchard is not None:
+		_bundle_orchard_charter(orchard, files=payload[_FILES], warnings=warnings)
 	if in_work_grove:
 		payload["folder"] = {
 			"kind": _kind_of(version_control_branch),

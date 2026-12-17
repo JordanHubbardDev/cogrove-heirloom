@@ -8,6 +8,12 @@ Does an `@Agent` need this file to understand `@The System`, to find its way thr
 
 ---
 
+## What the `@Machine` Is For
+
+When the `@Grove` sits in an `@Orchard`, read `Orchard Charter.mdai` directly from the `@Orchard` `@Folder - Root` (`@Orchard Standard - What the Machine Is For`). Include it in the bundle under `Orchard Charter`. Leave it out quietly when absent or blank. If it cannot be read, give a warning and go on.
+
+---
+
 ## What the `@Grove` Is For
 
 The `README.md` of the `@Grove`, and its `@Grove Charter` where it has one, are in every bundle, since all the work of a `@Grove` is held to them (`@Grove Standard - Hierarchy`). `@Start a Session Py Script Wrapper - Autoload` names neither, because it names only a file that every `@Grove` holds under the same `@Concept - Name`.

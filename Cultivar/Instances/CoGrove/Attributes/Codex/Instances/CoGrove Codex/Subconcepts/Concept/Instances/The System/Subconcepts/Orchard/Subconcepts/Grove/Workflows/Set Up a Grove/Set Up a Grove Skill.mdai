@@ -34,6 +34,14 @@ A `@Cultivar` whose set up is a whole of its own files it on `@Grove Set Up Cult
 
 ## The Steps
 
+### What Is This `@Machine` For?
+
+Skip this step outside an `@Orchard`. Look for `Orchard Charter.mdai` at the `orchard.path` that `@Start a Session` gives. If it already says what the `@Machine` is for, use that answer. If the file is unreadable, leave it alone.
+
+When the file is missing, blank or still just a template, ask “What do you use this computer for?” Tell `@The User` that `@Start a Session` will read their answer in every `@Grove` here and that the `@Orchard - Repository` will keep it.
+
+One sentence under Framing is enough (`@Orchard Standard - What the Machine Is For`). Keep any other text they have written. Follow the `AGENTS.md` at the `@Orchard` root to save their answer there. If they skip the question, leave the file as it is and go on.
+
 ### Run Each Filed Set Up
 
 Run the `@Skill` of each filed set up with `@The User` first, since each fills its `@Artifact`s in an order of its own, and leaves each it answers for filled or stubbed (`@Grove Set Up Cultivar Hook - Aggregation`).

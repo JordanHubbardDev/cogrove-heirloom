@@ -451,7 +451,40 @@ def test_a_heirloom_left_on_the_main_branch_is_named(tmp_path, monkeypatch) -> N
 	payload, warnings = _tend()
 	assert payload["orchard"] == {"place": "heirloom_grove", "path": str(orchard.resolve())}
 	assert "folder" not in payload
+	assert "Orchard Charter" not in payload["files"]
 	assert warnings == []
+
+
+def test_the_heirloom_and_another_grove_read_the_same_machine_purpose(tmp_path, monkeypatch) -> None:
+	orchard = tmp_path / "Orchard"
+	heirloom = _grove(orchard, monkeypatch=monkeypatch, first="main", name="Heirloom")
+	sandbox = _grove(orchard / "Groves", monkeypatch=monkeypatch, first="main", name="Sandbox")
+	work = sandbox / ".worktrees" / "alpha"
+	_run("worktree", "add", "-q", "-b", "work/alpha", str(work), "main", root=sandbox)
+	purpose = "# Orchard Charter\n\n---\n\n## Framing\n\nWe test new recipes here.\n"
+	_write(orchard, rel="Orchard Charter.mdai", text=purpose)
+	for root, place in ((sandbox, "inside_groves"), (work, "inside_groves"), (heirloom, "heirloom_grove")):
+		monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", root)
+		payload, warnings = _tend()
+		assert payload["orchard"]["place"] == place
+		assert payload["files"]["Orchard Charter"] == purpose
+		assert warnings == []
+
+
+def test_an_empty_orchard_charter_is_optional_and_an_unreadable_one_gives_a_warning(tmp_path, monkeypatch) -> None:
+	orchard = tmp_path / "Orchard"
+	(orchard / "Groves").mkdir(parents=True)
+	_grove(orchard, monkeypatch=monkeypatch, first="main", name="Heirloom")
+	charter = _write(orchard, rel="Orchard Charter.mdai", text="  \n")
+	payload, warnings = _tend()
+	assert "Orchard Charter" not in payload["files"]
+	assert warnings == []
+
+	charter.write_bytes(b"\xff")
+	payload, warnings = _tend()
+	assert "Orchard Charter" not in payload["files"]
+	assert len(warnings) == 1
+	assert str(charter) in warnings[0]
 
 
 def test_a_grove_inside_groves_is_named_on_the_dev_branch(tmp_path, monkeypatch) -> None:
