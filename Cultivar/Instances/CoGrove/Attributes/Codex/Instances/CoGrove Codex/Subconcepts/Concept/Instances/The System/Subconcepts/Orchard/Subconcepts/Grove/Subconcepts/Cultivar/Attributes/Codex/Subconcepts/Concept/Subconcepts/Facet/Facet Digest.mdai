@@ -2,6 +2,16 @@
 
 ---
 
+## Finding Information
+
+The `@Spec` shares the name of its `@Concept` and tells you what you can count on. To check whether a particular use of a `@Concept` follows the rules, read its `@Standard`. A `@Digest` can help when you know the rule but are unsure how it applies.
+
+To see how a file is laid out, look for a `@Template`. An `@Example` shows what the finished file looks like.
+
+The `@Executable Wrapper` tells a caller how to use an `@Executable`, what to supply and what to expect in return.
+
+---
+
 ## `@Facet` Routing
 
 Given a piece of information - which `@Facet` holds which information?

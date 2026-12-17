@@ -14,6 +14,10 @@ Each `@Grove` has a `@Cultivar - Ecosystem` of its own. Each `@Cultivar` sits al
 
 Nearly everything about `@The System` is written as `@Prose` in `.mdai` files. Each `@Code File` sits alongside the `.mdai` files.
 
+Each `@Concept` has a `@Folder` of its own. The `@Spec` tells the reader what the `@Concept` is and what it promises. The `@Facet` of each file beside the `@Spec` tells the reader which part of the `@Concept` the file holds.
+
+The more closely someone works with a `@Concept`, the more of its `@Concept - Folder` they read. `@Facet Digest - Finding Information` helps a reader choose which file to open first.
+
 ### How to Open a `@Concept Reference`
 
 A `@Concept Reference` is a name in backticks with an `@` in front, as in `` `@<Stem>` ``. You can follow any `@Concept Reference` to the one file in the `@Cultivar - Ecosystem` with the matching stem. The text after the first ` - ` in a `@Concept Reference` names an `@Mdai Heading` in the file.
@@ -28,7 +32,7 @@ To find a file by its stem, run `pycli system_probe_py_script --name-glob "<Stem
 
 Before working with a `@Cultivar`, read its `@Cultivar - Instance Digest`.
 
-Before changing a file, read the other files in its `@Concept - Folder`. The files in a `@Concept - Folder` all belong to the same `@Concept`. The `@Facet` of each file tells you which part of the `@Concept` the file holds.
+Before changing a file, read the other files in its `@Concept - Folder`.
 
 Then find the `@Facet` of the file you plan to change. Read the `@Spec` of that `@Facet` and the files beside the `@Spec` to learn how to write a file of that kind.
 
