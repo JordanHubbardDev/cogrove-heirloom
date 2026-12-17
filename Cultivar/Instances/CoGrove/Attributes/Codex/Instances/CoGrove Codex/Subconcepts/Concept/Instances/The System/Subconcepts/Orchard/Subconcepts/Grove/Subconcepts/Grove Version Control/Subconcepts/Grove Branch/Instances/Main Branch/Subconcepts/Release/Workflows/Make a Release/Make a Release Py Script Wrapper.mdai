@@ -13,9 +13,9 @@ pycli make_a_release_py_script
 	[--notes <text>]
 ```
 
-Run without flags and show `@The User` the `@Make a Release - Report`. Nothing moves on this run. Only `--release` moves the `@Main Branch`. Under `@Make a Release - On the User's Word`, pass `--release` only after `@The User` approves the `@Make a Release - Report`.
+Run without flags to show `@The User` the `@Make a Release - Report` without moving anything. Only `--release` moves the `@Main Branch`. Under `@Make a Release - On the User's Word`, pass `--release` only after `@The User` approves the `@Make a Release - Report`.
 
-For a `@Release - Remote Release`, both forms read from GitHub. The read takes a few seconds. Neither form waits for the `@Remote Quality Gate`.
+For a `@Release - Remote Release`, both forms take a few seconds to read from GitHub and neither waits for the `@Remote Quality Gate`.
 
 ---
 
@@ -25,7 +25,7 @@ For a `@Release - Remote Release`, both forms read from GitHub. The read takes a
 
 #### Description
 
-To make the `@Release`, pass the commit ID from `staging_branch` in the `@Make a Release - Report`. Use the full ID or a prefix of at least seven characters. If the `@Staging Branch` now points to another commit, `@Make a Release` refuses to release changes that `@The User` did not approve.
+To make the `@Release`, pass the full commit ID from `staging_branch` in the `@Make a Release - Report` or a prefix of at least seven characters. If the `@Staging Branch` now points to another commit, `@Make a Release` refuses to release changes that `@The User` did not approve.
 
 #### Type
 
@@ -35,7 +35,7 @@ str
 
 #### Description
 
-The `@Release - Page` headline without the version. `@Make a Release` adds the version before the headline. A `@Release - Remote Release` requires `--title` with `--release`. A `@Release - Local Release` has no page and ignores both `### title` and `### notes`.
+Supply the `@Release - Page` headline without the version because `@Make a Release` adds the version before the headline. For a `@Release - Remote Release`, `--release` requires `--title`. A `@Release - Local Release` has no page and ignores both `### title` and `### notes`.
 
 #### Type
 
@@ -45,7 +45,7 @@ str
 
 #### Description
 
-The text of the `@Release - Page` in Markdown. Required whenever `### title` is required.
+Whenever `### title` is required, supply the text of the `@Release - Page` in Markdown.
 
 #### Type
 
@@ -87,7 +87,7 @@ For a `@Release - Remote Release`, the `@Make a Release - Report` includes `remo
 
 #### Means
 
-Nothing blocks the `@Release`. At least one `@Landing` has arrived since the last `@Release`. For a `@Release - Remote Release`, the `@Remote Quality Gate` is green for the current commit on the `@Staging Branch`. Nothing moved. After approval, pass `staging_branch` to `--release` to make the `@Release`.
+At least one `@Landing` has arrived since the last `@Release` and nothing blocks the new `@Release`. For a `@Release - Remote Release`, the `@Remote Quality Gate` is green for the current commit on the `@Staging Branch`. The run without `--release` moved nothing. After `@The User` approves the `@Release`, pass `staging_branch` to `--release` to make the `@Release`.
 
 ### released
 
@@ -97,9 +97,9 @@ Nothing blocks the `@Release`. At least one `@Landing` has arrived since the las
 
 The `@Main Branch` now points to the same commit as the `@Staging Branch`. The result identifies that commit in `main_branch` and its tag in `version`.
 
-For a `@Release - Remote Release`, `page` is the address of the `@Release - Page`. If GitHub refused to publish the page, `page` is null and `page_error` explains why. The `@Release` still stands.
+For a `@Release - Remote Release`, `page` is the address of the `@Release - Page`. If GitHub refused to publish the page, `page` is null and `page_error` explains why, but the `@Release` still stands.
 
-For a `@Release - Remote Release`, `@Make a Release` advanced the `@Main Branch` and created the tag on the `@Remote Repository`. The `fetched` field indicates whether this `@Machine` fetched both updates. If `fetched` is false, `fetch_error` explains why in git's own words. The `@Release` still stands.
+For a `@Release - Remote Release`, `@Make a Release` advanced the `@Main Branch` and created the tag on the `@Remote Repository`. The `fetched` field indicates whether this `@Machine` fetched both updates. A failed fetch leaves the `@Release` intact, with `fetched` set to false and `fetch_error` explaining why in git's own words.
 
 ### refused
 
@@ -117,34 +117,34 @@ A refusal can also signal a state the `@Grove` should never reach. The history o
 
 #### Means
 
-A `@Release - Remote Release` was requested with `--release` but without `--title` or `--notes`. The `reason` field identifies the missing argument. Nothing moved.
+A `@Release - Remote Release` was requested with `--release` but without `--title` or `--notes`, so nothing moved. The `reason` field identifies the missing argument.
 
 ### staging_branch_not_here
 
 #### Means
 
-For a `@Release - Remote Release`, this `@Machine` lacks the current commit on the `@Staging Branch` of the `@Remote Repository`. Without that commit, `@Make a Release` cannot read the `@Landing`s to release. Nothing moved. `@Bring Staging In` fetches the missing commit.
+For a `@Release - Remote Release`, this `@Machine` lacks the current commit on the `@Staging Branch` of the `@Remote Repository`. Without that commit, `@Make a Release` could not read the `@Landing`s to release, so nothing moved. `@Bring Staging In` fetches the missing commit.
 
 ### remote_quality_gate_running
 
 #### Means
 
-The `@Remote Quality Gate` is still running for the current commit on the `@Staging Branch`. Nothing moved.
+Nothing moved because the `@Remote Quality Gate` is still running for the current commit on the `@Staging Branch`.
 
 ### remote_quality_gate_red
 
 #### Means
 
-The `@Remote Quality Gate` finished without success for the current commit on the `@Staging Branch`. The `conclusion` field gives the outcome. The `failed_steps` field lists each failed step and its log lines in the format specified by `@Remote Repository Py Module Wrapper - read_remote_quality_gate - Returns`. Nothing moved.
+The `@Remote Quality Gate` finished without success for the current commit on the `@Staging Branch`, so nothing moved. The `conclusion` field gives the outcome, and `failed_steps` lists each failed step and its log lines in the format specified by `@Remote Repository Py Module Wrapper - read_remote_quality_gate - Returns`.
 
 ### staging_branch_moved
 
 #### Means
 
-A `@Landing` arrived after the `@Make a Release - Report` was read. The commit named by `--release` no longer matches the `@Staging Branch`. Nothing moved.
+A `@Landing` arrived after the `@Make a Release - Report` was read, so the commit named by `--release` no longer matches the `@Staging Branch`. Nothing moved.
 
 ### tag_refused
 
 #### Means
 
-The `@Main Branch` advanced to the current commit on the `@Staging Branch`, but the tag was not created. The `@Release` is incomplete. The `reason` field contains the message from git or GitHub. Running `@Make a Release` again creates the tag.
+The `@Main Branch` advanced to the current commit on the `@Staging Branch`, but the missing tag leaves the `@Release` incomplete. The `reason` field contains the message from git or GitHub. Running `@Make a Release` again creates the missing tag.

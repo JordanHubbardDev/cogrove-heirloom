@@ -12,9 +12,9 @@ import make_a_release_py_module
 
 ## make_a_release
 
-Returns the `@Make a Release - Report` or makes the `@Release` as specified by `@Make a Release`. With `release` set to `None`, `make_a_release` only reads. The `@Make a Release - Report` covers the current commits on the `@Main Branch` and `@Staging Branch`, each `@Landing` since the last `@Release`, the proposed version under `@Release - Versions` and anything blocking the `@Release`. To determine the version, `make_a_release` reads the tag of each `@Release`.
+`make_a_release` returns the `@Make a Release - Report` or makes the `@Release` as specified by `@Make a Release`. With `release` set to `None`, `make_a_release` only reads. The `@Make a Release - Report` covers the current commits on the `@Main Branch` and `@Staging Branch`, each `@Landing` since the last `@Release`, the proposed version under `@Release - Versions` and anything blocking the `@Release`. To determine the version, `make_a_release` reads the tag of each `@Release`.
 
-If `release` names a commit and nothing blocks the `@Release`, `make_a_release` makes it. For a `@Release - Remote Release`, it then publishes the `@Release - Page`.
+If `release` names a commit and nothing blocks the `@Release`, `make_a_release` makes the `@Release`. For a `@Release - Remote Release`, `make_a_release` then publishes the `@Release - Page`.
 
 When `@Version Control Py Module Wrapper - has_remote` returns true, `make_a_release` uses `@Remote Repository Py Module` to read the `@Main Branch`, the `@Staging Branch` and the tags from the `@Remote Repository`. Only the underlying history comes from this `@Machine`, so preparing the `@Make a Release - Report` requires no fetch. `make_a_release` checks the `@Remote Quality Gate` once for the current commit on the `@Staging Branch` without waiting for the run to finish.
 
@@ -38,7 +38,7 @@ make_a_release(
 
 ##### Description
 
-Pass `None` for the `@Make a Release - Report` alone. To make the `@Release`, pass the commit ID for the `@Staging Branch` from the `@Make a Release - Report`. Use the full ID or a prefix of at least seven characters. `@Make a Release` refuses if the `@Staging Branch` now points to a different commit.
+Pass `None` for the `@Make a Release - Report` alone. To make the `@Release`, pass the full commit ID for the `@Staging Branch` from the `@Make a Release - Report` or a prefix of at least seven characters. `@Make a Release` refuses if the `@Staging Branch` now points to a different commit.
 
 ##### Type
 
@@ -88,6 +88,6 @@ dict
 
 ### Raises
 
-`ValueError` if `release` is an invalid commit ID.
+An invalid commit ID in `release` causes `make_a_release` to raise `ValueError`.
 
-`RuntimeError` if a `@Grove` without a `@Remote Repository` lacks the `@Main Branch` or the `@Staging Branch`, or if a git step on this `@Machine` fails. When git or GitHub refuses a request, `make_a_release` returns a status without raising an exception.
+`make_a_release` raises `RuntimeError` if a `@Grove` without a `@Remote Repository` lacks the `@Main Branch` or the `@Staging Branch`, or if a git step on this `@Machine` fails. When git or GitHub refuses a request, `make_a_release` returns a status without raising an exception.
