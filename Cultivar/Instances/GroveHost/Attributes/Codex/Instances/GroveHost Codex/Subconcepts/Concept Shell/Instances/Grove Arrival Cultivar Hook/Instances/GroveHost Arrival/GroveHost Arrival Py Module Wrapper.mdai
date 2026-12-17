@@ -14,9 +14,9 @@ import grovehost_arrival_py_module
 
 Runs the steps of `@GroveHost Arrival` in the `@Heirloom` of the `@Orchard`, as required by `@GroveHost Machine Entry Point Standard - Operates from Heirloom`.
 
-The `grovehost_sites` step runs `@Sync a GroveHost Machine Entry Point Py Script`. If `grovehost_sites` fails, `grovehost_program` returns the state `held`.
+The `grovehost_sites` step runs `@Sync a GroveHost Machine Entry Point Py Script`, and a failure leaves `grovehost_program` in the `held` state.
 
-If `@Sync a GroveHost Machine Entry Point Py Script` succeeds and reports a unit for this `@Grove`, the `grovehost_program` result includes `unit`. If the successful sync neither started nor restarted the reported unit, `grovehost_program` runs `@Restart a GroveHost Program Py Script` for this `@Grove`.
+When a successful sync reports a unit for this `@Grove`, `grovehost_program` includes `unit` in the result and runs `@Restart a GroveHost Program Py Script` for this `@Grove` unless the sync already started or restarted that unit.
 
 ### Use
 

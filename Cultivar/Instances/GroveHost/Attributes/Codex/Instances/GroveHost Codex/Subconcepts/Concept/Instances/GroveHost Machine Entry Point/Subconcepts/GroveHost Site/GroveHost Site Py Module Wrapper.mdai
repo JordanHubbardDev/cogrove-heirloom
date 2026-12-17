@@ -18,7 +18,7 @@ A frozen `GroveHostSiteRecord` for one `@Grove` in the `@Orchard`, as read by `g
 
 `folder` is the folder that `@GroveHost` serves. If `@GroveHost` cannot serve the `@Grove`, `folder` is `None` and `reason` explains why.
 
-`asked` indicates whether the `@Grove` requires a password. `GroveHostSiteRecord` keeps the password in `password` for hashing and omits it from `repr`.
+`asked` indicates whether the `@Grove` requires a password, while `GroveHostSiteRecord` keeps the password itself in `password` for hashing and omits it from `repr`.
 
 `grovehost_program` is the declaration returned by `@GroveHost Program Py Module Wrapper - declared_grovehost_program`. If the declaration is rejected, `grovehost_program_reason` explains why.
 
@@ -103,11 +103,11 @@ Each dictionary has the keys `{ "grove", "root", "address", "served", "reason", 
 
 `grove` is the folder name of the `@Grove` and `root` is the path to that folder. The `address` is `http://<name>.localhost` or `https://<name>.<domain>`, or `None` if the name cannot form a hostname.
 
-`served` indicates whether `@GroveHost` can serve the `@Grove` as declared. If so, `folder` is the path to the declared folder or, if none was declared, the folder in the `@Heirloom` that contains the `@GroveHost Site - Assets Table - Placeholder Page`. Otherwise `folder` is `None` and `reason` explains why.
+`served` indicates whether `@GroveHost` can serve the `@Grove` as declared. For a served `@Grove`, `folder` is the path to the declared folder or, when no folder is declared, to the folder in the `@Heirloom` that contains the `@GroveHost Site - Assets Table - Placeholder Page`. For an unserved `@Grove`, `folder` is `None` and `reason` explains why.
 
 `password` indicates only whether the `@Grove` requires a password.
 
-`service` and `port` come from the `@GroveHost Program` declaration. Both are `None` if the `@Grove` declares no `@GroveHost Program`. If the declaration is rejected, `grovehost_program_reason` explains why.
+`service` and `port` come from the `@GroveHost Program` declaration and are both `None` when the `@Grove` declares no `@GroveHost Program`. If the declaration is rejected, `grovehost_program_reason` explains why.
 
 ### Use
 
@@ -191,7 +191,7 @@ Path
 
 ##### Description
 
-A list of dictionaries in the format returned by `grovehost_sites`. Only `grove` and `address` are required.
+A list of dictionaries in the format returned by `grovehost_sites`, with only `grove` and `address` required.
 
 ##### Required
 
@@ -209,7 +209,7 @@ Path
 
 ## listed_grovehost_sites
 
-Returns the list that `write_grovehost_site_list` last wrote in the `@Grove` at `root`. `listed_grovehost_sites` reads nothing outside that `@Grove`.
+`listed_grovehost_sites` reads only within the `@Grove` at `root` and returns the list that `write_grovehost_site_list` last wrote there.
 
 ### Use
 
@@ -243,4 +243,4 @@ list[dict]
 
 ### Raises
 
-`ValueError` if the list is missing from `root` or contains invalid JSON. If the list is missing, the error names `@Sync a GroveHost Machine Entry Point`.
+`ValueError` if the list is missing from `root` or contains invalid JSON. For a missing list, the error names `@Sync a GroveHost Machine Entry Point`.
