@@ -20,7 +20,7 @@ Get your bearings in `@The System` and make sure this `@Grove` is up to date wit
 
 Read the bundle that contains this `@Skill`. Under `files`, an entry whose name includes an `@Mdai Heading` holds only that part of the file. Every other entry under `files` holds a whole file, so you need not open it again.
 
-Read `Orchard Charter` first when the bundle carries it. Let what this `@Machine` is for guide what you suggest installing, starting or running here.
+When `orchard.name` is present, use it as `<Name>`. Read `<Name>` and `<Name> Charter` in `files` first where present. The `@Spec` says what the applications share here. Let the purpose of this `@Machine` guide what you suggest installing, starting or running here.
 
 Read `README.md` and any `@Grove Charter`. Use what the application is for and where `@The User` wants to take it to guide the work of this `@AI Session`.
 

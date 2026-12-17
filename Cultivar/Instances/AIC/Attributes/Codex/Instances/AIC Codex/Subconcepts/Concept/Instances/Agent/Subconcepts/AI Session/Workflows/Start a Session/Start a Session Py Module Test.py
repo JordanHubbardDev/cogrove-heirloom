@@ -449,43 +449,78 @@ def test_a_heirloom_left_on_the_main_branch_is_named(tmp_path, monkeypatch) -> N
 	orchard_py_module.groves_folder(orchard).mkdir(parents=True)
 	_grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
 	payload, warnings = _tend()
-	assert payload["orchard"] == {"place": "heirloom_grove", "path": str(orchard.resolve())}
+	assert payload["orchard"] == {"place": "heirloom_grove", "path": str(orchard.resolve()), "name": orchard.name}
 	assert "folder" not in payload
-	assert "Orchard Charter" not in payload["files"]
+	assert payload["files"] == {}
 	assert warnings == []
 
 
 def test_the_heirloom_and_another_grove_read_the_same_machine_purpose(tmp_path, monkeypatch) -> None:
-	orchard = tmp_path / "Orchard"
+	orchard = tmp_path / "Bakery Orchard"
 	heirloom = _grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
 	sandbox = _grove(orchard_py_module.groves_folder(orchard) / "Sandbox", monkeypatch=monkeypatch, first="main")
 	work = sandbox / ".worktrees" / "alpha"
 	_run("worktree", "add", "-q", "-b", "work/alpha", str(work), "main", root=sandbox)
-	purpose = "# Orchard Charter\n\n---\n\n## Framing\n\nWe test new recipes here.\n"
-	orchard_py_module.charter_path(orchard).write_text(purpose, encoding="utf-8")
+	spec = "# Bakery Orchard\n\nThe bakery can try a new recipe without changing the menu.\n"
+	purpose = "# Bakery Orchard Charter\n\n---\n\n## Framing\n\nWe test new recipes here.\n"
+	(orchard / "Bakery Orchard.mdai").write_text(spec, encoding="utf-8")
+	(orchard / "Bakery Orchard Charter.mdai").write_text(purpose, encoding="utf-8")
+	(orchard / "Other Charter.mdai").write_text("Another purpose", encoding="utf-8")
 	for root, place in ((sandbox, "inside_groves"), (work, "inside_groves"), (heirloom, "heirloom_grove")):
 		monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", root)
 		payload, warnings = _tend()
 		assert payload["orchard"]["place"] == place
-		assert payload["files"]["Orchard Charter"] == purpose
+		assert payload["orchard"]["name"] == "Bakery Orchard"
+		assert payload["files"] == {"Bakery Orchard": spec, "Bakery Orchard Charter": purpose}
 		assert warnings == []
 
 
 def test_an_empty_orchard_charter_is_optional_and_an_unreadable_one_gives_a_warning(tmp_path, monkeypatch) -> None:
-	orchard = tmp_path / "Orchard"
+	orchard = tmp_path / "Workshop"
 	orchard_py_module.groves_folder(orchard).mkdir(parents=True)
 	_grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
+	spec = "# Workshop\n\nEach project has its own tools.\n"
+	orchard_py_module.spec_path(orchard).write_text(spec, encoding="utf-8")
 	charter = orchard_py_module.charter_path(orchard)
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop": spec}
+	assert warnings == []
 	charter.write_text("  \n", encoding="utf-8")
 	payload, warnings = _tend()
-	assert "Orchard Charter" not in payload["files"]
+	assert payload["files"] == {"Workshop": spec}
 	assert warnings == []
 
 	charter.write_bytes(b"\xff")
 	payload, warnings = _tend()
-	assert "Orchard Charter" not in payload["files"]
+	assert payload["files"] == {"Workshop": spec}
 	assert len(warnings) == 1
 	assert str(charter) in warnings[0]
+
+
+def test_the_named_charter_survives_a_missing_or_unreadable_spec(tmp_path, monkeypatch) -> None:
+	orchard = tmp_path / "Workshop"
+	orchard_py_module.groves_folder(orchard).mkdir(parents=True)
+	_grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
+	orchard_py_module.charter_path(orchard).write_text("Try new tools here.", encoding="utf-8")
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop Charter": "Try new tools here."}
+	assert warnings == []
+	spec = orchard_py_module.spec_path(orchard)
+	spec.write_bytes(b"\xff")
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop Charter": "Try new tools here."}
+	assert len(warnings) == 1
+	assert str(spec) in warnings[0]
+
+
+def test_the_orchard_spec_cannot_replace_another_bundled_file(tmp_path: Path) -> None:
+	spec = _write(tmp_path, rel="Workshop.mdai", text="Machine")
+	files = {"Workshop": "Application"}
+	warnings = []
+	start_a_session_py_module._bundle_orchard_file(spec, files=files, warnings=warnings)
+	assert files == {"Workshop": "Application"}
+	assert len(warnings) == 1
+	assert str(spec) in warnings[0]
 
 
 def test_a_grove_inside_groves_is_named_on_the_dev_branch(tmp_path, monkeypatch) -> None:
@@ -494,7 +529,7 @@ def test_a_grove_inside_groves_is_named_on_the_dev_branch(tmp_path, monkeypatch)
 	root = _grove(orchard_py_module.groves_folder(orchard) / "Sandbox", monkeypatch=monkeypatch, first="main")
 	_run("switch", "-q", "-c", "dev", root=root)
 	payload, _ = _tend()
-	assert payload["orchard"] == {"place": "inside_groves", "path": str(orchard.resolve())}
+	assert payload["orchard"] == {"place": "inside_groves", "path": str(orchard.resolve()), "name": orchard.name}
 	assert payload["folder"]["kind"] == "primary_grove"
 
 

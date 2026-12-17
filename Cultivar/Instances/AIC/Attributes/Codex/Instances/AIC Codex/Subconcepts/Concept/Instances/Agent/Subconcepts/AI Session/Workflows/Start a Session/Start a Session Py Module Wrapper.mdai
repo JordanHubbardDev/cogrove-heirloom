@@ -93,7 +93,7 @@ None
 
 #### orchard
 
-Where the `@Grove` sits, on every `@Version Control Branch`: `{"place", "path"}`. `place` is what `@Orchard Py Module Wrapper - orchard_place` gives, and `path` is the `@Orchard` `@Folder - Root`, null outside an `@Orchard`.
+On every `@Version Control Branch`, `place` is what `@Orchard Py Module Wrapper - orchard_place` gives. In an `@Orchard`, `path` is its root and `name` is its `@Orchard - Name`. The `@Spec` and optional `@Charter` appear in `files` under `<Name>` and `<Name> Charter` when available. Outside an `@Orchard`, `path` is null and `name` is absent.
 
 #### folder
 

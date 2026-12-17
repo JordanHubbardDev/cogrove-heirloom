@@ -10,7 +10,9 @@ Does an `@Agent` need this file to understand `@The System`, to find its way thr
 
 ## What the `@Machine` Is For
 
-When the `@Grove` sits in an `@Orchard`, read `Orchard Charter.mdai` directly from the `@Orchard` `@Folder - Root` (`@Orchard Standard - What the Machine Is For`). Include it in the bundle under `Orchard Charter`. Leave it out quietly when absent or blank. If it cannot be read, give a warning and go on.
+When the `@Grove` sits in an `@Orchard`, the bundle gives its `@Orchard - Name` under `orchard.name`. The `@Spec` and optional `@Charter` come directly from the `@Orchard` root (`@Orchard Standard - Named Files`). Each goes into `files` under its own stem.
+
+An absent or blank file is left out quietly. Where a file cannot be read or its stem is already taken, the bundle gives a warning and keeps the other files.
 
 ---
 

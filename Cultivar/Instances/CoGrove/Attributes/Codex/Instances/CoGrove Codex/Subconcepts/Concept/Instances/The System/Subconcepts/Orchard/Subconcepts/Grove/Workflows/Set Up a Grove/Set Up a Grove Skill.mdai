@@ -36,11 +36,15 @@ A `@Cultivar` whose set up is a whole of its own files it on `@Grove Set Up Cult
 
 ### What Is This `@Machine` For?
 
-Skip this step outside an `@Orchard`. Look for `Orchard Charter.mdai` at the `orchard.path` that `@Start a Session` gives. If it already says what the `@Machine` is for, use that answer. If the file is unreadable, leave it alone.
+Skip this step outside an `@Orchard`. Use `orchard.path` and `orchard.name` from `@Start a Session`. Follow the `AGENTS.md` at that root for changes to the `@Orchard`.
+
+During initial setup, if `@The User` has yet to choose a name, offer to keep the folder name or use a name of their own for this computer. Keep the folder and its files together under `@Orchard Standard - Named Files`. A change to an installed path can affect every application here. Check what relies on that path before moving it. Leave a name already chosen alone.
+
+Look for `<Name> Charter.mdai` beside `<Name>.mdai`. If either still carries the old name, bring the names into agreement before creating anything. If the `@Charter` already says what this `@Machine` is for, use that answer. If the file is unreadable, leave it alone.
 
 When the file is missing, blank or still just a template, ask “What do you use this computer for?” Tell `@The User` that `@Start a Session` will read their answer in every `@Grove` here and that the `@Orchard - Repository` will keep it.
 
-One sentence under Framing is enough (`@Orchard Standard - What the Machine Is For`). Keep any other text they have written. Follow the `AGENTS.md` at the `@Orchard` root to save their answer there. If they skip the question, leave the file as it is and go on.
+One sentence under Framing is enough (`@Orchard Standard - What the Machine Is For`). Give the file the title `<Name> Charter` and keep any other text they have written. If they skip the question, leave the file as it is and go on.
 
 ### Run Each Filed Set Up
 

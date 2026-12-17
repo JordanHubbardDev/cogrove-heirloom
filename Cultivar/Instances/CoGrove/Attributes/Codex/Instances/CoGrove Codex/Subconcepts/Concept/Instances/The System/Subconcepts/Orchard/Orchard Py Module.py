@@ -23,7 +23,6 @@ GROVE_MARKERS = ("py_entry.py", "py_bootstrap.py")
 
 _HEIRLOOM_FOLDER = Path("Heirloom")
 _GROVES_FOLDER = Path("Groves")
-_CHARTER = "Orchard Charter.mdai"
 
 
 def is_grove(folder: Path) -> bool:
@@ -38,8 +37,12 @@ def groves_folder(orchard: Path) -> Path:
 	return orchard / _GROVES_FOLDER
 
 
+def spec_path(orchard: Path) -> Path:
+	return orchard / f"{orchard.name}.mdai"
+
+
 def charter_path(orchard: Path) -> Path:
-	return orchard / _CHARTER
+	return orchard / f"{orchard.name} Charter.mdai"
 
 
 def _root_above(folder: Path, *, relative: Path) -> Path | None:

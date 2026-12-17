@@ -8,7 +8,7 @@
 
 ### Top
 
-The `@Spec` of the `@Orchard` says what each `@Grove` can count on from the `@Orchard` and what each can decide for itself.
+The `@Spec` of this particular `@Orchard` says what each `@Grove` can count on here and what each can decide for itself.
 
 ### Secondary Authority
 
@@ -26,6 +26,14 @@ The shared services running on the `@Machine`, their generated settings and the 
 
 ---
 
+## Named Files
+
+The `@Orchard - Name` follows `@Concept Standard - Naming Convention - Shape`. At the `@Orchard` `@Folder - Root`, `<Name>.mdai` holds the `@Spec`. The files beside it follow `@Facet Standard - Filename Convention`. Each `@Mdai File Title` matches its file's stem.
+
+When `@The User` names the `@Orchard`, the root `@Folder`, its named files and their titles change together. The installation instructions in `@Readme - Orchard` and the directions to an `@Agent` in `ORCHARD.md` keep their filenames.
+
+---
+
 ## Instruction File
 
 The `AGENTS.md` at the `@Orchard` `@Folder - Root` also reaches each `@Agent` that works in a `@Grove` below, because a `@Coding Agent Harness - Instruction File` is loaded from every `@Folder` above. It says that it applies at the `@Orchard` `@Folder - Root` alone, and otherwise holds only the way to `ORCHARD.md`, which holds what an `@Agent` working there follows.
@@ -40,6 +48,6 @@ Each file at the `@Orchard` `@Folder - Root` is tracked by the `@Orchard - Repos
 
 ## What the `@Machine` Is For
 
-`Orchard Charter.mdai` at the `@Orchard` `@Folder - Root` holds the purpose of this `@Machine`. One sentence under Framing in the `@Charter File Template` is enough to start. The other `@Horizon`s can wait.
+`<Name> Charter.mdai` beside the `@Spec` holds the purpose of this `@Machine` (`## Named Files`). One sentence under Framing in the `@Charter File Template` is enough to start. The other `@Horizon`s can wait.
 
 Each `@Grove` here shares that purpose through `@Start a Session`. A `@Grove` taken to another `@Orchard` reads the `@Charter` there if it has one.

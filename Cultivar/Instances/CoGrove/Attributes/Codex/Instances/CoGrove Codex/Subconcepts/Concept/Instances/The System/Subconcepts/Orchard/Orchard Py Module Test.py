@@ -164,10 +164,11 @@ def test_the_heirloom_of_an_orchard_is_its_folder_named_heirloom(tmp_path: Path)
 	assert orchard_py_module.HEIRLOOM_CHANNELS == ("main", "staging")
 
 
-def test_the_destination_and_charter_are_known_before_the_orchard_exists(tmp_path: Path) -> None:
-	orchard = tmp_path / "Orchard"
+def test_the_destination_and_named_files_are_known_before_the_orchard_exists(tmp_path: Path) -> None:
+	orchard = tmp_path / "Workshop Orchard"
 	assert orchard_py_module.groves_folder(orchard) == orchard / "Groves"
-	assert orchard_py_module.charter_path(orchard) == orchard / "Orchard Charter.mdai"
+	assert orchard_py_module.spec_path(orchard) == orchard / "Workshop Orchard.mdai"
+	assert orchard_py_module.charter_path(orchard) == orchard / "Workshop Orchard Charter.mdai"
 	assert not orchard.exists()
 
 

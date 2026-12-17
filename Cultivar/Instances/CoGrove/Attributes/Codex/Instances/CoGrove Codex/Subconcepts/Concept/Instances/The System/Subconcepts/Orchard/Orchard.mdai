@@ -20,6 +20,12 @@ Whoever has the `@Orchard` and nothing else, `@The User` or an `@Agent`, can get
 
 ---
 
+## Name
+
+The name of the `@Orchard` is the name of its root `@Folder`. It gives `@The User` and each `@Agent` a name for this `@Machine` within `@The System`. The hostname of the `@Operating System` is independent of that choice.
+
+---
+
 ## Place
 
 A `@Grove` belongs to an `@Orchard` as soon as its `@Folder` is in place. The positions of the `@Folder`s alone tell each `@Grove` which `@Orchard` it belongs to and which `@Grove` serves it.

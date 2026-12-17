@@ -107,9 +107,8 @@ def _raised_problems() -> list[str]:
 	return [problem for concept in concepts for problem in _problems_of(concept)]
 
 
-def _bundle_orchard_charter(orchard: Path, *, files: dict[str, str], warnings: list[str]) -> None:
-	# The `@Orchard - Repository` holds this file outside the reach of the `@System Probe` of any `@Grove`.
-	path = orchard_py_module.charter_path(orchard)
+def _bundle_orchard_file(path: Path, *, files: dict[str, str], warnings: list[str]) -> None:
+	# The `@Orchard - Repository` holds these files outside the reach of the `@System Probe` of any `@Grove`.
 	try:
 		text = path.read_text(encoding="utf-8")
 	except FileNotFoundError:
@@ -137,7 +136,10 @@ def _tend_folder(payload: dict, *, warnings: list[str]) -> None:
 	# Told before the `@Version Control Branch` is weighed, since an `@Heirloom` is on the `@Main Branch` or the `@Staging Branch`.
 	payload["orchard"] = {"place": place, "path": None if orchard is None else str(orchard)}
 	if orchard is not None:
-		_bundle_orchard_charter(orchard, files=payload[_FILES], warnings=warnings)
+		spec = orchard_py_module.spec_path(orchard)
+		payload["orchard"]["name"] = spec.stem
+		for path in (spec, orchard_py_module.charter_path(orchard)):
+			_bundle_orchard_file(path, files=payload[_FILES], warnings=warnings)
 	if in_work_grove:
 		payload["folder"] = {
 			"kind": _kind_of(version_control_branch),

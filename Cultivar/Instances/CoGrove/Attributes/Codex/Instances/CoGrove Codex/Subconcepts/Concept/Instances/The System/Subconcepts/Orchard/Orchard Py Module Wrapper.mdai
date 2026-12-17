@@ -154,6 +154,42 @@ Path
 
 ---
 
+## spec_path
+
+Where the `@Spec` of `orchard` belongs. The file takes the `@Orchard - Name` and need not exist.
+
+### Use
+
+```
+spec_path(
+	<orchard>
+)
+```
+
+### Arguments Table
+
+#### orchard
+
+##### Description
+
+The `@Orchard` `@Folder - Root`, as `orchard_place` and `orchard_of` return it.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+Path
+
+### Returns
+
+#### Type
+
+Path
+
+---
+
 ## charter_path
 
 Where the optional `@Charter` of `orchard` belongs (`@Orchard Standard - What the Machine Is For`). The file need not exist.
