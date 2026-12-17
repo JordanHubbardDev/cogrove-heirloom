@@ -4,7 +4,7 @@
 
 ## Instructions
 
-The shape of the `@Artifact` of one source a peer `@Cultivar` defines, under the name `@The User` gives the source. It holds the preferences `@Mdai Body Section` of the one `@DaySteward RegisterBook` the source feeds, and leaves out the others. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+Create an `@Artifact` for one source defined by a peer `@Cultivar` using the name `@The User` gives the source. Keep only the preferences `@Mdai Body Section` for the `@DaySteward RegisterBook` this source feeds. Code adds `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section`.
 
 ---
 
@@ -13,29 +13,29 @@ The shape of the `@Artifact` of one source a peer `@Cultivar` defines, under the
 ```mdai
 # [ The name `@The User` gives the source. ]
 
-[ What the source is, in a line. ]
+[ Describe the source in one line. ]
 
 ---
 
 ## Peer `@Concept`
 
-[ A `@Concept Reference` to the `@Concept` of the peer `@Cultivar` that defines the source. ]
+[ A `@Concept Reference` to the `@Concept` in the peer `@Cultivar` that defines this source. ]
 
 ---
 
 ## DaySteward Inbox Preferences
 
-[ Which messages to take in and which to leave out, and where a first read starts: with the source's history, or fresh from now. ]
+[ Which messages to include or exclude and whether the first read should include the source's history or start from now. ]
 
 ---
 
 ## DaySteward Calendar Preferences
 
-[ What `@The User` follows from this source and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+[ Which events from this source `@The User` follows and which to leave out. How far ahead to include events, which to group for a single approval and when to offer a reminder. ]
 
 ---
 
 ## DaySteward Notebook Preferences
 
-[ Which sorts of notes to pull in. ]
+[ Which kinds of notes to include. ]
 ```

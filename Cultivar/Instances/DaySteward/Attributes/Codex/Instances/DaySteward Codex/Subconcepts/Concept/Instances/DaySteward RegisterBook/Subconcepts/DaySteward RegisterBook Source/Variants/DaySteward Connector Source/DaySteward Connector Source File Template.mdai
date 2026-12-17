@@ -4,7 +4,7 @@
 
 ## Instructions
 
-The shape of the `@Artifact` of one account, under the name `@The User` gives the account. It holds the preferences `@Mdai Body Section` of the one `@DaySteward RegisterBook` the account feeds, and leaves out the others. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+Create an `@Artifact` for one account using the name `@The User` gives the account. Keep only the preferences `@Mdai Body Section` for the `@DaySteward RegisterBook` this account feeds. Code adds `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section`.
 
 ---
 
@@ -13,29 +13,29 @@ The shape of the `@Artifact` of one account, under the name `@The User` gives th
 ```mdai
 # [ The name `@The User` gives the account. ]
 
-[ What the account is, in a line. ]
+[ Describe the account in one line. ]
 
 ---
 
 ## Connector
 
-[ The `@Coding Agent Harness - Connectors - Neutral Name` of the connector the account is read through. Where the account is read through more than one, the name of each, with what it is for. ]
+[ Give the `@Coding Agent Harness - Connectors - Neutral Name` of the connector used to read the account. If several connectors read the account, name each and explain its purpose. ]
 
 ---
 
 ## DaySteward Inbox Preferences
 
-[ Which messages to take in and which to leave out, and where a first read starts: with the account's history, or fresh from now. ]
+[ Which messages to include or exclude and whether the first read should include the account's history or start from now. ]
 
 ---
 
 ## DaySteward Calendar Preferences
 
-[ What `@The User` follows from this account's calendar and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+[ Which events from this account's calendar `@The User` follows and which to leave out. How far ahead to include events, which to group for a single approval and when to offer a reminder. ]
 
 ---
 
 ## DaySteward Notebook Preferences
 
-[ Which sorts of notes to pull in. ]
+[ Which kinds of notes to include. ]
 ```
