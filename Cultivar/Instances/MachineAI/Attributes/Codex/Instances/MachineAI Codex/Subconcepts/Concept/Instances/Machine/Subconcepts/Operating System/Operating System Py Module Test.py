@@ -1,11 +1,13 @@
 import importlib
 import sys
+from pathlib import Path
 
 import pytest
 
 import py_bootstrap  # noqa: F401
 
 import operating_system_py_module
+import version_control_py_module
 from concept_py_module import Concept
 from mdai_file_py_module import MdaiFile
 from operating_system_py_module import SystemRecord
@@ -135,14 +137,14 @@ def test_a_kernel_test_that_names_no_text_is_unknown() -> None:
 	assert warnings == ["Bare: unknown detection test 'kernel'"]
 
 
-def test_the_parent_of_a_filed_instance_is_the_one_it_is_a_variant_of() -> None:
+# Harbor OS is filed as an `@Instance`, Pier OS as its `@Variant`, and Dock OS as a
+# `@Variant` of Pier OS.
+def test_an_instance_takes_the_one_it_is_a_variant_of_as_its_parent(harbor: Path) -> None:
 	parents = {record.name: record.parent for record in operating_system_py_module.system_records()}
-	assert parents == {
-		"Mac OS": "Unix OS",
-		"Ubuntu OS": "Unix OS",
-		"Unix OS": None,
-		"WSL OS": "Ubuntu OS",
-		"Windows OS": None,
+	assert {name: parents[name] for name in _HARBOR} == {
+		"Harbor OS": None,
+		"Pier OS": "Harbor OS",
+		"Dock OS": "Pier OS",
 	}
 
 
@@ -212,3 +214,24 @@ def test_the_ways_of_each_job_name_every_operating_system() -> None:
 	for job in jobs:
 		module = importlib.import_module(job.stem.lower().replace(" ", "_"))
 		assert set(module._WAYS) == systems, job.stem
+
+
+# Where each `@Operating System` of the harbor is filed, from the `@Collector` of `@Instance`.
+_HARBOR = {
+	"Harbor OS": "Harbor OS",
+	"Pier OS": "Harbor OS/Variants/Pier OS",
+	"Dock OS": "Harbor OS/Variants/Pier OS/Variants/Dock OS",
+}
+
+
+# The harbor, filed in a copy of the `@Grove` that lasts for one test, and committed there.
+@pytest.fixture
+def harbor(test_grove: Path) -> Path:
+	instances = Concept.parse(value="Operating System").collector("Instances")
+	for name, folder in _HARBOR.items():
+		spec = instances / folder / f"{name}.mdai"
+		spec.parent.mkdir(parents=True)
+		spec.write_text(f"# {name}\n\n---\n", encoding="utf-8")
+	version_control_py_module.run_git("add", "-A", root=test_grove)
+	version_control_py_module.run_git("commit", "-q", "-m", "File the harbor", root=test_grove)
+	return test_grove
