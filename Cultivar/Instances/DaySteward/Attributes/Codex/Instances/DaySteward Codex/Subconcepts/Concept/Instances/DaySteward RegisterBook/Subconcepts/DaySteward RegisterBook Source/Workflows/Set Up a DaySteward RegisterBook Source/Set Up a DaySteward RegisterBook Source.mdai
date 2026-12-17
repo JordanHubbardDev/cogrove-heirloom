@@ -1,15 +1,15 @@
 # Set Up a DaySteward RegisterBook Source
 
-Set up one source with `@The User`: how it is reached, their preferences for it, and its first read.
+Work with `@The User` to connect one source, set their preferences for it and run the first read.
 
 ---
 
 ## One `@DaySteward RegisterBook`
 
-A source is set up for one `@DaySteward RegisterBook`. Setting up the same place for another `@DaySteward RegisterBook` sets up a second source, with an `@Artifact` and a name of its own.
+Each source feeds one `@DaySteward RegisterBook`. If the same place feeds another `@DaySteward RegisterBook`, the second source gets its own name and `@Artifact`.
 
 ---
 
 ## First Read
 
-Setting up a source ends with its first read, so `@The User` sees what their preferences bring in while they are there to change them. A first read of messages assumes nothing, and starts where `@The User` says: with the source's history, or fresh from now.
+Setup ends with the first read so `@The User` can see what their preferences bring in and adjust them on the spot. For messages, `@The User` chooses whether to include the source’s history or start fresh from now. Neither choice is assumed.
