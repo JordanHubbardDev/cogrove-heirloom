@@ -102,7 +102,7 @@ A `@Threshold` sits inside a file of the `@Concept` whose decision it gates. Tha
 
 "What would it take to fulfill the promise?"
 
-A `@Spec` can promise that a `@<Library>` lends books. The `@Charter` might say that a neighbor can borrow a book even when the library has only one shelf, that every resident can get a book from any branch when the service is complete, and that someday getting the right book could be as easy as asking a friend.
+A `@Spec` can promise that a `@<Library>` lends books. The `@Charter` might say that a neighbor can borrow a book even when the library has only one shelf, that every resident can borrow from the whole collection when the service is complete, and that someday getting the right book could be as easy as asking a friend.
 
 #### `@Narrative`
 
