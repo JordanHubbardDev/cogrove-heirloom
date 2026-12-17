@@ -12,7 +12,7 @@ import work_grove_py_module
 
 ## work_grove_folder
 
-The `@Folder` of the `@Work Grove` named `name`: `.worktrees/<name>/` in the `@Grove - Primary` `@Folder`, whether `root` is that one or the `@Folder` of a `@Work Grove`. Says nothing of whether it exists.
+Returns the path to the `@Folder` of the `@Work Grove` named `name` without checking whether it exists. The path is `.worktrees/<name>/` under the `@Grove - Primary` whether `root` points to the `@Grove - Primary` or a `@Work Grove`.
 
 ### Use
 
@@ -29,7 +29,7 @@ work_grove_folder(
 
 ##### Description
 
-The name of the `@Work Grove`: lowercase letters and digits, words joined by single hyphens, at most 24 characters.
+The name of the `@Work Grove` can contain up to 24 characters. Use lowercase letters and digits, with a single hyphen between words.
 
 ##### Positional
 
@@ -43,7 +43,7 @@ str
 
 ##### Description
 
-The `@Grove` `@Folder`, that of the `@Grove - Primary` or of a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -61,13 +61,13 @@ Path
 
 ### Raises
 
-`ValueError` when `name` is no name a `@Work Grove` can take. `RuntimeError` outside a `@Version Control Repository`.
+`ValueError` if `name` is invalid for a `@Work Grove`. `RuntimeError` outside a `@Version Control Repository`.
 
 ---
 
 ## work_grove_branch
 
-The `@Work Grove - Branch` of the `@Work Grove` named `name`: `work/<name>`.
+Returns `work/<name>`, the `@Work Grove - Branch` for the `@Work Grove` named `name`.
 
 ### Use
 
@@ -83,7 +83,7 @@ work_grove_branch(
 
 ##### Description
 
-The name of the `@Work Grove`, as `work_grove_folder` takes it.
+The name of the `@Work Grove`, following the same rules as `work_grove_folder`.
 
 ##### Positional
 
@@ -101,13 +101,13 @@ str
 
 ### Raises
 
-`ValueError` when `name` is no name a `@Work Grove` can take.
+`ValueError` if `name` is invalid for a `@Work Grove`.
 
 ---
 
 ## trial_work_grove_branch
 
-The `@Trial Work Grove - Branch` of the `@Trial Work Grove` named `name`: `trial/<name>`.
+Returns `trial/<name>`, the `@Trial Work Grove - Branch` for the `@Trial Work Grove` named `name`.
 
 ### Use
 
@@ -123,7 +123,7 @@ trial_work_grove_branch(
 
 ##### Description
 
-The name of the `@Work Grove`, as `work_grove_folder` takes it.
+The name of the `@Trial Work Grove`, following the same rules as `work_grove_folder`.
 
 ##### Positional
 
@@ -141,13 +141,13 @@ str
 
 ### Raises
 
-`ValueError` when `name` is no name a `@Work Grove` can take.
+`ValueError` if `name` is invalid for a `@Work Grove`.
 
 ---
 
 ## is_trial_work_grove_branch
 
-Whether `version_control_branch` is a `@Trial Work Grove - Branch`, which is how the kind of a `@Grove` is read.
+Checks whether `version_control_branch` is a `@Trial Work Grove - Branch`. The name of the `@Version Control Branch` identifies a `@Trial Work Grove`.
 
 ### Use
 
@@ -163,7 +163,7 @@ is_trial_work_grove_branch(
 
 ##### Description
 
-The name of the `@Version Control Branch` the `@Grove` is on, or `None` where it is on none.
+The name of the `@Version Control Branch` the `@Grove` is on, or `None` if no `@Version Control Branch` is checked out.
 
 ##### Positional
 
@@ -183,7 +183,7 @@ bool
 
 ## artifact_files
 
-Each file of each `@Artifact` on disk in `folder`, at any depth, as a path relative to `folder` with forward slashes, sorted. Which `@Artifact` exists is read from what git ignores in `folder`, so it works the same in the `@Grove - Primary` and in a `@Work Grove`.
+Lists every `@Artifact` file on disk at any depth under `folder`. The sorted paths are relative to `folder` and use forward slashes. `artifact_files` finds each `@Artifact` among the files git ignores in `folder`, both in the `@Grove - Primary` and in a `@Work Grove`.
 
 ### Use
 
@@ -223,7 +223,7 @@ list[str]
 
 ## artifact_of
 
-The `@Concept - Folder` and the `@Folder` of the `@Artifact` that a path from `artifact_files` sits in.
+Returns the `@Concept - Folder` and the `@Artifact` `@Folder` that contain a file listed by `artifact_files`.
 
 ### Use
 
@@ -261,7 +261,7 @@ tuple[str, str]
 
 ## runs_inside
 
-Whether this run is inside `folder`: `root` or the shell's own folder is `folder` or sits under it. A removal run from inside would leave its shell in a folder that is gone.
+Checks whether `root` or the current working directory of the shell is `folder` or one of its subfolders. Removing `folder` from inside it would leave the shell in a directory that no longer exists.
 
 ### Use
 
@@ -312,7 +312,7 @@ bool
 
 ## outside_links
 
-Each link in `folder`, at any depth, to a folder outside it, which a removal could delete through. A link to a file is left out.
+Lists symbolic links at any depth under `folder` that point to directories outside it. Following such a link during removal could delete files outside `folder`. The list excludes links to files.
 
 ### Use
 
@@ -340,7 +340,7 @@ Path
 
 ### Returns
 
-`{"path", "target"}` for each link, `path` relative to `folder` with forward slashes, sorted by it.
+One `{"path", "target"}` entry per link, sorted by `path`. Each `path` is relative to `folder` and uses forward slashes.
 
 #### Type
 
@@ -350,7 +350,7 @@ list[dict]
 
 ## files_under
 
-Each file under `folder`, at any depth, as a path relative to it with forward slashes, sorted: what a removal git could not finish left behind.
+Lists every file at any depth under `folder` so the caller can see what remains if git could not finish removing the `@Work Grove`. The sorted paths are relative to `folder` and use forward slashes.
 
 ### Use
 
@@ -366,7 +366,7 @@ files_under(
 
 ##### Description
 
-The `@Folder` a `@Work Grove` had.
+The former `@Folder` of the `@Work Grove`.
 
 ##### Positional
 

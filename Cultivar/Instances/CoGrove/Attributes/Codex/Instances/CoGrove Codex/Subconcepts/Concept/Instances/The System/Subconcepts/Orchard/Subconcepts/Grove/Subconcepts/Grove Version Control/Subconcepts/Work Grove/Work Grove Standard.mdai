@@ -4,13 +4,13 @@
 
 ## `@Work Grove` Threshold
 
-Is the work one contained piece, about twenty to thirty minutes of an `@Agent` at work? Lean toward a `@Work Grove` where it is unclear. A small fix is Direct work, and so is work too big for the `@Agent` closing the `@Work Grove` to settle what comes back with it.
+Can an `@Agent` finish the work as one self-contained task in about twenty to thirty minutes? When in doubt, favor a `@Work Grove`. A small fix is Direct work. A task is also Direct work if it is too large for the `@Agent` closing the `@Work Grove` to decide which changes to bring back.
 
 ---
 
 ## Place
 
-`.worktrees/<name>/` inside the `@Grove` it is made in, which opens it in its own window. Git ignores `.worktrees/`, so that `@Grove` lists no file of a `@Work Grove`, and no stem resolves twice.
+A `@Work Grove` occupies `.worktrees/<name>/` inside the `@Grove` that created it and opens in its own window. Git ignores `.worktrees/`, so the `@Grove` lists no files from the `@Work Grove` and each stem resolves only once.
 
 ---
 
@@ -18,36 +18,36 @@ Is the work one contained piece, about twenty to thirty minutes of an `@Agent` a
 
 ### It Ends
 
-A `@Work Grove` is removed once the `@Staging Branch` holds its `@Staging Changeset`. It is scoped as one `@Landing`, and a follow-up `@Landing` from it is legitimate.
+A `@Work Grove` is removed once the `@Staging Branch` holds its `@Staging Changeset`. The work should fit in one `@Landing`, though a follow-up `@Landing` from the same `@Work Grove` is allowed.
 
 ### Nothing Live
 
-A `@Work Grove` changes nothing that the `@Grove - Primary` keeps running or stored. Each `@Cultivar` that runs, serves or stores something leaves that to the `@Grove - Primary`, where the work reaches it once it is brought in, and says in its own files how.
+A `@Work Grove` changes nothing the `@Grove - Primary` keeps running or stores. A `@Cultivar` that runs, serves or stores anything leaves that work to the `@Grove - Primary` and explains in its own files how changes take effect there once brought in.
 
 ### Its Artifacts Are Synced
 
-A `@Work Grove` starts with a copy of each `@Artifact` of the `@Grove` it sits in whose `@Concept` it holds, so each `@Concept Reference` to one resolves there as it does in the `@Grove - Primary`. Each copy is a snapshot taken at planting.
+At planting, a `@Work Grove` gets a snapshot of each `@Artifact` from its parent `@Grove` if the corresponding `@Concept` exists in the `@Work Grove`. Each `@Concept Reference` to a copied `@Artifact` resolves just as it does in the `@Grove - Primary`.
 
-At the close of a `@Work Grove`, the `@Agent` closing it carries each change made there to an `@Artifact` straight into the `@Grove - Primary`, through `@Retire a Work Grove Skill`.
+The `@Agent` closing a `@Work Grove` uses `@Retire a Work Grove Skill` to bring each change made there to an `@Artifact` directly into the `@Grove - Primary`.
 
 ### No Tended Codebase
 
-Each `@Tended Codebase` stays with the `@Grove`, and a piece of work on one reaches it there.
+Each `@Tended Codebase` stays in the `@Grove - Primary`, where all work on it takes place.
 
 ---
 
 ## Working Inside
 
-An `@Agent` told its `@Work Grove` reads, writes, searches and commits inside it.
+An `@Agent` assigned a `@Work Grove` reads, writes, searches and commits inside it.
 
 ### Paths
 
-A path the editor gives an `@Agent` names whichever copy of the file is open, and the `@Agent` takes the same place inside its `@Work Grove` instead. `@Commit a Writeset` sees only the copy in the `@Work Grove`, and succeeds when that copy has not changed, so an edit made to the wrong copy goes unnoticed.
+A path from the editor points to whichever copy of the file is open. The `@Agent` uses the corresponding path inside its `@Work Grove`. `@Commit a Writeset` checks only the copy in the `@Work Grove` and succeeds even if that copy is unchanged, so an edit to the wrong copy can go unnoticed.
 
 ### Search
 
-Each search is given the path of the `@Work Grove`, since a search without it sees the copy in the `@Grove - Primary`. A result may print its path without the path of the `@Work Grove` in front, and is inside the `@Work Grove` all the same.
+The `@Agent` specifies the path of the `@Work Grove` in each search. Otherwise the search finds the copy in the `@Grove - Primary`. A search inside the `@Work Grove` may show a relative path that omits the `@Work Grove` prefix.
 
 ### Where Each Run Starts
 
-A `@Command - Line` that begins with `pycli` or `git` runs with `-C <work grove path>`. Any other begins by moving into the `@Work Grove`, since a move may not carry over to the next `@Command - Run`.
+Each `@Command - Line` that starts with `pycli` or `git` uses `-C <work grove path>`. Every other `@Command - Line` starts by changing into the `@Work Grove` because the next `@Command - Run` may start in a different folder.
