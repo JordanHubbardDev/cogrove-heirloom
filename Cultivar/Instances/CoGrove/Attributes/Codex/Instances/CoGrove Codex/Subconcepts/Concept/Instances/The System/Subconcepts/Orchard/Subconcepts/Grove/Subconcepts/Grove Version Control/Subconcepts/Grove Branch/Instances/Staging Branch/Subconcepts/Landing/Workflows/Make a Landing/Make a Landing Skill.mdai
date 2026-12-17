@@ -20,21 +20,21 @@ Land the `@Staging Changeset` from this `@Grove` on the `@Staging Branch` after 
 
 ### Land It
 
-Run `pycli make_a_landing_py_script` to complete the `@Landing` in one run. Use `@Make a Landing Py Script Wrapper - Status Table` to interpret the result. Repeat as needed.
+Run `pycli make_a_landing_py_script` to complete the `@Landing` in one run. Use `@Make a Landing Py Script Wrapper - Status Table` to interpret the result and run `@Make a Landing Py Script Wrapper` again as needed.
 
 #### The Title and the Summary
 
-Write a title that tells someone unfamiliar with the work what the `@Staging Changeset` changes. One example is "Let a reader renew a loan by phone". In two or three plain sentences, summarize why the change was needed and what is different now.
+Write a title that tells someone unfamiliar with the work what the `@Staging Changeset` changes, such as "Let a reader renew a loan by phone". In two or three plain sentences, summarize why the change was needed and what is different now.
 
 If someone needs to take any steps when their `@Grove` brings in the `@Landing`, list those steps in a separate paragraph at the end of the summary. Begin the paragraph with "Action needed:" so the `@Release - Page` can include it. Under `@Artifact Standard - Private`, keep anything from an `@Artifact` out of both the title and the summary.
 
 #### The Name
 
-In the `@Grove - Primary`, give the `@Staging Changeset` a name of a few lowercase words joined by hyphens, as in `@Make a Landing Py Script Wrapper - Invocation`. In a `@Work Grove`, omit the name. The `@Work Grove - Branch` supplies the name.
+In the `@Grove - Primary`, give the `@Staging Changeset` a name of a few lowercase words joined by hyphens, as in `@Make a Landing Py Script Wrapper - Invocation`. In a `@Work Grove`, omit the name because the `@Work Grove - Branch` supplies it.
 
 #### How Long It Takes
 
-The `@Quality Gate` takes minutes. A `@Landing - Remote Landing` then waits for the `@Remote Quality Gate`. The `@Remote Quality Gate` has taken about two minutes in past runs. Allow the full time specified in `@Remote Quality Gate - When It Runs` before assuming the run is stuck.
+The `@Quality Gate` takes minutes. A `@Landing - Remote Landing` then waits for the `@Remote Quality Gate`, which has taken about two minutes in past runs. Allow the full time specified in `@Remote Quality Gate - When It Runs` before assuming the `@Remote Quality Gate` is stuck.
 
 On `remote_quality_gate_running`, wait a few minutes and run `@Make a Landing Py Script Wrapper` again. `@Make a Landing Py Script` checks the same run of the `@Remote Quality Gate`.
 
@@ -42,7 +42,7 @@ On `remote_quality_gate_running`, wait a few minutes and run `@Make a Landing Py
 
 On `behind` or `push_refused`, the `@Staging Branch` moved on this `@Machine` or on the `@Remote Repository`. Run `@Bring Staging In Skill` before trying again. If git reports that the `@Staging Branch` is checked out, tell `@The User` which `@Grove` has it checked out.
 
-On `install_changed`, `@Install Dependencies Py Script` generated the files listed in `uncommitted` from the declarations in the `@Staging Changeset`. Those files belong in the `@Staging Changeset`. Use `@Commit a Writeset` to commit them all and try again.
+On `install_changed`, `@Install Dependencies Py Script` generated the files listed in `uncommitted` from the declarations in the `@Staging Changeset`. Every file in `uncommitted` belongs in the `@Staging Changeset`, so use `@Commit a Writeset` to commit all the listed files and try again.
 
 On `red`, run `@Run a Quality Gate Pass Skill` to work through `findings`.
 
@@ -50,9 +50,9 @@ On `remote_quality_gate_red`, the `@Quality Gate` passed locally but the `@Remot
 
 The `@Remote Quality Gate` uses stubs because the `@Remote Repository` contains no `@Artifact`. First check whether the `@Staging Changeset` relies on data from an `@Artifact`. A fix committed here lands through the same `@Staging Pull Request`.
 
-If `failed_steps` is empty, only `@The User` can investigate. An empty list means GitHub named no failed step, as can happen when GitHub refuses to run the `@Remote Quality Gate`.
+An empty `failed_steps` list means GitHub named no failed step, as can happen when GitHub refuses to run the `@Remote Quality Gate`. Only `@The User` can investigate when `failed_steps` is empty.
 
-On `refused`, leave the work described in `reason` to its owner. An uncommitted file or an open merge is work in progress. Only `@The User` signs in to `gh` with `gh auth login --scopes workflow`. Never read out or print the token. Retry only if `reason` suggests a temporary problem, such as GitHub being unreachable.
+On `refused`, leave the work described in `reason` to its owner. An uncommitted file or an open merge is work in progress. Only `@The User` signs in to `gh` with `gh auth login --scopes workflow`. Never read out or print the `gh` token. Retry only if `reason` suggests a temporary problem, such as GitHub being unreachable.
 
 On `not_pushed`, choose another name if the `@Remote Repository` already uses the name for different commits.
 
