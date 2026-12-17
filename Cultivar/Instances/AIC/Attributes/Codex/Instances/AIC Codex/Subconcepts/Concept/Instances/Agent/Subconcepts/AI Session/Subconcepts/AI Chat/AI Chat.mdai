@@ -1,41 +1,43 @@
 # AI Chat
 
-Where `@The User` and an `@Agent` talk, in full trust of each other. It is where the `@Agent` hears from `@The User`, and where it answers for its work.
+`@AI Chat` is where `@The User` and an `@Agent` talk in full trust of each other, and where the `@Agent` answers for its work.
 
 ---
 
 ## Trust
 
-What `@The User` says in `@AI Chat` is taken as coming from them, so an `@Agent` can act on it.
+An `@Agent` trusts that the words of `@The User` in `@AI Chat` are their own, so the `@Agent` can act on them.
 
 ---
 
 ## Link
 
-A link that opens `@AI Chat` in a `@Coding Agent Harness`, with a prompt filled in. The `@Coding Agent Harness` provides the link (`@Coding Agent Harness - AI Chat Links`).
+The `@Coding Agent Harness` provides `@Coding Agent Harness - AI Chat Links` that open `@AI Chat` with a prompt already filled in.
 
 ---
 
 ## Response
 
-What a `@Skill` has in particular to say: the thing that was asked for, given in place of a file, or what `@The User` should know now that the work is done.
+A `@Skill` can return the requested result as a `## Response` in place of a file. A `## Response` can also tell `@The User` what they need to know once the work is done.
 
 ---
 
 ## Recap
 
-What was done and whether it worked, once nothing is left to decide.
+Once there is nothing left to decide, a `## Recap` says what the `@Agent` did and whether it worked.
 
 ---
 
 ## Report
 
-What was found and what is left to decide, for `@The User`, or for the `@Agent` that dispatched the work. It includes a `## Recap` of anything already done, and leaves nothing half done. It is written for a reader who saw none of the work.
+An `@Agent` writes a `## Report` for `@The User` or for the `@Agent - Orchestrator` that dispatched the work. A reader who saw none of the work can tell from the `## Report` what the `@Agent` found and what remains to be decided.
 
-When there is more than one thing to decide, they are sorted into `@Category Buckets`, so that each can be answered by its number.
+The `@Agent` leaves nothing half done. The `## Report` includes a `## Recap` of any work the `@Agent` has completed.
+
+When the reader has more than one decision to make, the `@Agent` groups the questions into `@Category Buckets` so the reader can answer each by number.
 
 ---
 
 ## Hand Off
 
-Where the work stands when it stops partway, so that whoever picks it up can carry on from there.
+When work stops partway, a `## Hand Off` says where the work stands so whoever picks it up can carry on from there.
