@@ -48,7 +48,7 @@ Required. Holds each new `@Codex - Codex-Level Concept` that is specific to this
 ├── [ <Cultivar Name> Digest.mdai | Optional. ]
 ├── [ <Cultivar Name> Router.mdai | Optional. ]
 └── Attributes/
-    ├── [ `@Cultivar Charter Filesystem Template` ]
+    ├── [ `@Charter Filesystem Template` ]
     ├── [ `@Cultivar Brand Filesystem Template` ]
     ├── Dependency/Instances/<Cultivar Name> Dependency/<Cultivar Name> Dependency.mdai
     └── Codex/
