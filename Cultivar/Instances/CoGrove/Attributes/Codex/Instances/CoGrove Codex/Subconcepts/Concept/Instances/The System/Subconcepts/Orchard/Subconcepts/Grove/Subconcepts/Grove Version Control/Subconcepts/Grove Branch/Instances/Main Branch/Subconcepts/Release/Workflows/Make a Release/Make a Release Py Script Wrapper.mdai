@@ -11,6 +11,7 @@ pycli make_a_release_py_script
 	[--release <commit>]
 	[--title <headline>]
 	[--notes <text>]
+	[--major]
 ```
 
 Run without flags to show `@The User` the `@Make a Release - Report` without moving anything. Only `--release` moves the `@Main Branch`. Under `@Make a Release - On the User's Word`, pass `--release` only after `@The User` approves the `@Make a Release - Report`.
@@ -51,6 +52,16 @@ Whenever `### title` is required, supply the text of the `@Release - Page` in Ma
 
 str
 
+### major
+
+#### Description
+
+Raise the major number of the version and start the minor number over at zero. Without `--major`, the `@Release` raises the minor number. Pass `--major` with `--release` if the approved `@Make a Release - Report` was read with `--major`.
+
+#### Type
+
+bool
+
 ---
 
 ## Returns
@@ -69,9 +80,9 @@ Once `@Make a Release` reads the `@Main Branch` and `@Staging Branch`, every res
 
 `remote` indicates whether the `@Grove` has a `@Remote Repository`. The `main_branch` and `staging_branch` fields identify the current commits on the `@Main Branch` and `@Staging Branch`. `@Make a Release` reads both from the `@Remote Repository` if the `@Grove` has one and from this `@Machine` otherwise.
 
-`landings` lists each `@Landing` since the last `@Release`, newest first. Each entry includes `commit`, `title` and `version`, such as `v0.3`. On `released`, `landings` is the changelog for the `@Release`.
+`landings` lists each `@Landing` since the last `@Release`, newest first. Each entry includes `commit`, `title` and `version`, such as `v0.2.3`. On `released`, `landings` is the changelog for the `@Release`.
 
-`last_release` is the tag of the last `@Release`, such as `v0`. `stands_at` is the current version of the `@Grove`, such as `v0.3`. `version` is the tag for this `@Release`, such as `v1`, or null if there is nothing to release.
+`last_release` is the tag of the last `@Release`, such as `v0.2`. `stands_at` is the current version of the `@Grove`, such as `v0.2.3-alpha`. `version` is the tag for this `@Release`, such as `v0.3`, or null if there is nothing to release.
 
 `remarks` lists notices for the reader in complete sentences. A notice might explain that the `@Main Branch` and `@Staging Branch` already point to the same commit, so the `@Release` only adds a tag.
 

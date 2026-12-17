@@ -24,6 +24,10 @@ Show `@The User` exactly what a `@Release` would include and move the `@Main Bra
 
 Show `@The User` the full `@Make a Release - Report`, including every `@Landing`, the proposed version, the current version of the `@Grove` and all `remarks`. For a `@Release - Remote Release`, include the state of the `@Remote Quality Gate`. Tell `@The User` plainly that the `@Main Branch` is public and nothing has moved yet. If `@The User` might have meant a `@Landing`, explain that work must land through `@Make a Landing` before a `@Release` can include it.
 
+#### Its Number
+
+A `@Release` is minor unless `@The User` asks for a major one. For a major `@Release`, add `--major` both when you read the `@Make a Release - Report` and when you make the `@Release`.
+
 #### Its Page
 
 For a `@Release - Remote Release`, follow `@Release Standard - Writing the Page` and show the headline and text of the `@Release - Page` with the `@Make a Release - Report`. Read the summary of each `@Landing` with `git log -1 --format=%b <commit>`. If no headline comes to mind, tell `@The User`. Under `@Release Standard - When One Is Due`, a `@Release` without a clear headline may not be due yet.

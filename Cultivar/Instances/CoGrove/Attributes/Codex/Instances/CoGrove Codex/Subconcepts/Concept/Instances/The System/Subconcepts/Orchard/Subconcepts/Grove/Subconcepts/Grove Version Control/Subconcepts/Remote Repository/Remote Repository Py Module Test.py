@@ -397,12 +397,12 @@ def test_the_local_main_branch_and_the_tag_follow_a_release(grove: Path) -> None
 	landed = _git(
 		"commit-tree", "staging^{tree}", "-p", "staging", "-m", "landed", root=bare
 	).strip()
-	for ref in ("refs/heads/staging", "refs/heads/main", "refs/tags/v1"):
+	for ref in ("refs/heads/staging", "refs/heads/main", "refs/tags/v0.1"):
 		_git("update-ref", ref, landed, root=bare)
 	staging_branch = _head(grove, ref="staging")
-	remote_repository_py_module.follow_release(remote_repository_py_module.open_remote(), tag="v1")
+	remote_repository_py_module.follow_release(remote_repository_py_module.open_remote(), tag="v0.1")
 	assert _head(grove, ref="main") == landed
-	assert _head(grove, ref="refs/tags/v1") == landed
+	assert _head(grove, ref="refs/tags/v0.1") == landed
 	# Moving the `@Staging Branch` is left to `@Staging Branch - Fetch`.
 	assert _head(grove, ref="staging") == staging_branch
 
@@ -411,12 +411,12 @@ def test_the_local_main_branch_and_the_tag_follow_a_release(grove: Path) -> None
 def test_a_main_branch_that_parted_from_the_remotes_is_not_forced(grove: Path) -> None:
 	bare = _bare(grove)
 	theirs = _git("commit-tree", "main^{tree}", "-p", "main", "-m", "theirs", root=bare).strip()
-	for ref in ("refs/heads/main", "refs/tags/v1"):
+	for ref in ("refs/heads/main", "refs/tags/v0.1"):
 		_git("update-ref", ref, theirs, root=bare)
 	mine = _head(grove)
 	_git("branch", "-f", "main", mine, root=grove)
 	with pytest.raises(github_forge_py_module.Refused):
-		remote_repository_py_module.follow_release(remote_repository_py_module.open_remote(), tag="v1")
+		remote_repository_py_module.follow_release(remote_repository_py_module.open_remote(), tag="v0.1")
 	assert _head(grove, ref="main") == mine
 
 
@@ -446,13 +446,13 @@ def test_no_repository_is_asked_for_without_a_token(
 # The `@Staging Branch` has moved on this `@Machine`, and a tag was made.
 def test_refs_are_pushed_under_their_own_names(grove: Path) -> None:
 	_git("branch", "-f", "staging", "HEAD", root=grove)
-	_git("tag", "v0", "main", root=grove)
+	_git("tag", "v0.0", "main", root=grove)
 	remote_repository_py_module.push_refs(
-		remote_repository_py_module.open_remote(), refs=["refs/heads/staging", "refs/tags/v0"]
+		remote_repository_py_module.open_remote(), refs=["refs/heads/staging", "refs/tags/v0.0"]
 	)
 	bare = _bare(grove)
 	assert _head(bare, ref="refs/heads/staging") == _head(grove)
-	assert _head(bare, ref="refs/tags/v0") == _head(grove, ref="main")
+	assert _head(bare, ref="refs/tags/v0.0") == _head(grove, ref="main")
 
 
 # The `@Staging Branch` of the `@Remote Repository` holds a commit that the one on this `@Machine` lacks.

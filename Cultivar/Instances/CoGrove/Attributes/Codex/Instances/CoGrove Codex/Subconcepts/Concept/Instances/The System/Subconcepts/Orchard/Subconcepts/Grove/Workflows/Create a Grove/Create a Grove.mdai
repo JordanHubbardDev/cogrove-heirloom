@@ -44,7 +44,7 @@ A plant from anything but the `@Heirloom` keeps the path or the link of its sour
 
 ### First Version
 
-The plant carries none of its source's tags, and tags the commit it starts from `v0`. Its versions are then its own, and only a `@Landing` it makes itself is counted (`@Release - Versions - Where the Count Starts`).
+The plant carries none of its source's tags, and tags the commit it starts from `v0.0`. Its versions are then its own, and only a `@Landing` it makes itself is counted (`@Release - Versions - Where the Count Starts`).
 
 ### Install
 

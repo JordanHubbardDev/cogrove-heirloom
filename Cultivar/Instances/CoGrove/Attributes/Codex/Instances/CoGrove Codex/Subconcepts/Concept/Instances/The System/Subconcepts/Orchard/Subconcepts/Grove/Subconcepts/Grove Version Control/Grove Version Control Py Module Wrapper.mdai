@@ -146,7 +146,17 @@ str
 
 ## RELEASE_TAG_LETTER
 
-A `@Release` tag consists of `v` followed by the `@Release` number.
+A `@Release` tag consists of `v` followed by the major number, a dot and the minor number of the `@Release`.
+
+### Type
+
+str
+
+---
+
+## FIRST_RELEASE_TAG
+
+The tag under `@Release - Versions - Where the Count Starts`.
 
 ### Type
 
@@ -298,9 +308,45 @@ dict[str, str]
 
 ---
 
+## release_tag
+
+Return the tag name for a `@Release` number, such as `v0.2` for `(0, 2)`.
+
+### Use
+
+```
+release_tag(
+	<number>
+)
+```
+
+### Arguments Table
+
+#### number
+
+##### Description
+
+The major and minor number of the `@Release`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+tuple[int, int]
+
+### Returns
+
+#### Type
+
+str
+
+---
+
 ## numbered_releases
 
-Map each `@Release` number in `tags` to the commit its tag points to. Include only names that consist of `RELEASE_TAG_LETTER` followed by a whole number. If this `@Machine` lacks the tagged object, keep the number and use `None` for the commit.
+Map the major and minor number of each `@Release` in `tags` to the commit its tag points to. Include only names that consist of `RELEASE_TAG_LETTER`, a major number, a dot and a minor number. If this `@Machine` lacks the tagged object, keep the number and use `None` for the commit.
 
 ### Use
 
@@ -330,7 +376,136 @@ dict[str, str]
 
 #### Type
 
-dict[int, str | None]
+dict[tuple[int, int], str | None]
+
+---
+
+## last_release
+
+Return the highest `@Release` number whose commit is in the history of `until`, or `None` if that history holds no `@Release`.
+
+### Use
+
+```
+last_release(
+	<numbered>,
+	until=<until>
+)
+```
+
+### Arguments Table
+
+#### numbered
+
+##### Description
+
+Each `@Release` number and its commit, as returned by `numbered_releases`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+dict[tuple[int, int], str | None]
+
+#### until
+
+##### Description
+
+The commit whose history to search.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+tuple[int, int] | None
+
+---
+
+## full_version
+
+Write out a version under `@Release - Versions`, such as `v0.2.3-alpha`. The `@Grove Maturity` comes from the `README.md` in `commit`.
+
+### Use
+
+```
+full_version(
+	<number>,
+	landings=<landings>,
+	commit=<commit>
+)
+```
+
+### Arguments Table
+
+#### number
+
+##### Description
+
+The major and minor number of the last `@Release`.
+
+##### Positional
+
+##### Required
+
+##### Type
+
+tuple[int, int]
+
+#### landings
+
+##### Description
+
+The number of `@Landing`s since that `@Release`.
+
+##### Required
+
+##### Type
+
+int
+
+#### commit
+
+##### Description
+
+The commit the version describes.
+
+##### Required
+
+##### Type
+
+str
+
+### Returns
+
+#### Type
+
+str
+
+---
+
+## current_version
+
+Return the version of the `@Staging Branch` on this `@Machine` from the tags on this `@Machine`. Return `None` if the `@Grove` has no `@Staging Branch` or no `@Release` in its history.
+
+### Use
+
+```
+current_version()
+```
+
+### Returns
+
+#### Type
+
+str | None
 
 ---
 

@@ -20,8 +20,7 @@ import version_control_py_module
 _MAIN_BRANCH = grove_version_control_py_module.MAIN_BRANCH
 _STAGING_BRANCH = grove_version_control_py_module.STAGING_BRANCH
 _DEV_BRANCH = grove_version_control_py_module.DEV_BRANCH
-# Where the count of versions of a `@Grove` starts (`@Release - Versions`).
-_FIRST_TAG = "v0"
+_FIRST_TAG = grove_version_control_py_module.FIRST_RELEASE_TAG
 
 _MOVE_SUFFIX = "~moved"
 _MOVE_TEST_PY_SCRIPT = "start_a_session_py_script"

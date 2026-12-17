@@ -39,6 +39,6 @@ A reader can now renew or reserve a book with one call, so nobody has to come in
 Add a phone number to each reader's card. Cards made before this release have none.
 
 ## Landings
-- v3.2: Take reservations by phone (#41)
-- v3.1: Renew a loan by phone (#40)
+- v3.1.2: Take reservations by phone (#41)
+- v3.1.1: Renew a loan by phone (#40)
 ```

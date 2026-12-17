@@ -28,7 +28,8 @@ When `@Version Control Py Module Wrapper - has_remote` returns false, `make_a_re
 make_a_release(
 	release=<release>,
 	title=<title>,
-	notes=<notes>
+	notes=<notes>,
+	major=<major>
 )
 ```
 
@@ -75,6 +76,20 @@ str | None
 ##### Default
 
 None
+
+#### major
+
+##### Description
+
+Pass `True` to raise the major number and start the minor number over at zero. Pass `False` to raise the minor number.
+
+##### Type
+
+bool
+
+##### Default
+
+False
 
 ### Returns
 

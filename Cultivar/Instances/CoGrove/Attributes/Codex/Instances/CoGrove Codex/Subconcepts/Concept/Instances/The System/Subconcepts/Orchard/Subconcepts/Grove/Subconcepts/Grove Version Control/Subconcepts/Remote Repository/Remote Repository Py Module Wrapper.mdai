@@ -247,7 +247,7 @@ github_forge_py_module.Remote
 
 ##### Description
 
-Full ref names, such as `refs/heads/main` and `refs/tags/v0`.
+Full ref names, such as `refs/heads/main` and `refs/tags/v0.0`.
 
 ##### Required
 
@@ -320,7 +320,7 @@ github_forge_py_module.Remote
 
 ##### Description
 
-The tag's name, such as `v1`.
+The tag's name, such as `v0.1`.
 
 ##### Required
 

@@ -118,7 +118,7 @@ An older `@Grove` may have a copy of `@The System` that predates this `@Workflow
 
 The join and first sync run on the `@Dev Branch` in the `@Grove - Primary`. An older `@Grove` has no `@Staging Branch` for a `@Work Grove` to start from or land on. The older copy of `@The System` cannot yet plant a `@Work Grove` the way the current copy does.
 
-Once the sync brings in the newer copy of `@The System`, the `@Grove` gets a `@Staging Branch` and a `v0` tag like every `@Grove - Primary` in `@Orchard Groves`. The `@Staging Branch` starts at the current commit on the `@Main Branch` because that is where work landed before the `@Grove` had a `@Staging Branch`. The `v0` tag marks the first commit of the `@Grove`. The sync then lands from the `@Grove - Primary`.
+Once the sync brings in the newer copy of `@The System`, the `@Grove` gets a `@Staging Branch` and a `v0.0` tag like every `@Grove - Primary` in `@Orchard Groves`. The `@Staging Branch` starts at the current commit on the `@Main Branch` because that is where work landed before the `@Grove` had a `@Staging Branch`. The `v0.0` tag marks the first commit of the `@Grove`. The sync then lands from the `@Grove - Primary`.
 
 ---
 

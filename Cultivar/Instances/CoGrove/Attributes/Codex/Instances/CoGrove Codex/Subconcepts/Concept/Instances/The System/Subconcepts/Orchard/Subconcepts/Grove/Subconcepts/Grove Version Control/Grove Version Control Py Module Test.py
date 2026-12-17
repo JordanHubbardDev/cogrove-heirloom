@@ -24,10 +24,10 @@ def _git(*args: str, root: Path) -> str:
 	).stdout
 
 
-def _write(root: Path, *, rel: str) -> Path:
+def _write(root: Path, *, rel: str, text: str = "x") -> Path:
 	path = root / rel
 	path.parent.mkdir(parents=True, exist_ok=True)
-	path.write_text("x", encoding="utf-8")
+	path.write_text(text, encoding="utf-8")
 	return path
 
 
@@ -257,18 +257,65 @@ def test_a_landing_is_a_merge_commit_on_the_staging_branch_itself(grove: Path) -
 	assert grove_version_control_py_module.landings(since=second, until="HEAD") == []
 
 
-def test_a_release_is_a_tag_of_the_letter_and_a_whole_number(grove: Path) -> None:
-	zero = _git("rev-parse", "HEAD", root=grove).strip()
-	_git("tag", "v0", root=grove)
-	one = _commit(grove, message="released")
-	_git("tag", "-a", "v1", "-m", "tagged", root=grove)
-	for other in ("v1.2", "vnext", "v01", "book"):
+def test_a_release_is_a_tag_of_the_letter_and_a_major_and_a_minor_number(grove: Path) -> None:
+	first = _git("rev-parse", "HEAD", root=grove).strip()
+	_git("tag", "v0.0", root=grove)
+	second = _commit(grove, message="released")
+	_git("tag", "-a", "v0.1", "-m", "tagged", root=grove)
+	for other in ("v2", "v1.2.3", "vnext", "v0.01", "book"):
 		_git("tag", other, root=grove)
 	tags = grove_version_control_py_module.release_tags()
-	assert sorted(tags) == ["v0", "v01", "v1", "v1.2", "vnext"]
-	assert grove_version_control_py_module.numbered_releases(tags) == {0: zero, 1: one}
+	assert sorted(tags) == ["v0.0", "v0.01", "v0.1", "v1.2.3", "v2", "vnext"]
+	numbered = grove_version_control_py_module.numbered_releases(tags)
+	assert numbered == {(0, 0): first, (0, 1): second}
+	assert [grove_version_control_py_module.release_tag(number) for number in sorted(numbered)] == ["v0.0", "v0.1"]
 	# A tag whose object this `@Machine` does not hold is kept, with no commit.
-	assert grove_version_control_py_module.numbered_releases({"v7": "0" * 39 + "1"}) == {7: None}
+	assert grove_version_control_py_module.numbered_releases({"v0.7": "0" * 39 + "1"}) == {(0, 7): None}
+
+
+def test_the_last_release_is_the_highest_number_and_not_the_highest_text(grove: Path) -> None:
+	for tag in ("v0.9", "v0.10"):
+		_git("tag", tag, root=grove)
+	numbered = grove_version_control_py_module.numbered_releases(grove_version_control_py_module.release_tags())
+	assert grove_version_control_py_module.last_release(numbered, until="HEAD") == (0, 10)
+	_git("tag", "v1.0", root=grove)
+	numbered = grove_version_control_py_module.numbered_releases(grove_version_control_py_module.release_tags())
+	assert grove_version_control_py_module.last_release(numbered, until="HEAD") == (1, 0)
+
+
+# The front page of the `@Grove` names its `@Grove Maturity`, or names none.
+@pytest.mark.parametrize(
+	("front_page", "version"),
+	[
+		("`@Grove Maturity - Pre-Alpha`: an idea.", "v0.2.1-pre-alpha"),
+		("`@Grove Maturity - Alpha`: it can be tried.", "v0.2.1-alpha"),
+		("`@Grove Maturity - Beta`: people use it.", "v0.2.1-beta"),
+		("`@Grove Maturity - Production`: people depend on it.", "v0.2.1"),
+		("It names no level.", "v0.2.1-pre-alpha"),
+	],
+)
+def test_a_version_ends_with_the_maturity_its_commit_names(grove: Path, front_page: str, version: str) -> None:
+	_write(grove, rel="README.md", text=front_page)
+	_git("add", "README.md", root=grove)
+	commit = _commit(grove, message="front page")
+	# An edit nobody has committed changes no version.
+	_write(grove, rel="README.md", text="`@Grove Maturity - Gone`")
+	assert grove_version_control_py_module.full_version((0, 2), landings=1, commit=commit) == version
+
+
+def test_the_current_version_counts_each_landing_on_the_staging_branch(grove: Path) -> None:
+	_git("branch", "-f", "staging", root=grove)
+	assert grove_version_control_py_module.current_version() is None
+	_git("tag", "v0.2", root=grove)
+	assert grove_version_control_py_module.current_version() == "v0.2.0-pre-alpha"
+	version_control_branch = _git("symbolic-ref", "--short", "HEAD", root=grove).strip()
+	_git("switch", "-q", "-c", "work", root=grove)
+	_commit(grove, message="work")
+	_git("switch", "-q", version_control_branch, root=grove)
+	_git("merge", "-q", "--no-ff", "-m", "landed", "work", root=grove)
+	assert grove_version_control_py_module.current_version() == "v0.2.0-pre-alpha"
+	_git("branch", "-f", "staging", root=grove)
+	assert grove_version_control_py_module.current_version() == "v0.2.1-pre-alpha"
 
 
 def test_an_artifacts_folder_at_a_path_a_move_emptied_is_stranded(grove: Path) -> None:

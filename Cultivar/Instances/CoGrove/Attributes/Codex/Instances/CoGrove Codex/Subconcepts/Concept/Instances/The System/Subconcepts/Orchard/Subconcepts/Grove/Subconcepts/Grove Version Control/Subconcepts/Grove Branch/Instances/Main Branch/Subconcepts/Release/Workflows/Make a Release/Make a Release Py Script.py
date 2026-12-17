@@ -11,7 +11,7 @@ def main(argv: list[str] | None = None) -> int:
 
 	try:
 		result = make_a_release_py_module.make_a_release(
-			release=args.release, title=args.title, notes=args.notes
+			release=args.release, title=args.title, notes=args.notes, major=args.major
 		)
 	except (ValueError, RuntimeError) as exc:
 		emit_error(str(exc))

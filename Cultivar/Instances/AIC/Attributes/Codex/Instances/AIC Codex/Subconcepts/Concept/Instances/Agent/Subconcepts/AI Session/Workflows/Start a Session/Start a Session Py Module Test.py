@@ -469,6 +469,14 @@ def test_on_the_dev_branch_with_the_staging_branch_current(grove: Path) -> None:
 	assert payload["folder"] == {"kind": "primary_grove", "dev_branch": "dev", "path": str(grove)}
 	assert payload["bring_staging_in"]["status"] == "current"
 	assert payload["work_groves"] == []
+	assert payload["version"] is None
+	assert warnings == []
+
+
+def test_on_the_dev_branch_the_version_is_named(grove: Path) -> None:
+	_run("tag", "v0.2", "staging", root=grove)
+	payload, warnings = _tend()
+	assert payload["version"] == "v0.2.0-pre-alpha"
 	assert warnings == []
 
 
