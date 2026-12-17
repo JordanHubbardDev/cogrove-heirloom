@@ -6,51 +6,51 @@ A `@DaySteward Alert` set to fire at a given time.
 
 ## Reminder and Alert
 
-A reminder is a `@Database Table - Row` that holds when to fire a `@DaySteward Alert`, and what to show on it. It fires on the minute `@Fire DaySteward Reminders` runs.
+A reminder is a `@Database Table - Row` that specifies when a `@DaySteward Alert` is due and what it should show. A due reminder fires on the minute `@Fire DaySteward Reminders` runs.
 
 ---
 
 ## Time
 
-An `@Agent` states an event's reminder relative to the event's start, and code works out the time. A reminder may take a time of its own instead, as one with no event does. Each time is in `@Machine - Time`.
+For an event reminder, an `@Agent` specifies a time relative to the start of the event and code calculates when to fire. An event reminder can also specify an exact time. A reminder without an event always specifies its own time. All times use `@Machine - Time`.
 
 ---
 
 ## Event Reminders
 
-A reminder set for an event carries that event's key. Only an Attending event holds reminders. They are set when `@The User` approves it, from the source's preferences and `@DaySteward Calendar Artifact`.
+An event reminder carries the event key. Only an Attending event can have reminders. When `@The User` approves the event, reminders are set according to the source preferences and `@DaySteward Calendar Artifact`.
 
-A reminder of an event takes from the event each word of its alert that it was not given, as the event stands when the reminder fires: the event's title, when the event starts, and where.
+When an event reminder fires, the alert uses the current event title if the reminder has no title. If the reminder has no body, the alert shows the current start time and location of the event.
 
-An event that stops being Attending, or is moved, loses each reminder still to fire, through `@Update a DaySteward Event`. They are set again when `@The User` approves it.
+If an event moves or stops being Attending, `@Update a DaySteward Event` removes its pending reminders. Reminders are set again when `@The User` approves the event.
 
-Each occurrence of a repeating event is an event of its own, and holds reminders of its own.
+Each occurrence of a repeating event is a separate event with its own reminders.
 
-A reminder with no event fires however late it is.
+A reminder without an event fires no matter how late it is.
 
 ---
 
 ## Firing
 
-A reminder fires once. It is marked as fired, and one that is marked never fires again.
+When a reminder fires, it is marked as fired. A reminder with that mark never fires again.
 
 ### Late
 
-A reminder that no tick reaches in time, such as one that came due while the `@Machine` slept or while the `@Local Cron Switch` was off, is late. The alert of a late reminder says when it was due. A late reminder whose event has ended is marked as fired, with no alert.
+A reminder is late if no tick reaches it in time. This can happen if the `@Machine` was asleep or the `@Local Cron Switch` was off when the reminder came due. A late alert says when the reminder was due. If the event has already ended, the late reminder is marked as fired without showing an alert.
 
 ### No Longer Attending
 
-A reminder whose event is no longer Attending, or is gone from the calendar, is marked as fired, with no alert.
+If an event is no longer Attending or has disappeared from the calendar, its reminder is marked as fired without showing an alert.
 
 ### No Alert
 
-Where the `@Operating System` shows no alert, a reminder is still marked as fired. The Brief lists each reminder of the day, fired or not, so it reaches `@The User` there.
+The reminder is marked as fired even if the `@Operating System` shows no alert. `@The User` can still see the reminder in the `@DaySteward Brief`, which lists every reminder for the day, fired or not.
 
 ---
 
 ## Changing One
 
-A reminder is removed through `@LocalDb Delete`, and one still to fire is changed through `@Update a DaySteward Reminder`.
+`@LocalDb Delete` removes a reminder. `@Update a DaySteward Reminder` changes a reminder that has yet to fire.
 
 ---
 
