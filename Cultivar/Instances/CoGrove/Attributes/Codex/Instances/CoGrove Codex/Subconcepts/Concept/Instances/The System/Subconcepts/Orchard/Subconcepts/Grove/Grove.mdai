@@ -47,3 +47,45 @@ Authority flows in a `@Grove` from one level of `@Grove Standard - Hierarchy` to
 ## Cache
 
 `.cache/` at the `@Grove` `@Folder - Root` is where a `@Cultivar` keeps what it writes for one `@Grove` on one `@Machine`.
+
+---
+
+## License
+
+The `LICENSE` at the `@Grove` `@Folder - Root` says what others may do with the work of whoever owns the `@Grove`. GitHub reads the `LICENSE` as the terms of the whole `@Grove`. What came from the `@Heirloom` stays under `@The Publisher - Assets Table - License` whatever the owner chooses, so a `@Grove` that keeps the `LICENSE` it was planted with offers the owner's own work on the terms of the `@Heirloom`.
+
+The copyright line of each choice names whoever owns the work. Work done for an employer usually belongs to the employer.
+
+A `@Grove` planted from a `@Grove` other than the `@Heirloom` was planted with the `LICENSE` of that `@Grove`. Where that work belongs to someone else, the license of that work stays in the `LICENSE`, below the owner's own terms.
+
+### Open
+
+Others may reuse the work on the same terms as the `@Heirloom`. The `LICENSE` keeps the MIT License it was planted with, and a copyright line for the owner goes below each copyright line already there.
+
+### Reserved
+
+Others may read the work wherever the `@Grove` is public, and may not reuse it. The `LICENSE` reads:
+
+```
+Copyright (c) <Year> <Owner>. All rights reserved.
+
+Parts of this Grove come from other work under its own license, kept in LICENSES/.
+```
+
+### Other
+
+The owner brings a license of their own, such as Apache-2.0, which adds a patent grant, or the GPL, which asks whoever shares a changed copy to share their changes. The AGPL asks the same of whoever runs a changed copy as a web application. The `LICENSE` holds the text of the license the owner brings and ends with the same line about `LICENSES/` that `### Reserved` ends with.
+
+---
+
+## Assets Table
+
+### License
+
+#### Path
+
+`/LICENSE`
+
+#### Description
+
+What others may do with this `@Grove`, as its owner chose under `## License`.
