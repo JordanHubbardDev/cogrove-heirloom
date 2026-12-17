@@ -6,7 +6,7 @@ Update the `@Heirloom` from the official remote on its current `@Heirloom - Chan
 
 ## An `@Heirloom` and Nowhere Else
 
-`@Sync Heirloom` runs only in the folder that `@Orchard - Place` identifies as the `@Heirloom`. Everywhere else, `@Sync Heirloom` refuses to run and explains why in a plain sentence. This includes a `@Grove` inside `Groves/`, a folder outside any `@Orchard` and a `@Work Grove`. A `@Grove` in `@Orchard Groves` takes in its own work through `@Bring Staging In`.
+`@Sync Heirloom` runs only in the folder that `@Orchard - Place` identifies as the `@Heirloom`. In any other folder, `@Sync Heirloom` refuses to run and explains why in a plain sentence. The refusal applies to a `@Grove` inside `Groves/`, a folder outside any `@Orchard` and a `@Work Grove`. A `@Grove` in `@Orchard Groves` takes in its own work through `@Bring Staging In`.
 
 ---
 
@@ -24,7 +24,7 @@ As in `@Bring Staging In - The Remote Comes First`, the fetch uses the same cred
 
 ## Only an `@Heirloom` Left as Cloned
 
-`@The User` leaves the `@Heirloom` as cloned. If the `@Heirloom - Channel` contains a commit missing from the remote or a tracked file has changed, the sync moves nothing and lists each such commit and file. Only `@The User` decides whether to bring the changes into a `@Grove` or discard them. The sync does neither.
+`@The User` leaves the `@Heirloom` as cloned. If the `@Heirloom - Channel` contains a commit missing from the remote or a tracked file has changed, the sync moves nothing and lists each such commit and file. Only `@The User` decides whether to bring the changes into a `@Grove` or discard them. `@Sync Heirloom` neither transfers nor discards local changes.
 
 ---
 
@@ -50,7 +50,7 @@ Tracked generated files, including lock files and each `@Probe Cache` output, ar
 
 If a step fails, the sync reports the failure and the `@Command - Line` for that step. The sync puts each dependent step on hold and reports its `@Command - Line` too. The `@Heirloom - Channel` has already advanced and the sync rolls nothing back.
 
-The sync runs `@Check a Grove` before the `@Heirloom - Channel` advances. `@Install What Arrived` checks the folder again afterward. The sync reports only new requirements for the `@Machine`, such as a newer launcher or a package from `@Operating System - Package Manager - Packages`. Each new requirement can be met as in `@Install a Grove`. Existing issues remain with `@The User` and the sync does not report them again.
+The sync runs `@Check a Grove` before the `@Heirloom - Channel` advances, and `@Install What Arrived` checks the folder again afterward. The sync reports only new requirements for the `@Machine`, such as a newer launcher or a package from `@Operating System - Package Manager - Packages`. Each new requirement can be met as in `@Install a Grove`. Existing issues remain with `@The User` and the sync does not report them again.
 
 ---
 
@@ -86,7 +86,7 @@ A cloned `@Grove` takes changes from its own remote and gets no offer under `@Sy
 
 ## Nothing New
 
-If the `@Heirloom` already matches the remote, the sync reports success and says the `@Heirloom` is up to date. Nothing is installed or restarted.
+If the `@Heirloom` already matches the remote, the sync reports success and says the `@Heirloom` is up to date without installing or restarting anything.
 
 ---
 
