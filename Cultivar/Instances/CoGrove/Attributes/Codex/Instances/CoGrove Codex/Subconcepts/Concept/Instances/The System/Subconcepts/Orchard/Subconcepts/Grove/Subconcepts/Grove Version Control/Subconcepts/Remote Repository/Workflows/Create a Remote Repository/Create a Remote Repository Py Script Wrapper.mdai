@@ -55,7 +55,7 @@ The failed step includes `reason` in git's or GitHub's own words. Its `permissio
 
 `github_forge_branch_protection` is null until the run checks whether GitHub offers `@GitHub Forge - Branch Protection` for this `@Remote Repository`. The `offered` field gives the answer. If GitHub does not offer protection, `said` contains its explanation.
 
-The `notes` field explains in complete sentences for `@The User` whether GitHub offers `@GitHub Forge - Branch Protection` on this account, what the token could read and how the `@Remote Quality Gate` uses the account’s allowance of minutes.
+The `notes` field tells `@The User` in complete sentences whether GitHub offers `@GitHub Forge - Branch Protection` on this account and what the token could read. The notes also explain how the `@Remote Quality Gate` uses the account’s allowance of minutes.
 
 Neither stdout nor stderr includes the token of the `@Grove`.
 

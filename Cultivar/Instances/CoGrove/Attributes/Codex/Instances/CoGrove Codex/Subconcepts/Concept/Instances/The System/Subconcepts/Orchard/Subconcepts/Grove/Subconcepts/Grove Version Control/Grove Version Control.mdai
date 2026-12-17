@@ -20,7 +20,7 @@ One `@Version Control Branch` brings together work from several people on severa
 
 ### More than a Merge
 
-However far two `@Grove`s have diverged, an `@Agent` judges how to bring changes from one into the other without losing any work in the receiving `@Grove`, even if each `@Grove` uses a different `@Version Control Repository`.
+However far two `@Grove`s have diverged, an `@Agent` judges how to bring changes from one into the other without losing work in the receiving `@Grove`. The two `@Grove`s need not share a `@Version Control Repository`.
 
 ---
 

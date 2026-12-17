@@ -8,7 +8,7 @@ The `@Remote Quality Gate` runs the `@Quality Gate` as a `@Version Control Forge
 
 The `@Remote Quality Gate` has no logic of its own. Its file, `.github/workflows/quality-gate.yml`, installs the `@Grove`, uses `@Stub Artifacts` to write a stub for each `@Artifact` that `@The System` names, then runs the `@Quality Gate`. `@GitHub Forge - Check File` determines where the file belongs. The `## Assets Table` claims the file outside the `@Cultivar - Ecosystem`.
 
-The `@Remote Quality Gate` saves the JSON from the `@Quality Gate` in a file so the log of a failed run ends with readable findings. The JSON file goes in the run's temporary folder outside the `@Grove` because a file inside the `@Grove` that no `@Concept` claims would fail the very `@Quality Gate` that produced it.
+The `@Remote Quality Gate` saves the JSON from the `@Quality Gate` in a file so the log of a failed run ends with readable findings. The JSON file goes in the run's temporary folder outside the `@Grove`. Inside the `@Grove`, a file that no `@Concept` claims would fail the very `@Quality Gate` that produced it.
 
 ---
 

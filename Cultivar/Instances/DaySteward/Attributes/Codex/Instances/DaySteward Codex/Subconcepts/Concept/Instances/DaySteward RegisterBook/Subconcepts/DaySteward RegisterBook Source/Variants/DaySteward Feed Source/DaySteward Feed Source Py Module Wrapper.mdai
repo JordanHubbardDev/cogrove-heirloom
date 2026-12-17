@@ -12,7 +12,7 @@ import daysteward_feed_source_py_module
 
 ## read_feed
 
-`read_feed` fetches one `@DaySteward Feed Source` at the address in its `@Artifact`, expands repeating events into individual occurrences, assigns each occurrence a key and writes the results to a file under `.cache/`.
+`read_feed` fetches one `@DaySteward Feed Source` at the address in its `@Artifact` and expands repeating events into individual occurrences. After assigning each occurrence a key, `read_feed` writes the results to a file under `.cache/`.
 
 `read_feed` returns a dictionary containing `{file, source, from, to, events, held, unreadable}`. The `file` field gives the `@Grove - Path` of the output file, `source` names the feed, and `from` and `to` mark the span read. The `events` count covers all occurrences read, `held` counts those already in `@DaySteward Calendar`, and `unreadable` counts occurrences that could not be read.
 
@@ -69,7 +69,7 @@ dict
 
 `read_feed` raises `ValueError` if `days` is not a whole number of at least 1, no `@Artifact` has the supplied name or the named `@Artifact` lacks an address.
 
-`read_feed` also raises `ValueError` for an address scheme other than http, https, webcal or webcals, a failed fetch, a feed over 10 MB or a response that is not a calendar.
+`read_feed` raises `ValueError` for any address scheme other than http, https, webcal or webcals. A failed fetch, a feed over 10 MB or a response that is not a calendar also raises `ValueError`.
 
 ### File
 
