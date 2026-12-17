@@ -1,6 +1,6 @@
 # Dev Branch
 
-The `@Version Control Branch` a `@Grove` stays on, which takes Direct work as it is made.
+The `@Dev Branch` is the `@Version Control Branch` a `@Grove` stays on for Direct work.
 
 ---
 
@@ -12,18 +12,20 @@ The `@Version Control Branch` a `@Grove` stays on, which takes Direct work as it
 
 ## The `@Version Control Branch` of the `@Grove` Folder
 
-In a `@Grove` in `@Orchard Groves`, the `@Grove - Primary` `@Folder` is put on the `@Dev Branch` before any work is made in it, and is not switched off it afterward. The `@Dev Branch` takes Direct work as it is made, finished or not, so it is usually ahead of the `@Staging Branch`. `@Make a Landing` takes that work from it as a `@Staging Changeset`, and `@Bring Staging In` brings it what a `@Work Grove` or another clone landed.
+In `@Orchard Groves`, the `@Folder` of each `@Grove - Primary` starts on the `@Dev Branch` before work begins and stays there. The `@Dev Branch` receives Direct work as it happens, finished or not, so it usually runs ahead of the `@Staging Branch`.
 
-A `@Grove` where no work is made has no `@Dev Branch`, as an `@Heirloom` left as cloned has none.
+`@Make a Landing` takes Direct work from the `@Dev Branch` as a `@Staging Changeset`. When a `@Work Grove` or another clone lands changes, `@Bring Staging In` brings them into the `@Dev Branch`.
+
+A `@Grove` where no one works has no `@Dev Branch`. An `@Heirloom` left as cloned has none.
 
 ---
 
 ## Private to One Clone
 
-Each clone has a `@Dev Branch` of its own, and none is shared under that name. Two `@Machine`s that work on the same `@Grove` each keep their own, and their work meets on the `@Staging Branch`. Work on the `@Dev Branch` that has not landed yet therefore exists in that one clone alone.
+Each clone keeps its own `@Dev Branch` and never shares it under that name. When two `@Machine`s work on the same `@Grove`, their work meets on the `@Staging Branch`. Until it lands, work on a `@Dev Branch` exists only in that clone.
 
 ---
 
 ## Holds the Rest
 
-The `@Dev Branch` is not where most work is meant to be made. A contained piece of work is made in a `@Work Grove`, which `@Work Grove Standard - Work Grove Threshold` bounds, and that leaves the `@Dev Branch` the miscellaneous rest.
+Most work belongs in a `@Work Grove`. The `@Work Grove Standard - Work Grove Threshold` determines which tasks belong there and which go to the `@Dev Branch`.
