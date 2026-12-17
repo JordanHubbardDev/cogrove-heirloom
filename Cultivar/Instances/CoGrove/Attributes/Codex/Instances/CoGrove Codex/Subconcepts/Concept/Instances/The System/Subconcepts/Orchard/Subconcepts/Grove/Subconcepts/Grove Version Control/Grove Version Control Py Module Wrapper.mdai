@@ -480,7 +480,7 @@ Merge `commit` into the current `@Version Control Branch` of the `@Grove` with t
 
 If the current `@Version Control Branch` already contains `commit`, `merge_in` does nothing. If the `@Version Control Branch` has no commits of its own, `merge_in` fast-forwards it.
 
-Before opening a merge, `merge_in` lists every file in `@Version Control - Add` and every uncommitted file that `commit` also changed. It also checks for paths listed by `untracked_in_the_way`.
+Before opening a merge, `merge_in` lists every file in `@Version Control - Add` and every uncommitted file that `commit` also changed. If untracked files block the merge, the refusal lists each path returned by `untracked_in_the_way`.
 
 If a preview finds conflicts only in generated files, `merge_in` merges, regenerates the files and concludes the merge in one call. A conflict in any other file blocks the merge unless `open_merge` is set. `merge_in` concludes or aborts only a merge it opened itself.
 
@@ -622,7 +622,7 @@ None
 
 ### Returns
 
-The result includes `base`, `ok`, `status` and the keys listed for that status in `@Bring Staging In Py Script Wrapper - Status Table`. The possible statuses are `current`, `brought_in`, `opened`, `blocked`, `in_the_way`, `conflict` and `merge_open`. On refusal, `ok` is false and `reason` explains why in one sentence to read aloud.
+The result includes the keys from `base`, `ok`, `status` and the keys listed for that status in `@Bring Staging In Py Script Wrapper - Status Table`. The possible statuses are `current`, `brought_in`, `opened`, `blocked`, `in_the_way`, `conflict` and `merge_open`. On refusal, `ok` is false and `reason` explains why in one sentence to read aloud.
 
 #### Type
 
