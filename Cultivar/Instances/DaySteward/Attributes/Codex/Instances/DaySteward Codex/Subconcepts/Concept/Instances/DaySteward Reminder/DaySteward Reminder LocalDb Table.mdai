@@ -72,7 +72,7 @@ datetime
 
 #### description
 
-When the reminder was marked as fired. A reminder without this timestamp is still pending.
+`fired_at` holds the time the reminder was marked as fired. A reminder without a `fired_at` timestamp is still pending.
 
 ---
 

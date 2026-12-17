@@ -77,7 +77,7 @@ dict
 
 ## alert_columns
 
-Returns the `@Database Table` columns for one alert. The `title` and `body` stay unchanged. Each of `opens` and `buttons` contains JSON text or `None` if absent.
+`alert_columns` returns the `@Database Table` columns for one alert, keeping `title` and `body` unchanged. Each of `opens` and `buttons` contains JSON text or `None` if absent.
 
 ### Use
 
@@ -153,7 +153,7 @@ dict
 
 ## event_alert
 
-Returns the alert for an event reminder. The alert keeps any `title` or `body` the reminder supplies. If `title` is missing, the alert uses the event title. If `body` is missing, the alert shows the start time and location of the event.
+`event_alert` keeps any `title` or `body` the event reminder supplies. In the returned alert, the event title fills a missing `title` and the event's start time and location fill a missing `body`.
 
 ### Use
 
@@ -197,7 +197,7 @@ dict
 
 ##### Description
 
-The time the alert appears. `said_time` uses this time to decide how to display the start of the event.
+`said_time` uses `beside`, the time the alert appears, to decide how to display the start of the event.
 
 ##### Required
 
@@ -282,7 +282,7 @@ datetime
 
 ##### Description
 
-The time the alert appears. If `moment` falls in a different year, the alert includes that year.
+`beside` is the time the alert appears. The alert includes the year of `moment` if it differs from the year of `beside`.
 
 ##### Required
 
