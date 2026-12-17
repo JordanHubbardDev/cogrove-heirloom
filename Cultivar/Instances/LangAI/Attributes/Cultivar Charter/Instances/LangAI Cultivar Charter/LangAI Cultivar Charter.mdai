@@ -4,7 +4,7 @@
 
 ## Framing
 
-An `@Agent` acts on `@Prose` the way a `@Machine` runs `@Code`, so both are source. What makes `@Prose` and `@Code` good doesn't depend on syntax, whether the question is what a test must prove, what a `@Comment` is for or which statements a file can do without. Yet the answers usually appear only in one language's conventions for code, so each new language rediscovers them and the `@Agent` writing in that language fills the gap with habits it brought from elsewhere.
+An `@Agent` acts on `@Prose` the way a `@Machine` runs `@Code`, so both are source. What makes good `@Prose` or good `@Code` stays the same from one language to the next. Syntax has no bearing on what a test must prove, what a `@Comment` is for or which statements a file can do without. Yet the guidance usually appears only in one language's conventions for code. Each new language has to work out the same principles again, and an `@Agent` writing in that language fills the gap with habits it brought from elsewhere.
 
 `@LangAI` holds that understanding apart from any syntax, so a language layer begins already knowing what good `@Code` and good `@Prose` mean here, and states only where its language genuinely differs.
 
@@ -20,7 +20,7 @@ A language layer can take a shared `@Concept` and write only how its language di
 
 Every language used in the `@Grove` draws on `@LangAI` for what makes `@Code` and `@Prose` good. Each language layer adopts the `@Concept`s it needs and describes only where its language genuinely differs. Writers can read the shared guidance and the local differences as one coherent account.
 
-The base grows with its layers. When more than one layer needs a `@Concept`, the layers share one expanded version in the base. Before conflicting accounts take hold, it becomes clear when an amendment repeats the base, a claim in the base describes no layer or a shared rule appears in just one layer.
+The base grows with its layers. When more than one layer needs a `@Concept`, the layers share one expanded version in the base. Differences between the base and a layer come to light before conflicting accounts take hold. An amendment might repeat the base, a claim in the base might describe no layer, or a shared rule might appear in just one layer.
 
 ---
 

@@ -146,7 +146,7 @@ On `no_shared_history`, follow `@Sync a Grove - A Grove Planted Before History W
 
 #### The Commit It Was Planted From
 
-The `no_shared_history` refusal includes the original commit in `planted_from` if `@Sync a Grove Py Script` could read and verify it. If `planted_from` is null, use `reason` to explain what is missing to `@The User` and ask what they remember about when the `@Grove` was planted. Stop under `@Sync a Grove Standard - No Guessed Commit` if you still cannot identify the original commit.
+When `@Sync a Grove Py Script` can read and verify the original commit, the `no_shared_history` refusal includes it in `planted_from`. If `planted_from` is null, use `reason` to explain what is missing to `@The User` and ask what they remember about when the `@Grove` was planted. Stop under `@Sync a Grove Standard - No Guessed Commit` if you still cannot identify the original commit.
 
 #### What the Join Is
 
