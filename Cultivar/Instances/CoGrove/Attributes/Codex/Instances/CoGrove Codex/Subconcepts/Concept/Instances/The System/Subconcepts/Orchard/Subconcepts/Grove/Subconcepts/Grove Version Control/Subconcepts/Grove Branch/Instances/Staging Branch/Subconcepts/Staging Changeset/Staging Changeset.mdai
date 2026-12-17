@@ -6,13 +6,13 @@ A `@Staging Changeset` groups commits from one `@Version Control Branch` to land
 
 ## Landed Whole
 
-The files in a `@Landing` match those in its `@Staging Changeset` exactly. A `@Version Control - Revert` therefore undoes the entire `@Staging Changeset`.
+The files in a `@Landing` match those in its `@Staging Changeset` exactly, so a `@Version Control - Revert` undoes the entire `@Staging Changeset`.
 
 ---
 
 ## Its Name
 
-A `@Staging Changeset` from a `@Work Grove` takes its name from the `@Work Grove - Branch`. A `@Staging Changeset` from the `@Grove - Primary` gets its name when it lands because all Direct work shares the `@Dev Branch`.
+A `@Staging Changeset` from a `@Work Grove` takes its name from the `@Work Grove - Branch`. Because all Direct work shares the `@Dev Branch`, a `@Staging Changeset` from the `@Grove - Primary` gets its name when it lands.
 
 ---
 
@@ -24,4 +24,4 @@ Each `@Landing` carries the title and summary of its `@Staging Changeset`, so th
 
 ## Branch
 
-On the `@Remote Repository`, the `@Staging Changeset` is pushed to a `@Version Control Branch` of the same name. That `@Version Control Branch` is deleted after the `@Landing`.
+The `@Staging Changeset` is pushed to a `@Version Control Branch` of the same name on the `@Remote Repository`. After the `@Landing`, the remote `@Version Control Branch` named for the `@Staging Changeset` is deleted.

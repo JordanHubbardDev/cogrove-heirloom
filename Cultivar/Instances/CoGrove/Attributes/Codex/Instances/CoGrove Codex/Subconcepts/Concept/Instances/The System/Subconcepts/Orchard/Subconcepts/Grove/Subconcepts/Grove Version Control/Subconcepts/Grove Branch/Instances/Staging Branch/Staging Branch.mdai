@@ -38,7 +38,7 @@ A `@Version Control - Fetch` updates the `@Staging Branch` to match the copy on 
 
 A new `@Staging Changeset` undoes a faulty `@Landing` by including a `@Version Control - Revert` of that `@Landing`. The `@Version Control - Revert` stays `@Version Control - Uncommitted` in the `@Grove` until `@Commit a Writeset` commits it there. The new `@Staging Changeset` lands like any other.
 
-Landing the original `@Staging Changeset` again cannot restore the work. The `@Staging Branch` already contains those commits, so a second `@Version Control - Merge` adds nothing. Only a `@Version Control - Revert` of the earlier `@Version Control - Revert` restores the work.
+The `@Staging Branch` already contains the commits from the original `@Staging Changeset`, so a second `@Version Control - Merge` adds nothing and cannot restore the work. Only a `@Version Control - Revert` of the earlier `@Version Control - Revert` restores the work.
 
 ---
 

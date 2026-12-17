@@ -4,13 +4,13 @@
 
 ## When One Is Due
 
-A `@Release` marks a moment worth looking back on. No fixed schedule determines when to make a `@Release`. A `@Release` is due when the headline for its `@Release - Page` comes easily.
+A `@Release` marks a moment worth looking back on, so no fixed schedule determines when to make one. A `@Release` is due when the headline for its `@Release - Page` comes easily.
 
 ---
 
 ## Writing the Page
 
-The `@Release - Page` is for `@The User` looking back and for anyone bringing the `@Release` into a `@Grove` of their own. Neither reader needs to know `@The System`. The page uses plain words and explains or omits names unique to `@The System`. Even a large `@Release` gets a short page because each `@Staging Pull Request` supplies the details.
+The `@Release - Page` is for `@The User` looking back and for anyone bringing the `@Release` into a `@Grove` of their own. The page uses plain words and explains or omits names unique to `@The System` so readers need no prior knowledge of `@The System`. Even a large `@Release` gets a short page because each `@Staging Pull Request` supplies the details.
 
 ### Headline
 
@@ -22,11 +22,11 @@ One short paragraph says what can be done now that could not be done before, and
 
 ### Action Needed
 
-The writer reads the summary of each `@Landing` and includes every step the reader must take to bring in the `@Release`. Each step appears in full. If the reader has nothing to do, the writer omits the section.
+The writer reads the summary of each `@Landing` and includes full instructions for every step the reader must take to bring in the `@Release`. If the reader has nothing to do, the writer omits the section.
 
 ### Landings
 
-The page lists each `@Landing` on its own line, newest first. Each line gives the version and title of the `@Landing` and the number of its `@Staging Pull Request`. GitHub turns the number into a link.
+The page lists each `@Landing` on its own line, newest first. Each line gives the version and title of the `@Landing` and the number of its `@Staging Pull Request`. GitHub turns each `@Staging Pull Request` number into a link.
 
 ### `@Example Block`
 
