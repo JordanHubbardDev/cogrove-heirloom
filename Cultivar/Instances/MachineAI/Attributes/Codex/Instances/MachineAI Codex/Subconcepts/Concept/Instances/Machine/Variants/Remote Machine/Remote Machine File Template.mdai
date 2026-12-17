@@ -4,9 +4,9 @@
 
 ## Instructions
 
-Give the `@Artifact` its own name, such as the name `@The User` uses for the `@Remote Machine`. Say where to find a password or key. Never include the password or key itself.
+Give the `@Artifact` its own name, such as the name `@The User` uses for the `@Remote Machine`. Say where to find a password or key without ever including the password or key itself.
 
-The SSH shortcut stays on the `@Machine - Local` when a `@Grove` moves. In the Way In section, include everything needed to recreate the shortcut on another `@Machine - Local`.
+The SSH shortcut stays on the `@Machine - Local` when a `@Grove` moves, so the Way In section must include everything needed to recreate the shortcut on another `@Machine - Local`.
 
 ---
 

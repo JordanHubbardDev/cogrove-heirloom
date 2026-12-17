@@ -1,12 +1,12 @@
 # Remote Machine
 
-A `@Remote Machine` is a server `@The User` can use as freely as their `@Machine - Local`. Programs can keep running after everyone logs out.
+A `@Remote Machine` is a server `@The User` can use as freely as their `@Machine - Local`. Programs on a `@Remote Machine` can keep running with nobody logged in.
 
 ---
 
 ## Way In
 
-A `## Way In` lets someone connect to a `@Remote Machine` over the network and work on it. Anyone with this access can change anything on the server. Nobody else can make changes.
+A `## Way In` lets someone connect to a `@Remote Machine` over the network and work on it. Anyone with a `## Way In` can change anything on the server, and nobody else can.
 
 ---
 
@@ -18,13 +18,13 @@ An `@Agent` with a `## Way In` can do whatever `@The User` asks on a `@Remote Ma
 
 ## Who Deploys a `@Grove`
 
-A `@Grove` is deployed to a `@Remote Machine` only when `@The User` asks. Each later `@Release` runs on the server only after someone with a `## Way In` deploys it.
+A `@Grove` is deployed to a `@Remote Machine` only when `@The User` asks. Each later `@Release` reaches the server copy of the `@Grove` only when someone with a `## Way In` deploys it.
 
 ---
 
 ## The Server Copy of a `@Grove`
 
-The server copy of a `@Grove` runs only released work. All development takes place in other copies. Each `@Artifact` belongs to the `@Remote Machine` alone, as does everything else git leaves untracked.
+The server copy of a `@Grove` holds and runs only released work, and all development takes place in other copies. Each `@Artifact` belongs to the `@Remote Machine` alone, as does everything else git leaves untracked.
 
 ---
 

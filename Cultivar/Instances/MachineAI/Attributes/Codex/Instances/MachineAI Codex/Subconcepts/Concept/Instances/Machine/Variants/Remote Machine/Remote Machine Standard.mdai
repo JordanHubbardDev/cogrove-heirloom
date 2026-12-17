@@ -4,4 +4,4 @@
 
 ## On the `@Main Branch`
 
-A `@Grove` that runs on a `@Remote Machine` is a clone that stays on the `@Main Branch`. The server clone has no `@Dev Branch`. On the `@Dev Branch`, `@Start a Session` merges the `@Staging Branch`, which can include unreleased work.
+A `@Grove` that runs on a `@Remote Machine` is a clone that stays on the `@Main Branch`. The server clone has no `@Dev Branch` because `@Start a Session` merges the `@Staging Branch` into the `@Dev Branch` and could bring in unreleased work.
