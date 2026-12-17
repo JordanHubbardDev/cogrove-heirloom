@@ -13,7 +13,7 @@ pycli bring_staging_in_py_script
 	[--abort]
 ```
 
-At most one flag is passed.
+Pass at most one flag.
 
 ---
 
@@ -63,7 +63,7 @@ The same result with `error` set to its `reason`: `unfinished`, `busy`, `blocked
 
 ### The Remote
 
-A run with no flag, in a `@Grove` with a `@Remote Repository`, carries `fetched` whatever its status: true when the `@Staging Branch` on this `@Machine` followed that of the `@Remote Repository`. When it is false, `fetch_error` is one line saying why in git's own words, with any sign-in the address of the `@Remote Repository` holds left out, and the run went on with the `@Staging Branch` on this `@Machine`. A `@Grove` with no `@Remote Repository` carries neither key.
+In a `@Grove` with a `@Remote Repository`, a run without flags always includes `fetched` in the result, regardless of status. A value of true means the `@Staging Branch` on this `@Machine` followed the one in the `@Remote Repository`. If `fetched` is false, the run continued with the local `@Staging Branch`. In that case, `fetch_error` gives Git's explanation on one line without any sign-in details from the `@Remote Repository` address. In a `@Grove` without a `@Remote Repository`, the result omits both keys.
 
 ---
 
@@ -75,13 +75,13 @@ A run with no flag, in a `@Grove` with a `@Remote Repository`, carries `fetched`
 
 #### Means
 
-The `@Version Control Branch` this `@Grove` is on already holds what the `@Staging Branch` holds. Nothing changed.
+The current `@Version Control Branch` already contains every commit on the `@Staging Branch`. Nothing changed.
 
 ### busy
 
 #### Means
 
-Another run that merges into this folder is at work in it now: one of `@Bring Staging In`, with any flag, or one of `@Sync a Grove`. Nothing was touched.
+Another run of `@Bring Staging In` with or without a flag, or of `@Sync a Grove`, already holds the merge lock for this folder. This run changed nothing.
 
 #### Keys
 
@@ -93,21 +93,23 @@ Another run that merges into this folder is at work in it now: one of `@Bring St
 
 #### Means
 
-The `@Version Control Branch` this `@Grove` is on now holds what the `@Staging Branch` holds, and no merge is open. `head` is the new commit. What arrived is installed.
+The current `@Version Control Branch` now contains every commit on the `@Staging Branch`. No merge is open. `head` identifies the new commit. Everything that arrived is installed.
 
 #### Keys
 
-`fast_forward`, `regenerated`, and `changed`, each `@Grove - Path` the merge changed. `stranded_artifacts`, each `Artifacts/` folder left on disk at a path the merge emptied of tracked files, empty when there is none. `regenerate_error` when the merged tree could not be regenerated and the folder's own generated files were kept. `steps`, `findings` and `left_changed`, each as `@Install What Arrived Py Module Wrapper - install_after_merge` gives it.
+The result includes `fast_forward` and `regenerated`. The `changed` list contains each `@Grove - Path` the merge changed. The `stranded_artifacts` list names each `Artifacts/` folder left on disk where the merge removed all tracked files. The list is empty if no such folder remains.
+
+The result includes `regenerate_error` if regeneration failed on the merged tree and the local generated files were kept. `@Install What Arrived Py Module Wrapper - install_after_merge` supplies `steps`, `findings` and `left_changed`.
 
 ### unfinished
 
 #### Means
 
-As `brought_in`, the `@Version Control Branch` this `@Grove` is on now holds what the `@Staging Branch` holds, and no merge is open, but a step of `@Install What Arrived` failed, or is held for an `@Agent` to judge. What was brought in stays.
+The current `@Version Control Branch` now contains every commit on the `@Staging Branch` and no merge is open. A step of `@Install What Arrived` failed or awaits an `@Agent`'s judgment. The changes stay in place.
 
 #### Keys
 
-The keys of `brought_in`, and `reason`, which gives each step left and its `@Command - Line`.
+The result includes the keys from `brought_in` and a `reason` listing each remaining step and its `@Command - Line`.
 
 ### opened
 
@@ -115,7 +117,7 @@ The keys of `brought_in`, and `reason`, which gives each step left and its `@Com
 
 #### Means
 
-Asked to, the merge was left open over authored conflicts.
+As requested with `--open`, the merge remains open for conflicts in authored files.
 
 #### Keys
 
@@ -125,7 +127,7 @@ Asked to, the merge was left open over authored conflicts.
 
 #### Means
 
-A file that `@Version Control - Add` holds, or an uncommitted one the `@Staging Branch` also changed, would block the merge. Nothing was opened.
+A file in `@Version Control - Add` blocks the merge, as does any uncommitted file the `@Staging Branch` also changed. No merge opened.
 
 #### Keys
 
@@ -135,7 +137,7 @@ A file that `@Version Control - Add` holds, or an uncommitted one the `@Staging 
 
 #### Means
 
-The `@Staging Branch` has a file at a path where the folder holds one that is not `@Version Control - Tracked`, whether or not it is `@Version Control - Ignored`. Nothing was opened, and no file was touched.
+A file on the `@Staging Branch` would overwrite a local file that is not `@Version Control - Tracked`. This applies even if the local file is `@Version Control - Ignored`. No merge opened and no file changed.
 
 #### Keys
 
@@ -165,7 +167,7 @@ A merge is already open in the folder.
 
 #### Means
 
-Concluding was refused: a file still holds a conflict marker. The merge stays open.
+A file still contains a conflict marker, so `--conclude` leaves the merge open.
 
 #### Keys
 
