@@ -32,7 +32,7 @@ int
 
 #### Description
 
-A JSON object of changes using the keys in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. The reminder keeps its current time unless you supply `minutes_before` or `fires_at`. All other omitted fields keep their stored values. For an event reminder, set `title` or `body` to null to use the event details for that field when the reminder fires.
+A JSON object of changes using the keys in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. The reminder keeps its current time when you omit both `minutes_before` and `fires_at`. Every other field you omit keeps its stored value. For an event reminder, set `title` or `body` to `null` to use the event details for that field when the reminder fires.
 
 #### Required
 

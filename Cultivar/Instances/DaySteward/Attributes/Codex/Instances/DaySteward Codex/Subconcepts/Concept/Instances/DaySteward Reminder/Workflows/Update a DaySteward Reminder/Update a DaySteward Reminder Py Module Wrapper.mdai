@@ -12,7 +12,7 @@ import update_a_daysteward_reminder_py_module
 
 ## update_reminder
 
-Updates the reminder identified by `id` and returns the resulting row. Before writing, `update_reminder` checks the entire proposed reminder against the rules that `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder` applies to a new reminder. If all values stay the same, `update_reminder` writes nothing.
+`update_reminder` updates the reminder identified by `id` and returns the resulting row. Before writing, `update_reminder` checks the entire proposed reminder against the rules that `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder` applies to a new reminder. `update_reminder` writes nothing when all values stay the same.
 
 If the reminder fires during the update, `update_reminder` leaves it as it was when it fired.
 
@@ -41,7 +41,7 @@ int
 
 ##### Description
 
-A dictionary of changes using the keys in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. The reminder keeps its current time unless you supply `minutes_before` or `fires_at`. All other omitted fields keep their stored values. For an event reminder, set `title` or `body` to `None` to use the event details for that field when the reminder fires.
+A dictionary of changes using the keys in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`. The reminder keeps its current time when you omit both `minutes_before` and `fires_at`. Every other field you omit keeps its stored value. For an event reminder, set `title` or `body` to `None` to use the event details for that field when the reminder fires.
 
 ##### Required
 
@@ -57,6 +57,6 @@ dict
 
 ### Raises
 
-`ValueError` if no reminder has the given `id`, the reminder has already fired or `changes` is empty or is not a dict. `update_reminder` also raises `ValueError` if `insert_reminder` would reject the proposed reminder or if another pending reminder would fire for the same event at the same time.
+`update_reminder` raises `ValueError` for an unknown `id`, a reminder that has already fired or a `changes` argument that is empty or is not a dictionary. `update_reminder` also raises `ValueError` if `insert_reminder` would reject the proposed reminder or another pending reminder would fire for the same event at the same time.
 
 `DatabaseBusyError` under `@LocalDb Connection - Busy Database`.
