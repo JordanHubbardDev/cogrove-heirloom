@@ -19,23 +19,23 @@ Create an `@Artifact` for one source defined by a peer `@Cultivar` using the nam
 
 ## Peer `@Concept`
 
-[ A `@Concept Reference` to the `@Concept` in the peer `@Cultivar` that defines this source. ]
+[ Give a `@Concept Reference` to the `@Concept` in the peer `@Cultivar` that defines this source. ]
 
 ---
 
 ## DaySteward Inbox Preferences
 
-[ Which messages to include or exclude and whether the first read should include the source's history or start from now. ]
+[ Say which messages to include or exclude and whether the first read should include the source's history or start from now. ]
 
 ---
 
 ## DaySteward Calendar Preferences
 
-[ Which events from this source `@The User` follows and which to leave out. How far ahead to include events, which to group for a single approval and when to offer a reminder. ]
+[ Say which events from this source `@The User` follows and which to leave out. Specify how far ahead to include events, which events to group for a single approval and when to offer a reminder. ]
 
 ---
 
 ## DaySteward Notebook Preferences
 
-[ Which kinds of notes to include. ]
+[ Say which kinds of notes to include. ]
 ```

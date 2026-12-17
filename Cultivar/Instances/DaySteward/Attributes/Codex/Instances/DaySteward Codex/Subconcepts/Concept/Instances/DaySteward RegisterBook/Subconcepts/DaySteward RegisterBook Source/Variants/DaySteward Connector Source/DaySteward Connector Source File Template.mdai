@@ -19,23 +19,23 @@ Create an `@Artifact` for one account using the name `@The User` gives the accou
 
 ## Connector
 
-[ Give the `@Coding Agent Harness - Connectors - Neutral Name` of the connector used to read the account. If several connectors read the account, name each and explain its purpose. ]
+[ Give the `@Coding Agent Harness - Connectors - Neutral Name` of each connector used to read the account. If several connectors read the account, explain what each one does. ]
 
 ---
 
 ## DaySteward Inbox Preferences
 
-[ Which messages to include or exclude and whether the first read should include the account's history or start from now. ]
+[ Say which messages to include or exclude and whether the first read should include the account's history or start from now. ]
 
 ---
 
 ## DaySteward Calendar Preferences
 
-[ Which events from this account's calendar `@The User` follows and which to leave out. How far ahead to include events, which to group for a single approval and when to offer a reminder. ]
+[ Say which events from this account's calendar `@The User` follows and which to leave out. Specify how far ahead to include events, which events to group for a single approval and when to offer a reminder. ]
 
 ---
 
 ## DaySteward Notebook Preferences
 
-[ Which kinds of notes to include. ]
+[ Say which kinds of notes to include. ]
 ```

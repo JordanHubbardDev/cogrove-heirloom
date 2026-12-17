@@ -6,7 +6,7 @@ A peer `@Cultivar` defines a `@DaySteward Cultivar Source` in its own `@Concept`
 
 ## The Peer's `@Concept`
 
-The `@Concept` in the peer `@Cultivar` defines the source and explains how to read it. It also says what to skip for that kind of source, such as spam and administrative notices from a marketplace. The source `@Artifact` names that `@Concept` and stores the preferences of `@The User`. All those preferences stay in `@DaySteward`, where the sync uses them.
+The `@Concept` in the peer `@Cultivar` defines the source and explains how to read it and what to skip, such as spam and administrative notices from a marketplace. The source `@Artifact` names the peer `@Concept` and stores the preferences of `@The User` in `@DaySteward`, where the sync uses them.
 
 ---
 
@@ -24,4 +24,4 @@ The peer `@Cultivar` uses its `@Grove Set Up Cultivar Hook` to offer the source 
 
 ## Dependency
 
-The peer `@Cultivar` declares `@DaySteward` as a `@Dependency`. The source `@Artifact` names the peer `@Cultivar`, so a `@Grove` that sets up the source also declares that peer in its own `@DaySteward Dependency`. The `@Heirloom` declares no such peers.
+The peer `@Cultivar` declares `@DaySteward` as a `@Dependency`. The source `@Artifact` names the peer `@Cultivar`, so a `@Grove` that sets up the source also declares that peer in its own `@DaySteward Dependency`. In the `@Heirloom`, `@DaySteward Dependency` lists no peer `@Cultivar` that supplies a `@DaySteward Cultivar Source`.
