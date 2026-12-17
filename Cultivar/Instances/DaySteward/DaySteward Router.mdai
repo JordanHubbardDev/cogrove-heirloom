@@ -4,7 +4,7 @@
 
 ## Telling `@The User` Something From Code
 
-A `@DaySteward Alert` tells `@The User` on their desktop, and a click on it can open `@AI Chat` with a prompt already filled in.
+A `@DaySteward Alert` notifies `@The User` on their desktop. Clicking the alert can open `@AI Chat` with a prompt already filled in.
 
 ---
 
@@ -16,10 +16,10 @@ A `@DaySteward Alert` tells `@The User` on their desktop, and a click on it can 
 
 ## Coming Across a Date `@The User` Should Keep
 
-`@Insert a DaySteward Event` puts the date on `@DaySteward Calendar`, which also keeps whether `@The User` is going.
+`@Insert a DaySteward Event` adds the date to `@DaySteward Calendar`, which also tracks whether `@The User` is going.
 
 ---
 
 ## A `@Cultivar` That Brings In Messages or Events of Its Own
 
-A `@DaySteward Cultivar Source` puts them beside what reaches `@The User` from everywhere else.
+A `@DaySteward Cultivar Source` brings messages or events from a `@Cultivar` together with those `@The User` receives elsewhere.
