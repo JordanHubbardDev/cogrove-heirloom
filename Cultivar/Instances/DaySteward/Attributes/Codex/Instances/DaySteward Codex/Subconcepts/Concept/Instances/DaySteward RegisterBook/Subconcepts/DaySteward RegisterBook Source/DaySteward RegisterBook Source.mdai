@@ -1,12 +1,12 @@
 # DaySteward RegisterBook Source
 
-A `@DaySteward RegisterBook Source` supplies one kind of information to `@The User`. A mail account, calendar feed or web page can serve as a source.
+A `@DaySteward RegisterBook Source`, such as a mail account, calendar feed or web page, supplies one kind of information to `@The User`.
 
 ---
 
 ## `@Artifact`
 
-Each source is an `@Artifact` of its kind. `@The User` names the source. The `@File Template` for that kind of source defines the format of the `@Artifact`. The `@Artifact` identifies the source, explains how to reach it and stores its Sync State and the preferences of `@The User` for the `@DaySteward RegisterBook` it feeds.
+Each source is an `@Artifact` named by `@The User` and formatted according to the `@File Template` for that kind of source. The `@Artifact` identifies the source, explains how to reach it and stores its Sync State and the preferences of `@The User` for the `@DaySteward RegisterBook` it feeds.
 
 ---
 
@@ -18,7 +18,7 @@ A source feeds one `@DaySteward RegisterBook`. When one place supplies several k
 
 ## Kinds
 
-Each `@Variant` is a kind of source. A sync follows the reading instructions in each `@Variant`'s `@Spec` without needing to know any kind by name.
+Each `@Variant` is a kind of source with reading instructions in its `@Spec`, so a sync can follow the instructions without knowing any kind by name.
 
 ---
 
@@ -34,15 +34,15 @@ Code writes the `## Sync State` of each `@Artifact`, through `@Sync a DaySteward
 
 ### Read Began
 
-Read Began stores the start time of the open read. Closing a read or marking it as failed clears Read Began. If a read never closed, the next read keeps the earlier start time.
+Read Began stores the start time of the open read. If a read is still open, the next read keeps the original start time. Closing a read or marking it as failed clears Read Began.
 
 ### Last Successful Read
 
-Last Successful Read stores the start time of the last read that closed successfully. The next read of the source's messages starts from that time so it picks up messages that arrived during the previous read.
+Last Successful Read stores the start time of the last read that closed successfully. The next read of the source's messages starts at Last Successful Read to catch messages that arrived during the previous read.
 
 ### Last Error
 
-Last Error stores the time and reason for the last failed read on one line. Closing a read clears Last Error. A failed read leaves Last Successful Read unchanged.
+Last Error stores the time and reason for the last failed read on one line. Closing a read clears Last Error, while a failed read leaves Last Successful Read unchanged.
 
 ---
 
@@ -60,4 +60,4 @@ A source keeps its name because each event it adds to the calendar carries that 
 
 ## Reading Only
 
-A sync only reads from the source. It never marks, moves or labels anything there because another `@Grove` may read the same account.
+A sync only reads from the source and never marks, moves or labels anything there because another `@Grove` may read the same account.
