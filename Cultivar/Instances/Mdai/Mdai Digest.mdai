@@ -16,7 +16,7 @@ An `@Mdai Heading` uses ordinary Markdown syntax and serves as an address within
 
 ### How an `@Mdai File` Begins
 
-An `@Mdai File` begins with an `@Mdai Preamble` that says what the file is. The `@Mdai Body` follows.
+An `@Mdai File` begins with an `@Mdai Preamble` that says what the file is, followed by the `@Mdai Body`.
 
 An `@Agent` often sees only the `@Mdai Preamble` before deciding whether to open an `@Mdai File`. The `@Mdai Preamble` can include an `@Mdai Definition` that says in one line what the name leaves unsaid.
 
@@ -28,7 +28,7 @@ Other recurring kinds of content have their own `@Mdai Structure`, such as an `@
 
 ### `@Code` Reads an `@Mdai File` Too
 
-An `@Agent` reads a `@Py Script Wrapper` to learn how to call a `@Py Script`. The `@Py Script` reads the same `@Py Script Wrapper` to decide which arguments to accept. The author maintains one set of argument definitions.
+The author of a `@Py Script Wrapper` maintains one set of argument definitions. An `@Agent` reads the `@Py Script Wrapper` to learn how to call a `@Py Script`, and the `@Py Script` reads the same `@Py Script Wrapper` to decide which arguments to accept.
 
 ### Tools
 
@@ -38,4 +38,4 @@ The `@Mdai Linter` checks the `@Prose` of a `@Grove` and each `@Concept Referenc
 
 #### `@CoGrove IDE Extension`
 
-The `@CoGrove IDE Extension` teaches the editor to read `@Mdai`. A reader can follow a `@Concept Reference` in the editor and see each finding from the `@Mdai Linter` on the line where the problem occurs.
+The `@CoGrove IDE Extension` teaches the editor to read `@Mdai` so a reader can follow a `@Concept Reference` and see each finding from the `@Mdai Linter` on the line where the problem occurs.
