@@ -12,7 +12,7 @@ import sync_a_daysteward_registerbook_source_py_module
 
 ## open_read
 
-Opens a read of one source, per `@DaySteward RegisterBook Source - Sync State`, and returns `{source, kind, record, sync_state, events}`: its name, its kind, the `@Grove - Path` of its `@Artifact`, its Sync State, and each event the calendar holds from it that is still to end, by `starts_at`.
+Open a read of one source under `@DaySteward RegisterBook Source - Sync State`. Return `{source, kind, record, sync_state, events}`. The result includes the source name and kind, the `@Grove - Path` of its `@Artifact` and its Sync State. The `events` list includes every calendar event from this source that has not ended, ordered by `starts_at`.
 
 ### Use
 
@@ -28,7 +28,7 @@ open_read(
 
 ##### Description
 
-The name of the `@Artifact` of the source.
+The name of the source's `@Artifact`.
 
 ##### Positional
 
@@ -46,13 +46,13 @@ dict
 
 ### Raises
 
-`ValueError` for a name no `@Artifact` of a source holds.
+Raises `ValueError` if no source `@Artifact` matches the name.
 
 ---
 
 ## check_read
 
-Checks what the open read of one source decided, as `close_read` does, and writes nothing. Returns `{source}`. `close_read` takes what it passes, while the calendar and the read file stand as they are.
+Check the decisions for the open read without writing anything. Return `{source}`. If the calendar and read file stay unchanged, `close_read` will accept whatever passes `check_read`.
 
 ### Use
 
@@ -69,7 +69,7 @@ check_read(
 
 ##### Description
 
-The name of the `@Artifact` of the source.
+The name of the source's `@Artifact`.
 
 ##### Positional
 
@@ -83,7 +83,7 @@ str
 
 ##### Description
 
-What the read decided, per `close_read - Read`.
+The decisions for the read, in the format described in `close_read - Read`.
 
 ##### Required
 
@@ -105,9 +105,9 @@ dict
 
 ## close_read
 
-Closes the open read of one source: checks what the read decided, writes that source's events, and notes the read in its Sync State. Returns `{source, inserted, updated, cancelled, sync_state}`, with how many events it put on the calendar, changed and cancelled.
+Close the open read by checking its decisions, writing the source's events and updating its Sync State. Return `{source, inserted, updated, cancelled, sync_state}` with counts of events added to the calendar, updated and cancelled.
 
-Each write is checked before the first one lands, so a read that is refused writes nothing. The writes are not one transaction. Each is keyed, so a read closed again after a failure writes the same rows.
+`close_read` checks every proposed write before writing anything, so a refusal changes nothing. The writes do not form a single transaction. If a failure interrupts the writes, closing the read again uses the same keys and writes the same rows.
 
 ### Use
 
@@ -124,7 +124,7 @@ close_read(
 
 ##### Description
 
-The name of the `@Artifact` of the source.
+The name of the source's `@Artifact`.
 
 ##### Positional
 
@@ -138,7 +138,7 @@ str
 
 ##### Description
 
-What the read decided, per `close_read - Read`.
+The decisions for the read, in the format described in `close_read - Read`.
 
 ##### Required
 
@@ -154,35 +154,39 @@ dict
 
 ### Raises
 
-`ValueError` for a name no `@Artifact` of a source holds, an `@Artifact` with no open read, a read file that `close_read - Read File` refuses, and a `read` that `close_read - Read` refuses. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+Raises `ValueError` if no source `@Artifact` matches the name, the `@Artifact` has no open read, the read file fails the checks in `close_read - Read File` or `read` fails the checks in `close_read - Read`. Raises `DatabaseBusyError` under `@LocalDb Connection - Busy Database`.
 
 ### Read File
 
-What the `@Py Script` of the source's kind read, as JSON at `@DaySteward RegisterBook Source Py Module Wrapper - read_file_path`: `{source, read_at, from, to, events}`, where each of `events` holds a `key` and its `title`, `starts_at`, `ends_at`, `all_day`, `location` and `cancelled`. `close_read` takes in a read file whose `read_at` is at or after the Read Began of the read, whatever `read` holds, and passes over an older one. A file of another shape, or read from another source, is refused.
+The `@Py Script` for this kind of source writes JSON to the path returned by `@DaySteward RegisterBook Source Py Module Wrapper - read_file_path`. The file has the form `{source, read_at, from, to, events}`. Each entry in `events` has a `key`, `title`, `starts_at`, `ends_at`, `all_day`, `location` and `cancelled`.
 
-Each event the calendar holds from this source whose key the file holds is brought to what the file holds, through `@Update a DaySteward Event`. One the file no longer holds is cancelled, where it is not yet cancelled, is still to end, and starts from `from` and before `to`. A file that holds no event at all, where one would be cancelled this way, refuses the read, unless `close_read - Read - cancelled` names each one.
+`close_read` rejects a file in another format or from another source. If `read_at` is at or after the start time stored under Read Began, `close_read` processes the file regardless of what `read` contains. Older files are ignored.
+
+For each calendar event from this source whose key appears in the file, `@Update a DaySteward Event` updates the event to match the file. If the key is missing, `close_read` cancels the event only if it has neither ended nor been cancelled and starts at or after `from` but before `to`.
+
+If the file lists no events and this rule would cancel any, `close_read` refuses the read unless `close_read - Read - cancelled` names every event the rule would cancel.
 
 ### Read
 
-An object with each key optional. `{}` closes a read that decided nothing beyond its read file. Every write is to an event of this source: a key that belongs to an event another source or `@The User` made is refused.
+`read` is an object with all keys optional. Use `{}` to close a read with no decisions beyond the read file. A read can change only events from this source. `close_read` rejects a key belonging to an event created by another source or by `@The User`.
 
 #### land
 
-Each event of the read file to put on the calendar, as `{key, batch, trouble}`. One the calendar lacks is inserted through `@Insert a DaySteward Event` with what the file holds, and lands Unapproved. One it holds takes the `batch` and `trouble` given. A key the file does not hold refuses the read, and so does `land` where no read file was written during the read.
+List each event from the read file to put on the calendar as `{key, batch, trouble}`. For a new event, `@Insert a DaySteward Event` uses the values from the file and marks the event Unapproved. An existing event takes the supplied `batch` and `trouble`. `close_read` refuses the read if a key in `land` is missing from the file or if `land` names events without a read file written during this read.
 
 #### events
 
-Each event the `@Agent` read itself, as an object of `key`, `title`, `starts_at`, `ends_at`, `all_day`, `location`, `cancelled`, `batch` and `trouble`. Any other column is refused. One with a `key` names an event the calendar holds from this source, and changes it. One with none is keyed from the source, its `title` and its `starts_at`, so the same event written twice is one row.
+List each event the `@Agent` read directly as an object with columns `key`, `title`, `starts_at`, `ends_at`, `all_day`, `location`, `cancelled`, `batch` and `trouble`. `close_read` rejects any other column. An entry with a `key` updates the matching calendar event from this source. Without a key, `close_read` derives one from the source, `title` and `starts_at`, so writing the same event twice produces one row.
 
 #### cancelled
 
-Each key of an event the calendar holds from this source, to cancel.
+List the keys of the calendar events from this source to cancel.
 
 ---
 
 ## fail_read
 
-Notes a failed read of one source in its Sync State, whether or not a read is open, and returns `{source, sync_state}`.
+Note the failure in the source's Sync State whether or not a read is open. Return `{source, sync_state}`.
 
 ### Use
 
@@ -199,7 +203,7 @@ fail_read(
 
 ##### Description
 
-The name of the `@Artifact` of the source.
+The name of the source's `@Artifact`.
 
 ##### Positional
 
@@ -229,4 +233,4 @@ dict
 
 ### Raises
 
-`ValueError` for a name no `@Artifact` of a source holds, or a blank `error`.
+Raises `ValueError` if no source `@Artifact` matches the name or `error` is blank.
