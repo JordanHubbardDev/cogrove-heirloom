@@ -124,7 +124,7 @@ grovehost_sites(
 
 ##### Description
 
-The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+The `@Orchard` `@Folder - Root` returned by `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard`.
 
 ##### Required
 
@@ -136,7 +136,7 @@ Path
 
 ##### Description
 
-Where the `@Orchard` is served, as `@GroveHost Machine Entry Point Py Module Wrapper - orchard_address` returns it.
+The `@Orchard` address returned by `@GroveHost Machine Entry Point Py Module Wrapper - orchard_address`.
 
 ##### Required
 

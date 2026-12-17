@@ -121,7 +121,7 @@ main_config(
 
 ##### Description
 
-Where the `@Orchard` is served, as `orchard_address` returns it.
+The `@Orchard` address returned by `orchard_address`.
 
 ##### Positional
 
@@ -231,7 +231,7 @@ machine_files(
 
 ##### Description
 
-The `@Orchard` `@Folder - Root`, as `heirloom_orchard` returns it.
+The `@Orchard` `@Folder - Root` returned by `heirloom_orchard`.
 
 ##### Positional
 

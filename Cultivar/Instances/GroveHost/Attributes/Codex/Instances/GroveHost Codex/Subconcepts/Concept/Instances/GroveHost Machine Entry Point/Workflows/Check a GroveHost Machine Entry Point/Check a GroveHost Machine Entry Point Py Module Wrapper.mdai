@@ -35,7 +35,7 @@ entry_point_report(
 
 ##### Description
 
-The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+The `@Orchard` `@Folder - Root` returned by `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard`.
 
 ##### Required
 
@@ -59,7 +59,7 @@ str
 
 ##### Description
 
-The folder that holds Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`, as `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path` takes it.
+The folder passed to `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path`. It contains Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`.
 
 ##### Type
 
@@ -119,7 +119,7 @@ dict
 
 ### caddy
 
-`lacking` when `caddy --version` gives `run` no answer.
+The check returns `lacking` if `run` reports a nonzero exit code for `caddy --version`.
 
 ### service
 
