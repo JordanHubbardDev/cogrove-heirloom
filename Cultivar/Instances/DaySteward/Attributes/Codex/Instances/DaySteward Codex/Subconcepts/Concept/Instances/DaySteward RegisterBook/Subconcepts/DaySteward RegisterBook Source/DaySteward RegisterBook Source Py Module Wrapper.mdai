@@ -22,7 +22,7 @@ str
 
 ## records
 
-Each source the `@Grove` keeps, by name: each `@Artifact` of a kind, as `{name, kind, path}`. `kind` is the `@Variant` the `@Artifact` belongs to, and `path` is a `@Grove - Path`.
+List the sources in the `@Grove` by name. Each source is an `@Artifact` represented as `{name, kind, path}`. The `kind` field names the `@Variant` the `@Artifact` belongs to, and `path` is a `@Grove - Path`.
 
 ### Use
 
@@ -40,7 +40,7 @@ list[dict]
 
 ## record
 
-The one source named `source`, as `records` gives it. The name matches in any case.
+Return the entry from `records` whose name matches `source`, ignoring case.
 
 ### Use
 
@@ -56,7 +56,7 @@ record(
 
 ##### Description
 
-The name of the `@Artifact` of the source.
+The name of the source's `@Artifact`.
 
 ##### Positional
 
@@ -74,13 +74,13 @@ dict
 
 ### Raises
 
-`ValueError` for a blank name, or one no `@Artifact` holds. The message names each source.
+Raises `ValueError` for a blank name or a name that matches no `@Artifact`. The message lists the sources by name.
 
 ---
 
 ## registerbook
 
-The `@DaySteward RegisterBook` a source feeds, by the title of the one `@DaySteward RegisterBook Source - Preferences` `@Mdai Body Section` its `@Artifact` holds. `None` for an `@Artifact` that holds none.
+Return the `@DaySteward RegisterBook` the source feeds. The title of the `@DaySteward RegisterBook Source - Preferences` `@Mdai Body Section` in the source's `@Artifact` identifies it. Return `None` if the `@Artifact` has no such section.
 
 ### Use
 
@@ -120,7 +120,7 @@ str | None
 
 ## mdai_body_section_text
 
-The `@Mdai Heading - Body - Text` under one `@Mdai Body Section - Title` of the `@Artifact` of a source, such as its address. `None` when the `@Artifact` has no such `@Mdai Body Section - Title`, or nothing under it.
+Return the `@Mdai Heading - Body - Text` under the given `@Mdai Body Section - Title` in the source's `@Artifact`, such as the source address. Return `None` if the title is missing or has no text under it.
 
 ### Use
 
@@ -169,7 +169,7 @@ str | None
 
 ## mdai_heading_texts
 
-Each `@Mdai Heading` directly under one `@Mdai Body Section - Title` of the `@Artifact` of a source, with its `@Mdai Heading - Body - Text`, such as each page of a website. Empty when the `@Artifact` has no such `@Mdai Body Section - Title`, or no `@Mdai Heading` under it.
+Map each `@Mdai Heading` directly under the given `@Mdai Body Section - Title` in the source's `@Artifact` to its `@Mdai Heading - Body - Text`, as for the pages of a website. Return an empty dictionary if the title is missing or has no `@Mdai Heading` under it.
 
 ### Use
 
@@ -218,7 +218,7 @@ dict[str, str | None]
 
 ## written_address
 
-The address an `@Mdai Heading - Body - Text` holds: its first line, without the backticks or angle brackets an address is often written in. `None` for one that holds none.
+Read the address from the first line of the `@Mdai Heading - Body - Text`, stripping enclosing backticks or angle brackets. Return `None` if there is no address.
 
 ### Use
 
@@ -234,7 +234,7 @@ written_address(
 
 ##### Description
 
-An `@Mdai Heading - Body - Text` of the `@Artifact` of a source.
+The `@Mdai Heading - Body - Text` in the source's `@Artifact`.
 
 ##### Positional
 
@@ -254,7 +254,7 @@ str | None
 
 ## fetch
 
-What an http or https address answers, as bytes, fetched with the standard library under a generic client name. An address can be a source's only secret, so no message names any part of it.
+Fetch an HTTP or HTTPS response as bytes using the standard library and a generic client name. The address can be a source's only secret, so no message reveals any part of it.
 
 ### Use
 
@@ -281,7 +281,7 @@ str
 
 ##### Description
 
-What is being fetched, as each message opens, such as `The feed of <source>`.
+Each message starts with a description of what to fetch, such as `The feed of <source>`.
 
 ##### Required
 
@@ -297,13 +297,13 @@ bytes
 
 ### Raises
 
-`ValueError` for an address that is not http or https, one that cannot be fetched, with why, and an answer larger than 10 MB.
+Raises `ValueError` if the address uses neither HTTP nor HTTPS, the fetch fails or the response exceeds 10 MB. If the fetch fails, the message explains why.
 
 ---
 
 ## sync_state
 
-The `@DaySteward RegisterBook Source - Sync State` that the `@Artifact` of a source holds, as `{last_successful_read, last_error, last_error_at, read_began}`. A value it does not hold is `None`.
+Return the `@DaySteward RegisterBook Source - Sync State` from the source's `@Artifact` as `{last_successful_read, last_error, last_error_at, read_began}`. Missing values are `None`.
 
 ### Use
 
@@ -339,7 +339,7 @@ dict
 
 ## read_began
 
-Opens a read: writes `now` as the Read Began of the `@Artifact` of the source, and returns its Sync State. Where a read is already open, the `@Artifact` keeps the time it holds.
+Open a read by writing `now` under Read Began in the source's `@Artifact`. If a read is already open, keep its original start time. Return the Sync State.
 
 ### Use
 
@@ -388,7 +388,7 @@ dict
 
 ## read_closed
 
-Closes the open read: in the `@Artifact` of the source, Read Began becomes Last Successful Read, and Last Error is removed. Returns the Sync State.
+Close the open read by moving the time from Read Began to Last Successful Read in the source's `@Artifact`. Clear Last Error and return the Sync State.
 
 ### Use
 
@@ -428,7 +428,7 @@ dict
 
 ## read_failed
 
-Notes a failed read: writes `error` as the Last Error of the `@Artifact` of the source, with `now`, and removes its Read Began. Its Last Successful Read stays. Returns the Sync State.
+Write `error` and `now` under Last Error in the source's `@Artifact`. Clear Read Began and leave Last Successful Read unchanged. Return the Sync State.
 
 ### Use
 
@@ -460,7 +460,7 @@ dict
 
 ##### Description
 
-Why the read failed. It is held as one line of at most 500 characters, with each backtick written as an apostrophe.
+The reason the read failed. The `@Artifact` stores it on one line of at most 500 characters, replacing each backtick with an apostrophe.
 
 ##### Required
 
@@ -494,7 +494,7 @@ dict
 
 ## read_file_path
 
-The `@Grove - Path` under `.cache/` that the `@Py Script` of a source's kind writes what it read to, as JSON. Closing a read of the source finds what was read there.
+Return the `@Grove - Path` under `.cache/` where the `@Py Script` for this kind of source saves the data it read as JSON. Closing the read retrieves the data from that path.
 
 ### Use
 
