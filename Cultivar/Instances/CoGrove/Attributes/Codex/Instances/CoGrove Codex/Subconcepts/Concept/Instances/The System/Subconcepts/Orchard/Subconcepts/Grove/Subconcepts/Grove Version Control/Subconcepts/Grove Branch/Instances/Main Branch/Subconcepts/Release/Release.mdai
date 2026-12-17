@@ -1,6 +1,6 @@
 # Release
 
-A point of the `@Staging Branch` that `@The User` made public. The `@Main Branch` was moved to it, and it carries the next whole number as its `@Version Control - Tag`.
+A `@Release` is a point on the `@Staging Branch` that `@The User` has made public. The `@Main Branch` advances to that point and the `@Version Control - Tag` marks it with the next whole number.
 
 ---
 
@@ -24,20 +24,22 @@ A `@Release - Remote Release` has a `@Version Control Forge - Release Page`, whi
 
 ## Versions
 
-The version of a `@Grove` is read from its history each time it is wanted, and is written down nowhere else.
+The version of a `@Grove` comes from its history each time it is needed. No separate copy is stored.
 
 ### Between One `@Release` and the Next
 
-Until the next `@Release`, a `@Grove` stands at the number of its last `@Release` followed by the count of each `@Landing` since, so a `@Grove` three `@Landing`s past `v0` stands at `v0.3`. That count is never tagged.
+Until the next `@Release`, the version of a `@Grove` is its last `@Release` number followed by the number of `@Landing`s since then. Three `@Landing`s after `v0`, the version is `v0.3`. The count never receives a `@Version Control - Tag`.
 
 ### Which `@Landing`s Count
 
-Only a `@Landing` made in the `@Grove` itself is counted. A `@Version Control - Merge` that sits inside a `@Staging Changeset` is not counted. A `@Landing` of another `@Grove`, which a `@Staging Changeset` brings in with the history of that `@Grove`, as `@Sync a Grove` does, is not counted either.
+Only a `@Landing` made in the `@Grove` itself counts. The count excludes a `@Version Control - Merge` inside a `@Staging Changeset`. It also excludes any `@Landing` from another `@Grove` whose history a `@Staging Changeset` brings in through `@Sync a Grove` or otherwise.
 
 ### A Changelog
 
-The changelog of a `@Release` is the title of each `@Landing` between its `@Version Control - Tag` and the one before it.
+The changelog for a `@Release` lists the title of each `@Landing` between the previous `@Version Control - Tag` and the current one.
 
 ### Where the Count Starts
 
-The count of a `@Grove` starts at the `@Version Control - Tag` `v0`. It is counted as the first `@Release`, so the next one made is `v1`. A cloned `@Grove` carries `v0` where its `@Remote Repository` does. A planted `@Grove` carries `v0` at the commit it starts from, and takes none of the tags of its source (`@Create a Grove - Steps - First Version`), so it counts each `@Landing` of its own and none that its source made before it.
+The `@Version Control - Tag` `v0` marks the first `@Release` of a `@Grove`, so the next `@Release` is `v1`. In a cloned `@Grove`, `v0` marks the same commit as in the `@Remote Repository`.
+
+Under `@Create a Grove - Steps - First Version`, a planted `@Grove` inherits no `@Version Control - Tag`s from its source. Its own `v0` marks the commit it starts from, so only its own `@Landing`s count.
