@@ -8,6 +8,6 @@ Set a reminder by specifying when it fires and what its alert says.
 
 A `@Cultivar` imports `@Insert a DaySteward Reminder Py Module`, and an `@Agent` calls `@Insert a DaySteward Reminder Py Script Wrapper`.
 
-Code checks the entire reminder before writing it. If the reminder has an event, the event must be Attending and must not have ended. In either case, `@DaySteward Alert` must be able to show the alert.
+Code checks the entire reminder before writing it. For an event reminder, the event must be Attending and must not have ended. `@DaySteward Alert` must be able to show the alert whether or not the reminder has an event.
 
 When the reminder specifies a number of minutes, code counts back that many minutes from the start of the event. Setting the same pending reminder twice for an event creates only one row, so it fires once.

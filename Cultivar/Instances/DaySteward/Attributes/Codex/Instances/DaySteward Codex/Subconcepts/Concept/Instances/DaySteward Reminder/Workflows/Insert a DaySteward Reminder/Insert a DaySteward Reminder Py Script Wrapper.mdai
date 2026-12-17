@@ -21,7 +21,7 @@ pycli insert_a_daysteward_reminder_py_script
 
 A JSON object as described in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`.
 
-For an event reminder, supply `event_key`. Use `minutes_before` to count back from the start of the event or `fires_at` to set an exact time no later than the end of the event.
+For an event reminder, supply `event_key` and either `minutes_before` to count back from the start of the event or `fires_at` to set an exact time no later than the end of the event.
 
 For a reminder without an event, supply a `title` and `fires_at` as an ISO-8601 time in `@Machine - Time`.
 
@@ -37,7 +37,7 @@ json.loads
 
 ## Returns
 
-`{"reminder": <row>}` contains the stored reminder, including its `id` and the calculated time in `fires_at`. The row has values for `title` and `body` only if supplied.
+`{"reminder": <row>}` contains the stored reminder, including its `id` and the calculated time in `fires_at`. The row stores a value for `title` or `body` only when the reminder supplies that field.
 
 ---
 
@@ -53,7 +53,7 @@ pycli insert_a_daysteward_reminder_py_script --reminder "{\"event_key\": \"<key>
 
 ## Own Time Invocation
 
-A reminder with no event.
+Set a reminder without an event.
 
 ```
 pycli insert_a_daysteward_reminder_py_script --reminder "{\"fires_at\": \"<fires_at>\", \"title\": \"Call the dentist\"}"

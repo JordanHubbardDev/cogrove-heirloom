@@ -12,7 +12,7 @@ import insert_a_daysteward_reminder_py_module
 
 ## insert_reminder
 
-Sets one reminder and returns its stored row. The row has values for `title` and `body` only if supplied. If a reminder for the same event at the same time has yet to fire, `insert_reminder` returns that row unchanged and writes nothing.
+`insert_reminder` sets one reminder and returns its stored row. The row stores a value for `title` or `body` only when the reminder supplies that field. If a reminder for the same event at the same time has yet to fire, `insert_reminder` returns the existing row unchanged and writes nothing.
 
 ### Use
 
@@ -54,19 +54,19 @@ An object with only the keys listed below.
 
 #### event_key
 
-The key of the `@DaySteward Event` this reminder is for. The event must be Attending and must not have ended. A reminder without an event has no event key.
+For an event reminder, give the key of an Attending `@DaySteward Event` that has not ended. A reminder without an event has no event key.
 
 #### minutes_before
 
-The reminder fires this many minutes before the event starts. Give a whole number of 0 or more with `event_key`.
+With `event_key`, give `minutes_before` as a whole number of 0 or more to fire the reminder that many minutes before the event starts.
 
 #### fires_at
 
-The time to fire the reminder, in ISO-8601 text. Code converts a time with a time zone to `@Machine - Time`. A reminder without an event requires `fires_at`. An event reminder can use `fires_at` instead of `minutes_before`, with a time no later than the end of the event.
+Give the time the reminder should fire as ISO-8601 text in `fires_at`. Code converts a time with a time zone to `@Machine - Time`. A reminder without an event requires `fires_at`. An event reminder can use `fires_at` instead of `minutes_before`, with a time no later than the end of the event.
 
 #### title
 
-The alert title. A reminder without an event requires a title. If an event reminder has no title, the alert uses the event's title when the reminder fires.
+A reminder without an event requires an alert title. If an event reminder has no title, the alert uses the event's title when the reminder fires.
 
 #### body
 
