@@ -6,10 +6,10 @@ Work with `@The User` to connect one source, set their preferences for it and ru
 
 ## One `@DaySteward RegisterBook`
 
-Each source feeds one `@DaySteward RegisterBook`. If the same place feeds another `@DaySteward RegisterBook`, the second source gets its own name and `@Artifact`.
+Each source feeds one `@DaySteward RegisterBook`, so a place that feeds another `@DaySteward RegisterBook` needs a second source with its own name and `@Artifact`.
 
 ---
 
 ## First Read
 
-Setup ends with the first read so `@The User` can see what their preferences bring in and adjust them on the spot. For messages, `@The User` chooses whether to include the source’s history or start fresh from now. Neither choice is assumed.
+Setup ends with the first read so `@The User` can see what their preferences bring in and adjust them on the spot. For messages, `@The User` chooses whether to include the source’s history or start fresh from now, with neither choice assumed.
