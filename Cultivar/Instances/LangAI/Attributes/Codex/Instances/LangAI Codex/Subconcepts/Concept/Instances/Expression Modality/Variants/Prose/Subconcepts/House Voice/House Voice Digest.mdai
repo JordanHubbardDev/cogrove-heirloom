@@ -91,21 +91,3 @@ A `@<Reader>` who loses or destroys a `@<Book>` must replace it.
 ```
 If the `@<Book>` can be repaired, send it to the `@<Bindery>`. If the `@<Book>` is beyond repair, order a replacement.
 ```
-
-### Circumlocution
-
-Reaches each meaning by a longer road: a chain of "of", a fact put as what something "is no" or "gives", and a plain word traded for a vaguer one.
-
-#### `@Example Block`
-
-##### Bad
-
-```
-A `@<Loan>` can be renewed where the `@<Card Catalog>` gives no other `@<Reader>` as holding a place in line for its `@<Book>`, and where the count of the renewals of the `@<Loan>` is no count past two.
-```
-
-##### Good
-
-```
-A `@<Loan>` can be renewed twice, as long as nobody else is waiting for the `@<Book>`.
-```

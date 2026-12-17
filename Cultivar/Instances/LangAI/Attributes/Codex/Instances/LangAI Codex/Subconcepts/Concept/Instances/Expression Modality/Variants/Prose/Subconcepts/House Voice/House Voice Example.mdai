@@ -13,7 +13,7 @@
 
 ### Resident
 
-Anyone who lives, works or goes to school in town can borrow as a resident.
+Anyone who lives, works, or goes to school in town can borrow as a resident.
 
 ### Guest
 
@@ -21,7 +21,7 @@ Anyone staying in town for part of the year can borrow on a guest card that expi
 
 ### Child
 
-A `@<Reader>` under twelve can borrow with the signature of an adult who will answer for the `@<Loan>`.
+An adult must sign for the `@<Loan>` and accept responsibility for it before a `@<Reader>` under twelve can borrow.
 
 ---
 
@@ -29,15 +29,15 @@ A `@<Reader>` under twelve can borrow with the signature of an adult who will an
 
 A `@<Loan>` lasts three weeks. The `@<Front Desk>` stamps the due date inside the front cover, where the `@<Reader>` will see it every time they open the `@<Book>`.
 
-A `@<Reader>` who needs more time can renew the `@<Loan>` twice, in person or by phone, as long as nobody else is waiting for the `@<Book>`. Each renewal adds three weeks to the current due date, so nobody loses time by renewing early.
-
-If somebody else is waiting for the `@<Book>`, the `@<Front Desk>` refuses the renewal and tells the `@<Reader>` when to bring it back.
+As long as nobody else is waiting on the `@<Book>`, a `@<Reader>` who needs more time can renew the `@<Loan>` twice, in person or by phone. A renewal adds three weeks to the current due date, so nobody loses time by renewing early.
 
 ---
 
 ## Late Returns
 
-`@<The Library>` charges no late fees. A fine is more likely to keep someone away than to bring a `@<Book>` back. The people a fine keeps away are usually the ones who can least afford it.
+`@<The Library>` charges no late fees. A `@<Reader>` who cannot afford a fine may put off returning the very @<Book> the fine is meant to bring back.
+
+`@<The Library>` lends `@<Books>` so that everyone in town can read them, including people who cannot afford to buy them. A fine can put borrowing out of reach for the same reason buying was out of reach.
 
 A `@<Reader>` with an overdue `@<Book>` cannot borrow another until the overdue `@<Book>` comes back. Once a `@<Book>` is sixty days overdue, the `@<Front Desk>` treats it as lost.
 
@@ -57,7 +57,5 @@ A `@<Reader>` who loses or destroys a `@<Book>` can pay for it or bring in anoth
 
 ## Borrowing for Someone Else
 
-A `@<Reader>` can borrow a `@<Book>` for somebody who cannot come in, such as a neighbor who is ill. The `@<Loan>` still belongs to the `@<Reader>` whose card was used.
-
-If the `@<Book>` is late, the `@<Front Desk>` calls the `@<Reader>` whose card was used. If the person who received the `@<Book>` loses it, the `@<Reader>` whose card was used must replace it.
+A `@<Reader>` can borrow a `@<Book>` for somebody who cannot come in, such as a neighbor who is ill. The `@<Loan>` still belongs to the `@<Loan - Holder>`, the `@<Reader>` whose card was used. The `@<Front Desk>` calls the `@<Loan - Holder>` when the `@<Book>` is late, and the `@<Loan - Holder>` is the one who replaces a `@<Book>` if it ends up lost.
 ````
