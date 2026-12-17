@@ -12,21 +12,21 @@
 
 ## Goal
 
-Open this `@AI Session` ready to work: oriented in `@The System`, in a `@Grove` that is up to date with the `@Staging Branch`, with anything that needs `@The User` raised with them.
+Get your bearings in `@The System` and make sure this `@Grove` is up to date with the `@Staging Branch`. Before you take up your first task, tell `@The User` what needs their attention.
 
 ---
 
 ## Preparation
 
-### Read the Bundle
+Read the bundle that contains this `@Skill`. Under `files`, an entry whose name includes an `@Mdai Heading` holds only that part of the file. Every other entry under `files` holds a whole file, so you need not open it again.
 
-You are reading it. Each entry under `files` is a whole file, so you do not need to open any of them again. An entry whose name includes an `@Mdai Heading` holds only that part of its file. The entries for a `@Coding Agent Harness` describe the one you are running in.
+Let the purpose of this `@Grove` guide the work of this `@AI Session`. `README.md` says what the `@Grove` is for, and the `@Grove Charter`, when present, says where the `@Grove` is headed.
 
-`README.md` says what this `@Grove` is for, and its `@Grove Charter`, where it has one, says where it is headed. The work of this `@AI Session` serves both.
+`orchard` gives the `@Orchard - Place` of this `@Grove`. When present, `folder` tells you whether you are working in the `@Grove - Primary` or in a `@Work Grove`.
 
-`orchard` and `folder` say where you are: the `@Orchard - Place` of this `@Grove`, and whether its `@Folder` is the `@Grove - Primary` or a `@Work Grove`.
+Read the entries for your `@Coding Agent Harness` to learn what to expect from it.
 
-`operating_systems` names each `@Operating System` `@Instance` this `@Machine` runs. Read each one before you install anything, or before you do anything that reaches outside the terminal, such as raising an alert, opening a link or opening the editor.
+`operating_systems` names each `@Operating System` `@Instance` that applies to this `@Machine`. Read every listed `@Instance` before you install anything or act outside the terminal, even to show an `@Operating System Notification`, open a link or start the `@IDE`.
 
 ---
 
@@ -34,21 +34,25 @@ You are reading it. Each entry under `files` is a whole file, so you do not need
 
 ### Act on Each Warning
 
-Each line under `warnings` is a problem. Act on each one that `@The User` has not declined under `@User Profile - Declined Warnings`. One they declined is settled. The key is absent when there are none.
+The bundle lists one problem per line under `warnings` and omits the key when there are none. Treat any warning that `@The User` has declined under `@User Profile - Declined Warnings` as settled. Act on every other warning.
 
-### Bring the `@Staging Branch` In
+### Read the Result of `@Bring Staging In`
 
-`bring_staging_in` gives the status of that step, and its `ok` says whether the step went well. `@Bring Staging In Py Script Wrapper - Status Table` says what each status means, and `@Bring Staging In Skill - The Steps` says what to do when `ok` is false. Where it is true and `findings` is there, each one is something this `@Machine` lacks since the work arrived: settle it as a warning.
+On the `@Dev Branch`, read the result of `@Bring Staging In` under `bring_staging_in`. `@Bring Staging In Py Script Wrapper - Status Table` explains each status that `@Bring Staging In` returns.
 
-### Tend the Ledger
+If `ok` is false, follow `@Bring Staging In Skill - The Steps`.
 
-Once the `@Staging Branch` has been brought in, carry out each note that `sync_ledger` lists as waiting, the way `@Sync Ledger - Waiting Here` describes. While `work_groves` lists a `@Work Grove` that will land, keep `@Sync Ledger - Made Here` for the rest of this `@AI Session`.
+If `ok` is true, treat each entry in `findings` as a warning about something this `@Machine` still needs for the work that arrived.
 
 ---
 
 ## Completeness Condition
 
-You reach your first task oriented. Each warning has been dealt with, declined by `@The User` already, or raised with them when only they can settle it. The `@Staging Branch` has been brought in, or `@The User` knows what is holding it back, and none of their work was changed unless they said so. Each note that was waiting on this `@Grove` has been carried out, or is waiting on something that is not done yet.
+You know your way around `@The System` and understand what this `@Grove` is for.
+
+You have resolved each warning, found that `@The User` already declined it, or brought it to `@The User` because only they could resolve it.
+
+The `@Grove` is up to date with the `@Staging Branch`, or `@The User` knows what stands in the way. You have left the work of `@The User` untouched unless they agreed to a change.
 
 ---
 

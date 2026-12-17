@@ -28,7 +28,7 @@ A `@Work Grove` changes nothing that the `@Grove - Primary` keeps running or sto
 
 A `@Work Grove` starts with a copy of each `@Artifact` of the `@Grove` it sits in whose `@Concept` it holds, so each `@Concept Reference` to one resolves there as it does in the `@Grove - Primary`. Each copy is a snapshot taken at planting.
 
-At the close of a `@Work Grove`, the `@Agent` closing it carries each change made there to an `@Artifact` straight into the `@Grove - Primary`, through the `@Sync Ledger`.
+At the close of a `@Work Grove`, the `@Agent` closing it carries each change made there to an `@Artifact` straight into the `@Grove - Primary`, through `@Retire a Work Grove Skill`.
 
 ### No Tended Codebase
 

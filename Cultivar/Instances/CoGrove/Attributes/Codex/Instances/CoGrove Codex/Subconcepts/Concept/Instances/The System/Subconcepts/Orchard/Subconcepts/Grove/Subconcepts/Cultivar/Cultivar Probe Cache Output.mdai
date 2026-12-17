@@ -34,7 +34,7 @@ Gives any `@Concept` a place to keep what it gathers as data, so that it asks fo
 
 ### `@MachineAI`
 
-Keeps a `@Grove` the same on whichever `@Machine` it sits on, or wherever it goes to, so that neither `@The User` nor another `@Cultivar` has to know what is underneath.
+`@MachineAI` keeps a `@Grove` working the same way on every `@Machine`, so neither `@The User` nor any other `@Cultivar` needs to know what differs from one `@Machine` to the next.
 
 ### `@Mdai`
 

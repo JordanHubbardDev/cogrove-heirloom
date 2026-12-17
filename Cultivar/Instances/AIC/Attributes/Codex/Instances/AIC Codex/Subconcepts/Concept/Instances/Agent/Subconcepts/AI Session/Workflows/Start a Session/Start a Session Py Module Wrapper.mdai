@@ -14,7 +14,7 @@ import start_a_session_py_module
 
 Build the bundle of `@Start a Session` and write it to `.cache/start-a-session.json`.
 
-Of what `@Start a Session` does in the `@Grove` on the `@Dev Branch`, this runs `@Bring Staging In` and clears Made Here of the `@Sync Ledger Artifact`. A merge that waits on `@The User`, and each note under Waiting Here, is left for the `@Agent`.
+Of what `@Start a Session` does in the `@Grove` on the `@Dev Branch`, this runs `@Bring Staging In`. A merge that waits on `@The User` is left for the `@Agent`.
 
 ### Use
 
@@ -106,10 +106,6 @@ On the `@Dev Branch`: the `@Bring Staging In Py Module Wrapper - bring_staging_i
 #### work_groves
 
 On the `@Dev Branch`: `{"name", "kind", "work_grove_branch", "path"}` for each open `@Work Grove`, `kind` as `folder` gives it, empty when none is.
-
-#### sync_ledger
-
-On the `@Dev Branch`, when the `@Grove` has a `@Sync Ledger Artifact`: `{"path", "made_here", "waiting_here"}`, each `@Mdai Body Section` as the `@Mdai Heading` of each note in it, and `cleared`, the `@Mdai Heading` of each note taken out of Made Here, when it cleared any. The ledger's text joins `files` when it holds a note.
 
 #### Type
 

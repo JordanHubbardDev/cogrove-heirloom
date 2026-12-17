@@ -12,7 +12,7 @@ import plant_a_work_grove_py_module
 
 ## plant
 
-Plant the `@Work Grove` named `name` from the `@Staging Branch`, at `@Work Grove Py Module Wrapper - work_grove_folder` on `@Work Grove Py Module Wrapper - work_grove_branch`. Copies `.env` and each `@Artifact` that `@Work Grove Py Module Wrapper - artifact_files` lists in the `@Grove - Primary` whose `@Concept` has a `@Folder` in the `@Staging Branch`, the `@Sync Ledger Artifact` excepted, fills a blank one, and runs `install_dependencies_py_script` and `check_a_grove_py_script` in the `@Work Grove`, each through `@Create a Grove Py Module Wrapper - run_py_script`. A `@Work Grove` already registered at that `@Folder` on that `@Work Grove - Branch` is finished, never replaced: each copy fills only what it lacks. Returns what `@Plant a Work Grove Py Script Wrapper - Returns` lists.
+Plant the `@Work Grove` named `name` from the `@Staging Branch`, at `@Work Grove Py Module Wrapper - work_grove_folder` on `@Work Grove Py Module Wrapper - work_grove_branch`. Copies `.env` and each `@Artifact` that `@Work Grove Py Module Wrapper - artifact_files` lists in the `@Grove - Primary` whose `@Concept` has a `@Folder` in the `@Staging Branch`, and runs `install_dependencies_py_script` and `check_a_grove_py_script` in the `@Work Grove`, each through `@Create a Grove Py Module Wrapper - run_py_script`. A `@Work Grove` already registered at that `@Folder` on that `@Work Grove - Branch` is finished, never replaced: each copy fills only what it lacks. Returns what `@Plant a Work Grove Py Script Wrapper - Returns` lists.
 
 With `trial`, plants a `@Trial Work Grove` on `trial_work_grove_branch`: it starts at the `HEAD` of the `@Grove` `root` is in, and each copy comes from there.
 

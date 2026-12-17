@@ -20,10 +20,6 @@ A short slug, since it becomes the `@Folder` `.worktrees/<name>/` in the `@Grove
 
 `.env`, and each `@Artifact` in the `@Grove - Primary` whose `@Concept` has a `@Folder` in the `@Staging Branch`. Which `@Artifact` exists is read from the `@Grove - Primary` `@Folder` on disk, and which `@Concept` has a `@Folder` from the `@Staging Branch` itself. Each is a copy, never a link, so removing the `@Work Grove` can reach nothing outside it.
 
-### Ledger
-
-The `@Sync Ledger Artifact` of the `@Work Grove` starts blank, in the shape of `@Sync Ledger File Template`. The one in the `@Grove - Primary` is never copied.
-
 ### Installs
 
 `@Install What Arrived` in the `@Work Grove`, with what `@Check a Grove` finds there reported as it reads. Data that git ignores is not copied, so each `@Cultivar` that keeps any starts fresh.

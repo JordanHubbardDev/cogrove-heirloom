@@ -13,7 +13,6 @@ _DEEP = "Cultivar/Instances/Kept/Subconcepts/" + "/".join(f"Level {n}" for n in 
 _FRESH = "Cultivar/Instances/Fresh"
 _NOTE = f"{_KEPT}/Artifacts/Note"
 _CARD = f"{_DEEP}/Artifacts/Card"
-_LEDGER = "Cultivar/Instances/Grove/Sync Ledger/Artifacts/Sync Ledger Artifact/Sync Ledger Artifact.mdai"
 
 
 def _git(*args: str, root: Path) -> str:
@@ -30,7 +29,6 @@ def _write(path: Path, *, text: str) -> None:
 def _copy_artifacts(*, grove: Path, work_grove: Path) -> None:
 	for artifact in (_NOTE, _CARD):
 		shutil.copytree(grove / artifact, work_grove / artifact)
-	_write(work_grove / _LEDGER, text="# Sync Ledger Artifact\n")
 
 
 @pytest.fixture
@@ -52,7 +50,6 @@ def grove(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 	_write(root / f"{_NOTE}/Note.mdai", text="# Note\n")
 	_write(root / f"{_NOTE}/Assets/inner.txt", text="inner")
 	_write(root / f"{_CARD}/Card.mdai", text="# Card\n")
-	_write(root / _LEDGER, text="# Sync Ledger Artifact\n\n---\n\n## Made Here\n\n### Kept\n\nHere.\n")
 	_git("worktree", "add", "-q", "-b", "work/alpha", ".worktrees/alpha", "staging", root=root)
 	_copy_artifacts(grove=root, work_grove=root / ".worktrees/alpha")
 	return root
@@ -81,7 +78,6 @@ def test_the_listing_names_each_artifact_that_differs(grove: Path) -> None:
 	(work_grove / f"{_NOTE}/Assets/inner.txt").write_text("INNER", encoding="utf-8")
 	_write(work_grove / f"{_KEPT}/Artifacts/Added/Added.mdai", text="# Added\n")
 	_write(grove / f"{_FRESH}/Artifacts/Behind/Behind.mdai", text="# Behind\n")
-	_write(work_grove / _LEDGER, text="# Sync Ledger Artifact\n\nChanged.\n")
 
 	listing = retire_a_work_grove_py_module.artifact_differences("alpha", root=grove)
 

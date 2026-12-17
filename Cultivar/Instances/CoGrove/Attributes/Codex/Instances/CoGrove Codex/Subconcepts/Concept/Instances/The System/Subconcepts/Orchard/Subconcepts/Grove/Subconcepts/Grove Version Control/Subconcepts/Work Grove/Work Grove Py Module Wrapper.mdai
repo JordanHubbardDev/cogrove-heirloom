@@ -181,16 +181,6 @@ bool
 
 ---
 
-## SYNC_LEDGER_ARTIFACT
-
-The name of the `@Sync Ledger Artifact` in the `@Grove - Primary` and in each `@Work Grove`, which no `@Workflow` of `@Work Grove` copies or compares between them.
-
-### Type
-
-str
-
----
-
 ## artifact_files
 
 Each file of each `@Artifact` on disk in `folder`, at any depth, as a path relative to `folder` with forward slashes, sorted. Which `@Artifact` exists is read from what git ignores in `folder`, so it works the same in the `@Grove - Primary` and in a `@Work Grove`.
