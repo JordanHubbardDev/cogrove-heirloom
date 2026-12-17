@@ -6,7 +6,7 @@ A `@DaySteward Connector Source` is an account that `@The User` connects through
 
 ## A Connector That Qualifies
 
-An account qualifies as a source once a connector of the `@Coding Agent Harness` can access it through the login of `@The User`. `@Coding Agent Harness - Connectors` defines a connector. `@Coding Agent Harness - Connectors - Turned On` explains where `@The User` signs in to enable one in their own account.
+An account qualifies as a source once a connector of the `@Coding Agent Harness` can access it through the login of `@The User`. `@Coding Agent Harness - Connectors` defines a connector. Signing in to the connector turns it on. `@Coding Agent Harness - Connectors - Turned On` explains where `@The User` signs in with their own account.
 
 ---
 
@@ -16,7 +16,7 @@ The source `@Artifact` stores one person's preferences and `@DaySteward Register
 
 ### Setting Up Declares It
 
-Setup adds each connector named in the source `@Artifact` to `@Grove Dependency Instance` unless already declared there. The declaration makes the connector available to everyone in the `@Grove`. `@The User` then enables the connector in their own account.
+Setup adds each connector named in the source `@Artifact` to `@Grove Dependency Instance` unless already declared there. The declaration makes the connector available to everyone in the `@Grove`. `@The User` then turns on the connector by signing in with their own account.
 
 ### Dropping Leaves It
 
