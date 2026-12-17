@@ -6,7 +6,7 @@ Create a private `@Remote Repository` for a `@Grove` on the account of `@The Use
 
 ## When It Runs
 
-If a `@Grove` has no `@Remote Repository`, `@Set Up a Grove` offers to create one. `@The User` can ask for one at any later time. Under `@Remote Repository - A Grove Has One`, a `@Grove` works just as well without one, so `@Create a Remote Repository` runs only on request.
+When a `@Grove` has no `@Remote Repository`, `@Set Up a Grove` offers to create one. `@The User` can also ask for a `@Remote Repository` at any later time. Under `@Remote Repository - A Grove Has One`, a `@Grove` works just as well without a `@Remote Repository`, so `@Create a Remote Repository` runs only on request.
 
 ---
 
@@ -46,7 +46,7 @@ If `gh` supplies no token on this `@Machine`, `@Create a Remote Repository` tell
 
 ### A Folder Without Its `@Main Branch` or `@Staging Branch`
 
-The new `@Remote Repository` needs both the `@Main Branch` and the `@Staging Branch`. `@Create a Remote Repository` names whichever the `@Grove` lacks.
+The new `@Remote Repository` needs both the `@Main Branch` and the `@Staging Branch`, so `@Create a Remote Repository` names whichever the `@Grove` lacks.
 
 ---
 
@@ -54,13 +54,13 @@ The new `@Remote Repository` needs both the `@Main Branch` and the `@Staging Bra
 
 `@Create a Remote Repository` always creates a private `@Remote Repository` on the account that owns the token. Only `@The User` decides whether to make it public and makes that change on GitHub.
 
-Unless `@The User` chooses another name, the `@Remote Repository` takes the hostname form of `@Grove - Name`. If the account already uses that name, `@Create a Remote Repository` returns GitHub's own refusal. It tries no other name because `@The User` would not expect a `@Remote Repository` under a name they never chose.
+Unless `@The User` chooses another name, the `@Remote Repository` takes the hostname form of `@Grove - Name`. If the account already uses the proposed name, `@Create a Remote Repository` returns GitHub's own refusal. `@Create a Remote Repository` tries no other name because `@The User` would not expect a `@Remote Repository` under a name they never chose.
 
 ---
 
 ## What the Remote Is Given
 
-`@Create a Remote Repository` adds the new `@Remote Repository` to the `@Grove` as `origin` and authenticates with the same token as `@Make a Landing`. It pushes the `@Main Branch` first so outside readers see it by default, then pushes the `@Staging Branch` and every `@Version Control - Tag` in the `@Grove`. No push is forced. Under `@Dev Branch - Private to One Clone`, the `@Dev Branch` is never pushed.
+`@Create a Remote Repository` adds the new `@Remote Repository` to the `@Grove` as `origin` and authenticates with the same token as `@Make a Landing`. The first push sends the `@Main Branch` so outside readers see it by default. Next, `@Create a Remote Repository` pushes the `@Staging Branch` and every `@Version Control - Tag` in the `@Grove`. No push is forced. Under `@Dev Branch - Private to One Clone`, the `@Dev Branch` is never pushed.
 
 Only during setup does `@Create a Remote Repository` push the entire `@Staging Branch` directly. The new `@Remote Repository` starts empty, and the work on the `@Staging Branch` already passed the `@Quality Gate` on the `@Machine` when it landed. Every subsequent `@Landing` goes through a `@Staging Pull Request`.
 
@@ -92,7 +92,7 @@ The `@Remote Quality Gate` runs on GitHub for each `@Staging Pull Request` and e
 
 ## A Run That Stops Halfway
 
-If a step fails after creation, the `@Remote Repository` stays in place. The result lists exactly which steps finished and which remain. A rerun completes only the remaining steps.
+If a step fails after creation, the `@Remote Repository` stays in place and the result lists exactly which steps finished and which remain. A rerun completes only the remaining steps.
 
 Only the `@Machine` that created the `@Remote Repository` recognizes an unfinished run. On another `@Machine`, `@Create a Remote Repository` refuses because the `@Grove` already has a `@Remote Repository`.
 
