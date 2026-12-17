@@ -31,7 +31,7 @@ Remove a `@Work Grove` only after the `@Staging Branch` contains its `@Landing` 
 
 ### Two `@Grove`s at Once
 
-`@Land a Work Grove` has completed the `@Landing` for this `@Work Grove`. This `@Workflow` reads the `@Work Grove` and writes to the `@Grove - Primary`. Specify the intended `@Folder` for each read, write and `@Command - Line`. Follow `@Work Grove Standard - Working Inside` when accessing the `@Work Grove`.
+`@Land a Work Grove` has completed the `@Landing` for this `@Work Grove`. This `@Workflow` reads the `@Work Grove` and writes to the `@Grove - Primary`, so specify the intended `@Folder` for each read, write and `@Command - Line`. Follow `@Work Grove Standard - Working Inside` when accessing the `@Work Grove`.
 
 ---
 
@@ -43,7 +43,7 @@ Run `@Bring Staging In Skill` in the `@Grove - Primary` before copying any `@Art
 
 ### Settle Each Difference
 
-Run `pycli -C <primary grove path> retire_a_work_grove_py_script <name> --list` to list each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary`. Read each available copy of every listed `@Artifact`. Resolve each difference according to `@Retire a Work Grove - Each Difference Is Settled`.
+Run `pycli -C <primary grove path> retire_a_work_grove_py_script <name> --list` to list each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary`. Read each available copy of every listed `@Artifact` and resolve each difference according to `@Retire a Work Grove - Each Difference Is Settled`.
 
 Once you have settled all the differences, run the listing again. Repeat until the listing shows nothing new.
 
@@ -55,7 +55,7 @@ From a shell outside the `@Work Grove`, run `pycli -C <primary grove path> retir
 
 ## Completeness Condition
 
-The `@Work Grove` and its `@Work Grove - Branch` are gone or `@The User` knows what prevented removal. The `@Grove - Primary` has every intended change to each `@Artifact`. Everything else in the `@Grove - Primary` remains untouched.
+The `@Work Grove` and its `@Work Grove - Branch` are gone or `@The User` knows what prevented removal. The `@Grove - Primary` has every intended change to each `@Artifact` and everything else in the `@Grove - Primary` remains untouched.
 
 ---
 

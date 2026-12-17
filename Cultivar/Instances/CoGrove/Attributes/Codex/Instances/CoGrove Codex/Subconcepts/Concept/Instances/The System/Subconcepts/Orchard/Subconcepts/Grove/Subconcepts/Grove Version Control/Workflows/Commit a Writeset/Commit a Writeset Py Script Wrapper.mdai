@@ -20,7 +20,7 @@ pycli commit_a_writeset_py_script
 
 #### Description
 
-Under `@Commit a Writeset - The Message`, the title may contain at most 72 characters. Leave a blank line between the title and any further text. Other formats are refused.
+Under `@Commit a Writeset - The Message`, use a title of at most 72 characters and leave a blank line before any further text. `@Commit a Writeset` refuses other formats.
 
 #### Required
 
@@ -32,7 +32,7 @@ str
 
 #### Description
 
-JSON array of the writeset files to commit, each a `@Grove - Path`. A folder is refused.
+Supply a JSON array with one `@Grove - Path` for each file in the writeset. `@Commit a Writeset` refuses folders.
 
 #### Required
 
@@ -46,7 +46,7 @@ json.loads
 
 The result `{"committed": <sha>}` gives the new commit's SHA, or the current `HEAD` SHA if every path already matches `HEAD` or is an `@Artifact`. A refusal or Git failure returns `{"error": <message>}` with exit 1. If a merge is open in the folder, `@Commit a Writeset` refuses before `@Version Control - Add` stages anything.
 
-For a writeset that includes an `@Artifact`, `artifact_history` lists the `paths` and one outcome. The `committed` key identifies the `@Artifact History` commit. A `@Work Grove` keeps no `@Artifact History`, so its outcome is `not_kept`. On failure, `artifact_history` includes `error` and the same error goes to stderr. The top-level `committed` value stands.
+For a writeset that includes an `@Artifact`, `artifact_history` lists the `paths` and one outcome. The `committed` key identifies the `@Artifact History` commit. A `@Work Grove` keeps no `@Artifact History`, so its outcome is `not_kept`. On failure, `artifact_history` includes `error` and the same error goes to stderr without affecting the top-level `committed` value.
 
 After the commit, `forbidden_words` lists each finding from `@Check for Forbidden Words` in the writeset, in the format returned by `@Check for Forbidden Words Py Module Wrapper - check_for_forbidden_words`. The result omits `forbidden_words` if there are no findings. If the check fails, the error goes to stderr and `committed` still stands.
 

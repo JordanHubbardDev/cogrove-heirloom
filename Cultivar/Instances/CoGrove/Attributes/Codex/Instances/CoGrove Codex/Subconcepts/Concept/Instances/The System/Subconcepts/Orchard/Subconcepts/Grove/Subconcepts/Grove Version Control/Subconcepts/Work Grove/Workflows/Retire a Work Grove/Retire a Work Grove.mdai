@@ -22,7 +22,7 @@ Removing a `@Work Grove` deletes everything in it, including each `@Artifact`. `
 
 The listing gives the path of each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary`. Each entry says whether the `@Artifact` exists only in the `@Grove - Primary`, exists only in the `@Work Grove` or differs between the two.
 
-The listing alone cannot settle a difference. If any `@Artifact` differs, `@Retire a Work Grove` refuses removal until the `@Agent` confirms that every difference in the current listing is settled. If the listing changes, the `@Agent` reads it again.
+The listing alone cannot settle a difference. When any `@Artifact` differs, `@Retire a Work Grove` refuses removal until the `@Agent` confirms that every difference in the current listing is settled. The `@Agent` reads the listing again whenever it changes.
 
 `@Retire a Work Grove Skill` uses the option to list differences without removing anything.
 
@@ -32,7 +32,7 @@ The listing alone cannot settle a difference. If any `@Artifact` differs, `@Reti
 
 When the `@Grove - Primary` already has the intended changes, the difference is settled. The `@Artifact` may have been edited or added there while work was underway. Planting may also have skipped the `@Artifact` because its `@Concept` was missing from the `@Staging Branch`.
 
-The closing `@Agent` brings changes from the `@Work Grove` into the `@Grove - Primary`. If the copies differ only by the intended changes, the `@Agent` replaces the copy in the `@Grove - Primary` with the one from the `@Work Grove`. If the copy in the `@Grove - Primary` has also changed, the `@Agent` applies the changes from the `@Work Grove` to that updated text.
+The closing `@Agent` brings changes from the `@Work Grove` into the `@Grove - Primary`. When the copies differ only by the intended changes, the `@Agent` replaces the copy in the `@Grove - Primary` with the one from the `@Work Grove`. If the copy in the `@Grove - Primary` has also changed, the `@Agent` applies the changes from the `@Work Grove` to that updated text.
 
 If it is unclear which copy contains the intended work, `@The User` decides.
 
@@ -52,7 +52,7 @@ Before deleting the `@Work Grove - Branch`, `@Retire a Work Grove` checks that t
 
 ## A Removal Git Cannot Finish
 
-If a process keeps a file open inside the `@Work Grove`, git unregisters the `@Work Grove` and deletes what it can. `@Retire a Work Grove` lists the remaining files and leaves them in place. Whoever has the files open closes them.
+If a process keeps a file open inside the `@Work Grove`, git unregisters the `@Work Grove` and deletes what it can. `@Retire a Work Grove` lists the remaining files and leaves them in place. Whoever has a remaining file open closes it.
 
 ---
 
