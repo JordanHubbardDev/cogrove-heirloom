@@ -18,14 +18,14 @@ The `@GroveHost Machine Entry Point - Address` determines who can reach the whol
 
 ### Each `@Grove` Declares What It Shows
 
-A declaration changes nothing by itself. `@Sync a GroveHost Machine Entry Point` applies every declaration in the `@Orchard` in one run.
+A declaration changes nothing by itself, but `@Sync a GroveHost Machine Entry Point` applies every declaration in the `@Orchard` in one run.
 
 #### `@GroveHost Site`
 
-A `@GroveHost Site` serves one folder directly from its `@Grove`. A file written there appears immediately, without waiting for a sync.
+A `@GroveHost Site` serves one folder directly from its `@Grove`, so a file written there appears immediately, without waiting for a sync.
 
 Anyone who can reach a `@GroveHost Site` can see it, unless its `@Grove` asks for a `@GroveHost Site - Password`.
 
 #### `@GroveHost Program`
 
-A `@Visitor` can only read the files in a folder. To accept input or work out an answer, a `@Grove` also declares a `@GroveHost Program`, a service of its own under the same name. `@GroveHost` keeps the service running. The `@Grove` decides how to handle each request.
+A `@Visitor` can only read the files in a folder. To accept input or work out an answer, a `@Grove` also declares a `@GroveHost Program`, a service of its own under the same name. `@GroveHost` keeps the service running while the `@Grove` decides how to handle each request.

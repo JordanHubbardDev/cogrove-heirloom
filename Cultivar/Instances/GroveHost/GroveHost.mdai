@@ -8,7 +8,7 @@
 
 ### Serves What a `@Grove` Declares
 
-Each `@Grove` decides exactly what to show. `@GroveHost` serves what the `@Grove` declares, regardless of how it was made.
+Each `@Grove` decides exactly what to show, and `@GroveHost` serves what the `@Grove` declares, regardless of how it was made.
 
 ### Secure
 
