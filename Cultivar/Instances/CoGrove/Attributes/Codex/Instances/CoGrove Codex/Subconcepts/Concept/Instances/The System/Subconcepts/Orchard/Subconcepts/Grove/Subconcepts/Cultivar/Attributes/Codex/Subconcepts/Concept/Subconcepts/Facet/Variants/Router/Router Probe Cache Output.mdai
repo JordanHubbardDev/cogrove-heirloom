@@ -8,29 +8,29 @@
 
 #### Explaining Something to a Reader
 
-`@Break it Down Skill` explains a subject to a reader who has none of the context around it, whether that is `@The User` or whoever will read a file. The explanation quotes the subject, shows it at work, and compares it to something the reader already has.
+`@Break it Down Skill` explains a subject to `@The User` or a file's reader without assuming any context. The explanation quotes the subject, shows it at work and compares it to something the reader already knows.
 
 #### Code That Needs an AI
 
-`@Dispatch an Agent` has an `@Agent` carry out a `@Skill` and gives the code its reply, with no API key to keep and no model to pick.
+Code uses `@Dispatch an Agent` to have an `@Agent` carry out a `@Skill` and return its reply. The caller has no API key to keep or model to pick.
 
 #### Trouble Nobody Would Think to Check For
 
-A `@Concept` that raises its trouble through `@Start a Session - Raised Problems` has it put before the `@Agent` at the start of each `@AI Session`, until the trouble is gone.
+When a `@Concept` raises a problem through `@Start a Session - Raised Problems`, the `@Agent` sees it at the start of each `@AI Session` until the problem is gone.
 
 ### `@CoGrove Router`
 
 #### Renaming a File, a `@Folder` or a `@Concept`
 
-Most names in a `@Grove` belong to a `@Concept`. `@Rename a Concept Skill Wrapper` has the new name reviewed, then gives it to everything that carries the old one, where `@Move Files` alone renames the one thing it is given.
+Most names in a `@Grove` belong to a `@Concept`. `@Rename a Concept Skill Wrapper` has the new name reviewed, then renames everything that carries the old name. `@Move Files` alone renames only the file or `@Folder` you specify.
 
 #### Renaming a `@Grove`
 
-The `@Machine`, and at times another `@Grove`, knows a `@Grove` by the path of its `@Folder`. `@Rename a Grove Skill Wrapper` finds what does before the `@Folder` is renamed, so that nothing goes quiet afterward.
+The `@Machine` and sometimes another `@Grove` rely on the path to a `@Grove`'s `@Folder`. Before renaming the `@Folder`, `@Rename a Grove Skill Wrapper` finds everything that relies on that path so nothing silently stops working.
 
 #### Suggesting a Name, or Taking One Up
 
-`@Review a Concept Name Skill Wrapper` reads a name the way someone does who has never opened what it names, and holds it to what its words already mean in `@The System`. Whoever thought of the name, or was told what it is for, can no longer read it that way.
+`@Review a Concept Name Skill Wrapper` tests what a name tells a first-time reader and whether its words mean the same thing elsewhere in `@The System`. Anyone who proposed the name or already knows what it stands for can no longer read it that way.
 
 #### Writing or Changing a `@Skill`
 
@@ -38,21 +38,21 @@ The `@Machine`, and at times another `@Grove`, knows a `@Grove` by the path of i
 
 #### Finding a File of the `@Grove` From Python
 
-`@Concept Py Module Wrapper - Concept` gives the path of a file from the name of its `@Concept`, and `@System Probe Py Module Wrapper - probe_system` gives every file of one kind, such as each `@Skill`. Both still find a file that has moved, where a path written into the code breaks and no rename mends it.
+`@Concept Py Module Wrapper - Concept` finds a file's path by the name of its `@Concept`. `@System Probe Py Module Wrapper - probe_system` finds all files of one kind, such as every `@Skill`. Both still find a file after it moves. A path written directly into the code breaks when the file moves, and no rename updates it.
 
 #### Installing a Package
 
-`@Install Dependencies` installs what each `@Dependency` declares, in every `@Grove` its `@Cultivar` goes to. A package that `pip` or `npm` installed without a declaration is lost when `.venv` or `package.json` is next rebuilt.
+In every `@Grove` that includes a `@Cultivar`, `@Install Dependencies` installs the packages declared in its `@Dependency`. An undeclared package installed with `pip` or `npm` disappears the next time `.venv` or `package.json` is rebuilt.
 
 #### Keeping a Setting of `@The User`
 
-An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of every commit, with each version there to go back to, and `@Set Up a Grove` asks for it in a `@Grove` that has none. `@Env File` keeps a secret.
+An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of every commit. `@The User` can return to any earlier version. If a `@Grove` lacks the `@Artifact`, `@Set Up a Grove` asks for it. `@Env File` keeps secrets.
 
 ### `@DaySteward Router`
 
 #### Telling `@The User` Something From Code
 
-A `@DaySteward Alert` tells `@The User` on their desktop, and a click on it can open `@AI Chat` with a prompt already filled in.
+A `@DaySteward Alert` notifies `@The User` on their desktop. Clicking the alert can open `@AI Chat` with a prompt already filled in.
 
 #### Reminding `@The User` Later
 
@@ -60,11 +60,11 @@ A `@DaySteward Alert` tells `@The User` on their desktop, and a click on it can 
 
 #### Coming Across a Date `@The User` Should Keep
 
-`@Insert a DaySteward Event` puts the date on `@DaySteward Calendar`, which also keeps whether `@The User` is going.
+`@Insert a DaySteward Event` adds the date to `@DaySteward Calendar`, which also tracks whether `@The User` is going.
 
 #### A `@Cultivar` That Brings In Messages or Events of Its Own
 
-A `@DaySteward Cultivar Source` puts them beside what reaches `@The User` from everywhere else.
+A `@DaySteward Cultivar Source` brings messages or events from a `@Cultivar` together with those `@The User` receives elsewhere.
 
 ### `@GroveHost Router`
 
@@ -80,23 +80,23 @@ A `@GroveHost Site - Password` protects the whole `@GroveHost Site` and any `@Gr
 
 #### Cleaning Up or Shortening a File
 
-`@Editor Tool Skill Wrapper` cuts each statement the file can do without, and moves what belongs in another file there. What stays keeps its full length, so a shorter file is as easy to read as it was.
+`@Editor Tool Skill Wrapper` cuts unnecessary statements and moves misplaced material to the file where it belongs. The remaining statements keep their full length so the shorter file stays as easy to read.
 
 #### Making a File Read Better
 
-`@Review Prose in a File Skill Wrapper` rewrites the wording and keeps what the file means. An `@Mdai Heading` it rewords is followed in each file that names it.
+`@Review Prose in a File Skill Wrapper` improves the wording without changing the meaning. Each time it rewords an `@Mdai Heading`, it updates every file that names the `@Mdai Heading`.
 
 ### `@Local Cron Router`
 
 #### Something That Will Need Running Again
 
-A `@Cron Schedule` beside any `@Concept` fires a `@Py Script` on a cadence, and the runs missed while the `@Machine` slept come together as one late run.
+A `@Cron Schedule` beside any `@Concept` sets how often a `@Py Script` runs. One late run makes up for all the runs missed while the `@Machine` slept.
 
 ### `@LocalDb Router`
 
 #### Keeping Data to Look Up Later
 
-A `@LocalDb Table` gives a `@Concept` a `@Database Table` of its own, and `@LocalDb Records` reads and writes it, with no SQL to write.
+A `@Concept` declares its own `@Database Table` in a `@LocalDb Table`. With `@LocalDb Records`, you can read and write the data without writing SQL.
 
 #### Seeing What a `@Database Table` Holds
 
@@ -106,15 +106,15 @@ A `@LocalDb Table` gives a `@Concept` a `@Database Table` of its own, and `@Loca
 
 #### Asking git Something From Code
 
-`@Version Control Py Module Wrapper` already asks git what code tends to need, such as which files are uncommitted or whether a merge would conflict, and each path comes back whole, however many spaces it holds.
+`@Version Control Py Module Wrapper` answers common questions about git, such as which files are uncommitted or whether a merge would conflict. It returns each path intact, even when the path contains spaces.
 
 #### Reaching the `@Operating System` From Code
 
-An `@Operating System - Job`, such as showing a notification or keeping a program running, takes the same call on every `@Operating System`, and says so where it could not be done.
+Code can request an `@Operating System - Job`, such as showing a notification or keeping a program running, with the same call on every `@Operating System`. The result tells the caller if the job could not be done.
 
 #### Something on a Server
 
-The `@Artifact` of `@Remote Machine` says how to get in to a server of `@The User`, and what is already there. `@Set Up a Remote Machine` opens a way in where there is none, and puts the `@Grove` there if `@The User` wants it.
+The `@Artifact` for a `@Remote Machine` tells you how to connect to a server belonging to `@The User` and what the server already hosts. `@Set Up a Remote Machine` sets up access if needed and deploys the `@Grove` only if `@The User` wants it.
 
 #### Releasing or Deploying a `@Grove`
 
@@ -124,38 +124,38 @@ Where the `@Grove` runs on a server, `@Sync a Remote Machine` makes the `@Releas
 
 #### Reading or Writing an `@Mdai File` From Code
 
-`@Mdai File Py Module Wrapper` finds any part of the file by its `@Mdai Heading`, and writes a change back in `@Mdai File Standard - Canonical Form`, with no parsing to write. In TypeScript, `@Mdai Heading Ts Module Wrapper` finds the parts.
+In Python, `@Mdai File Py Module Wrapper` finds any part of a file by its `@Mdai Heading` and writes changes in `@Mdai File Standard - Canonical Form`. In TypeScript, `@Mdai Heading Ts Module Wrapper` finds the same parts. Neither requires you to write a parser.
 
 #### A File That Would Repeat Most of Another
 
-An `@Amendment` holds only what differs, and a later change to the file it stands on reaches it too.
+An `@Amendment` contains only the differences from a base file. It inherits later changes to the base file.
 
 #### Rewording an `@Mdai Heading`
 
-`@Mdai Linter` gives the file and line of each `@Concept Reference` that still has the old wording.
+`@Mdai Linter` lists the file and line of each `@Concept Reference` that still uses the old wording.
 
 ### `@Py Router`
 
 #### Something to Run From the Terminal
 
-A `@Py Script` beside any `@Concept` runs through `pycli` from anywhere in the `@Grove` as soon as it has a `@Py Script Wrapper`. Its arguments and its `--help` are read from that `@Py Script Wrapper`, with no parser to write.
+Once a `@Py Script` beside any `@Concept` has a `@Py Script Wrapper`, `pycli` can run it from anywhere in the `@Grove`. The `@Py Script Wrapper` defines the arguments and supplies `--help`, so there's no parser to write.
 
 #### Writing a Secret to a File From Python
 
-`@Py Lib Py Module Wrapper - write_closed` writes a file that only its owner can read, and closes it to everyone else before the secret is in it.
+Before writing the secret, `@Py Lib Py Module Wrapper - write_closed` sets the file's permissions so only its owner can read it.
 
 ### `@Ts Router`
 
 #### Getting Something From Python in TypeScript
 
-`@Pycli Invoke` runs a `@Py Script` and returns its JSON already parsed, with no process to spawn, and throws one typed error however the run fails.
+`@Pycli Invoke` starts the process for the caller, runs a `@Py Script` and returns its parsed JSON. Every failure raises the same type of error.
 
 ### `@Web Builder Router`
 
 #### Making a Web Page
 
-`@Create a Web Builder Site` starts a page from HTML, CSS and JavaScript that are already written, with no build step. The page can show what the `@Grove` holds at the moment it is opened, so nobody has to make it again when the `@Grove` changes.
+`@Create a Web Builder Site` starts with ready-made HTML, CSS and JavaScript. The page needs no build step. It can show current information from the `@Grove` each time it opens, so nobody has to remake the page when the `@Grove` changes.
 
 #### Adding a Web Endpoint
 
-`@Web Builder Site - Routes` makes an endpoint out of one `@Function`, with no server to write. `@Web Builder Route Server` already limits how much a `@Visitor` can send, and how often.
+With `@Web Builder Site - Routes`, one `@Function` defines an endpoint. You do not have to write a server. `@Web Builder Route Server` already limits how much a `@Visitor` can send and how often.
