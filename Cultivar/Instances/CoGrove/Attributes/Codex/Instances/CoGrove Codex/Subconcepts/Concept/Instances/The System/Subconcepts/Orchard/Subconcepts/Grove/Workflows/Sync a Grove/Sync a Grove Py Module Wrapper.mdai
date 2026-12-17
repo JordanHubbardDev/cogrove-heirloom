@@ -12,11 +12,11 @@ import sync_a_grove_py_module
 
 ## sync_a_grove
 
-`@Sync a Grove` merges the current commit from `source` into the current `@Version Control Branch` of the `@Grove` at `folder`. Before reading the source, `sync_a_grove` refuses if the folder belongs to an `@Heirloom` or has no source. It also refuses if the source is the `@Heirloom` and both the `@Grove` and the `@Heirloom` have the same `origin`. What this file says about the `@Heirloom` applies to whichever source the call reads.
+`@Sync a Grove` merges the current commit from `source` into the current `@Version Control Branch` of the `@Grove` at `folder`. Before reading the source, `sync_a_grove` refuses to sync a folder that belongs to an `@Heirloom` or has no source. When the source is the `@Heirloom`, `sync_a_grove` also refuses to proceed if the `@Grove` and the `@Heirloom` share an `origin`. What this file says about the `@Heirloom` applies to whichever source the call reads.
 
-`sync_a_grove` takes the folder's merge lock through `@Grove Version Control Py Module Wrapper - merge_turn` and reads the source commit with `git ls-remote`. If the folder lacks that commit, `sync_a_grove` fetches it by path or link with `git fetch --no-tags --no-write-fetch-head`. The fetch names no remote and writes no ref.
+`sync_a_grove` takes the folder's merge lock through `@Grove Version Control Py Module Wrapper - merge_turn` and reads the source commit with `git ls-remote`. If the folder lacks the source commit, `sync_a_grove` fetches it by path or link with `git fetch --no-tags --no-write-fetch-head`, without naming a remote or writing a ref.
 
-If the current `@Version Control Branch` shares no commit with the `@Heirloom`, `sync_a_grove` returns `no_shared_history`. Otherwise, `@Grove Version Control Py Module Wrapper - merge_in` handles the merge. `@Sync Probe Caches Py Module Wrapper - generated_paths` identifies the generated files. The folder's own entry file runs `sync_probe_caches_py_script` to regenerate them. Once the merge concludes, `@Install What Arrived Py Module Wrapper - install_after_merge` runs each step in the folder.
+If the current `@Version Control Branch` shares no commit with the `@Heirloom`, `sync_a_grove` returns `no_shared_history`. Otherwise, `@Grove Version Control Py Module Wrapper - merge_in` handles the merge. The folder's own entry file runs `sync_probe_caches_py_script` to regenerate the files `@Sync Probe Caches Py Module Wrapper - generated_paths` identifies. Once the merge concludes, `@Install What Arrived Py Module Wrapper - install_after_merge` runs each step in the folder.
 
 ### Use
 
@@ -77,7 +77,7 @@ False
 
 ##### Description
 
-`run_in_grove(<name>, root=<folder>, args=<words>)` runs the folder's own `@Py Script` there. It returns the output of the `@Py Script` as a dict and raises `RuntimeError` if the `@Py Script` fails. Defaults to `@Create a Grove Py Module Wrapper - run_py_script`.
+`run_in_grove(<name>, root=<folder>, args=<words>)` runs the folder's own `@Py Script` there and returns its output as a dict. If the `@Py Script` fails, `run_in_grove` raises `RuntimeError`. The default is `@Create a Grove Py Module Wrapper - run_py_script`.
 
 ##### Type
 
@@ -97,7 +97,7 @@ dict
 
 ### Raises
 
-Raises `ValueError` if `folder` is not the `@Folder - Root` of a `@Grove`. Raises `RuntimeError` if the source cannot be read, has no commit or a Git step fails. If the call opened a merge, it first tries to abort that merge and says whether the abort succeeded.
+`sync_a_grove` raises `ValueError` if `folder` is not the `@Folder - Root` of a `@Grove`. `sync_a_grove` raises `RuntimeError` if the source cannot be read, the source has no commit or a git step fails. Before raising the error, `sync_a_grove` tries to abort any merge it opened and says whether the abort succeeded.
 
 ---
 
@@ -160,11 +160,11 @@ As `sync_a_grove`.
 
 ## join_histories
 
-When the current `@Version Control Branch` of the `@Grove` at `folder` shares no commit with the `@Heirloom`, join their histories at the commit the `@Grove` was planted from. Under `@Sync a Grove - A Grove Planted Before History Was Kept - The Join`, `join_histories` uses `git commit-tree` to make one commit with the current tree. Its parents are the previous commit on the `@Version Control Branch` and `planted_from`, in that order.
+When the current `@Version Control Branch` of the `@Grove` at `folder` shares no commit with the `@Heirloom`, join their histories at the commit the `@Grove` was planted from. Under `@Sync a Grove - A Grove Planted Before History Was Kept - The Join`, `join_histories` uses `git commit-tree` to make one commit with the current tree. The parents of the join commit are the previous commit on the `@Version Control Branch` and `planted_from`, in that order.
 
 `join_histories` moves the `@Version Control Branch` to the new commit only if it still points to the commit read at the start. The join changes no file in the commit or on disk and leaves the index untouched.
 
-If the histories already share a commit, `join_histories` returns `shares_history`. Otherwise, `join_histories` returns `not_planted_from` unless the history of the `@Heirloom` includes `planted_from` and at least one first commit on the current `@Version Control Branch` contains exactly the files of `planted_from`. The join takes the folder's merge lock and merges nothing else.
+If the histories already share a commit, `join_histories` returns `shares_history`. For unrelated histories, `join_histories` checks that `planted_from` belongs to the history of the `@Heirloom`. The files in `planted_from` must also match those of at least one first commit on the current `@Version Control Branch` exactly. If either check fails, `join_histories` returns `not_planted_from`. The join takes the folder's merge lock and merges nothing else.
 
 ### Use
 
@@ -287,7 +287,7 @@ dict
 
 ### Raises
 
-`ValueError` as `sync_a_grove`. `RuntimeError` when no merge is open, or a git step fails.
+`conclude_sync` raises `ValueError` for the same reason as `sync_a_grove` and `RuntimeError` when no merge is open or a git step fails.
 
 ---
 
@@ -329,4 +329,4 @@ dict
 
 ### Raises
 
-`ValueError` as `sync_a_grove`. `RuntimeError` when no merge is open, or git refuses the abort.
+`abort_sync` raises `ValueError` for the same reason as `sync_a_grove` and `RuntimeError` when no merge is open or git refuses the abort.

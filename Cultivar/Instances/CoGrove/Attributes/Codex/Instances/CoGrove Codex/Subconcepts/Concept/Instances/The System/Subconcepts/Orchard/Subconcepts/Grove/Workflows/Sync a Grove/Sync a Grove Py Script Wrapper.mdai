@@ -17,7 +17,7 @@ pycli sync_a_grove_py_script
 	[--planted-from <commit>]
 ```
 
-Pass at most one of `--preview`, `--open`, `--conclude`, `--abort` and `--planted-from`. Without any of these flags, `@Sync a Grove Py Script` merges. You can use `--folder` with any of them. You can also use `--source` except with `--conclude` and `--abort`, which read the open merge.
+Pass at most one of `--preview`, `--open`, `--conclude`, `--abort` and `--planted-from`. By default, `@Sync a Grove Py Script` merges. Every operation accepts `--folder`, and all accept `--source` except `--conclude` and `--abort`, which read the open merge.
 
 `@Sync a Grove Py Script` reads the source without writing to it and uses the network only when the source is a link.
 
@@ -53,7 +53,7 @@ str
 
 #### Description
 
-Show what a sync would bring without merging, moving a `@Version Control Branch` or changing a file. If the folder lacks the `@Heirloom` commit, the preview fetches it into the `@Version Control Repository` of that `@Folder`. The fetch adds commits without adding a ref.
+Show what a sync would bring without merging, moving a `@Version Control Branch` or changing a file. If the folder lacks the `@Heirloom` commit, the preview fetches it into the `@Version Control Repository` of that `@Folder` without adding a ref.
 
 #### Type
 
@@ -115,9 +115,9 @@ For every other status, the result also includes `error` set to `reason`. Other 
 
 Every result includes `folder`, the target folder. Except for `heirloom` and `no_orchard`, results also include `version_control_branch` and `head`. The current `@Version Control Branch` appears in `version_control_branch`, which is null for a detached `HEAD`. The `head` field identifies the commit at the end of the run.
 
-Those results also include `source`, the folder or link, unless the run uses `--conclude` or `--abort`. After reading the `@Heirloom`, `@Sync a Grove Py Script` returns its current commit in `commit`. With `--conclude`, the incoming `commit` comes from the open merge itself.
+The `source` field names the source folder or link. The results for `heirloom`, `no_orchard`, `--conclude` and `--abort` omit `source`. After reading the `@Heirloom`, `@Sync a Grove Py Script` returns its current commit in `commit`. With `--conclude`, the incoming `commit` comes from the open merge itself.
 
-When a sync finds incoming work or concludes a merge, the result describes what is arriving. The newest commit shared by the current `@Version Control Branch` and the `@Heirloom - Channel` appears in `since`. That commit marks the last time the `@Grove` took in the `@Heirloom`. The `commits` and `files` fields count incoming commits and the files they changed. The `landings` list gives the `commit` and `title` of each incoming `@Landing`, newest first.
+When a sync finds incoming work or concludes a merge, the result describes what is arriving. The `since` field marks the last time the `@Grove` took in the `@Heirloom` by naming the newest commit the current `@Version Control Branch` and the `@Heirloom - Channel` share. The `commits` and `files` fields count incoming commits and the files they changed. The `landings` list gives the `commit` and `title` of each incoming `@Landing`, newest first.
 
 ---
 
@@ -129,7 +129,7 @@ When a sync finds incoming work or concludes a merge, the result describes what 
 
 #### Means
 
-The current `@Version Control Branch` already contains the `@Heirloom` commit. Nothing changed.
+Nothing changed because the current `@Version Control Branch` already contains the `@Heirloom` commit.
 
 ### behind
 
@@ -137,7 +137,7 @@ The current `@Version Control Branch` already contains the `@Heirloom` commit. N
 
 #### Means
 
-Only `--preview` returns `behind`. The `@Heirloom` has work missing from the current `@Version Control Branch`. Nothing was merged.
+Only `--preview` returns `behind`, which means the `@Heirloom` has work missing from the current `@Version Control Branch`. The preview merged nothing.
 
 #### Keys
 
@@ -149,7 +149,7 @@ The result includes `since`, `commits`, `files` and `landings`. The `fast_forwar
 
 #### Means
 
-The current `@Version Control Branch` now contains the `@Heirloom` commit. No merge is open. The `head` field identifies the new commit.
+The current `@Version Control Branch` now contains the `@Heirloom` commit and no merge is open. The `head` field identifies the new commit.
 
 #### Keys
 
@@ -159,7 +159,7 @@ The result describes what arrived under `### The Report`. The fields `fast_forwa
 
 #### Means
 
-The merge finished as in `brought_in`, but a step of `@Install What Arrived` failed or awaits an `@Agent`'s judgment. The changes stay in place.
+The merge finished as in `brought_in`. The changes stay in place even though a step of `@Install What Arrived` failed or awaits an `@Agent`'s judgment.
 
 #### Keys
 
@@ -225,13 +225,13 @@ The merge would overwrite an untracked file with a tracked file at the same path
 
 #### Keys
 
-`in_the_way`, each such path. `reason`.
+The result includes `reason` and an `in_the_way` list of paths that would be overwritten.
 
 ### busy
 
 #### Means
 
-Another run of `@Sync a Grove` or `@Bring Staging In` holds the merge lock for this folder. This run changed nothing.
+This run changed nothing because another run of `@Sync a Grove` or `@Bring Staging In` holds the merge lock for this folder.
 
 #### Keys
 
@@ -261,13 +261,13 @@ A file still contains a conflict marker, so `--conclude` leaves the merge open.
 
 #### Means
 
-The current `@Version Control Branch` shares no commit with the `@Heirloom`. This happens in a `@Grove` planted before `@Create a Grove - Steps - Source Commit`. Nothing was merged.
+Nothing was merged because the current `@Version Control Branch` shares no commit with the `@Heirloom`, as in a `@Grove` planted before `@Create a Grove - Steps - Source Commit`.
 
 #### Keys
 
 The `first_commits` list includes each first commit of the current `@Version Control Branch` with its ID in `commit` and its title in `name`.
 
-If a first commit's title names the commit the `@Grove` was planted from, `planted_from` gives its full ID only if that commit belongs to the history of the `@Heirloom` and contains exactly the same files as the first commit. Otherwise `planted_from` is null. When a commit is offered, `reason` explains how to run `@Sync a Grove Py Script Wrapper`.
+The `planted_from` field gives the full ID of a verified source commit named in a first commit's title. To verify the source commit, `@Sync a Grove Py Script` checks that it belongs to the history of the `@Heirloom` and contains exactly the same files as the first commit. Without a verified source commit, `planted_from` is null. When a commit is offered, `reason` explains how to run `@Sync a Grove Py Script Wrapper`.
 
 ### shares_history
 
@@ -303,7 +303,7 @@ The folder is the `@Heirloom` of the `@Orchard`, or a `@Work Grove` of that `@He
 
 #### Means
 
-The target `@Grove` is outside any `@Orchard`, so it has no `@Heirloom` to read. Git also has no `upstream` for this `@Grove`. Nothing changed.
+The target `@Grove` is outside any `@Orchard`, so it has no `@Heirloom` to read. Git has no `upstream` for this `@Grove` either, and nothing changed.
 
 #### Keys
 
@@ -313,7 +313,7 @@ The target `@Grove` is outside any `@Orchard`, so it has no `@Heirloom` to read.
 
 #### Means
 
-The source is the `@Heirloom`, and `origin` points to the same `@Remote Repository` in both the `@Grove` and the `@Heirloom`. The `@Grove` is a clone of that `@Remote Repository`. It was never planted from the `@Heirloom`. The comparison ignores sign-in details, the protocol and a trailing `.git`. Nothing changed.
+The source is the `@Heirloom`, and `origin` points to the same `@Remote Repository` in both the `@Grove` and the `@Heirloom`. The `@Grove` is a clone of the `@Remote Repository` and was never planted from the `@Heirloom`. The comparison ignores sign-in details, the protocol and a trailing `.git`. Nothing changed.
 
 #### Keys
 
