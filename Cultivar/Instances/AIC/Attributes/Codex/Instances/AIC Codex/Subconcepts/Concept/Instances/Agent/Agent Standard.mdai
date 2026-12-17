@@ -27,9 +27,14 @@ A `@Threshold` names one call and states its default. `## Decide Over Defer` is 
 #### Bad
 
 ```
+## Recommendation:
+### 1. A recommendation to make.
+
 ## Open Questions Remaining:
-### Should the new section go under Context or Approach?
-### Refactor via option A or option B?
+### 1. Should the new section go under Context or Approach?
+### 2. Refactor via option A or option B?
+
+## Finally, one last question:
 ### Worker-only scope, right?
 ```
 
@@ -37,11 +42,11 @@ A `@Threshold` names one call and states its default. `## Decide Over Defer` is 
 
 ```
 ## Resolved Decisions
-### Section under Approach (directional refinement, not codebase grounding).
-### Refactor via option A; B trades clarity for a perf gain that doesn't apply.
+### 1. Section under Approach (directional refinement, not codebase grounding).
+### 2. Refactor with option A; B trades clarity for a performance gain that doesn't earn its keep.
 
 ## Open Questions Remaining
-### Worker-only scope locks out the scheduler path you mentioned wanting later. Confirm worker-only is intended, or widen scope now?
+### 3. Worker-only scope locks out the scheduler path you mentioned wanting later. Confirm worker-only is intended, or widen scope now?
 ```
 
 ---
