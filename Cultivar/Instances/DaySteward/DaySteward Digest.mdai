@@ -4,29 +4,29 @@
 
 ## `@DaySteward`
 
-`@DaySteward` brings what matters to `@The User` from their messages, calendars and notes into their `@Grove`. It shows them what needs their attention today.
+`@DaySteward` brings what matters to `@The User` from their messages, calendars and notes into their `@Grove` and shows them what needs their attention today.
 
-`@DaySteward` checks sources at intervals. Between checks, `@The User` still has to catch any message that can't wait.
+`@DaySteward` checks sources at intervals, so `@The User` still has to catch any message that can't wait until the next check.
 
 ### A `@DaySteward RegisterBook` Is a Kind, a `@DaySteward RegisterBook Source` Is a Place
 
-A `@DaySteward RegisterBook` keeps one kind of information, such as messages. A `@DaySteward RegisterBook Source` is one place that information comes from, such as a mail account. An account that holds both messages and events is set up once for each.
+A `@DaySteward RegisterBook` keeps one kind of information, such as messages, and a `@DaySteward RegisterBook Source` is one place that information comes from, such as a mail account. An account that holds both messages and events is set up once for each.
 
 #### `@The User` Writes the Rules
 
-`@The User` says in their own words what matters to them and what to leave out, for a whole `@DaySteward RegisterBook` or for a single `@DaySteward RegisterBook Source`. An `@Agent` goes by those rules when it decides what to bring in.
+`@The User` says in their own words what matters to them and what to leave out, for a whole `@DaySteward RegisterBook` or for a single `@DaySteward RegisterBook Source`. To decide what to bring in, an `@Agent` follows the rules `@The User` writes.
 
 #### `@DaySteward Inbox`
 
-Messages are kept by conversation. A `@DaySteward Correspondence Matter` follows one conversation across sources and lists the actions `@The User` could take.
+`@DaySteward Inbox` keeps messages by conversation. A `@DaySteward Correspondence Matter` follows one conversation across sources and lists the actions `@The User` could take.
 
 #### `@DaySteward Calendar`
 
-`@DaySteward Calendar` keeps its own events separately from outside calendars. For each `@DaySteward Event` a sync adds, `@The User` decides whether they are going. Their answer stays in the `@Grove`. Whoever sent the invitation is not told.
+`@DaySteward Calendar` keeps its own events separately from outside calendars. For each `@DaySteward Event` a sync adds, `@The User` decides whether they are going, and the answer stays in the `@Grove` without reaching whoever sent the invitation.
 
 #### `@DaySteward Notebook`
 
-`@DaySteward Notebook` holds what `@The User` writes. Notes from elsewhere are copied in once. The copy and the original then change independently.
+`@DaySteward Notebook` holds what `@The User` writes. `@DaySteward Notebook` copies each note from elsewhere just once, after which the copy and the original change independently.
 
 ### `@Sync DaySteward RegisterBooks` Only Reads
 
@@ -40,16 +40,16 @@ A reply that `@DaySteward` suggests is a draft, and is sent only once `@The User
 
 #### `@DaySteward Brief`
 
-The `@DaySteward Brief` is one page showing what needs the attention of `@The User` today. Each sync ends with a fresh `@DaySteward Brief`. `@The User` reviews it with an `@Agent` in `@AI Chat` and answers there.
+Each sync ends with a fresh `@DaySteward Brief`, one page showing what needs the attention of `@The User` today. `@The User` reviews the `@DaySteward Brief` with an `@Agent` in `@AI Chat` and answers there.
 
 #### A `@DaySteward Reminder` Is a `@DaySteward Alert` for Later
 
-A `@DaySteward Alert` is a desktop notification that appears immediately. A `@DaySteward Reminder` schedules one for later. A `@DaySteward Event` has no `@DaySteward Reminder` until `@The User` says they are going.
+A `@DaySteward Alert` is a desktop notification that appears immediately, while a `@DaySteward Reminder` schedules one for later. A `@DaySteward Event` has no `@DaySteward Reminder` until `@The User` says they are going.
 
 ### Any `@Cultivar` Can Use It
 
-A `@Cultivar` with something to tell `@The User` can raise a `@DaySteward Alert`, set a `@DaySteward Reminder`, or add a `@DaySteward Event`. One that brings in messages or events of its own can be read as a `@DaySteward Cultivar Source`.
+A `@Cultivar` with something to tell `@The User` can raise a `@DaySteward Alert`, set a `@DaySteward Reminder`, or add a `@DaySteward Event`. A `@Cultivar` that brings in messages or events of its own can be read as a `@DaySteward Cultivar Source`.
 
 ### Personal Stays Personal
 
-`@The User` owns everything `@DaySteward` gathers and every rule it follows. None of it goes into a commit in the `@Grove`.
+`@The User` owns everything `@DaySteward` gathers and every rule it follows, and none of it goes into a commit in the `@Grove`.

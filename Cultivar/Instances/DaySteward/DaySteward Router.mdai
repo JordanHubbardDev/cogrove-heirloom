@@ -4,7 +4,7 @@
 
 ## Telling `@The User` Something From Code
 
-A `@DaySteward Alert` notifies `@The User` on their desktop. Clicking the alert can open `@AI Chat` with a prompt already filled in.
+A `@DaySteward Alert` notifies `@The User` on their desktop and, when clicked, can open `@AI Chat` with a prompt already filled in.
 
 ---
 
