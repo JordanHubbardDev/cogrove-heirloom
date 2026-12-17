@@ -30,7 +30,7 @@ The `@Machine` and sometimes another `@Grove` rely on the path to a `@Grove`'s `
 
 #### Suggesting a Name, or Taking One Up
 
-`@Review a Concept Name Skill Wrapper` tests what a name tells a first-time reader and whether its words mean the same thing elsewhere in `@The System`. Anyone who proposed the name or already knows what it stands for can no longer read it that way.
+`@Review a Concept Name Skill Wrapper` tests what a name tells a first-time reader and whether its words mean the same thing elsewhere in `@The System`. Anyone who proposed a name or already knows what it stands for can no longer read it as a newcomer would.
 
 #### Writing or Changing a `@Skill`
 
@@ -38,7 +38,7 @@ The `@Machine` and sometimes another `@Grove` rely on the path to a `@Grove`'s `
 
 #### Finding a File of the `@Grove` From Python
 
-`@Concept Py Module Wrapper - Concept` finds a file's path by the name of its `@Concept`. `@System Probe Py Module Wrapper - probe_system` finds all files of one kind, such as every `@Skill`. Both still find a file after it moves. A path written directly into the code breaks when the file moves, and no rename updates it.
+`@Concept Py Module Wrapper - Concept` finds a file's path by the name of its `@Concept`, and `@System Probe Py Module Wrapper - probe_system` finds all files of one kind, such as every `@Skill`. You can still find a file by name or kind after it moves. A path written directly into the code breaks when the file moves, and no rename updates it.
 
 #### Installing a Package
 
@@ -46,13 +46,13 @@ In every `@Grove` that includes a `@Cultivar`, `@Install Dependencies` installs 
 
 #### Keeping a Setting of `@The User`
 
-An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of every commit. `@The User` can return to any earlier version. If a `@Grove` lacks the `@Artifact`, `@Set Up a Grove` asks for it. `@Env File` keeps secrets.
+An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of every commit. `@The User` can return to any earlier version of an `@Artifact`. If a `@Grove` lacks the `@Artifact`, `@Set Up a Grove` asks for it. `@Env File` keeps secrets.
 
 ### `@DaySteward Router`
 
 #### Telling `@The User` Something From Code
 
-A `@DaySteward Alert` notifies `@The User` on their desktop. Clicking the alert can open `@AI Chat` with a prompt already filled in.
+A `@DaySteward Alert` notifies `@The User` on their desktop and, when clicked, can open `@AI Chat` with a prompt already filled in.
 
 #### Reminding `@The User` Later
 
@@ -84,7 +84,7 @@ A `@GroveHost Site - Password` protects the whole `@GroveHost Site` and any `@Gr
 
 #### Making a File Read Better
 
-`@Review Prose in a File Skill Wrapper` improves the wording without changing the meaning. Each time it rewords an `@Mdai Heading`, it updates every file that names the `@Mdai Heading`.
+`@Review Prose in a File Skill Wrapper` improves the wording without changing the meaning and updates every file that names an `@Mdai Heading` it rewords.
 
 ### `@Local Cron Router`
 
@@ -96,11 +96,11 @@ A `@Cron Schedule` beside any `@Concept` sets how often a `@Py Script` runs. One
 
 #### Keeping Data to Look Up Later
 
-A `@Concept` declares its own `@Database Table` in a `@LocalDb Table`. With `@LocalDb Records`, you can read and write the data without writing SQL.
+A `@Concept` declares its own `@Database Table` in a `@LocalDb Table`. Use `@LocalDb Records` to read and write the data in a `@Database Table` without writing SQL.
 
 #### Seeing What a `@Database Table` Holds
 
-`@LocalDb Get List Py Script Wrapper` lists its rows from the terminal.
+`@LocalDb Get List Py Script Wrapper` lists the rows of a `@Database Table` from the terminal.
 
 ### `@MachineAI Router`
 
@@ -114,21 +114,21 @@ Code can request an `@Operating System - Job`, such as showing a notification or
 
 #### Something on a Server
 
-The `@Artifact` for a `@Remote Machine` tells you how to connect to a server belonging to `@The User` and what the server already hosts. `@Set Up a Remote Machine` sets up access if needed and deploys the `@Grove` only if `@The User` wants it.
+The `@Artifact` for a `@Remote Machine` tells you how to connect to a server belonging to `@The User` and what the server already hosts. `@Set Up a Remote Machine` sets up access when needed and deploys the `@Grove` only if `@The User` asks.
 
 #### Releasing or Deploying a `@Grove`
 
-Where the `@Grove` runs on a server, `@Sync a Remote Machine` makes the `@Release` and brings it there. `@Make a Release` alone leaves the server as it was.
+`@Sync a Remote Machine` updates the server copy of a `@Grove` to the latest commit on the `@Main Branch`. If `@The User` asks for a `@Release` or wants to deploy an unreleased `@Landing` from the `@Staging Branch`, the sync runs `@Make a Release` first. `@Make a Release` alone leaves the server as it was.
 
 ### `@Mdai Router`
 
 #### Reading or Writing an `@Mdai File` From Code
 
-In Python, `@Mdai File Py Module Wrapper` finds any part of a file by its `@Mdai Heading` and writes changes in `@Mdai File Standard - Canonical Form`. In TypeScript, `@Mdai Heading Ts Module Wrapper` finds the same parts. Neither requires you to write a parser.
+`@Mdai File Py Module Wrapper` in Python and `@Mdai Heading Ts Module Wrapper` in TypeScript both find any part of a file by its `@Mdai Heading` without requiring you to write a parser. In Python, `@Mdai File Py Module Wrapper` also writes changes in `@Mdai File Standard - Canonical Form`.
 
 #### A File That Would Repeat Most of Another
 
-An `@Amendment` contains only the differences from a base file. It inherits later changes to the base file.
+An `@Amendment` contains only the differences from a base file and inherits later changes to the base file.
 
 #### Rewording an `@Mdai Heading`
 
@@ -148,14 +148,14 @@ Before writing the secret, `@Py Lib Py Module Wrapper - write_closed` sets the f
 
 #### Getting Something From Python in TypeScript
 
-`@Pycli Invoke` starts the process for the caller, runs a `@Py Script` and returns its parsed JSON. Every failure raises the same type of error.
+`@Pycli Invoke` starts the process for the caller, runs a `@Py Script` and returns its parsed JSON. Every failure in `@Pycli Invoke` raises the same type of error.
 
 ### `@Web Builder Router`
 
 #### Making a Web Page
 
-`@Create a Web Builder Site` starts with ready-made HTML, CSS and JavaScript. The page needs no build step. It can show current information from the `@Grove` each time it opens, so nobody has to remake the page when the `@Grove` changes.
+`@Create a Web Builder Site` starts with ready-made HTML, CSS and JavaScript that need no build step. A page can show current information from the `@Grove` each time it opens, so nobody has to remake the page when the `@Grove` changes.
 
 #### Adding a Web Endpoint
 
-With `@Web Builder Site - Routes`, one `@Function` defines an endpoint. You do not have to write a server. `@Web Builder Route Server` already limits how much a `@Visitor` can send and how often.
+With `@Web Builder Site - Routes`, one `@Function` defines an endpoint without requiring you to write a server. `@Web Builder Route Server` already limits how much a `@Visitor` can send and how often.
