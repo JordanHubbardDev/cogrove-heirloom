@@ -1,6 +1,6 @@
 # One Home
 
-Every idea has one home; everywhere else names it. An `@Agent` acts on whichever copy it reads, and a change reaches only the copy that was edited.
+An `@Agent` may act on the first account of an idea it finds. Each idea has one home that settles what it means wherever it is used or explained.
 
 ---
 
@@ -8,49 +8,47 @@ Every idea has one home; everywhere else names it. An `@Agent` acts on whichever
 
 A program defines a `@Function` once and calls it by name. Prose does the same, and a `@Concept Reference` is the call.
 
-Writing for a person repeats on purpose, because a person reads once and forgets. An `@Agent` takes each copy as the truth and follows a name at no cost, so a second copy buys nothing and is one more thing to keep true.
+When several files give the same rule, a change reaches only the copy someone edits. An `@Agent` following a `@Concept Reference` reaches the rule as it stands today.
 
 The home is part of the idea. A rule filed under the wrong `@Concept`, or in a child when it holds for the parent, sits where nobody looks for it, and the next author writes it again.
 
-`@Facet Standard` is this `@AI Worldview Tenet` applied to the files of one `@Concept`, and it names the files that are allowed to say a thing again (`@Facet Standard - Hierarchy - Derived`). `@Earn the Complexity` says when an idea that repeats gets a home of its own.
+Finding a rule can take more work than applying it. A `@Digest` can bring the rule to the reader and explain how it applies. When the explanation and the rule disagree, the file that sets the rule settles the matter.
+
+`@Facet Standard` allows a file at `@Facet Standard - Hierarchy - Derived` to repeat what other files say. `@Earn the Complexity` says when an idea that repeats gets a home of its own.
 
 ---
 
 ## Test
 
-Were the idea to change, how many files would change with it? More than one, and it has more than one home.
+If two files disagree about an idea, can the reader tell which file settles the matter?
 
 ---
 
 ## Restated `@Example Block`
 
-Three files all narrate the same `@Workflow`.
+The `@<Loan Standard>` sets the lending period. The `@<Librarian>` tells each `@<Reader>` when to return the `@<Book>`.
 
 ### Bad
 
-Do not paraphrase one idea three ways. An edit to one doesn't sync the others; readers can't tell whether the three name the same `@Workflow` or three different ones.
+Do not set the lending period again in the instructions for the `@<Librarian>`. A change to the `@<Loan Standard>` could leave the `@<Librarian>` giving out the wrong date.
 
 ```
-File A: "The user registration process kicks off when a new user submits the signup form..."
-File B: "Member signup forms pass to the account creation flow once the email is verified..."
-File C: "Once the signup is complete, accounts are created via the auth backend..."
+Tell the `@<Reader>` to return the `@<Book>` three weeks from today.
 ```
 
 ### Good
 
-Use one canonical name; its home doc owns the Definition. Each `@Concept Reference` resolves to the same source of truth; edits propagate by reading the name.
+Use the lending period in the `@<Loan Standard>` to give the `@<Reader>` the due date.
 
 ```
-File A: "`@<User Registration Workflow>` kicks off when a new user submits the signup form..."
-File B: "`@<User Registration Workflow>` passes the verified signup to the auth backend..."
-File C: "Once `@<User Registration Workflow>` completes, accounts are written to the auth backend..."
+Give the `@<Reader>` the return date set by `@<Loan Standard> - <Due Date>`.
 ```
 
 ---
 
 ## Misplaced `@Example Block`
 
-How long a loan lasts holds for every `@<Book>`.
+The binding rule applies to every `@<Book>`.
 
 ### Bad
 
@@ -59,9 +57,9 @@ Do not file under one child what holds for each of them. The author of `@<Cookbo
 ```
 # <Novel> Standard
 
-## Loan
+## Binding
 
-A loan lasts three weeks.
+Each volume has a sewn binding.
 ```
 
 ### Good
@@ -71,7 +69,7 @@ File it where each reader who needs it will look.
 ```
 # <Book> Standard
 
-## Loan
+## Binding
 
-A loan lasts three weeks.
+Each volume has a sewn binding.
 ```

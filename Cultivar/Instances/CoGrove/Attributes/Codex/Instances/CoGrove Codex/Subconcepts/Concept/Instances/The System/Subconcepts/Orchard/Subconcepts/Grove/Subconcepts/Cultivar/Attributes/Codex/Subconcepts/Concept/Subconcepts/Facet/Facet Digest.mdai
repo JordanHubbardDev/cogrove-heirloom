@@ -180,9 +180,15 @@ Anything derived from anything else.
 
 #### `@Digest`
 
-A `@Digest` restates what `@The System` already says, for the work of its `@Concept`. When the two conflict, `@The System` wins.
+A `@Digest` brings together what a reader could work out from the sources of its `@Concept`. When a `@Digest` disagrees with a source, the source wins.
 
-Because a `@Digest` comes from summarizing the levels above it, an issue found in one can be put right without much thought.
+##### Rule or Explanation Threshold
+
+Would a capable professional familiar with the rest of `@The System` still need to be told which choice to make? A rule that settles the choice for everyone belongs in the `@Standard`. When the answer already follows from the rules and examples, a `@Digest` can explain it to a newcomer or remind an `@Agent`.
+
+###### `@Example Block`
+
+A librarian needs to know that a renewal adds three weeks to the current due date. The `@<Loan Standard>` sets that rule. The `@<Loan Digest>` can explain why a `@<Reader>` loses no time by renewing early.
 
 ##### A New Rule Moves
 

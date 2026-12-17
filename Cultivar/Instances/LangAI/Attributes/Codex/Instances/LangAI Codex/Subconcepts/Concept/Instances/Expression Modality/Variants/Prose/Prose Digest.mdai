@@ -232,13 +232,13 @@ Cut.
 
 ## Naming a `@Concept`
 
-LOOK FOR a `@Concept` left as its plain word, a short form of its name, a plural or a possessive. Maps to `@Prose Standard - Naming a Concept`.
+Look for a `@Concept` left as its plain word or a short form of its name. Under `@Prose Standard - Naming a Concept`, the writer also prefers the singular and avoids the possessive where the sentence reads just as well.
 
 ### Singular `@Example Block`
 
 #### Bad
 
-Do not pluralize a `@Concept Reference`. Pluralization is not a mechanical change. Different words can have different plural suffixes, even plural roots. Relying on pluralization makes it difficult to replace.
+Do not add a plural ending to a `@Concept Reference` when the singular reads just as well. A change of name can leave the wrong ending behind.
 
 ```
 Number all `@<Chapter>`s of the `@<Book>`.
@@ -247,7 +247,7 @@ Number all `@<Appendix>`s of the `@<Book>`.
 
 #### Good
 
-Reword to the singular.
+When the same instruction applies to every item, try "each" with the singular.
 
 ```
 Number each `@<Chapter>` of the `@<Book>`.
@@ -258,20 +258,20 @@ Number each `@<Appendix>` of the `@<Book>`.
 
 #### Bad
 
-Do not hang a possessive on a `@Concept Reference`.
+Do not add a possessive to a `@Concept Reference` when the sentence reads just as well without it.
 
 ```
 A `@<Book>`'s title fits on one line.
-It goes to print only on the `@<Editor>`'s word.
+A `@<Book>` goes to print only with the `@<Editor>`'s approval.
 ```
 
 #### Good
 
-Reword so the `@Concept Reference` ends the phrase.
+Try naming the owner after "of" or making the owner the subject.
 
 ```
 The title of a `@<Book>` fits on one line.
-It goes to print only on the word of the `@<Editor>`.
+A `@<Book>` goes to print only when the `@<Editor>` approves it.
 ```
 
 ### Plain Word `@Example Block`

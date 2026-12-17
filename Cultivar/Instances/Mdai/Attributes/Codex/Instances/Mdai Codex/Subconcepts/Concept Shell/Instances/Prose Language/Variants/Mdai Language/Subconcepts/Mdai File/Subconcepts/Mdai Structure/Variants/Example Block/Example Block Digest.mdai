@@ -1,0 +1,37 @@
+# Example Block Digest
+
+---
+
+## Showing Where a Correction Applies
+
+Choose a mistake a capable reader might overlook. When the mistake is too obvious, a reader can recognize the example and still miss the same mistake in their own work.
+
+Keep the facts of the example the same in `Bad` and `Good`. Change only what illustrates the point of the `@Example Block`, so the reader can tell what the correction accomplished.
+
+When a reader might apply the correction too widely, a second `@Example Block` can show a similar case worth leaving alone.
+
+### An Ambiguous Pronoun `@Example Block`
+
+The `@<Book>` needs an inspection before packing.
+
+#### Bad
+
+Do not leave the packer to guess what to inspect.
+
+```
+Before putting a `@<Book>` in its `@<Box>`, inspect it for damage.
+```
+
+#### Good
+
+Name the `@<Book>` where the packer needs to know what to inspect.
+
+```
+Inspect the `@<Book>` for damage before putting it in its `@<Box>`.
+```
+
+### A Pronoun With One Clear Meaning `@Example Block`
+
+```
+Before shelving a `@<Book>`, inspect it for damage.
+```
