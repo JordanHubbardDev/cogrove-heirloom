@@ -44,16 +44,6 @@ string
 
 The link the body of its alert opens, as JSON.
 
-### buttons
-
-#### type
-
-string
-
-#### description
-
-Each button of its alert, as JSON.
-
 ### event_key
 
 #### type

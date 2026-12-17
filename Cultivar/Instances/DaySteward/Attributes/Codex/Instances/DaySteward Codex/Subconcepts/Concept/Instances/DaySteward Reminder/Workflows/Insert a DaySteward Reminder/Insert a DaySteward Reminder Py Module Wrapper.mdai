@@ -75,7 +75,3 @@ The body of its alert. A reminder of an event that gives none says when the even
 #### opens
 
 The link the body of its alert opens, as `checked_alert` takes it.
-
-#### buttons
-
-Each button of its alert, as `checked_alert` takes it.
