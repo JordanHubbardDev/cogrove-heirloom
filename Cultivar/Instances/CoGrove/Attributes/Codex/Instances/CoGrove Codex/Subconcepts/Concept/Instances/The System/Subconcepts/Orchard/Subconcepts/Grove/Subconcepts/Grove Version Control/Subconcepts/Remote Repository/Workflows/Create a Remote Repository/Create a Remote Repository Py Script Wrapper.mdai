@@ -77,7 +77,7 @@ This run created the `@Remote Repository` and completed every step. The next `@L
 
 #### Means
 
-An earlier run created the `@Remote Repository` but stopped before setup finished. This run completed the remaining steps and marked each previously completed step `already`.
+This run finished setting up a `@Remote Repository` that an earlier run created. `@Create a Remote Repository` marks each step completed before this run as `already`.
 
 ### heirloom
 

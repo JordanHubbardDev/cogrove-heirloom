@@ -18,7 +18,7 @@ A `@Visitor` can open a `@Grove` by name in a browser and see what the `@Grove` 
 
 ## Production
 
-Each `@Grove` needs to declare what it shows only once, and `@The User` can rely on the `@Grove` to answer under its own name. If the `@Grove` does not answer, `@The User` can tell why. These promises hold for a folder of files and for a `@GroveHost Program`, for a `@Visitor` in a browser and for other software, on a `@Machine - Local` and on a `@Remote Machine`.
+A `@Grove` needs to declare what it shows only once, whether it serves a folder of files or runs a `@GroveHost Program`. On a `@Machine - Local` or a `@Remote Machine`, `@The User` can rely on the `@Grove` to answer under its own name. If the `@Grove` fails to answer a request from a `@Visitor` in a browser or from other software, `@The User` can tell why.
 
 A `@Grove` has its name from the day it is created. `@The User` decides whether anyone can open the `@Grove` or only the `@Visitor`s they choose. Everything the `@Grove` leaves undeclared stays out of reach, whatever else the `@Machine` holds. `@The User` sets up either kind of `@Orchard` with their `@Agent`, without technical help.
 

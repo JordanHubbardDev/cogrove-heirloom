@@ -52,4 +52,4 @@ A `@Release` does not reach a `@Remote Machine` automatically. `@Sync a Remote M
 
 Where a `@Release` cannot be made, nothing moves, and `@Make a Release` says why in plain words.
 
-`@Make a Release` tells `@The User` when the `@Main Branch` contains a commit missing from the `@Staging Branch` or the next numbered `@Version Control - Tag` points to such a commit. Neither condition should occur, and `@Make a Release` leaves both untouched because either repair would rewrite shared history.
+The `@Staging Branch` should contain every commit on the `@Main Branch` and any commit the next numbered `@Version Control - Tag` points to. `@Make a Release` tells `@The User` when the `@Staging Branch` lacks a required commit. Repairing the `@Main Branch` or the `@Version Control - Tag` would rewrite shared history, so `@Make a Release` leaves both alone.
