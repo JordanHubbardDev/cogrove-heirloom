@@ -16,10 +16,10 @@ Code can request an `@Operating System - Job`, such as showing a notification or
 
 ## Something on a Server
 
-The `@Artifact` for a `@Remote Machine` tells you how to connect to a server belonging to `@The User` and what the server already hosts. `@Set Up a Remote Machine` sets up access if needed and deploys the `@Grove` only if `@The User` wants it.
+The `@Artifact` for a `@Remote Machine` tells you how to connect to a server belonging to `@The User` and what the server already hosts. `@Set Up a Remote Machine` sets up access when needed and deploys the `@Grove` only if `@The User` asks.
 
 ---
 
 ## Releasing or Deploying a `@Grove`
 
-Where the `@Grove` runs on a server, `@Sync a Remote Machine` makes the `@Release` and brings it there. `@Make a Release` alone leaves the server as it was.
+`@Sync a Remote Machine` updates the server copy of a `@Grove` to the latest commit on the `@Main Branch`. If `@The User` asks for a `@Release` or wants to deploy an unreleased `@Landing` from the `@Staging Branch`, the sync runs `@Make a Release` first. `@Make a Release` alone leaves the server as it was.

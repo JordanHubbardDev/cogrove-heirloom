@@ -10,7 +10,7 @@ It covers what differs from one `@Machine` to the next, and what it takes to get
 
 ### A `@Machine` Can Be Any Computer
 
-A `@Machine` can be the computer `@The User` sits at or a server with nobody at it. A `@Grove` can run on either. When the distinction matters, the first is the `@Machine - Local` and the second is a `@Remote Machine`.
+A `@Machine` can be the computer `@The User` sits at or a server with nobody at it, and a `@Grove` can run on either. When the distinction matters, the first is the `@Machine - Local` and the second is a `@Remote Machine`.
 
 `@The System` takes a `@Machine` as it finds it. `@MachineAI` names each part that `@The System` works through, from a `@Folder` up to the `@Operating System`, and what the part does is left to the `@Machine`.
 
@@ -30,7 +30,7 @@ The `@IDE` is the editor `@The User` works in. `@IDE` names the one editor `@The
 
 ### `@Version Control` Is git, Whatever It Is Used For
 
-`@Version Control` describes how git and GitHub work in any project. `@Grove Version Control`, part of `@CoGrove`, describes how a `@Grove` uses them.
+`@Version Control` describes how git and GitHub work in any project, while `@Grove Version Control`, part of `@CoGrove`, describes how a `@Grove` uses them.
 
 ### `@Remote Machine`
 
@@ -40,8 +40,8 @@ A `@Remote Machine` is a server `@The User` can access and use for any purpose. 
 
 #### A `@Grove` There Runs What Was Released
 
-A `@Grove` on a `@Remote Machine` receives and runs only released work. All development happens elsewhere. The server copy keeps its own `@Artifact`s, secrets and data.
+A `@Grove` on a `@Remote Machine` receives and runs only released work, and all development happens elsewhere. The server copy keeps its own `@Artifact`s, secrets and data.
 
 #### A `@Release` Does Not Arrive by Itself
 
-Making a `@Release` changes nothing on a `@Remote Machine`. What runs there stays as it was until `@Sync a Remote Machine` brings the `@Release` over.
+Making a `@Release` changes nothing on a `@Remote Machine`. The server keeps running the same version until `@Sync a Remote Machine` brings the `@Release` over.
