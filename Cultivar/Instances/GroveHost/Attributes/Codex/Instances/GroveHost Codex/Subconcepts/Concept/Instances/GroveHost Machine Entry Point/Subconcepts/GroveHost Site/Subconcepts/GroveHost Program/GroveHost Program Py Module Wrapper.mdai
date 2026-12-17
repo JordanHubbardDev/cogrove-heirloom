@@ -12,7 +12,7 @@ import grovehost_program_py_module
 
 ## declared_grovehost_program
 
-What `grove` declares of its `@GroveHost Program`, as `{ "service", "arguments", "port" }`, read from its `@GroveHost Program Artifact` at the path that file has in this `@Grove`. `None` where the `@Grove` holds none, or a stub.
+Read the `@GroveHost Program Artifact` in `grove` at the same relative path as in this `@Grove`. Return the `@GroveHost Program` declaration as `{ "service", "arguments", "port" }`, or `None` if the file is missing or a stub.
 
 ### Use
 
@@ -46,13 +46,13 @@ dict | None
 
 ### Raises
 
-`ValueError` where the declaration cannot be read, where its service is no name `pycli` starts a service under, and where its port is no port from 1024 up. Its words open on `its` or `the`, to follow the name of a `@Grove`.
+Raises `ValueError` if the declaration cannot be read, the service name does not follow the `pycli` pattern `<name>_py_service` or the port is not a valid port number of at least 1024. The message starts with `its` or `the` so it can follow the name of a `@Grove`.
 
 ---
 
 ## write_declaration
 
-Write the `@GroveHost Program Artifact` of `grove`, at the path `declared_grovehost_program` reads it from, so that it declares `service`, each of `arguments` on a line of its own, and `port`. The file carries `@Mdai Linter Standard - No-Lint Directive - Concept Reference`, as `@GroveHost Program File Template` has it. Returns the path written.
+Write the `@GroveHost Program Artifact` in `grove` at the path `declared_grovehost_program` reads. The file lists `service`, each of the `arguments` on its own line and `port`. The file includes the `@Mdai Linter Standard - No-Lint Directive - Concept Reference` shown in the `@GroveHost Program File Template`. Return the path of the file.
 
 ### Use
 
@@ -85,7 +85,7 @@ Path
 
 ##### Description
 
-The `@Py Service` it runs, by its name on `pycli`.
+The `pycli` name of the `@Py Service` the `@Grove` runs.
 
 ##### Required
 
@@ -97,7 +97,7 @@ str
 
 ##### Description
 
-Each word the service is started with, in order. The port is left out.
+The startup arguments in order, without the port.
 
 ##### Required
 
@@ -125,13 +125,13 @@ Path
 
 ### Raises
 
-`ValueError` where its service is no name `pycli` starts a service under, in the words of `declared_grovehost_program`, and where an argument holds a line break. Nothing is written first.
+Raises `ValueError` before writing anything if the service name is invalid or an argument contains a line break. An invalid service name produces the same message as in `declared_grovehost_program`.
 
 ---
 
 ## service_kind
 
-The `@Operating System Service - Kind` of every `@GroveHost Program` of `orchard`: the `@Grove`'s own Python, on its `py_entry.py`.
+Return the `@Operating System Service - Kind` shared by all `@GroveHost Program`s in `orchard`. Each `@Grove` runs its `py_entry.py` with its own Python.
 
 ### Use
 
@@ -183,7 +183,7 @@ service_words(
 
 ##### Description
 
-As `declared_grovehost_program` returns it.
+The dictionary returned by `declared_grovehost_program`.
 
 ##### Positional
 

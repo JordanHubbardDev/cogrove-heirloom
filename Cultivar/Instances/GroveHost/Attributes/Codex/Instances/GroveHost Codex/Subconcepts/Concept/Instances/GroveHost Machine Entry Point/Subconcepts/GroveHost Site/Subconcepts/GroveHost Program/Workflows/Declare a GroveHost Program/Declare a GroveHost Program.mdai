@@ -1,6 +1,6 @@
 # Declare a GroveHost Program
 
-Write what one `@Grove` declares of its `@GroveHost Program`, and give it its port.
+Assign a port and write the `@GroveHost Program` declaration for one `@Grove`.
 
 ---
 
@@ -8,7 +8,7 @@ Write what one `@Grove` declares of its `@GroveHost Program`, and give it its po
 
 ### A Port of Its Own
 
-The port is one that no other `@Grove` of the `@Orchard` declares, and that nothing else on the `@Machine` listens on. A `@Grove` that already declares a port keeps it, where no other `@Grove` declares the same one.
+A `@Grove` keeps its declared port if no other `@Grove` in the `@Orchard` declares it. Otherwise, the `@Grove` gets a port that no other `@Grove` in the `@Orchard` declares and nothing on the `@Machine` listens on.
 
 ### Nothing Starts
 
