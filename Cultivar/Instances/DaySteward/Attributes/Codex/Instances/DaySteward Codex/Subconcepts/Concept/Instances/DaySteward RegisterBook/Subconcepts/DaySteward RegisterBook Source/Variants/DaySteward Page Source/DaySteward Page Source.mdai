@@ -6,22 +6,22 @@ A website whose pages list events.
 
 ## What It Feeds
 
-A place that publishes its events only on its website, as a list or a schedule. It feeds `@DaySteward Calendar` alone.
+A `@DaySteward Page Source` is for a place that publishes its events only on its website as a list or schedule. The source feeds only `@DaySteward Calendar`.
 
 ---
 
 ## Pages
 
-The `@Artifact` of a website holds the place, and each of its pages that lists events: an `@Mdai Heading` under the Pages of the `@Artifact`, named for what the page lists, with the page's address beneath.
+The website's `@Artifact` names the place and lists each page that shows events. Under Pages, each page has an `@Mdai Heading` named for what the page lists, with its address underneath.
 
 ---
 
 ## Reading
 
-Code fetches, and the `@Agent` reads. `@DaySteward Page Source Py Script` fetches each page to a file and answers with each path, since a page outgrows a `@Command - Line`. The `@Agent` reads each file whole, as fetched, and reads its events itself.
+A page can be too long for a `@Command - Line`, so `@DaySteward Page Source Py Script` saves each page to a file and returns the paths. The `@Agent` reads each file in full, exactly as fetched, and identifies the events itself.
 
 ---
 
 ## Limits
 
-A page whose JavaScript fetches its events afterward shows none to a plain fetch, and the `@Agent` finds no events in the file.
+If JavaScript fetches events after the page loads, the initial fetch misses them and the `@Agent` finds no events in the file.
