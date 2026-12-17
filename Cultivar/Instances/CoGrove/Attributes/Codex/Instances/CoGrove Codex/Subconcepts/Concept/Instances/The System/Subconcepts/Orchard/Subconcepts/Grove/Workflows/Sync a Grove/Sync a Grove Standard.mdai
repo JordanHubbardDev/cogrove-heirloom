@@ -4,40 +4,40 @@
 
 ## Both Sides Kept
 
-A file both sides changed keeps what `@The User` meant by their change, and takes the change of the `@Heirloom` wherever the two do not truly disagree.
+When both sides change a file, the result preserves what `@The User` intended and incorporates each compatible change from the `@Heirloom`.
 
 ### No True Disagreement
 
-The two changes are about different things, and only sit close together in the file. Or the `@Heirloom` fixed a slip in text `@The User` kept. Or the `@Heirloom` corrected text that `@The User` has since rewritten, so the correction has nothing left to apply to, and the new text is only checked against it.
+Two changes can sit close together in a file and concern different things. The `@Heirloom` may have fixed a mistake in text `@The User` kept. If `@The User` has since rewritten the passage the `@Heirloom` corrected, the correction no longer applies. The `@Agent` simply checks the new text against the correction.
 
-The file is written to hold both, and `@The User` is told what was done.
+The `@Agent` combines both changes in the file and tells `@The User` what changed.
 
 ### A True Disagreement
 
-Both changed the same rule, sentence or behavior to different ends, or taking the change of the `@Heirloom` would undo what `@The User` set out to do.
+A true disagreement arises when both sides changed the same rule, sentence or behavior to different ends, or when accepting the change from the `@Heirloom` would undo what `@The User` intended.
 
-Both readings are put before `@The User`, with what each would change for them and a recommendation, and they choose one or ask for a third. The side of the `@Grove` is never taken without a word, since they may prefer that of the `@Heirloom` once they see it.
+The `@Agent` explains both readings to `@The User`, describes the consequences of each and recommends one. `@The User` chooses one or asks for a third. The `@Agent` never silently favors the version in the `@Grove` because `@The User` may prefer the version in the `@Heirloom` once they see it.
 
 ---
 
 ## The `README.md`
 
-The `README.md` of a `@Grove` and that of the `@Heirloom` are different documents that share a path (`@Readme - Grove`, `@Readme - Heirloom`). That of the `@Grove` is kept whole, and `@The User` is told so. A change in that of the `@Heirloom` is raised only where it says something about `@The System` that theirs repeats and now has wrong.
+The `@Readme - Grove` and `@Readme - Heirloom` are different documents at the same path. The `@Agent` keeps the entire `README.md` of the `@Grove` and tells `@The User`. The `@Agent` mentions a change to the `README.md` of the `@Heirloom` only if the `@Grove` repeats the same claim about `@The System` and that claim is now wrong.
 
 ---
 
 ## The `@Grove Charter`
 
-The `@Grove Charter` of a `@Grove` and that of the `@Heirloom` share a path too, and each says what its own `@Grove` is for. That of the `@Grove` is kept whole. Where the `@Grove` has none, the one a sync brings is deleted.
+The `@Grove` and the `@Heirloom` keep their own `@Grove Charter` at the same path. Each describes the purpose of its own `@Grove`. The `@Agent` preserves the entire `@Grove Charter` of the `@Grove`. If the `@Grove` has no `@Grove Charter`, the `@Agent` deletes the one the sync brings in.
 
 ---
 
 ## A Small Sync
 
-A sync is small where its preview names no file in `conflicts` and no `@Cultivar` in `deleted_cultivars`, and brings a `@Landing` or two. Where it is unclear whether one is small, it is made in a `@Work Grove` (`@Sync a Grove - Better in a Work Grove`).
+A sync is small if the preview lists one or two `@Landing`s, no files in `conflicts` and no `@Cultivar` in `deleted_cultivars`. When in doubt, the `@Agent` uses a `@Work Grove` as described in `@Sync a Grove - Better in a Work Grove`.
 
 ---
 
 ## No Guessed Commit
 
-A `@Grove` planted before history was kept is joined only at a commit that `@Sync a Grove Py Script` has checked, offered by it or given by `@The User`. Joined at the wrong one, git takes each change the `@Heirloom` made before that commit for one the `@Grove` had already seen, and the sync leaves those changes out without a word.
+For a `@Grove` planted before history was kept, `@Sync a Grove Py Script` must verify the commit used to join the histories, whether `@Sync a Grove Py Script` suggested it or `@The User` supplied it. With the wrong commit, git treats every earlier change in the `@Heirloom` as one the `@Grove` already received. The sync silently skips those changes.
