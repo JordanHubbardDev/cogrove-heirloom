@@ -50,7 +50,7 @@ When a `@Grove` runs a `@GroveHost Program`, the `@GroveHost Site` does not show
 
 ## Hostname
 
-The `@GroveHost Site - Hostname` combines the `@Concept - Url Name` of the `@Grove` with the `@GroveHost Machine Entry Point - Address` of the `@Orchard`. `My Grove` becomes `my-grove` and opens at `my-grove.localhost` or `my-grove.<domain>`, depending on the address. The bare domain belongs to no `@Grove`.
+The `@GroveHost Site - Hostname` combines the `@Concept - Url Name` of the `@Grove` with the `@GroveHost Machine Entry Point - Address` of the `@Orchard`. For `My Grove`, the `@Concept - Url Name` is `my-grove`. If the address is `localhost`, `My Grove` opens at `my-grove.localhost`. If the address is a domain, `My Grove` opens at `my-grove.<domain>`. No `@Grove` uses the bare domain.
 
 A cloned or renamed `@Grove` may have a name that breaks `@Grove - Name`. Any such name yields no hostname, so `@GroveHost` does not serve the `@Grove`.
 
