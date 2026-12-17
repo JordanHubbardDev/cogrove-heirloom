@@ -4,9 +4,9 @@
 
 ## Instructions
 
-`@Declare a GroveHost Program` writes the `@GroveHost Program Artifact`, since code gives the port.
+`@Declare a GroveHost Program` assigns the port and writes the `@GroveHost Program Artifact`.
 
-The directive stays. A declaration names a service that any `@Cultivar` may hold, and with the directive that name is no use of that `@Cultivar` by `@GroveHost` (`@Dependency - Dependencies - Use`).
+Keep the directive. Any `@Cultivar` can provide the service. The directive keeps the service name from counting as a `@Dependency - Dependencies - Use` of that `@Cultivar` by `@GroveHost`.
 
 ---
 
@@ -29,7 +29,7 @@ The directive stays. A declaration names a service that any `@Cultivar` may hold
 
 ## Arguments
 
-[ Each word the service is started with, on a line of its own. | Leave the `@Mdai Body Section` out where it takes none. ]
+[ List the startup arguments in order, one per line. | Omit this `@Mdai Body Section` if the service takes no arguments. ]
 
 ---
 
