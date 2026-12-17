@@ -24,17 +24,17 @@ Read `@GroveHost Machine Entry Point` and `@GroveHost Machine Entry Point Standa
 
 ### Read the Report
 
-`@Command - Run` `@Check a GroveHost Machine Entry Point Py Script Wrapper`. Run the check as often as needed. The check reads the current settings without changing anything. The report includes the check results, the main configuration to install and the contents and destination of each file in `machine_files`. Before changing anything on the `@Machine`, tell `@The User` what the report found missing.
+`@Command - Run` `@Check a GroveHost Machine Entry Point Py Script Wrapper`. The check reads the current settings without changing anything, so repeat it as often as needed. The report includes the check results, the main configuration to install and the contents and destination of each file in `machine_files`. Before changing anything on the `@Machine`, tell `@The User` what the report found missing.
 
 If the error message names a different folder, run the check there. If the check needs a `@GroveHost Machine Entry Point - Address`, agree on one with `@The User` and save it using `@GroveHost Machine Entry Point File Template`. Outside an `@Orchard` there is nothing to install.
 
 ### Where It Ends Early
 
-In either case below, install nothing beyond `caddy` itself. Tell `@The User` what the `@Machine` still needs and stop.
+In either case below, install nothing beyond `caddy` itself, tell `@The User` what the `@Machine` still needs and stop.
 
 #### No Runner
 
-The `service` check finds that the `@Operating System` cannot run services or that the Caddy service is missing even after `caddy` is installed. Either condition prevents the `@GroveHost Machine Entry Point Standard - Runner` from starting.
+The `@GroveHost Machine Entry Point Standard - Runner` cannot start if the `service` check finds that the `@Operating System` cannot run services or that the Caddy service is missing even after `caddy` is installed.
 
 #### A Domain That Points Elsewhere
 
@@ -58,19 +58,19 @@ Then `@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper` 
 
 #### Caddy Comes First
 
-If `caddy` is missing, install it first with `@Install a Grove Skill` as described in the `@Operating System` `@Instance` for this `@Machine`. Run the check again after installation. Until `caddy` is installed, the report also lists the Caddy service as missing.
+If `caddy` is missing, install it first with `@Install a Grove Skill` as described in the `@Operating System` `@Instance` for this `@Machine`. Run the check again after installation because the report also lists the Caddy service as missing until `caddy` is installed.
 
 #### Each File Beside Caddy's Config
 
-As root, install each file in `machine_files` at the path in the report. Follow `@Operating System Service Standard` for this `@Operating System`. Restart the Caddy service afterward so it uses its configured view of the disk.
+As root, install each file in `machine_files` at the path in the report, following `@Operating System Service Standard` for this `@Operating System`. Restart the Caddy service afterward so it uses its configured view of the disk.
 
 #### The Home Folder
 
-Caddy can reach the `@Orchard` through its view of the disk. Keep the home folder closed to other accounts. If an earlier installation granted access with `o+x` or broader permissions, wait until the Caddy service uses its configured view of the disk, then restore the permissions set by the `@Operating System`.
+Caddy can reach the `@Orchard` through its view of the disk, so keep the home folder closed to other accounts. If an earlier installation granted access with `o+x` or broader permissions, wait until the Caddy service uses its configured view of the disk, then restore the permissions set by the `@Operating System`.
 
 #### A `@GroveHost Program` Under the Systemd of `@The User`
 
-An earlier installation may have left a systemd user unit named `grovehost-<Url Name>.service` for each `@GroveHost Program`. Disable and stop each such unit, remove its file and reload the systemd user manager for `@The User`. The next sync starts each `@GroveHost Program` from the service template. Lingering is no longer required. Leave the decision to keep or disable lingering to `@The User`.
+An earlier installation may have left a systemd user unit named `grovehost-<Url Name>.service` for each `@GroveHost Program`. Disable and stop each such unit, remove its file and reload the systemd user manager for `@The User`. The next sync starts each `@GroveHost Program` from the service template. Lingering is no longer required, but leave the decision to keep or disable lingering to `@The User`.
 
 #### What Is `@The User`'s
 
@@ -82,13 +82,13 @@ When the `@GroveHost Machine Entry Point - Address` is a domain, the sync publis
 
 #### A Service Already Running
 
-The report describes only the configuration on disk. A running service still uses the configuration it loaded at startup. Restart Caddy once the `@GroveHost Machine Entry Point - Main Config` and the service's view of the disk are in place.
+The report describes only the configuration on disk, while a running service still uses the configuration it loaded at startup. Restart Caddy once the `@GroveHost Machine Entry Point - Main Config` and the service's view of the disk are in place.
 
 ---
 
 ## Completeness Condition
 
-All checks pass. `@The User` has the address of the `@Heirloom`, and the `@Heirloom` opens there. Each part meets `@GroveHost Machine Entry Point Standard`. The Caddy service uses its configured view of the disk and the home folder retains the permissions set by the `@Operating System`.
+All checks pass and each part meets `@GroveHost Machine Entry Point Standard`. `@The User` has the address of the `@Heirloom`, and the `@Heirloom` opens there. The Caddy service uses its configured view of the disk and the home folder retains the permissions set by the `@Operating System`.
 
 The installation exposed nothing private on the `@Machine`. The original configuration from the package remains beside its replacement. You used root access only as `@The User` allowed. `@The User` completed each task reserved for them.
 

@@ -12,8 +12,8 @@ The installer grants the `@GroveHost Machine Entry Point - Account` only the acc
 
 ### Picked Up Where It Stopped
 
-Each run skips work already done on the `@Machine`. If installation stops early, the next run picks up where it stopped.
+Each run skips work already done on the `@Machine` and picks up where the previous run stopped, even if it stopped early.
 
 ### What It Replaces Is Kept
 
-The original configuration from the package stays beside the `@GroveHost Machine Entry Point - Main Config` that replaces it. Later runs leave the original copy untouched.
+The original configuration from the package stays beside the `@GroveHost Machine Entry Point - Main Config` that replaces it, and later runs leave the original copy untouched.
