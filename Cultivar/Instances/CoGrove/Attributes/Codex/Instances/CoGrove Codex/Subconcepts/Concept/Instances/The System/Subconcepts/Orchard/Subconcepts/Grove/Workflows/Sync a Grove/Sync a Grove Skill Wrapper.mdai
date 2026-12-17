@@ -18,7 +18,7 @@ Source: <Source>
 
 #### Description
 
-The folder of the `@Grove` to sync. The `@Grove` must be inside `Groves/` in an `@Orchard`.
+The folder of the `@Grove` to sync, which must be inside `Groves/` in an `@Orchard`.
 
 #### Default
 
@@ -44,4 +44,4 @@ A `@Landing` that brings in the new work from the source.
 
 ## Promise
 
-The sync will combine the incoming changes with the work of `@The User` in a way that respects the intent of both. Each decision will be explained to `@The User`.
+The sync will combine the incoming changes with the work of `@The User` in a way that respects the intent of both. The `@Agent` will explain each decision to `@The User`.
