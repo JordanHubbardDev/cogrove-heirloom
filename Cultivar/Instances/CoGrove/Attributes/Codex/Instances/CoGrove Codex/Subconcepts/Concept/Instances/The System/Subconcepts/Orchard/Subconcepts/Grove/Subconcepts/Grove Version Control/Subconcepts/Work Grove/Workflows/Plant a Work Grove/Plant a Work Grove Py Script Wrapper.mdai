@@ -1,6 +1,6 @@
 # Plant a Work Grove Py Script Wrapper
 
-Plant a `@Work Grove` from the `@Staging Branch`, or a `@Trial Work Grove` from here, whole and installed, from the `@Grove - Primary` or any `@Work Grove`.
+From the `@Grove - Primary` or any `@Work Grove`, plant and install a `@Work Grove` from the `@Staging Branch` or a `@Trial Work Grove` from the current `HEAD`.
 
 ---
 
@@ -19,7 +19,7 @@ pycli plant_a_work_grove_py_script <name>
 
 #### Description
 
-The name of the `@Work Grove`, which becomes its `@Folder` `.worktrees/<name>/` and its `@Work Grove - Branch` `work/<name>`: lowercase letters and digits, words joined by single hyphens, at most 24 characters.
+Use up to 24 lowercase letters, digits and single hyphens between words. The name determines the `@Folder` `.worktrees/<name>/` and the `@Work Grove - Branch` `work/<name>` or `@Trial Work Grove - Branch` `trial/<name>`.
 
 #### Positional
 
@@ -33,7 +33,7 @@ str
 
 #### Description
 
-Plant a `@Trial Work Grove`: on its `@Trial Work Grove - Branch`, started at the `HEAD` of the `@Grove` that `@Plant a Work Grove` runs in, with `.env` and each `@Artifact` copied from there.
+Plant a `@Trial Work Grove` on its `@Trial Work Grove - Branch`. The `@Grove` where `@Plant a Work Grove` runs supplies the starting commit (`HEAD`), `.env` and each `@Artifact`.
 
 #### Type
 
@@ -43,7 +43,15 @@ bool
 
 ## Returns
 
-JSON. Exit 0: `name`, `work_grove_branch`, `work_grove` and `primary_grove_folder` (paths), `source` (the `@Grove` `@Folder` each copy came from), `started_from` (the commit it started from), `resumed` (a rerun finishing an earlier plant), `dev_branch_ahead_of_staging_branch` (a count of commits, or `null` with no `@Dev Branch` or no `@Staging Branch`), `env` (whether `source` has a `.env` to copy), `artifacts` (`copied` and `files` copied, and `left_behind`, each `@Artifact` whose `@Concept` has no `@Folder` in `started_from`), `install_dependencies`, `check_a_grove` (`ok`, and `not_ok`, each check that is not `ok`), and `seconds`. Exit 1: `{ "error": "<message>" }`; a refusal writes nothing, and a failure after the `@Work Grove` exists says that a rerun finishes it. Progress goes to stderr.
+Progress goes to stderr. On exit 0, the JSON result includes `name`, `work_grove_branch`, the paths `work_grove` and `primary_grove_folder`, `install_dependencies`, `seconds` and the fields below.
+
+`source` is the `@Grove` `@Folder` the files came from. `started_from` identifies the starting commit. `resumed` says whether this run continued an earlier one. `dev_branch_ahead_of_staging_branch` counts commits on the `@Dev Branch` that the `@Staging Branch` lacks, or is `null` if either is missing.
+
+`env` says whether `source` has a `.env` to copy. Under `artifacts`, `copied` counts distinct `@Artifact`s eligible for copying and `files` counts files copied on this run. `left_behind` lists each `@Artifact` whose `@Concept` has no `@Folder` in `started_from`.
+
+`check_a_grove` includes `ok` and `not_ok`. The `not_ok` list contains each check whose status differs from `ok`.
+
+On exit 1, the result is `{ "error": "<message>" }`. A refusal writes nothing. If a step fails after the `@Work Grove` exists, the message explains how to finish by repeating the same `@Py CLI - Command - Line`.
 
 ---
 

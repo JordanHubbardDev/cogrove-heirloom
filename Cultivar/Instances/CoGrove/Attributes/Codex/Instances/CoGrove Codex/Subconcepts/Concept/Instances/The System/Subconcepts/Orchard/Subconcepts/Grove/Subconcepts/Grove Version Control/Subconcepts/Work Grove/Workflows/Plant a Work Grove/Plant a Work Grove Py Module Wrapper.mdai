@@ -12,9 +12,13 @@ import plant_a_work_grove_py_module
 
 ## plant
 
-Plant the `@Work Grove` named `name` from the `@Staging Branch`, at `@Work Grove Py Module Wrapper - work_grove_folder` on `@Work Grove Py Module Wrapper - work_grove_branch`. Copies `.env` and each `@Artifact` that `@Work Grove Py Module Wrapper - artifact_files` lists in the `@Grove - Primary` whose `@Concept` has a `@Folder` in the `@Staging Branch`, and runs `install_dependencies_py_script` and `check_a_grove_py_script` in the `@Work Grove`, each through `@Create a Grove Py Module Wrapper - run_py_script`. A `@Work Grove` already registered at that `@Folder` on that `@Work Grove - Branch` is finished, never replaced: each copy fills only what it lacks. Returns what `@Plant a Work Grove Py Script Wrapper - Returns` lists.
+Plant the `@Work Grove` named `name` from the `@Staging Branch`. `@Work Grove Py Module Wrapper - work_grove_folder` supplies the path and `@Work Grove Py Module Wrapper - work_grove_branch` supplies the `@Work Grove - Branch`.
 
-With `trial`, plants a `@Trial Work Grove` on `trial_work_grove_branch`: it starts at the `HEAD` of the `@Grove` `root` is in, and each copy comes from there.
+Copy `.env` from the `@Grove - Primary`. For each `@Artifact` that `@Work Grove Py Module Wrapper - artifact_files` lists there, copy it if its `@Concept` has a `@Folder` in the starting commit.
+
+With `trial` set to `True`, plant a `@Trial Work Grove` on the `@Trial Work Grove - Branch` returned by `trial_work_grove_branch`. The `@Grove` at `root` supplies both the starting commit (`HEAD`) and the files to copy.
+
+If the `@Work Grove` is already registered at that path on the expected `@Version Control Branch`, resume planting and copy only missing files. Run `install_dependencies_py_script` and `check_a_grove_py_script` in the `@Work Grove` through `@Create a Grove Py Module Wrapper - run_py_script`. Return the fields listed in `@Plant a Work Grove Py Script Wrapper - Returns`.
 
 ### Use
 
@@ -60,7 +64,7 @@ False
 
 ##### Description
 
-The `@Grove` `@Folder`, that of the `@Grove - Primary` or of a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+The `@Folder` of the `@Grove - Primary` or a `@Work Grove`. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -78,7 +82,9 @@ dict
 
 ### Raises
 
-`PlantAWorkGroveError` before anything is written when `name` is no name a `@Work Grove` can take, the `@Grove - Primary` has no `@Staging Branch` to start from, the `@Work Grove - Branch` exists with no `@Work Grove`, or the `@Folder` is taken by something else. After the `@Work Grove` exists, any step that fails raises it carrying that step's error and saying a rerun finishes the plant. A `check_a_grove_py_script` with `ok` false is reported, not raised.
+`plant` raises `PlantAWorkGroveError` before writing anything if `name` is invalid for a `@Work Grove`, the expected `@Version Control Branch` exists without its `@Work Grove` or something else occupies the `@Folder`. The same error applies if the `@Grove - Primary` lacks the `@Staging Branch` needed for an ordinary `@Work Grove` or the source of a `@Trial Work Grove` has no commit.
+
+If a step fails after the `@Work Grove` exists, `PlantAWorkGroveError` includes the error from that step and explains how to finish by rerunning `plant`. If `check_a_grove_py_script` returns `ok` as false, `plant` reports the result without raising an exception.
 
 ---
 
