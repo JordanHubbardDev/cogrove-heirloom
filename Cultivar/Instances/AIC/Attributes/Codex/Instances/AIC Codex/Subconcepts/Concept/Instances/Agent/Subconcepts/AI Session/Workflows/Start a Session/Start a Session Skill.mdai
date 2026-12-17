@@ -44,12 +44,6 @@ If `ok` is false, follow `@Bring Staging In Skill - The Steps`.
 
 If `ok` is true, treat each entry in `findings` as a warning about something this `@Machine` still needs for the work that arrived.
 
-### Tend the `@Sync Ledger`
-
-Once the `@Staging Branch` is in, carry out each note listed in `sync_ledger.waiting_here` as `@Sync Ledger - Waiting Here` describes.
-
-While `work_groves` lists a `@Work Grove` that will land, keep `@Sync Ledger - Made Here` up to date throughout this `@AI Session`.
-
 ---
 
 ## Completeness Condition
@@ -59,8 +53,6 @@ You know your way around `@The System` and understand what this `@Grove` is for.
 You have resolved each warning, found that `@The User` already declined it, or brought it to `@The User` because only they could resolve it.
 
 The `@Grove` is up to date with the `@Staging Branch`, or `@The User` knows what stands in the way. You have left the work of `@The User` untouched unless they agreed to a change.
-
-You have carried out each note that was waiting on this `@Grove` unless the note still depends on unfinished work.
 
 ---
 

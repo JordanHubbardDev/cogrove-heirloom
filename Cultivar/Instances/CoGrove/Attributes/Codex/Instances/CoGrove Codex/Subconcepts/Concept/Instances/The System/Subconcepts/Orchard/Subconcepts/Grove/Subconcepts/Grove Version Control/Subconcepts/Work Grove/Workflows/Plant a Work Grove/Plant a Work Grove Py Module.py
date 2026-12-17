@@ -7,7 +7,6 @@ from pathlib import Path
 import py_bootstrap
 
 import install_what_arrived_py_module
-import mdai_file_py_module
 import py_lib_py_module
 import grove_version_control_py_module
 import version_control_py_module
@@ -19,8 +18,6 @@ _HEADS = "refs/heads/"
 _DEV_BRANCH = grove_version_control_py_module.DEV_BRANCH
 _INSTANCES = "Cultivar/Instances"
 _ENV_FILE = ".env"
-_LEDGER = work_grove_py_module.SYNC_LEDGER_ARTIFACT
-_LEDGER_TEMPLATE = "Sync Ledger File Template"
 _PARTIAL_SUFFIX = ".planting"
 
 
@@ -105,8 +102,6 @@ def _copy_artifacts(*, source: Path, folder: Path, commit: str) -> dict:
 	files = 0
 	for path in work_grove_py_module.artifact_files(source):
 		concept, artifact = work_grove_py_module.artifact_of(path)
-		if Path(artifact).name == _LEDGER:
-			continue
 		if concept not in held:
 			left_behind.add(artifact)
 			continue
@@ -114,36 +109,6 @@ def _copy_artifacts(*, source: Path, folder: Path, commit: str) -> dict:
 		if _copy_missing(source=source / path, target=folder / path):
 			files += 1
 	return {"copied": len(copied), "files": files, "left_behind": sorted(left_behind)}
-
-
-def _blank_ledger(template: Path) -> str:
-	mdai_body_section = mdai_file_py_module.MdaiFile.from_path(template).get_mdai_heading("Format", required=True)
-	inner: list[str] = []
-	fenced = False
-	for line in mdai_body_section.mdai_heading_body_text_lines:
-		if line.lstrip().startswith("```"):
-			fenced = not fenced
-			continue
-		if fenced:
-			inner.append(line)
-	ledger = mdai_file_py_module.MdaiFile.from_text("\n".join(inner) + "\n")
-	for each in ledger.mdai_body_sections:
-		each.set_mdai_heading_body("")
-	return ledger.render()
-
-
-def _fill_ledger(folder: Path) -> str | None:
-	templates = _listed("ls-files", "-z", "--", f"*/{_LEDGER_TEMPLATE}.mdai", root=folder)
-	if not templates:
-		return None
-	if len(templates) > 1:
-		raise PlantAWorkGroveError(f"more than one {_LEDGER_TEMPLATE}: {', '.join(templates)}")
-	template = folder / templates[0]
-	ledger = template.parent / py_lib_py_module.ARTIFACTS_COLLECTOR / _LEDGER / f"{_LEDGER}.mdai"
-	if not ledger.exists():
-		ledger.parent.mkdir(parents=True, exist_ok=True)
-		ledger.write_text(_blank_ledger(template), encoding="utf-8", newline="\n")
-	return ledger.relative_to(folder).as_posix()
 
 
 # ---------------------------------------------------------------------------
@@ -192,7 +157,6 @@ def plant(name: str, *, trial: bool = False, root: Path | None = None) -> dict:
 		if env:
 			_copy_missing(source=source / _ENV_FILE, target=folder / _ENV_FILE)
 		artifacts = _copy_artifacts(source=source, folder=folder, commit=start)
-		ledger = _fill_ledger(folder)
 		arrived = install_what_arrived_py_module.install_what_arrived(root=folder)
 		if not arrived["ok"]:
 			raise RuntimeError(arrived["reason"])
@@ -215,7 +179,6 @@ def plant(name: str, *, trial: bool = False, root: Path | None = None) -> dict:
 		"dev_branch_ahead_of_staging_branch": _dev_branch_ahead(grove),
 		"env": env,
 		"artifacts": artifacts,
-		"ledger": ledger,
 		"install_dependencies": arrived["install_dependencies"],
 		"check_a_grove": _check_summary(arrived["check"]),
 		"seconds": round(time.monotonic() - began),

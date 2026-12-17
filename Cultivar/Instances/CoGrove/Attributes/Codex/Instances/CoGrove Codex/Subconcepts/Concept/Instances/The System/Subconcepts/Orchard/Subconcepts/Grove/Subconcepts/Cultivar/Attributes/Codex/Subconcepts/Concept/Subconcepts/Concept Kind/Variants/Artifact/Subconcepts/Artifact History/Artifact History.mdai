@@ -46,4 +46,4 @@ An `@Artifact`, or one file of it, is restored from any commit of `@Artifact His
 
 ## The Primary Folder Alone
 
-A `@Work Grove` shares the common git folder of its `@Grove - Primary`, and with it the single index of `@Artifact History`. `@Artifact History` commits nothing from a `@Work Grove`, and refuses to be read or restored there. Each `@Artifact` change made in a `@Work Grove` reaches the `@Grove - Primary` through the `@Sync Ledger`.
+A `@Work Grove` shares the common git folder of its `@Grove - Primary`, and with it the single index of `@Artifact History`. `@Artifact History` commits nothing from a `@Work Grove`, and refuses to be read or restored there. Each `@Artifact` change made in a `@Work Grove` reaches the `@Grove - Primary` through `@Retire a Work Grove Skill`.

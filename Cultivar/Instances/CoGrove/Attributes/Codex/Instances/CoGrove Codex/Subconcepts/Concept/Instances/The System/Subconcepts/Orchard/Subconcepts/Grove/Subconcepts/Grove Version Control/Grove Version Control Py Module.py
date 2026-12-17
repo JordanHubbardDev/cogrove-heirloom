@@ -170,7 +170,7 @@ def _commit_artifacts(artifacts: list[str], *, message: str) -> dict:
 	if py_lib_py_module.is_work_grove():
 		return {
 			"paths": artifacts,
-			"not_kept": "a `@Work Grove` keeps no `@Artifact History`; the change reaches the `@Grove - Primary` through the `@Sync Ledger`",
+			"not_kept": "a `@Work Grove` keeps no `@Artifact History`; the change reaches the `@Grove - Primary` when `@Retire a Work Grove` settles each difference",
 		}
 	try:
 		sha = artifact_history_py_module.commit_paths(artifacts, message=message)

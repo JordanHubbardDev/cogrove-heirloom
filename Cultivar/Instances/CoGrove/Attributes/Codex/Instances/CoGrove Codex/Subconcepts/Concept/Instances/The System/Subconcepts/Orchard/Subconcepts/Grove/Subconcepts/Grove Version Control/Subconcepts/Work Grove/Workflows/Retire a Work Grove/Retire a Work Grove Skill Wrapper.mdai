@@ -1,0 +1,32 @@
+# Retire a Work Grove Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Retire a Work Grove Skill`
+`@Work Grove`: <Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Work Grove`
+
+#### Description
+
+The name of the `@Work Grove` to retire.
+
+---
+
+## Outcome
+
+Each difference between the two `@Grove`s, and how it was settled.
+
+---
+
+## Promise
+
+Nothing the piece of work made to an `@Artifact` will be lost with the `@Work Grove`, and the work already in the `@Grove - Primary` will be kept.

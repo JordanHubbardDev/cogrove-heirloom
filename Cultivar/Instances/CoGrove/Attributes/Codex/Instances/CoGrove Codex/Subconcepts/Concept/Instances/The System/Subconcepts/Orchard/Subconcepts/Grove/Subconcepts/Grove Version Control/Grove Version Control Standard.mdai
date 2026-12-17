@@ -36,4 +36,4 @@ A generated file is regenerated from the merged tree by `@Sync Probe Caches`, an
 
 ### Each `@Artifact` and the `@Env File`
 
-Each `@Artifact` and the `@Env File` sit in files that the `@Grove` ignores, so no merge carries them. `@Artifact History` tracks each `@Artifact`, in the `@Grove - Primary` alone. A `@Work Grove` is planted with a copy of each, and a change that one `@Folder` makes to one of them, and that another has to act on, is noted in the `@Sync Ledger`.
+Each `@Artifact` and the `@Env File` sit in files that the `@Grove` ignores, so no merge carries them. `@Artifact History` tracks each `@Artifact`, in the `@Grove - Primary` alone. A `@Work Grove` is planted with a copy of each, and each change it makes to one reaches the `@Grove - Primary` through `@Retire a Work Grove Skill`.

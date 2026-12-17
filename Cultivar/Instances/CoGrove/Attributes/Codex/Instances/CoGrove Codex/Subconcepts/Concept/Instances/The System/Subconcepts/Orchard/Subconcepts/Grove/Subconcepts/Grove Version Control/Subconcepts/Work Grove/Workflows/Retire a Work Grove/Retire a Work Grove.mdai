@@ -18,9 +18,25 @@ Removing a `@Work Grove` deletes everything in it, each `@Artifact` included, an
 
 ## Compare Before Closing
 
-Each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary` is listed by its path, with what differs: held by the `@Grove - Primary` alone, held by the `@Work Grove` alone, or changed. The `@Sync Ledger Artifact` of each is left out. The listing decides nothing about any `@Artifact`: the retire is refused while any differs, until the closing `@Agent` passes back the listing it accounted for as settled. A listing that changed since it was read is read again.
+Each `@Artifact` that differs between the `@Work Grove` and the `@Grove - Primary` is listed by its path, with what differs: held by the `@Grove - Primary` alone, held by the `@Work Grove` alone, or changed. The listing decides nothing about any `@Artifact`: the retire is refused while any differs, until the closing `@Agent` passes back the listing it accounted for as settled. A listing that changed since it was read is read again.
 
-The listing can be had alone, removing nothing, which is what `@Run a Sync Ledger` works from.
+The listing can be had alone, removing nothing, which is what `@Retire a Work Grove Skill` settles from.
+
+---
+
+## Each Difference Is Settled
+
+Where the side of the `@Grove - Primary` holds the work, it is settled already: an edit made there, an `@Artifact` filed there while the piece of work was under way, or one the plant left behind because the `@Staging Branch` lacked its `@Concept`.
+
+Where the side of the `@Work Grove` holds the work, it is carried into the `@Grove - Primary`. A copy that is a pure upgrade of the one there is copied over it. Where the one there has changed as well, the change of the piece of work is made on top of that text.
+
+Where neither is clear, `@The User` says which copy holds the work.
+
+---
+
+## What Waits for the `@Dev Branch`
+
+A copy can name what only the `@Landing` brings, such as a `@Concept` the piece of work moved or renamed. It is carried into the `@Grove - Primary` once the `@Dev Branch` there holds the `@Landing`. What the `@Landing` asks to be done by hand elsewhere is said in its summary, as `@Make a Landing Skill` writes it.
 
 ---
 
