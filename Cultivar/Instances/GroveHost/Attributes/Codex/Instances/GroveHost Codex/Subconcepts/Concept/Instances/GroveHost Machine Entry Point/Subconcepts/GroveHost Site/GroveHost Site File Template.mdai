@@ -15,9 +15,9 @@
 
 ## Folder
 
-[ The `@GroveHost Site - Folder`, as a `@Grove - Path`. | Leave the `@Mdai Body Section` out where the `@Grove` shows the `@GroveHost Site - Assets Table - Placeholder Page`. ]
+[ The `@GroveHost Site - Folder` as a `@Grove - Path`. | Omit this `@Mdai Body Section` if the `@Grove` shows the `@GroveHost Site - Assets Table - Placeholder Page`. ]
 
 ---
 
-## Password Asked [ Only include where a `@Visitor` is asked for the password of the `@Grove`. ]
+## Password Asked [ Include only if the `@Grove` asks a `@Visitor` for a password. ]
 ```

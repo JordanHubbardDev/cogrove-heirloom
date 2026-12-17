@@ -4,74 +4,74 @@
 
 ## Declaration
 
-The `@GroveHost Site Artifact` of each `@Grove` is read in that `@Grove`, at the `@Grove - Path` it has in the `@Heirloom`. A `@Grove` with none there declares no folder and asks for no password. A `@Grove` whose declaration cannot be read is not served.
+In each `@Grove`, `@GroveHost` looks for the `@GroveHost Site Artifact` at the same `@Grove - Path` as in the `@Heirloom`. If the file is missing, the `@Grove` declares no folder and requires no password. If the file exists but cannot be read, `@GroveHost` does not serve the `@Grove`.
 
 ---
 
 ## Declared Folder
 
-A `@Grove` whose `@GroveHost Site - Folder` breaks a rule here is not served.
+If the `@GroveHost Site - Folder` breaks any of these rules, `@GroveHost` does not serve the `@Grove`.
 
 ### Inside Its `@Grove`
 
-A declared folder exists, and sits inside its `@Grove`, below the `@Grove` `@Folder - Root`, which holds `.env`.
+The declared folder must exist inside the `@Grove`, below its `@Folder - Root`. The root itself holds `.env`.
 
 ### A Path That Can Be Served
 
-No part of its whole path is a dot-folder, which would hide every file in it (`## Dotfiles Are Hidden`). Nor does the path hold a double quote, a brace, a backslash or a line break, which Caddy reads as its own in a `@GroveHost Machine Entry Point - Site Config`.
+No part of the full path may be a dot-folder. Under `## Dotfiles Are Hidden`, even one dot-folder in the path would hide every file. The path must contain no double quote, brace, backslash or line break because Caddy treats these characters as syntax in a `@GroveHost Machine Entry Point - Site Config`.
 
 ### Links Stay Inside
 
-The folder holds no symbolic link that leaves it.
+Every symbolic link in the declared folder must point inside that folder.
 
 ---
 
 ## Never in a `@Work Grove`
 
-A `@Work Grove` is not served. What it changes is served once it reaches the `@Grove - Primary` (`@GroveHost Arrival`).
+`@GroveHost` never serves a `@Work Grove`. Once changes from a `@Work Grove` reach the `@Grove - Primary`, `@GroveHost Arrival` makes them available.
 
 ---
 
 ## Dotfiles Are Hidden
 
-A `@GroveHost Site` hides each dotfile in its folder, and every file under a dot-folder with it. Hiding is a courtesy and no boundary: what a declared folder holds is shown.
+A `@GroveHost Site` hides dotfiles and every file inside a dot-folder. Hiding files is a courtesy. Anyone with access to the site may still see anything in the declared folder.
 
 ---
 
 ## Served Where It Sits
 
-The folder is served where it sits, so a file changed there shows at once. A changed declaration or password shows once `@Sync a GroveHost Machine Entry Point` has run.
+`@GroveHost` serves the folder directly, so changes to files appear immediately. Changes to the declaration or password take effect after `@Sync a GroveHost Machine Entry Point` runs.
 
-The bare address opens the `index.html` of the folder. A folder that holds none gives no page there, and the report of `@Sync a GroveHost Machine Entry Point` gives the `@Grove` as not answered. A `@Grove` that asks for a password is the exception: it answers the sync by asking for it, page or no page.
+The bare address opens the `index.html` in the folder and serves no page if that file is missing. If a `@Grove` requires a password, `@Sync a GroveHost Machine Entry Point` counts the prompt as an answer even without `index.html`. A `@Grove` with neither a password prompt nor an `index.html` appears in the sync report as unanswered.
 
-Where the `@Grove` runs a `@GroveHost Program`, what the folder holds under `api/` is not shown (`@GroveHost Program Standard - Service`).
+When a `@Grove` runs a `@GroveHost Program`, the `@GroveHost Site` does not show files under `api/`. Under `@GroveHost Program Standard - Service`, the `@GroveHost Program` handles requests under `/api/`.
 
 ---
 
 ## Hostname
 
-The `@GroveHost Site - Hostname` of a `@Grove` is its `@Concept - Url Name` under the `@GroveHost Machine Entry Point - Address` of the `@Orchard`: `My Grove` is `my-grove`, served at `my-grove.localhost` where that is `localhost`, or at `my-grove.<domain>` where it is a domain. The bare domain belongs to no `@Grove`.
+The `@GroveHost Site - Hostname` combines the `@Concept - Url Name` of the `@Grove` with the `@GroveHost Machine Entry Point - Address` of the `@Orchard`. For example, `My Grove` becomes `my-grove` and opens at `my-grove.localhost` or `my-grove.<domain>`, depending on the address. The bare domain belongs to no `@Grove`.
 
-A `@Grove` whose name breaks `@Grove - Name`, and so makes no hostname, is not served. One that was cloned, or renamed in place, may hold such a name.
+A cloned or renamed `@Grove` may have a name that breaks `@Grove - Name`. Any such name yields no hostname, so `@GroveHost` does not serve the `@Grove`.
 
-Where two `@Grove`s make the same hostname, neither is served, and the report of `@Sync a GroveHost Machine Entry Point` names both.
+If two `@Grove`s share a hostname, `@GroveHost` serves neither and `@Sync a GroveHost Machine Entry Point` names both in its report.
 
 ---
 
 ## Password
 
-A `@GroveHost Site` is open to anyone, unless its `@Grove` asks for a password. Where one is asked, nothing at the `@GroveHost Site - Hostname` of the `@Grove` answers without it.
+A `@GroveHost Site` is open to anyone unless its `@Grove` requires a password. If the `@Grove` requires a password, the requirement applies to everything at its `@GroveHost Site - Hostname`.
 
-The `@GroveHost Site - Password` of a `@Grove` is one line in the `@Env File` of the `@Grove`, `GROVEHOST_SITE_PASSWORD=<password>`. It is `@The User`'s to write and to give out, and they write it as `@Env File Standard - Writing a Value` says. The `@GroveHost Machine Entry Point - Site Config` of the `@Grove` holds its hash alone, and nothing else `@GroveHost` writes or says carries the password.
+`@The User` sets the `@GroveHost Site - Password` and decides who receives it. Following `@Env File Standard - Writing a Value`, `@The User` writes `GROVEHOST_SITE_PASSWORD=<password>` on one line in the `@Env File` of the `@Grove`. The `@GroveHost Machine Entry Point - Site Config` stores only the hash. `@GroveHost` never writes or displays the password.
 
-Beside the password a browser asks for a name, which is the `@Concept - Url Name` of the `@Grove`.
+The browser asks for a username as well as a password. The username is the `@Concept - Url Name` of the `@Grove`.
 
-A `@Grove` that asks for a password is not served where its `.env` cannot be read, or holds no password or an empty one.
+If a `@Grove` requires a password, `@GroveHost` refuses to serve it when `.env` is unreadable or the password is missing or empty.
 
 ---
 
 ## Placeholder Page
 
-The `@GroveHost Site - Assets Table - Placeholder Page` is one plain page. It sits in a folder that holds nothing else.
+The `@GroveHost Site - Assets Table - Placeholder Page` is a single plain page in a folder that contains nothing else.
 
-Each `@Grove` that declares no folder shows the copy the `@Heirloom` holds, a new `@Grove` among them. That copy is held to `### A Path That Can Be Served` as a declared folder is, so an `@Orchard` that sits under a dot-folder serves no `@Grove`.
+Every `@Grove` that declares no folder, including a new `@Grove`, shows the copy in the `@Heirloom`. The folder in the `@Heirloom` must also meet the rules under `### A Path That Can Be Served`. If the `@Orchard` sits under a dot-folder, `@GroveHost` cannot serve any `@Grove` in it.
