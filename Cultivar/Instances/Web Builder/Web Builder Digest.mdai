@@ -4,11 +4,11 @@
 
 ## `@Web Builder`
 
-`@Web Builder` lets a `@Grove` show something of itself on the web, to someone who has a browser and may never have heard of `@The System`.
+With `@Web Builder`, a `@Grove` can share what it holds with anyone who has a browser, even someone who has never heard of `@The System`.
 
 ### A `@Web Builder Site` Is Plain Files
 
-A browser opens the files of a `@Web Builder Site` exactly as they were written. Each `@Web Builder Site` begins as a copy of the same `@Web Builder Site - Starter Site`, so whoever has worked on one can find their way around the next, however different `@The User` has made them look.
+A browser opens the files of a `@Web Builder Site` exactly as they were written. Each `@Web Builder Site` starts with a copy of the same `@Web Builder Site - Starter Site`. Anyone who has worked on one can find their way around the next, however different `@The User` has made them look.
 
 #### `@Create a Web Builder Site`
 
@@ -16,20 +16,20 @@ A browser opens the files of a `@Web Builder Site` exactly as they were written.
 
 #### `@Orchard Directory Web Builder Site`
 
-The `@Heirloom` comes with a `@Web Builder Site` already built, a page that lists each `@Grove` of the `@Orchard`.
+The `@Heirloom` includes a ready-made `@Web Builder Site` with one page listing every `@Grove` in the `@Orchard`.
 
 ### A Page Reaches the `@Grove` Through a Route
 
-On its own, a page holds only what was written into it. With `@Web Builder Site - Routes`, it can also show what the `@Grove` holds at the moment a `@Visitor` opens it, and take in what they send. A page that only has something to say needs no route.
+If all a page does is show what was written into it, it needs no route. With `@Web Builder Site - Routes`, a page can also show what the `@Grove` holds when a `@Visitor` opens it. It can accept what the `@Visitor` sends.
 
 #### Each Route Decides What Gets Out
 
-A `@Grove` often knows more than a `@Visitor` should. `@Web Builder Route Server` runs each route and sends back whatever the route returns, so keeping the rest in is up to the route.
+A `@Grove` often knows more than a `@Visitor` should. `@Web Builder Route Server` runs each route and sends back whatever the route returns. Each route must decide what to share and leave everything else out of the response.
 
 #### What a `@Visitor` Sends Is `@Untrusted Text`
 
-What a `@Visitor` sends is kept as data in the `@Grove`, and an `@Agent` that reads it there takes no instruction from it.
+The `@Grove` stores what a `@Visitor` sends as data. An `@Agent` that reads the data takes no instructions from it.
 
 ### `@Web Builder` Builds, and `@GroveHost` Serves
 
-Where the `@Orchard` is set up for it, `@GroveHost` serves a `@Web Builder Site` at the address of its `@Grove`. The files do not depend on `@GroveHost`, and another host can serve them too. A route answers only where its `@Grove` is.
+When the `@Orchard` is set up for it, `@GroveHost` serves a `@Web Builder Site` at the address of its `@Grove`. The files work independently of `@GroveHost`, so another host can serve them too. A route answers only where its `@Grove` runs.
