@@ -31,7 +31,7 @@ str
 
 ## Returns
 
-The result is `{"source", "pages", "failed"}`. Each entry in `pages` has the form `{page, file, bytes}`. `page` is the name in the `@Artifact`. `file` is the `@Grove - Path` of the unmodified copy. Each page that could not be fetched appears in `failed` as `{page, why}`.
+The result is `{"source", "pages", "failed"}`. Each entry in `pages` has the form `{page, file, bytes}`, where `page` is the name in the `@Artifact` and `file` is the `@Grove - Path` of the unmodified copy. Each page that could not be fetched appears in `failed` as `{page, why}`.
 
 ---
 
