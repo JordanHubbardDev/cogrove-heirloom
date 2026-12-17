@@ -8,13 +8,13 @@ A `@Concept` can use `@LocalDb` to store data on the `@Machine` and find what it
 
 ### A `@LocalDb Table` Is Not a `@Database Table`
 
-A `@LocalDb Table` is the `@Facet` where a `@Concept` declares what it keeps. The `@Database Table` stores the data. The `@LocalDb Table` is committed and travels with its `@Cultivar`. The `@Database Table` stays on the `@Machine` and never enters a commit.
+A `@LocalDb Table` is the `@Facet` where a `@Concept` declares what it keeps, and the `@Database Table` stores the data. The `@LocalDb Table` is committed and travels with its `@Cultivar`, while the `@Database Table` stays on the `@Machine` and never enters a commit.
 
 Each `@Database Table` takes its name from its `@Concept`.
 
 #### `@LocalDb Migrate`
 
-Brings each `@Database Table` in line with its `@LocalDb Table`.
+`@LocalDb Migrate` brings each `@Database Table` in line with its `@LocalDb Table`.
 
 ### `@LocalDb Records` Is the Way to the Data
 
