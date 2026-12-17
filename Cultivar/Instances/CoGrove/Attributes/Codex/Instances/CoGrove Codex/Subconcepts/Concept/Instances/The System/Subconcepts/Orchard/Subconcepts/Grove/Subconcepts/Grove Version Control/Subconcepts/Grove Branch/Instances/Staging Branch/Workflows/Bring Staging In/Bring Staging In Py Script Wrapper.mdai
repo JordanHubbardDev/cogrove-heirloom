@@ -55,15 +55,15 @@ bool
 
 ### Exit 0
 
-The `@Bring Staging In Py Module Wrapper - bring_staging_in` result: `current`, `brought_in`, `opened` or `aborted`.
+The result follows the format of `@Bring Staging In Py Module Wrapper - bring_staging_in` and has status `current`, `brought_in`, `opened` or `aborted`.
 
 ### Exit 1
 
-The same result with `error` set to its `reason`: `unfinished`, `busy`, `blocked`, `in_the_way`, `conflict`, `merge_open` or `unresolved`. Otherwise `{"error": <message>}` alone, as when the `@Version Control Repository` has no `@Staging Branch`.
+For `unfinished`, `busy`, `blocked`, `in_the_way`, `conflict`, `merge_open` or `unresolved`, `@Bring Staging In Py Script` adds `error` to the result and sets it to the value of `reason`. When the call fails without a status, as when the `@Version Control Repository` has no `@Staging Branch`, the output is `{"error": <message>}` alone.
 
 ### The Remote
 
-In a `@Grove` with a `@Remote Repository`, a run without flags always includes `fetched` in the result, regardless of status. A value of true means the `@Staging Branch` on this `@Machine` followed the one in the `@Remote Repository`. If `fetched` is false, the run continued with the local `@Staging Branch`. In that case, `fetch_error` gives Git's explanation on one line without any sign-in details from the `@Remote Repository` address. In a `@Grove` without a `@Remote Repository`, the result omits both keys.
+In a `@Grove` with a `@Remote Repository`, a run without flags always includes `fetched` in the result, regardless of status. A `fetched` value of true means the `@Staging Branch` on this `@Machine` followed the one in the `@Remote Repository`. If `fetched` is false, the run continued with the local `@Staging Branch` and `fetch_error` gives Git's explanation on one line without any sign-in details from the `@Remote Repository` address. Without a `@Remote Repository`, the result omits both `fetched` and `fetch_error`.
 
 ---
 
@@ -75,13 +75,13 @@ In a `@Grove` with a `@Remote Repository`, a run without flags always includes `
 
 #### Means
 
-The current `@Version Control Branch` already contains every commit on the `@Staging Branch`. Nothing changed.
+Nothing changed because the current `@Version Control Branch` already contains every commit on the `@Staging Branch`.
 
 ### busy
 
 #### Means
 
-Another run of `@Bring Staging In` with or without a flag, or of `@Sync a Grove`, already holds the merge lock for this folder. This run changed nothing.
+This run changed nothing because another run of `@Bring Staging In` with or without a flag, or of `@Sync a Grove`, already holds the merge lock for this folder.
 
 #### Keys
 
@@ -93,11 +93,11 @@ Another run of `@Bring Staging In` with or without a flag, or of `@Sync a Grove`
 
 #### Means
 
-The current `@Version Control Branch` now contains every commit on the `@Staging Branch`. No merge is open. `head` identifies the new commit. Everything that arrived is installed.
+The current `@Version Control Branch` now contains every commit on the `@Staging Branch` and no merge is open. The `head` field identifies the new commit. Everything that arrived is installed.
 
 #### Keys
 
-The result includes `fast_forward` and `regenerated`. The `changed` list contains each `@Grove - Path` the merge changed. The `stranded_artifacts` list names each `Artifacts/` folder left on disk where the merge removed all tracked files. The list is empty if no such folder remains.
+The result includes `fast_forward` and `regenerated`, and `changed` lists each `@Grove - Path` the merge changed. Each `Artifacts/` folder left on disk where the merge removed all tracked files appears in `stranded_artifacts`. If no such folder remains, `stranded_artifacts` is empty.
 
 The result includes `regenerate_error` if regeneration failed on the merged tree and the local generated files were kept. `@Install What Arrived Py Module Wrapper - install_after_merge` supplies `steps`, `findings` and `left_changed`.
 
@@ -105,7 +105,7 @@ The result includes `regenerate_error` if regeneration failed on the merged tree
 
 #### Means
 
-The current `@Version Control Branch` now contains every commit on the `@Staging Branch` and no merge is open. A step of `@Install What Arrived` failed or awaits an `@Agent`'s judgment. The changes stay in place.
+The current `@Version Control Branch` now contains every commit on the `@Staging Branch` and no merge is open. The changes stay in place even though a step of `@Install What Arrived` failed or awaits an `@Agent`'s judgment.
 
 #### Keys
 
@@ -137,11 +137,11 @@ A file in `@Version Control - Add` blocks the merge, as does any uncommitted fil
 
 #### Means
 
-A file on the `@Staging Branch` would overwrite a local file that is not `@Version Control - Tracked`. This applies even if the local file is `@Version Control - Ignored`. No merge opened and no file changed.
+A file on the `@Staging Branch` would overwrite a local file that is not `@Version Control - Tracked`, even if the local file is `@Version Control - Ignored`. No merge opened and no file changed.
 
 #### Keys
 
-`in_the_way`, each such path. `reason`.
+The result includes `reason` and an `in_the_way` list of paths that would be overwritten.
 
 ### conflict
 

@@ -12,9 +12,9 @@ import bring_staging_in_py_module
 
 ## bring_staging_in
 
-Run `@Bring Staging In` in this `@Grove`. If `@Version Control Py Module Wrapper - has_remote` returns true, start with `@Staging Branch - Fetch`. Git refuses the fetch if the `@Staging Branch` on this `@Machine` has diverged from the one in the `@Remote Repository`. The fetch times out after 60 seconds. If the fetch fails, `bring_staging_in` reports the failure and continues with the `@Staging Branch` on this `@Machine`.
+`bring_staging_in` runs `@Bring Staging In` in this `@Grove`, starting with `@Staging Branch - Fetch` when `@Version Control Py Module Wrapper - has_remote` returns true. The fetch times out after 60 seconds, and Git refuses it if the `@Staging Branch` on this `@Machine` has diverged from the one in the `@Remote Repository`. If the fetch fails, `bring_staging_in` reports the failure and continues with the `@Staging Branch` on this `@Machine`.
 
-`@Grove Version Control Py Module Wrapper - merge_in` brings the `@Staging Branch` into the current `@Version Control Branch`. If the current `@Version Control Branch` already contains every commit on the `@Staging Branch`, the merge changes nothing. If the current `@Version Control Branch` has no commits of its own, the merge fast-forwards it. Otherwise, a preview checks for conflicts before the merge opens.
+`@Grove Version Control Py Module Wrapper - merge_in` brings the `@Staging Branch` into the current `@Version Control Branch`. The merge changes nothing when the current `@Version Control Branch` already contains every commit on the `@Staging Branch`. With no commits of its own, the current `@Version Control Branch` fast-forwards to the `@Staging Branch`. Otherwise, a preview checks for conflicts before the merge opens.
 
 If only generated files conflict, `bring_staging_in` merges, regenerates the files in the same process with `@Sync Probe Caches Py Module Wrapper - generate_all` and concludes the merge in one call. A conflict in an authored file blocks the merge unless `open_merge` is set. `bring_staging_in` concludes or aborts only a merge it opened itself.
 
@@ -36,7 +36,7 @@ bring_staging_in(
 
 ##### Description
 
-If an authored file conflicts, leave the merge open for `conclude_merge` or `abort_merge`. Until then, keep the local version of each conflicting generated file.
+When an authored file conflicts, leave the merge open for `conclude_merge` or `abort_merge` and keep the local version of each conflicting generated file until the merge ends.
 
 ##### Type
 
@@ -56,13 +56,13 @@ dict
 
 ### Raises
 
-Raises `RuntimeError` if the `@Version Control Repository` has no `@Staging Branch` or a Git step fails. If this call opened a merge, it first tries to abort that merge and says whether the abort succeeded.
+`bring_staging_in` raises `RuntimeError` if the `@Version Control Repository` has no `@Staging Branch` or a Git step fails. Before raising the exception, `bring_staging_in` tries to abort any merge it opened and says whether the abort succeeded.
 
 ---
 
 ## conclude_merge
 
-Conclude a merge that `bring_staging_in` opened. `conclude_merge` takes the same lock and installs what arrived just as `bring_staging_in` does, without fetching anything.
+`conclude_merge` completes a merge that `bring_staging_in` opened. Like `bring_staging_in`, `conclude_merge` takes the merge lock and installs what arrived, but skips the fetch.
 
 `conclude_merge` restores the local version of each conflicting generated file. If a file the merge added or left unmerged still contains a conflict marker, `conclude_merge` returns `unresolved` and leaves the merge open. Otherwise, `conclude_merge` regenerates the files, stages only the paths the merge left unmerged and the generated files, then commits with Git's own merge message.
 
@@ -74,7 +74,7 @@ conclude_merge()
 
 ### Returns
 
-As `bring_staging_in`: `brought_in`, `unfinished`, `unresolved` or `busy`.
+`conclude_merge` returns a result in the same format as `bring_staging_in`, with status `brought_in`, `unfinished`, `unresolved` or `busy`.
 
 #### Type
 
@@ -82,7 +82,7 @@ dict
 
 ### Raises
 
-`RuntimeError` when no merge is open, or a git step fails.
+`conclude_merge` raises `RuntimeError` when no merge is open or a git step fails.
 
 ---
 
@@ -98,7 +98,7 @@ abort_merge()
 
 ### Returns
 
-As `bring_staging_in`: `aborted` or `busy`.
+`abort_merge` returns a result in the same format as `bring_staging_in`, with status `aborted` or `busy`.
 
 #### Type
 
@@ -106,4 +106,4 @@ dict
 
 ### Raises
 
-`RuntimeError` when no merge is open, or git refuses the abort.
+`abort_merge` raises `RuntimeError` when no merge is open or git refuses the abort.
