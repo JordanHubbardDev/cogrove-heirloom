@@ -17,7 +17,7 @@ Folder: <Folder>
 
 #### Description
 
-The folder the `@Grove` is to show, where whoever called has settled it already. Hold it to `@GroveHost Site Standard - Declared Folder` as you would one `@The User` names, and ask them only what is still open.
+The folder to show if the caller has already chosen one. Apply `@GroveHost Site Standard - Declared Folder` just as you would to a folder `@The User` names. Ask `@The User` only about choices still open.
 
 #### Values
 
@@ -31,7 +31,7 @@ Ask `@The User`.
 
 ## Goal
 
-With `@The User`, settle what this `@Grove` shows at its hostname and who sees it, and leave it served that way.
+Agree with `@The User` on what to show at the hostname of this `@Grove` and who can see it. Serve the `@Grove` as agreed.
 
 ---
 
@@ -39,7 +39,7 @@ With `@The User`, settle what this `@Grove` shows at its hostname and who sees i
 
 ### Learn What It Shows Now
 
-Read `@GroveHost Site` and `@GroveHost Site Standard`, then the `@GroveHost Site Artifact` of the `@Grove` where one stands. Go on when you could tell `@The User` what the `@Grove` shows now, and whether a folder they name would be served.
+Read `@GroveHost Site` and `@GroveHost Site Standard`, then the `@GroveHost Site Artifact` if the `@Grove` has one. Be ready to tell `@The User` what the `@Grove` shows now and whether it can serve a folder they name.
 
 ---
 
@@ -47,21 +47,21 @@ Read `@GroveHost Site` and `@GroveHost Site Standard`, then the `@GroveHost Site
 
 ### Settle the Declaration
 
-Settle with `@The User` which folder of the `@Grove` it shows, and whether a `@Visitor` is asked for a password. Write what they settle as `@GroveHost Site Artifact`, per `@GroveHost Site File Template`.
+Agree with `@The User` on which folder to show and whether to ask a `@Visitor` for a password. Use the `@GroveHost Site File Template` to write those choices in the `@GroveHost Site Artifact`.
 
-A folder that breaks `@GroveHost Site Standard - Declared Folder` is not served, so say which rule it breaks before it is written. Where they have nothing to show yet, the `@Grove` shows the `@GroveHost Site - Assets Table - Placeholder Page`.
+If the folder breaks a rule in `@GroveHost Site Standard - Declared Folder`, explain which rule prevents the `@Grove` from serving it before you write the declaration. If `@The User` has nothing to show yet, the `@Grove` shows the `@GroveHost Site - Assets Table - Placeholder Page`.
 
 #### A Password
 
-Give `@The User` the line `@GroveHost Site Standard - Password` holds, as `@Env File Standard - Writing a Value` says.
+Follow `@Env File Standard - Writing a Value` when you give `@The User` the line from `@GroveHost Site Standard - Password`.
 
-A `@Grove` that asks for a password is not served until one is written, so wait for their word that it is. Where the run ends before they write it, tell them that the `@Grove` stops answering at the next sync, whoever runs it, until the password is written.
+A `@Grove` that requires a password cannot be served until `@The User` writes it. Wait for `@The User` to confirm they have written the password. If setup ends before then, warn `@The User` that the next sync, whoever runs it, will stop the `@Grove` from answering until they write the password.
 
 ### Serve It
 
-`@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/` it refuses, and gives the `@Py CLI - Command - Line` that runs it in the `@Heirloom`: run that one.
+`@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/`, the sync refuses and prints the `@Py CLI - Command - Line` for the `@Heirloom`. Run that line.
 
-Where it refuses because the `@Orchard` has no `@GroveHost Machine Entry Point`, the declaration stands, and the `@Grove` is served once `@Install a GroveHost Machine Entry Point` has run in the `@Heirloom`.
+If the sync refuses because the `@Orchard` has no `@GroveHost Machine Entry Point`, leave the declaration in place. The `@Grove` will be served once `@Install a GroveHost Machine Entry Point` runs in the `@Heirloom`.
 
 Where the `@GroveHost Machine Entry Point - Address` is a domain, a `@Grove` just added may not answer until its certificate arrives.
 
@@ -69,11 +69,11 @@ Where the `@GroveHost Machine Entry Point - Address` is a domain, a `@Grove` jus
 
 ## Completeness Condition
 
-Whoever opens the address of the `@Grove` finds what `@The User` meant it to show, and is asked for a password only where they meant one asked. `@GroveHost Site Artifact` says what they settled and nothing else. A password they asked for is in the `.env` of the `@Grove`, written by them, and its value never passed through `@AI Chat`. They know the name a browser asks for beside it (`@GroveHost Site Standard - Password`).
+The address of the `@Grove` shows what `@The User` chose and asks for a password only if they requested one. The `@GroveHost Site Artifact` contains only those choices. If `@The User` requested a password, they wrote it in the `.env` of the `@Grove` without sharing it in `@AI Chat`. `@The User` knows which username to enter alongside the password under `@GroveHost Site Standard - Password`.
 
-`@The User` has the address of the `@Grove`, and knows that the sync landed and serves the folder and the password they settled. They know whether the address answered, and where the `@Grove` declares a `@GroveHost Program`, whether that runs and answered, or why it is not run. They know each other `@Grove` the sync gave as not served.
+`@The User` has the address of the `@Grove` and knows the sync applied their folder and password settings. `@The User` knows whether the address answered. If the `@Grove` declares a `@GroveHost Program`, `@The User` knows whether it runs and whether it answered, or why it does not run. `@The User` knows which other `@Grove`s the sync reported as unserved.
 
-Where the `@Grove` is not served yet, the declaration stands, and they know why, and what it waits on.
+If the `@Grove` is still unserved, the declaration remains in place and `@The User` knows why and what still needs to happen.
 
 ---
 

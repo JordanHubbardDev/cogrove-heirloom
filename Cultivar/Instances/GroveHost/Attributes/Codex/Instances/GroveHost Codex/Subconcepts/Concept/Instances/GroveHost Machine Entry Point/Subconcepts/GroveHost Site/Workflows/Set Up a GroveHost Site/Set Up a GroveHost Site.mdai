@@ -1,6 +1,6 @@
 # Set Up a GroveHost Site
 
-Give one `@Grove` what only `@The User` holds of its `@GroveHost Site`: the folder it shows, and whether a `@Visitor` is asked for a password.
+`@The User` alone chooses which folder a `@Grove` shows on its `@GroveHost Site` and whether to ask a `@Visitor` for a password.
 
 ---
 
@@ -8,4 +8,4 @@ Give one `@Grove` what only `@The User` holds of its `@GroveHost Site`: the fold
 
 ### Ends With the `@Grove` Served
 
-Setup ends with the `@Grove` served as `@The User` declared it, and with its address in their control. Where the `@Grove` cannot be served yet, the declaration stands, and they know what it waits on.
+Setup leaves the `@Grove` served as `@The User` chose, with its address under their control. If the `@Grove` cannot be served yet, the declaration remains in place and `@The User` knows what still needs to happen.
