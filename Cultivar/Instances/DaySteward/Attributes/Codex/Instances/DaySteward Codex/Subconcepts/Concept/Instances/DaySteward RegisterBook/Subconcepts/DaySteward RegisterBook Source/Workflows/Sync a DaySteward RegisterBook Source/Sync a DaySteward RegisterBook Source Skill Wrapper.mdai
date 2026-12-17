@@ -23,13 +23,13 @@ The source to read, by the name of its `@Artifact`.
 
 #### Values
 
-The name of the `@Artifact` of any `@DaySteward RegisterBook Source`.
+Any `@DaySteward RegisterBook Source` by its `@Artifact` name.
 
 ---
 
 ## Outcome
 
-What lands on the calendar, checked for the read to close with, each conversation and note worth keeping, and whatever was unsure.
+The `@Agent` that started the read will receive the checked calendar JSON it needs to close the read. The reply will also include each conversation and note worth keeping and mention any uncertainties.
 
 ---
 

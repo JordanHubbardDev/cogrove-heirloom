@@ -1,38 +1,40 @@
 # Sync a DaySteward RegisterBook Source
 
-Read one source, and bring what it holds into the `@Grove`.
+Read one source and bring its contents into the `@Grove`.
 
 ---
 
 ## A Read
 
-A read is opened, made, and closed. Opening it marks when it began, and closing it notes it in the source's Sync State. A read that cannot be made is noted as failed, with why. A read left open has failed.
+Opening a read saves its start time. Closing the read updates the source's Sync State. If the source cannot be read, code notes the failure and the reason. A read left open counts as a failed read.
 
-The `@Agent` reads the source as its kind says, and decides what lands from the source's `@DaySteward RegisterBook Source - Preferences`. Code checks what it decided and writes it.
+The `@Agent` follows the reading instructions for this kind of source and uses the `@DaySteward RegisterBook Source - Preferences` to decide what lands. Code checks and writes what the `@Agent` selected.
 
-The `@Agent` that dispatched a read closes it, with what was decided for the calendar, once it has written each matter and note from what the read brought in. Closing moves the `@DaySteward RegisterBook Source - Sync State - Last Successful Read`, where the next read of the source's messages starts, so an `@Agent` that stops before writing the matters leaves the read open, and the next read meets the same messages.
+The `@Agent` that dispatched the read writes each matter and note from the read, then closes it with the calendar decisions. Closing the read advances `@DaySteward RegisterBook Source - Sync State - Last Successful Read`. The next read of the source's messages starts at that time. If the `@Agent` stops before writing the matters, the read stays open and the next read picks up the same messages.
 
 ---
 
 ## Events
 
-Code writes each event, by the rules of `@DaySteward Event`, and only those of the source being read.
+Code writes only events from the source being read and follows the rules of `@DaySteward Event`.
 
 ### Read by Code
 
-Where the `@Py Script` of the source's kind read the events, the `@Agent` names each one that lands by its key, and each keeps the time code read. Closing the read takes in what the `@Py Script` read during it, whatever the `@Agent` names: each event the calendar holds is brought to what was read, and one the source no longer lists, among the days read, is cancelled.
+When the `@Py Script` for this kind of source reads the events, the `@Agent` names each event that lands by its key. Each event keeps the time the `@Py Script` found at the source.
 
-A source that lists nothing at all, where the calendar holds events of it still to come among the days read, more likely failed than cancelled every one. Cancelling drops each answer and reminder, so the read is refused and nothing is written, unless the `@Agent` names each of those events as cancelled.
+When the read closes, code uses the file the `@Py Script` wrote during this read to update existing calendar events from this source, regardless of which events the `@Agent` names. Code cancels an event the source no longer lists if it falls within the days read and has not ended.
+
+If the source lists no events but the calendar still shows upcoming events from that source within the days read, the read probably failed. Cancellation would drop every answer and reminder. Code refuses the read and writes nothing unless the `@Agent` names each of those events as cancelled.
 
 ### Read by the `@Agent`
 
-Where the `@Agent` read the events itself, it gives each one whole, and names one the calendar already holds by its key. A new one is keyed from its title and its start, so written twice it is one row.
+When the `@Agent` reads the events directly, it gives each event in full and includes the key for each event already on the calendar. Code uses the title and start time to key a new event, so writing the same event twice produces one row.
 
 ---
 
 ## Messages
 
-The `@Agent` compiles the messages it read, and gives them as its `@AI Chat - Response`. The `@Agent` that dispatched it writes each matter, since a matter can extend between sources.
+The `@Agent` compiles the messages it read and returns them in its `@AI Chat - Response`. The `@Agent` that dispatched the read writes each matter because a matter can span several sources.
 
 ---
 
