@@ -96,7 +96,7 @@ registerbook(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 
@@ -137,7 +137,7 @@ mdai_body_section_text(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 
@@ -186,7 +186,7 @@ mdai_heading_texts(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 
@@ -319,7 +319,7 @@ sync_state(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 
@@ -356,7 +356,7 @@ read_began(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 
@@ -404,7 +404,7 @@ read_closed(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 
@@ -446,7 +446,7 @@ read_failed(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 
@@ -510,7 +510,7 @@ read_file_path(
 
 ##### Description
 
-A source, as `record` gives it.
+The source entry returned by `record`.
 
 ##### Positional
 

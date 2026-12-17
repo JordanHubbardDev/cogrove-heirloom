@@ -93,7 +93,7 @@ alert_columns(
 
 ##### Description
 
-An alert, as `@DaySteward Alert Py Module Wrapper - checked_alert` returns it.
+An alert in the format returned by `@DaySteward Alert Py Module Wrapper - checked_alert`.
 
 ##### Positional
 
