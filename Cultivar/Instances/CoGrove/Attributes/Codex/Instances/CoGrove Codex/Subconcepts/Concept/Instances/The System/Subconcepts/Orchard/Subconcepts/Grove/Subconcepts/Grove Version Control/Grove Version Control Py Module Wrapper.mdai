@@ -815,7 +815,7 @@ str
 
 ## move
 
-Move `old_abs` to `new_abs`, preferring a tracked rename and falling back to a filesystem move for an untracked path. A destination that is an `@Artifact`, or a whole `Artifacts/` collector, ends untracked. Case-only renames succeed for both files and directories.
+Move `old_abs` to `new_abs`, preferring a tracked rename and falling back to a filesystem move for an untracked path. A destination that is an `@Artifact`, or a whole `Artifacts/` collector, ends untracked.
 
 ### Use
 
@@ -840,7 +840,7 @@ Path
 
 ##### Description
 
-The path the source ends at. It must not exist yet, unless it is the source itself under a new case.
+The path the source ends at. It must not exist yet.
 
 ##### Required
 
