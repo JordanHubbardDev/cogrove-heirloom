@@ -132,7 +132,7 @@ def test_a_commit_the_remote_lacks_is_refused_by_commit_and_nothing_moves(
 	assert not (orchard.heirloom / "page.txt").exists()
 
 
-# `@Sync Heirloom` is run in a `@Grove` in `@Orchard Groves`, and in a `@Folder`
+# `@Sync Heirloom` is run in another `@Grove` of the same `@Orchard`, and in a `@Folder`
 # that sits in no `@Orchard`.
 def test_a_grove_inside_groves_is_refused_and_told_where_the_heirloom_is(
 	orchard: _Orchard, monkeypatch: pytest.MonkeyPatch

@@ -124,7 +124,7 @@ def test_the_py_script_refuses_in_a_grove_inside_groves(
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", groves.guest_book)
 	assert declare_py_script.main(["--primary-grove", "Guest Book", "--service", "serve_guest_book_py_service"]) == 1
 	refusal = json.loads(capsys.readouterr().out)["error"]
-	assert "is a `@Grove` inside `@Orchard Groves`" in refusal
+	assert "is another `@Grove` in this `@Orchard`" in refusal
 	assert f'pycli -C "{groves.heirloom}" declare_a_grovehost_program_py_script --primary-grove \'Guest Book\' --service serve_guest_book_py_service' in refusal
 	assert not _declaration(groves.guest_book).exists()
 

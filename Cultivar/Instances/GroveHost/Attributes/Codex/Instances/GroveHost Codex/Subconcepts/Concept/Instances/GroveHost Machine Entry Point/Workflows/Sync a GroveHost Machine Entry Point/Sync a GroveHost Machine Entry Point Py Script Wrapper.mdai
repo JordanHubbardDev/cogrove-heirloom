@@ -26,6 +26,6 @@ On exit 0, the JSON object includes `ok`, `detail`, `orchard`, `address`, `grove
 
 On exit 1, the JSON object is `{ "error": "<message>" }`.
 
-`@Sync a GroveHost Machine Entry Point Py Script` refuses to run outside an `@Orchard`, in a `@Grove` inside `Groves/` or in a `@Work Grove`. In either kind of `@Grove`, the error includes the `@Py CLI - Command - Line` to run in the `@Heirloom`.
+`@Sync a GroveHost Machine Entry Point Py Script` refuses to run outside an `@Orchard`, in another `@Grove` of the `@Orchard` or in a `@Work Grove`. In either kind of `@Grove`, the error includes the `@Py CLI - Command - Line` to run in the `@Heirloom`.
 
 If the `@GroveHost Machine Entry Point` is not `@GroveHost Machine Entry Point - In Place`, the sync fails and the error names `@Install a GroveHost Machine Entry Point`.

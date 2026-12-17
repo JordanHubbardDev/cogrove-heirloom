@@ -51,7 +51,7 @@ def test_each_grove_of_the_orchard_is_served(machine: _Machine) -> None:
 
 
 # ...and each `@Grove` is there at its name under `localhost`: the `@Heirloom`
-# first, then each `@Grove` inside `@Orchard Groves` by name. A `@Grove`
+# first, then each other `@Grove` by name. A `@Grove`
 # that declares no folder shows the page the `@Heirloom` ships.
 def test_each_grove_is_listed_at_its_name_under_localhost(machine: _Machine) -> None:
 	assert machine.listed() == [
@@ -127,7 +127,7 @@ def test_a_grove_may_ask_for_a_password_and_declare_no_folder(machine: _Machine)
 	assert (heirloom["served"], heirloom["folder"], heirloom["password"]) == (True, str(machine.page), True)
 
 
-# ...But Robin cloned a `@Grove` into `@Orchard Groves` as `Notes & Things`, a name that
+# ...But Robin cloned a `@Grove` into the `@Orchard` as `Notes & Things`, a name that
 # makes no hostname. It has no address, and each other `@Grove` keeps its own.
 def test_a_grove_whose_name_makes_no_hostname_is_not_served(machine: _Machine) -> None:
 	_plant(machine, name="Notes & Things")
@@ -418,7 +418,7 @@ def _hide(machine: _Machine) -> None:
 	machine.orchard = machine.orchard.rename(hidden / "Orchard")
 
 
-# One more `@Grove` inside `@Orchard Groves`, which declares nothing.
+# One more `@Grove` in the `@Orchard`, which declares nothing.
 def _plant(machine: _Machine, *, name: str) -> Path:
 	grove = orchard_py_module.groves_folder(machine.orchard) / name
 	grove.mkdir()

@@ -18,7 +18,7 @@ Tell `@The User` what `@Web Builder` is, from its `@Spec` and any `@Charter` it 
 
 ### Read the Place
 
-Tell where the `@Grove` sits, per `@Orchard - Place`: in the folder of the `@Heirloom`, in a `@Grove` inside `Groves/`, or outside an `@Orchard`.
+Use `@Orchard - Place` to tell whether this `@Grove` is the `@Heirloom`, is another application in the `@Orchard` or lies outside an `@Orchard`.
 
 ### Set Up GroveHost First
 

@@ -424,7 +424,7 @@ def test_plant_refuses_a_hostname_another_grove_of_the_orchard_holds(tmp_path: P
 
 def test_plant_goes_ahead_past_a_folder_of_its_hostname_that_is_no_grove(tmp_path: Path, monkeypatch) -> None:
 	heirloom = _make_committed_grove(orchard_py_module.heirloom_folder(tmp_path / "Orchard"))
-	# A folder left in `@Orchard Groves`, with a file in it and neither marker.
+	# A folder left by an unfinished planting, with a file in it and neither marker.
 	leftover = orchard_py_module.groves_folder(tmp_path / "Orchard") / "tea_shop"
 	leftover.mkdir(parents=True)
 	(leftover / "tracked.txt").write_text("kept", encoding="utf-8")

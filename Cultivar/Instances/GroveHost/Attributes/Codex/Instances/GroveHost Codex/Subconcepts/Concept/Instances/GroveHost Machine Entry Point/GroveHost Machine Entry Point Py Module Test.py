@@ -17,7 +17,7 @@ import py_lib_py_module
 # ---------------------------------------------------------------------------
 
 # Robin keeps an `@Orchard` on their `@Machine - Local`, inside their home folder: the
-# `@Heirloom`, and Sandbox, a `@Grove` inside `@Orchard Groves`. Robin's `@Agent`
+# `@Heirloom`, and Sandbox, another `@Grove` of the same `@Orchard`. Robin's `@Agent`
 # runs a `@Py Script` of `@GroveHost`, which first finds the `@Orchard` it acts on
 # and where that `@Orchard` is served, then the main config that address calls
 # for, and what the install writes beside it. Robin later thinks of renting a
@@ -55,7 +55,7 @@ def test_the_heirloom_is_given_its_orchard(groves: _Orchard) -> None:
 # ...But it is in `@AI Chat` in Sandbox. The refusal gives the `@Py CLI - Command - Line`
 # that runs the `@Py Script` in the `@Heirloom` from there.
 def test_a_grove_inside_groves_is_refused_with_the_py_cli_command_line_for_the_heirloom(groves: _Orchard) -> None:
-	with pytest.raises(ValueError, match="a `@Grove` inside `@Orchard Groves`") as refused:
+	with pytest.raises(ValueError, match="another `@Grove` in this `@Orchard`") as refused:
 		grovehost_machine_entry_point_py_module.heirloom_orchard(py_cli_command="sync_a_grovehost_machine_entry_point_py_script", root=groves.sandbox)
 	assert f'pycli -C "{groves.heirloom}" sync_a_grovehost_machine_entry_point_py_script' in str(refused.value)
 
@@ -63,7 +63,7 @@ def test_a_grove_inside_groves_is_refused_with_the_py_cli_command_line_for_the_h
 #     ...And from a `@Work Grove` of Sandbox the refusal is the same one: the
 #        `@Py Script` still runs in the `@Heirloom`.
 def test_a_work_grove_of_a_grove_inside_groves_is_sent_to_the_heirloom(groves: _Orchard) -> None:
-	with pytest.raises(ValueError, match="a `@Grove` inside `@Orchard Groves`") as refused:
+	with pytest.raises(ValueError, match="another `@Grove` in this `@Orchard`") as refused:
 		grovehost_machine_entry_point_py_module.heirloom_orchard(py_cli_command="sync_a_grovehost_machine_entry_point_py_script", root=_work_grove(groves.sandbox))
 	assert f'pycli -C "{groves.heirloom}" sync_a_grovehost_machine_entry_point_py_script' in str(refused.value)
 

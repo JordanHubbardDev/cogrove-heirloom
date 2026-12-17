@@ -96,7 +96,7 @@ def test_a_relative_folder_is_read_from_the_current_directory(
 
 def test_a_folder_anywhere_else_sits_in_no_orchard(tmp_path: Path) -> None:
 	orchard = _orchard(tmp_path / "Orchard")
-	# Beside both folders, and two folders down inside `@Orchard Groves`.
+	# Beside both folders, and two levels below the folder that holds the applications.
 	assert orchard_py_module.orchard_of(orchard / "Sandbox") is None
 	assert orchard_py_module.orchard_of(orchard / "Groves/Sandbox/Inner") is None
 	# One folder of the two is missing.
@@ -149,8 +149,8 @@ def test_an_orchard_lists_the_heirloom_then_each_grove_inside_groves(tmp_path: P
 def test_a_folder_that_is_no_grove_is_left_out_of_an_orchards_groves(tmp_path: Path) -> None:
 	orchard = _orchard(tmp_path / "Orchard")
 	sandbox = _marked(orchard / "Groves/Sandbox")
-	# An `@Heirloom` not yet cloned into, a folder a plant left behind, and the file git keeps
-	# `@Orchard Groves` by.
+	# An `@Heirloom` not yet cloned into, a folder a plant left behind, and the file git uses
+	# to keep the empty folder.
 	leftover = orchard / "Groves/Leftover"
 	leftover.mkdir()
 	(leftover / orchard_py_module.GROVE_MARKERS[0]).write_text("", encoding="utf-8")

@@ -42,7 +42,7 @@ def heirloom_orchard(*, py_cli_command: str, root: Path | None = None) -> Path:
 	if place == orchard_py_module.INSIDE_GROVES:
 		heirloom = orchard_py_module.heirloom_folder(orchard)
 		raise ValueError(
-			f"{grove} is a `@Grove` inside `@Orchard Groves`, and `@GroveHost` acts in the `@Heirloom` alone: {heirloom}. "
+			f"{grove} is another `@Grove` in this `@Orchard`, and `@GroveHost` acts in the `@Heirloom` alone: {heirloom}. "
 			f'Run it there: pycli -C "{heirloom}" {py_cli_command}'
 		)
 	# What a `@Work Grove` holds is served once it reaches the `@Grove` it sits in.

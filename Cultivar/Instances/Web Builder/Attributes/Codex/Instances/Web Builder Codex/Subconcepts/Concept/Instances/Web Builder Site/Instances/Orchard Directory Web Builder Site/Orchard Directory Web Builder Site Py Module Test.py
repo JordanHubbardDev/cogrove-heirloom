@@ -22,7 +22,7 @@ import orchard_py_module
 #
 # Each test starts once a sync has run, and asks the route as the page does. The
 # `@Orchard` is plain folders under a temporary one, and the route is given the
-# `@Heirloom`, since the `@Grove` a test runs in may be one inside `@Orchard Groves`.
+# `@Heirloom`, since the tests may run in any `@Grove`.
 
 
 # ---------------------------------------------------------------------------

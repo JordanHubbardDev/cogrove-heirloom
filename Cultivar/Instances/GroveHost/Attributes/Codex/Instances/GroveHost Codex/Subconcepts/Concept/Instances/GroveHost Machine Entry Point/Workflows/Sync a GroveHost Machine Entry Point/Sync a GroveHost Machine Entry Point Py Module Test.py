@@ -707,7 +707,7 @@ def _hide(machine: _Machine) -> None:
 	_install(machine)
 
 
-# One more `@Grove` inside `@Orchard Groves`, which declares nothing.
+# One more `@Grove` in the `@Orchard`, which declares nothing.
 def _plant(machine: _Machine, *, name: str) -> Path:
 	grove = orchard_py_module.groves_folder(machine.orchard) / name
 	grove.mkdir()

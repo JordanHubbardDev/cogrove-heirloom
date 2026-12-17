@@ -26,6 +26,16 @@ The shared services running on the `@Machine`, their generated settings and the 
 
 ---
 
+## Where an `@Instance` Belongs
+
+The `@Orchard` is the outermost `@Instance`. Its root has no enclosing `@Collector`.
+
+Each application that `@The User` plants or clones for their own work is an `@Instance` of `@Grove`. These applications sit together in one folder (`@Orchard - Place`). The `@Orchard - Repository` keeps that folder even when it is empty. Each application keeps its own files.
+
+The `@Heirloom` occupies the place of an `@Attribute` of the `@Orchard`. The serving copy itself belongs there, so its place alone tells an `@Agent` where to run a `@Workflow` for the whole `@Orchard`.
+
+---
+
 ## Named Files
 
 The `@Orchard - Name` follows `@Concept Standard - Naming Convention - Shape`. At the `@Orchard` `@Folder - Root`, `<Name>.mdai` holds the `@Spec`. The files beside it follow `@Facet Standard - Filename Convention`. Each `@Mdai File Title` matches its file's stem.
