@@ -18,7 +18,7 @@ A `@Trial Work Grove` is a `@Work Grove` an `@Agent` plants for an experiment an
 
 ## Planted by Judgment
 
-Any `@Agent` can plant a `@Trial Work Grove` on its own initiative when an experiment could break the `@Grove` it works in. The `@Agent` is free to break anything in the `@Trial Work Grove`.
+When an experiment could break the `@Grove` it works in, an `@Agent` plants a `@Trial Work Grove` on its own initiative. The `@Agent` is free to break anything in the `@Trial Work Grove`.
 
 ---
 
