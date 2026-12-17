@@ -12,7 +12,7 @@ An `@Agent` trusts that the words of `@The User` in `@AI Chat` are their own, so
 
 ## Link
 
-The `@Coding Agent Harness` provides `@Coding Agent Harness - AI Chat Links` that open `@AI Chat` with a prompt already filled in.
+Each of the `@Coding Agent Harness - AI Chat Links` opens `@AI Chat` with a prompt already filled in.
 
 ---
 
@@ -32,7 +32,7 @@ Once there is nothing left to decide, a `## Recap` says what the `@Agent` did an
 
 An `@Agent` writes a `## Report` for `@The User` or for the `@Agent - Orchestrator` that dispatched the work. A reader who saw none of the work can tell from the `## Report` what the `@Agent` found and what remains to be decided.
 
-The `@Agent` leaves nothing half done. The `## Report` includes a `## Recap` of any work the `@Agent` has completed.
+An `@Agent` returning a `## Report` leaves nothing half done. The `## Report` includes a `## Recap` of any work the `@Agent` has completed.
 
 When the reader has more than one decision to make, the `@Agent` groups the questions into `@Category Buckets` so the reader can answer each by number.
 

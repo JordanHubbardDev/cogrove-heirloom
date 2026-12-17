@@ -38,4 +38,4 @@ A `### Dispatch Brief` is what an `## Orchestrator` writes for an `@Agent` it di
 
 ## Subagent
 
-When an `## Orchestrator` dispatches another `@Agent`, that `@Agent` is its `## Subagent` and its child in the `### Tree`.
+An `@Agent` dispatched by an `## Orchestrator` is a `## Subagent` and a child of that `## Orchestrator` in the `### Tree`.
