@@ -12,6 +12,10 @@ Inside it:
 
 At `<Cultivar Name>.mdai`. Its `@Mdai Definition` states the role the `@Cultivar` plays.
 
+### The `@Cultivar` `@Charter`
+
+Optional. Use `@Charter File Template` for the direction `@The User` has settled on.
+
 ### The `@Cultivar` `@Digest`
 
 Optional. The `@Cultivar - Instance Digest`, at `<Cultivar Name> Digest.mdai`, from `@Review a Digest for a Cultivar Skill Wrapper`.
@@ -21,10 +25,6 @@ Optional. The `@Cultivar - Instance Digest`, at `<Cultivar Name> Digest.mdai`, f
 Optional. The `@Cultivar - Instance Router`, at `<Cultivar Name> Router.mdai`, from `@Review a Router for a Cultivar Skill Wrapper`.
 
 ### The `Attributes/` Collector
-
-#### `@Cultivar Charter`
-
-Required.
 
 #### `@Cultivar Brand`
 
@@ -45,10 +45,10 @@ Required. Holds each new `@Codex - Codex-Level Concept` that is specific to this
 ```
 <Cultivar Name>/
 ├── <Cultivar Name>.mdai
+├── [ <Cultivar Name> Charter.mdai | Optional. ]
 ├── [ <Cultivar Name> Digest.mdai | Optional. ]
 ├── [ <Cultivar Name> Router.mdai | Optional. ]
 └── Attributes/
-    ├── [ `@Cultivar Charter Filesystem Template` ]
     ├── [ `@Cultivar Brand Filesystem Template` ]
     ├── Dependency/Instances/<Cultivar Name> Dependency/<Cultivar Name> Dependency.mdai
     └── Codex/

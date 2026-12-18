@@ -21,7 +21,7 @@ pycli declare_a_grovehost_program_py_script
 
 #### Description
 
-The folder name of the `@Grove`, either `Heirloom` or the name of a folder inside `Groves/`.
+The `@Grove - Name` of any application in the `@Orchard`, including the `@Heirloom`.
 
 #### Required
 
@@ -59,7 +59,7 @@ On success, `@Declare a GroveHost Program Py Script` exits with code 0 and retur
 
 On refusal, `@Declare a GroveHost Program Py Script` writes nothing, returns `{ "error": "<message>" }` as JSON and exits with code 1.
 
-`@Declare a GroveHost Program Py Script` refuses to run outside an `@Orchard`. In a `@Grove` inside `Groves/` or in a `@Work Grove`, the refusal includes the `@Py CLI - Command - Line` to run in the right folder.
+`@Declare a GroveHost Program Py Script` refuses to run outside an `@Orchard`. In another `@Grove` of the `@Orchard` or in a `@Work Grove`, the refusal includes the `@Py CLI - Command - Line` to run in the right folder.
 
 `@Declare a GroveHost Program Py Script` refuses if the `@Orchard` has no `@Grove` of that name or if the `@Grove` needs a new port and none is free at or above 18100. Under `@GroveHost Program Standard - Declaration`, a service name that does not match the `pycli` pattern `<name>_py_service` or an argument that contains a line break also leads to refusal. `@Declare a GroveHost Program Py Script` does not check whether the named service exists in the `@Grove - Primary`.
 

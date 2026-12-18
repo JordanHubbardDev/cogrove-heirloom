@@ -4,7 +4,7 @@
 
 ## New `@Cultivar` Threshold
 
-Which `@Cultivar` fills this niche? One already does where its `@Horizon - Framing` names the problem. Lean toward the existing `@Cultivar` where the answer is unclear. A new one starts only for a niche of its own: what another `@Cultivar`, or a human, would rely on as a whole.
+Which `@Cultivar` fills this niche? Read the `@Spec` of each candidate and, when it has a `@Charter`, its `@Horizon - Framing`. An existing `@Cultivar` may already answer the problem. Lean toward the existing `@Cultivar` where the answer is unclear. A new one starts only for a niche of its own: what another `@Cultivar`, or a human, would rely on as a whole.
 
 ---
 
@@ -41,7 +41,7 @@ Ink
 
 ## Hierarchy
 
-These levels rank the parts of a `@Cultivar` against each other. Inside each part, `@Facet Standard - Hierarchy` ranks its files.
+`@Concept Standard - Hierarchy` applies to the parts of a `@Cultivar`. Inside each `@Concept`, `@Facet Standard - Hierarchy` ranks its files.
 
 ### Top
 
@@ -51,15 +51,15 @@ The `@Spec` of the `@Cultivar` is the highest authority on it. Its `@Mdai Defini
 
 A part at this level applies to the whole `@Cultivar`, however its `@Codex` is built, and can be written before anything is built.
 
-The `@Cultivar Charter` expands the promise of the `@Spec` into what the `@Cultivar` is for, read at each `@Horizon` altitude, from the issue it addresses to its full reach. The altitudes are the stages on the way there, each held as a standing read that the rest of the `@Cultivar` is judged against.
+Where a `@Cultivar` has a `@Charter`, each `@Horizon` applies wherever the `@Cultivar` is used.
 
 The `@Cultivar Brand` holds how the `@Cultivar` presents itself on every surface the `@Codex` builds.
 
 ### Content
 
-The `@Codex` carries out the `@Cultivar Charter`. Each `@Concept` it holds does its part toward the promise of the `@Spec`.
+Each `@Concept` in the `@Codex` does its part toward the promise of the `@Spec`.
 
-### Derived
+### Output
 
 A part at this level follows from what the `@Cultivar` holds, and is corrected where the two disagree.
 

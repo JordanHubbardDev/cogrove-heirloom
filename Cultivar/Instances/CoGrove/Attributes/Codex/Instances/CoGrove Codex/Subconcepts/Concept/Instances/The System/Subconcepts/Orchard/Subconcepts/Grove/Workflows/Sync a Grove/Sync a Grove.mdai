@@ -118,14 +118,32 @@ An older `@Grove` may have a copy of `@The System` that predates this `@Workflow
 
 The join and first sync run on the `@Dev Branch` in the `@Grove - Primary`. An older `@Grove` has no `@Staging Branch` for a `@Work Grove` to start from or land on. The older copy of `@The System` cannot yet plant a `@Work Grove` the way the current copy does.
 
-Once the sync brings in the newer copy of `@The System`, the `@Grove` gets a `@Staging Branch` and a `v0.0` tag like every `@Grove - Primary` in `@Orchard Groves`. The `@Staging Branch` starts at the current commit on the `@Main Branch` because that is where work landed before the `@Grove` had a `@Staging Branch`. The `v0.0` tag marks the first commit of the `@Grove`. The sync then lands from the `@Grove - Primary`.
+Once the sync brings in the newer copy of `@The System`, the `@Grove` gets a `@Staging Branch` and a `v0.0` tag like every other `@Grove - Primary` where work is done. The `@Staging Branch` starts at the current commit on the `@Main Branch` because that is where work landed before the `@Grove` had a `@Staging Branch`. The `v0.0` tag marks the first commit of the `@Grove`. The sync then lands from the `@Grove - Primary`.
 
 ---
 
-## Relies on the Name of Its `@Grove`
+## Relies on the Name
+
+`@Rename a Grove - Offers a Heading Hook - Relies on the Name`
 
 A `@Grove` planted from another stores the path to its source as `upstream`.
 
 ### After the Rename
 
 In each other `@Grove` in the `@Orchard` where `git remote get-url upstream` returns the old path, run `git remote set-url upstream "<new path>"`.
+
+---
+
+## Cleans Up on `@Grove` Deletion
+
+`@Delete a Grove - Offers a Heading Hook - Cleans Up on Grove Deletion`
+
+A `@Grove` planted from the deleted one still names its path as `upstream`, and a sync there would look for a `@Folder` that is gone.
+
+### Before the Delete
+
+Note the `origin` address of the `@Grove`, where it has one.
+
+### After the Delete
+
+In each other `@Grove` in the `@Orchard` where `git remote get-url upstream` returns the path of the deleted `@Grove`, run `git remote set-url upstream <address>` with the `origin` address you noted. Where the deleted `@Grove` had no `origin`, run `git remote remove upstream`, and `@Sync a Grove` there then uses the `@Heirloom`.

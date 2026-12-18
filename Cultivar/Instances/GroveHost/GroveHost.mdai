@@ -4,6 +4,12 @@
 
 ---
 
+## `@Tag Hook`
+
+### `@Heirloom`
+
+---
+
 ## Promises
 
 ### Serves What a `@Grove` Declares
@@ -13,9 +19,3 @@ Each `@Grove` decides exactly what to show, and `@GroveHost` serves what the `@G
 ### Secure
 
 What a `@Grove` does not declare stays out of reach, whatever else the `@Machine` holds.
-
----
-
-## `@Heirloom`
-
-`@Heirloom - Shipped`

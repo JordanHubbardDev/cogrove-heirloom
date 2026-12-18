@@ -14,6 +14,12 @@ The `@Machine` and sometimes another `@Grove` rely on the path to a `@Grove`'s `
 
 ---
 
+## Deleting a `@Grove`
+
+Deleting the `@Folder` of a `@Grove` leaves the `@Machine` running things for it, and takes with it work and settings that no other copy holds. `@Delete a Grove Skill Wrapper` puts all of it to `@The User` before anything is removed, then clears what the `@Folder` leaves behind.
+
+---
+
 ## Suggesting a Name, or Taking One Up
 
 `@Review a Concept Name Skill Wrapper` tests what a name tells a first-time reader and whether its words mean the same thing elsewhere in `@The System`. Anyone who proposed a name or already knows what it stands for can no longer read it as a newcomer would.
@@ -40,4 +46,4 @@ In every `@Grove` that includes a `@Cultivar`, `@Install Dependencies` installs 
 
 ## Keeping a Setting of `@The User`
 
-An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of every commit. `@The User` can return to any earlier version of an `@Artifact`. If a `@Grove` lacks the `@Artifact`, `@Set Up a Grove` asks for it. `@Env File` keeps secrets.
+An `@Artifact` keeps a path or a choice of `@The User` on their `@Machine` and out of the shared history of the `@Grove`. `@Artifact History` lets `@The User` return to an earlier version. If a `@Grove` lacks the `@Artifact`, `@Set Up a Grove` asks for it. `@Env File` keeps secrets.

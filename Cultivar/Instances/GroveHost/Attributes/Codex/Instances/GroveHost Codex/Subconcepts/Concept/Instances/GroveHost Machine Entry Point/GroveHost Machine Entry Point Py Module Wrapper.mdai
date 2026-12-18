@@ -59,7 +59,7 @@ Path
 
 ### Raises
 
-In a `@Grove` inside `@Orchard Groves`, `heirloom_orchard` raises `ValueError` and shows how to run `py_cli_command` in the `@Heirloom` with `pycli -C`. In a `@Work Grove` of the `@Heirloom`, the `ValueError` shows how to run `py_cli_command` in the `@Grove - Primary`. Outside an `@Orchard`, the `ValueError` says there is no entry point. Outside a `@Version Control Repository`, `heirloom_orchard` raises `RuntimeError`.
+In another `@Grove` of the `@Orchard`, `heirloom_orchard` raises `ValueError` and shows how to run `py_cli_command` in the `@Heirloom` with `pycli -C`. In a `@Work Grove` of the `@Heirloom`, the `ValueError` shows how to run `py_cli_command` in the `@Grove - Primary`. Outside an `@Orchard`, the `ValueError` says there is no entry point. Outside a `@Version Control Repository`, `heirloom_orchard` raises `RuntimeError`.
 
 ---
 

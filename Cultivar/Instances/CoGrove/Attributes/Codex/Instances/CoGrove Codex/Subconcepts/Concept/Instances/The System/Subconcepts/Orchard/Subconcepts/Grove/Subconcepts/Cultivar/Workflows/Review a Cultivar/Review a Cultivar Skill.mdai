@@ -37,7 +37,7 @@ Review one `@Cultivar` from the top down, so that what it says it is, what it is
 
 ### Learn the `@Cultivar`
 
-Read its `@Spec`, its `@Cultivar Charter`, its `@Cultivar - Instance Digest` and the `@Concept`s it holds, then how `@The System` uses it. Go on when you could say what the `@Cultivar` is for, and where what it holds parts ways with that.
+Start with its `@Spec` and any `@Charter` and `@Cultivar - Instance Digest` it carries. Read the `@Concept`s it holds and see how `@The System` uses it. Go on when you could say what the `@Cultivar` is for, and where what it holds parts ways with that.
 
 ---
 
@@ -55,13 +55,13 @@ Each level should be individually investigated and reported on. Problems falling
 
 #### Secondary Authority
 
-`@Review a Cultivar Charter Skill` can be used to investigate the `@Cultivar Charter`. A `@Cultivar Brand` is read against its `@Cultivar Brand - Contract`.
+Where the `@Cultivar` carries a `@Charter`, `@Review a Charter Skill` helps judge it. A `@Cultivar Brand` is read against its `@Cultivar Brand - Contract`.
 
 #### Content
 
 `@Review a Concept Structure Skill` can be used on the `@Cultivar` whole, since a `@Cultivar` is a `@Concept` itself. `@Review a Concept Skill` can be used on any `@Concept` the `@Codex` holds. 
 
-#### Derived
+#### Output
 
 `@Review a Digest for a Cultivar Skill` guides the `@Cultivar - Instance Digest`, and `@Review a Router for a Cultivar Skill` guides the `@Cultivar - Instance Router`. The `@Dependency` declares each `@Cultivar` the `@Codex` uses, as `@Dependency - Dependencies - Use` defines it.
 

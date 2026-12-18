@@ -18,7 +18,7 @@ New Name: <New Name>
 
 #### Description
 
-The `@Grove` to rename, by its `@Folder` in `@Orchard Groves`.
+The `@Folder` of the `@Grove` to rename among the applications of `@The User` (`@Orchard - Place`).
 
 #### Required
 
@@ -49,10 +49,10 @@ Read `@Rename a Grove`. Where this `@AI Session` is in the `@Grove` to be rename
 ### Find What Relies on the Name
 
 ```
-grep -rlxF '## Relies on the Name of Its `@Grove`' "<Grove>/Cultivar" --include='*.mdai'
+pycli -C "<Grove>" heading_hook_py_script --heading-hook "Rename a Grove - Offers a Heading Hook - Relies on the Name"
 ```
 
-Read that `@Mdai Body Section` in each file it lists. Go on when you could say what each one asks for before the rename, what it asks for after, and which of it this `@Grove` calls for.
+Read the `answer` of each section it returns. Go on when you could say what each one asks for before the rename, what it asks for after, and which of it this `@Grove` calls for.
 
 ### Find What Is Named for the `@Grove`
 
@@ -64,7 +64,7 @@ A `@Cultivar` or a `@Concept` in the `@Grove` can carry its name, and so can its
 
 ### Agree to All of It at Once
 
-Hold the new name to `@Grove - Name`, beside the name of each other `@Grove` of the `@Orchard`. Ask whether the `@Grove` is for something new as well, since its `README.md` and its `@Grove Charter` then change too.
+Hold the new name to `@Grove - Name`, beside the name of each other `@Grove` of the `@Orchard`. Ask whether the `@Grove` is for something new as well, since its `README.md` and any `@Grove Charter` then change too.
 
 Give `@The User` one list: what is renamed inside the `@Grove`, what is done before the rename and after it, and what stops working, such as an address somebody may have kept. Nothing is changed before they say yes to it.
 

@@ -167,44 +167,6 @@ def test_from_stem_resolves_a_tracked_stem() -> None:
 	assert document.path.name == "Mdai File File Template.mdai"
 
 
-def test_base_resolves_the_amends_slot_and_chains() -> None:
-	document = _Document.from_text(
-		"# Alpha\n\n---\n\n## Amends\n\n`@Amendment`\nWhat Alpha adds.\n\n---\n\n## Body\n\ntext\n"
-	)
-	assert document.base_stem == "Amendment"
-	base = document.base
-	assert base is not None
-	assert base.mdai_file_title == "Amendment"
-	assert base.path is not None and base.path.name == "Amendment.mdai"
-	assert base.base_stem is None
-	assert base.base is None
-
-
-def test_a_file_without_an_amends_slot_has_no_base() -> None:
-	for source in (
-		"# Alpha\n\n---\n",
-		"# Alpha\n\n---\n\n## Body\n\ntext\n\n---\n\n## Amends\n\n`@Amendment`\n",
-		"# Alpha\n\n---\n\n## Body\n\n```\n## Amends\n\n`@Amendment`\n```\n",
-	):
-		document = _Document.from_text(source)
-		assert document.base_stem is None
-		assert document.base is None
-
-
-def test_an_amends_slot_that_names_no_one_base_raises() -> None:
-	for slot in ("", "Unix OS", "`@Unix OS - Detection`", "`@Unix OS` and more"):
-		document = _Document.from_text(f"# Alpha\n\n---\n\n## Amends\n\n{slot}\n")
-		with pytest.raises(mdai_file_py_module.MdaiResolutionError):
-			document.base_stem
-
-
-def test_a_base_that_resolves_to_no_file_raises() -> None:
-	document = _Document.from_text("# Alpha\n\n---\n\n## Amends\n\n`@No Such Base 4718`\n")
-	assert document.base_stem == "No Such Base 4718"
-	with pytest.raises(_ResolutionAbsent):
-		document.base
-
-
 def _key_block_document() -> _Document:
 	return _Document.from_text(
 		"# Alpha\n\n---\n\n## Shelf\n\nname fiction\n  sort   author  \n\nsort title\nbare\n\n"
@@ -2684,8 +2646,6 @@ def test_one_public_import_carries_the_whole_supported_surface() -> None:
 		"set_mdai_body",
 		"mdai_table",
 		"key_block",
-		"base",
-		"base_stem",
 	} <= set(dir(mdai_file_py_module.MdaiFile))
 
 

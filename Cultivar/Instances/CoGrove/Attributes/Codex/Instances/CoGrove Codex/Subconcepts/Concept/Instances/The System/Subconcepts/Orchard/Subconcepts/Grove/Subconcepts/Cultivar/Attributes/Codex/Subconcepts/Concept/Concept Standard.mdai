@@ -38,6 +38,30 @@ Complexity - does the part have its own structure and rules? Until it does, it s
 
 ---
 
+## Hierarchy
+
+Under `@Intent Over Implementation`, each level of a `@Concept` works within the bounds set above it. When two levels disagree, the higher one settles what the lower one must do.
+
+The role a part plays in the whole determines its authority there. A `@Grove` planted from another is an output of its source and has a purpose of its own.
+
+### Top
+
+The highest authority defines what the whole promises.
+
+### Secondary Authority
+
+Secondary authority governs how the whole keeps its promise, however the work is built.
+
+### Content
+
+The content is the work that carries out the promise.
+
+### Output
+
+An output is what the work produces. A fault in the output can show where the work falls short. The promise still holds.
+
+---
+
 ## Record Path
 
 The path of a `@Concept Kind - Record` keeps each `<Kind>s/<Concept>/` step of the schema path, and adds `Instances/<Instance>/` after each step that has an `@Instance`: the `@Concept - Folder` of that `@Instance`.

@@ -9,7 +9,23 @@ import py_bootstrap
 
 import concept_py_module
 import create_a_grove_py_module
+import orchard_py_module
 import version_control_py_module
+
+
+@pytest.fixture
+def stage_orchard() -> Callable[[Path, tuple[str, ...]], Path]:
+	# Just enough for discovery. Each scenario supplies its own repositories and content.
+	def stage(orchard: Path, names: tuple[str, ...]) -> Path:
+		groves = orchard_py_module.groves_folder(orchard)
+		groves.mkdir(parents=True)
+		for grove in (orchard_py_module.heirloom_folder(orchard), *(groves / name for name in names)):
+			grove.mkdir(parents=True)
+			for marker in orchard_py_module.GROVE_MARKERS:
+				(grove / marker).touch()
+		return orchard
+
+	return stage
 
 
 # A copy of the tracked files of this `@Grove` under `folder`, with a

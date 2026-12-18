@@ -1,0 +1,31 @@
+# Web Builder Charter
+
+---
+
+## Framing
+
+People outside `@The System` reach a `@Grove` through the web, and an `@Agent` builds the website. Without a shared way to build websites, each `@Agent` works from the current request with no guide to how the last website was built. One `@Agent` chooses where to put the header and what to call it, and another handles links its own way. Each website differs a little in structure, so what `@The User` learned on one is no help when they open the next to change it.
+
+`@Web Builder` sets out one way to build every `@Web Builder Site`, so the next one an `@Agent` builds already feels familiar.
+
+---
+
+## Minimum Working State
+
+A `@Grove` can put what it holds on a page that a `@Visitor` can open.
+
+---
+
+## Production
+
+`@The User` tells their `@Agent` what a `@Web Builder Site` is for and gets back one that works and looks distinctly their own. The `@Web Builder Site` shows current information from the `@Grove` and accepts what a `@Visitor` or other software sends. A `@Web Builder Site` shows only what `@The User` chose to share and treats everything it receives as `@Untrusted Text`.
+
+Every `@Grove` handles the needs common to all websites the same way, leaving only the work specific to each `@Web Builder Site`. Anyone who knows one `@Web Builder Site` finds the next familiar, whichever `@Agent` built it.
+
+The finished `@Web Builder Site` is `@The User`'s to serve wherever they choose, and every part of it works there.
+
+---
+
+## Dream
+
+Any `@Grove` can share what it holds with its intended audience simply by saying what to show. Every `@Web Builder Site` is built the same way, so anyone who has worked on one feels at home in the next. Only the code reveals the common structure of `@Web Builder Site`s. A `@Visitor` could never tell from the way two `@Web Builder Site`s look and work that they came from the same place.

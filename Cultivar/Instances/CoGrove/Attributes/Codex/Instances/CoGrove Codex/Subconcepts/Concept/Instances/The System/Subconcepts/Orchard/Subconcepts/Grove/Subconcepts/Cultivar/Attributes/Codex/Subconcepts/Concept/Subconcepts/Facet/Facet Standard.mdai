@@ -6,7 +6,7 @@
 
 A `@Concept` carries a `@Facet` only when that `@Facet` `@Earns Its Place`.
 
-Each statement about a `@Concept` belongs to one `@Facet`, and sits in the one file that plays it. No other file repeats the statement or summarizes it. A `@Concept Reference` to it is not a repeat, and a file at `@Facet Standard - Hierarchy - Derived` is allowed to repeat it. When the file it belongs in does not exist yet, it is created, however small.
+Each statement about a `@Concept` belongs to one `@Facet`, and sits in the one file that plays it. No other file repeats the statement or summarizes it. A `@Concept Reference` to it is not a repeat, and a file at `@Facet Standard - Hierarchy - Output` is allowed to repeat it. When the file it belongs in does not exist yet, it is created, however small.
 
 ---
 
@@ -26,7 +26,7 @@ The name of one `@Facet` can end in the name of another, the way `@File Template
 
 ## Hierarchy
 
-The `@Spec` of each `@Facet` says which of these levels of authority that `@Facet` holds.
+The `@Spec` of a `@Facet` or its `@Facet - Family` gives the place of the file in `@Concept Standard - Hierarchy`.
 
 ### Top
 
@@ -38,18 +38,18 @@ A `@Facet` at this level sits outside the individual ways the `@Concept` is buil
 
 It can be written before anything is built, and it still upholds `@Intent Over Implementation`.
 
-### Content Wrapper
-
-An `@Executable Wrapper` goes with one individual part of the implementation, and carries the intent of that part.
-
 ### Content
 
-A `@Facet` at this level is itself an individual part of the implementation. Pretty much everything the other levels leave is here, as the content that carries out the rules.
+A `@Facet` at this level holds one part of the implementation.
 
-### Derived
+#### Content Wrapper
 
-Anything derived from anything else.
+An `@Executable Wrapper` sets the contract its own `@Executable Source` must keep.
+
+### Output
+
+A file at this level presents what its sources already establish. Where it disagrees with a source, the source wins.
 
 ### None
 
-Sits outside the Hierarchy.
+A `@Facet` with no authority sits outside the hierarchy.

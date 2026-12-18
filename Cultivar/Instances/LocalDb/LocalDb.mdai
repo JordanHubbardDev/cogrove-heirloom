@@ -4,6 +4,12 @@ Gives any `@Concept` a place to keep what it gathers as data, so that it asks fo
 
 ---
 
+## `@Tag Hook`
+
+### `@Heirloom`
+
+---
+
 ## Promises
 
 ### Declaring It Is Enough
@@ -21,9 +27,3 @@ A `@Concept` can change what it keeps, or take a new name, and its rows come wit
 ### It Stays on the `@Machine`
 
 What a `@Database Table` holds is `@The User`'s, and is never part of a commit.
-
----
-
-## `@Heirloom`
-
-`@Heirloom - Shipped`

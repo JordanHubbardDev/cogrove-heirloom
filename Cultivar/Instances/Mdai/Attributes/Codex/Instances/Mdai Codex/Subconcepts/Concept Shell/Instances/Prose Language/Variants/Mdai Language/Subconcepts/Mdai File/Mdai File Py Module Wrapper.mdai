@@ -247,22 +247,6 @@ Read-write boolean for `@Mdai Linter Standard - No-Lint Directive - Concept Refe
 
 bool
 
-### base_stem
-
-The stem that `@Amendment Standard - Amends Slot` names, read without touching disk, or `None` when the first H2 is not `Amends`. A slot whose first line is not one `@Concept Reference` to a stem, written alone, raises `MdaiResolutionError`.
-
-#### Type
-
-str | None
-
-### base
-
-The base of an `@Amendment`: `base_stem` loaded through `from_stem`, so an absent stem and a stem collision raise as they do there. `None` when the file amends nothing. The base is the file as written; `base.base` steps up a chain.
-
-#### Type
-
-MdaiFile | None
-
 ### blocks
 
 Immutable lossless projection in source order: `MdaiHeadingNode` and `MdaiTextBlock` handles. Untitled prose is retained here.

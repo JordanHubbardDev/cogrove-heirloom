@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 import py_bootstrap
+import orchard_py_module
 import sync_a_grove_py_module
 import grove_version_control_py_module
 import version_control_py_module
@@ -356,7 +357,7 @@ def test_a_grove_cloned_from_the_heirlooms_own_remote_is_refused(orchard: _Orcha
 	official = orchard.root / "official.git"
 	_git("clone", "-q", "--bare", str(orchard.heirloom), str(official), root=orchard.root)
 	_git("remote", "add", "origin", f"{official}/", root=orchard.heirloom)
-	home = orchard.root / "Groves" / "Cloned"
+	home = orchard_py_module.groves_folder(orchard.root) / "Cloned"
 	_git("clone", "-q", "-b", "staging", str(official), str(home), root=orchard.root)
 	_git("switch", "-q", "-c", "dev", root=home)
 	orchard.land("a-new-page", files={"page.txt": "new\n"})
@@ -376,7 +377,7 @@ def test_a_grove_planted_from_another_takes_from_there_and_from_the_heirloom_whe
 	writer = orchard.root.parent / "Writer"
 	_plant(writer, source=orchard.heirloom)
 	_commit(writer, files={"tropes.txt": "a map\n"}, message="How to draw a map")
-	friend = orchard.root / "Groves" / "Friend"
+	friend = orchard_py_module.groves_folder(orchard.root) / "Friend"
 	_plant(friend, source=writer)
 	_git("remote", "add", "upstream", writer.as_uri() if as_link else str(writer), root=friend)
 	_commit(friend, files={"mine.txt": "my own\n"}, message="A file of my own")
@@ -596,7 +597,7 @@ def test_no_commit_is_offered_where_the_first_commit_holds_other_files(
 ) -> None:
 	orchard = old_orchard
 	later = orchard.land("a-new-page", files={"page.txt": "new\n"})
-	rewritten = orchard.root / "Groves" / "Old Shed"
+	rewritten = orchard_py_module.groves_folder(orchard.root) / "Old Shed"
 	_old_plant(rewritten, source=orchard.heirloom, named=later, files_of=orchard.planted_from)
 	result = orchard.sync(folder=rewritten)
 	assert result["status"] == "no_shared_history"
@@ -775,7 +776,7 @@ class _Machine:
 class _Orchard:
 	def __init__(self, *, root: Path, grove: Path, machine: _Machine, planted_from: str) -> None:
 		self.root = root
-		self.heirloom = root / "Heirloom"
+		self.heirloom = orchard_py_module.heirloom_folder(root)
 		self.grove = grove
 		self.machine = machine
 		self.planted_from = planted_from
@@ -824,9 +825,9 @@ def _orchard_root(tmp_path: Path, *, monkeypatch: pytest.MonkeyPatch) -> Path:
 		monkeypatch.setenv(f"GIT_{role}_NAME", "t")
 		monkeypatch.setenv(f"GIT_{role}_EMAIL", "t@t")
 	root = tmp_path / "Orchard"
-	heirloom = root / "Heirloom"
-	(root / "Groves").mkdir(parents=True)
-	heirloom.mkdir()
+	heirloom = orchard_py_module.heirloom_folder(root)
+	orchard_py_module.groves_folder(root).mkdir(parents=True)
+	heirloom.mkdir(parents=True)
 	_git("init", "-q", "--initial-branch=main", root=heirloom)
 	_commit(heirloom, files=_TRACKED, message="root")
 	_git("switch", "-q", "-c", "staging", root=heirloom)
@@ -841,8 +842,8 @@ def _orchard_root(tmp_path: Path, *, monkeypatch: pytest.MonkeyPatch) -> Path:
 @pytest.fixture
 def orchard(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> _Orchard:
 	root = _orchard_root(tmp_path, monkeypatch=monkeypatch)
-	grove = root / "Groves" / "Bakery"
-	_plant(grove, source=root / "Heirloom")
+	grove = orchard_py_module.groves_folder(root) / "Bakery"
+	_plant(grove, source=orchard_py_module.heirloom_folder(root))
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", grove)
 	return _Orchard(root=root, grove=grove, machine=_Machine(), planted_from=_head(grove))
 
@@ -852,9 +853,9 @@ def orchard(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> _Orchard:
 @pytest.fixture
 def old_orchard(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> _Orchard:
 	root = _orchard_root(tmp_path, monkeypatch=monkeypatch)
-	grove = root / "Groves" / "Bakery"
-	planted_from = _head(root / "Heirloom")
-	_old_plant(grove, source=root / "Heirloom", named=planted_from)
+	grove = orchard_py_module.groves_folder(root) / "Bakery"
+	planted_from = _head(orchard_py_module.heirloom_folder(root))
+	_old_plant(grove, source=orchard_py_module.heirloom_folder(root), named=planted_from)
 	_commit(grove, files={"README.md": "MINE\ntwo\nthree\n"}, message="My README")
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", grove)
 	return _Orchard(root=root, grove=grove, machine=_Machine(), planted_from=planted_from)

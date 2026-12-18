@@ -59,7 +59,7 @@ Wait for `@The User` to confirm they have written the password because a `@Grove
 
 ### Serve It
 
-`@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/`, the sync refuses, so run the `@Py CLI - Command - Line` it prints for the `@Heirloom`.
+`@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper`. In another `@Grove` of the `@Orchard`, the sync refuses, so run the `@Py CLI - Command - Line` it prints for the `@Heirloom`.
 
 If the sync refuses because the `@Orchard` has no `@GroveHost Machine Entry Point`, leave the declaration in place. The `@Grove` will be served once `@Install a GroveHost Machine Entry Point` runs in the `@Heirloom`.
 

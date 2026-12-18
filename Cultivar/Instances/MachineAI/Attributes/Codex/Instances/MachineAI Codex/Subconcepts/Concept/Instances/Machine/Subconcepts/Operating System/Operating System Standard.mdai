@@ -2,15 +2,15 @@
 
 ---
 
-## One Base Each
+## A Kind of Another
 
-The `@Instance` of an `@Operating System` amends the `@Instance` of the one it descends from or runs inside, and names one base. Each `@Instance` sits beside the others, and none is nested.
+When one `@Operating System` descends from another `@Operating System`, or is that `@Operating System` run inside a host, the `@Instance` of the first is a `@Variant` of the `@Instance` of the second.
 
 ---
 
 ## Filing
 
-A fact sits on the `@Instance` of the most specific `@Operating System` it holds for, and on a base where it holds for each `@Instance` that amends the base. A `@Machine` whose `@Operating System` has no `@Instance` goes by the nearest one.
+A fact sits on the `@Instance` of the most specific `@Operating System` it holds for, and on a parent where it holds for each `@Variant` of the parent. A `@Machine` whose `@Operating System` has no `@Instance` goes by the nearest one.
 
 A fact stays where it is likeliest to be looked for. How one `@Operating System` does an `@Operating System - Job` belongs to the `@Concept` of that job. What the `@Coding Agent Harness` or the `@IDE` does on one `@Operating System` alone belongs to the `@Instance` of the `@Coding Agent Harness` or of the `@IDE`, and names the `@Operating System` there. An `@Operating System` `@Instance` leaves a `@Concept Reference` to such a fact where that helps.
 
@@ -18,7 +18,7 @@ A fact stays where it is likeliest to be looked for. How one `@Operating System`
 
 ## Detection
 
-The `@Operating System - Detection` of an `@Instance` is a `@Key Block` with one test on each line. The `@Instance` matches when every one of its tests holds. An `@Instance` with no test is reached only through one that amends it.
+The `@Operating System - Detection` of an `@Instance` is a `@Key Block` with one test on each line. The `@Instance` matches when every one of its tests holds. An `@Instance` with no test is reached only through a `@Variant` of it.
 
 `env <NAME>` holds when that environment variable is set. `platform <name>` holds when Python's `sys.platform` is that name. `release <KEY>=<value>` holds when the release file of the `@Operating System`, `/etc/os-release`, gives that key that value. `kernel <text>` holds when the kernel's release, as `uname -r` prints it, contains that text in any letter case.
 

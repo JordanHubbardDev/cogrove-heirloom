@@ -1,7 +1,8 @@
 import os
 import sys
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
+from pathlib import Path
 from platform import freedesktop_os_release, release as platform_release
 
 from concept_py_module import Concept
@@ -22,31 +23,34 @@ class OperatingSystemError(RuntimeError):
 class SystemRecord:
 	name: str
 	detection: tuple[MdaiKeyLine, ...]
-	amends: str | None
+	parent: str | None
 	text: str
 
 
 def system_records() -> list[SystemRecord]:
 	home = Concept.parse(value="Operating System")
-	folder = home.collector("Instances")
+	records = _records_in(home.collector("Instances"), parent=None)
+	return sorted(records, key=lambda record: record.name)
+
+
+def _records_in(folder: Path, *, parent: str | None) -> Iterator[SystemRecord]:
+	# Where a `@Variant` sits names its parent, so the folders hold what each
+	# `@Operating System` is a kind of.
 	if not folder.is_dir():
-		return []
-	records: list[SystemRecord] = []
-	for child in sorted(folder.iterdir()):
+		return
+	for child in folder.iterdir():
 		spec = child / f"{child.name}.mdai"
 		if not spec.is_file():
 			continue
 		text = spec.read_text(encoding="utf-8")
 		doc = MdaiFile.from_text(text)
-		records.append(
-			SystemRecord(
-				name=child.name,
-				detection=doc.key_block("Detection", required=False) or (),
-				amends=doc.base_stem,
-				text=text,
-			)
+		yield SystemRecord(
+			name=child.name,
+			detection=doc.key_block("Detection", required=False) or (),
+			parent=parent,
+			text=text,
 		)
-	return records
+		yield from _records_in(Concept.parse(value=spec).collector("Variants"), parent=child.name)
 
 
 def release_fields() -> dict[str, str]:
@@ -97,7 +101,7 @@ def resolve_systems(
 	warnings: list[str] = []
 	matched: list[SystemRecord] = []
 	for record in records:
-		# An `@Operating System` `@Instance` with no test is reached only through one that amends it.
+		# An `@Operating System` `@Instance` with no test is reached only through a `@Variant` of it.
 		if not record.detection:
 			continue
 		try:
@@ -122,7 +126,7 @@ def resolve_systems(
 		step: SystemRecord | None = record
 		while step is not None and step not in carried:
 			carried.append(step)
-			step = by_name.get(step.amends) if step.amends else None
+			step = by_name.get(step.parent) if step.parent else None
 	if not matched:
 		warnings.append(NO_SYSTEM_DETECTED)
 	return carried, warnings
@@ -136,9 +140,9 @@ def this_system() -> str:
 		release=release_fields(),
 		kernel=kernel_release(),
 	)
-	# The one no other amends: on WSL, `@WSL OS` and not the `@Ubuntu OS` it runs.
-	amended = {record.amends for record in carried}
-	return next((record.name for record in carried if record.name not in amended), _NEAREST)
+	# The one that is parent to no other: on WSL, `@WSL OS` and not the `@Ubuntu OS` it runs.
+	parents = {record.parent for record in carried}
+	return next((record.name for record in carried if record.name not in parents), _NEAREST)
 
 
 def way_here[Way](ways: Mapping[str, Way | None], *, job: str) -> Way:

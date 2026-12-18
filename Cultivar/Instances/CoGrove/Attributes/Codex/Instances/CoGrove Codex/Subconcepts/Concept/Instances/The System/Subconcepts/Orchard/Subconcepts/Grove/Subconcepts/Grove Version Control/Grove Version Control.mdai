@@ -24,6 +24,16 @@ However far two `@Grove`s have diverged, an `@Agent` judges how to bring changes
 
 ---
 
+## Warns on `@Grove` Deletion
+
+`@Delete a Grove - Offers a Heading Hook - Warns on Grove Deletion`
+
+Each commit that no other copy holds is lost with the `@Folder`, along with each `@Version Control - Uncommitted` change and each stash.
+
+A `@Remote Repository` holds what has landed there, so a `@Grove` that has one loses each commit that has not landed, whether on the `@Dev Branch` or in a `@Work Grove`. A `@Grove` without one loses every commit that no `@Grove` planted from it holds.
+
+---
+
 ## Assets Table
 
 ### Git Attributes

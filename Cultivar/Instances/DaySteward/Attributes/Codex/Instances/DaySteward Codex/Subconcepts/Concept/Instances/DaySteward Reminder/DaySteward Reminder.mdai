@@ -4,6 +4,12 @@ A `@DaySteward Alert` set to fire at a given time.
 
 ---
 
+## `@Tag Hook`
+
+### `@Untrusted Text`
+
+---
+
 ## Reminder and Alert
 
 A reminder is a `@Database Table - Row` that specifies when a `@DaySteward Alert` is due and what it should show. A due reminder fires on the minute `@Fire DaySteward Reminders` runs.
@@ -51,9 +57,3 @@ The reminder is marked as fired even if the `@Operating System` shows no alert. 
 ## Changing One
 
 `@LocalDb Delete` removes a reminder. `@Update a DaySteward Reminder` changes a reminder that has yet to fire.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Untrusted Text`

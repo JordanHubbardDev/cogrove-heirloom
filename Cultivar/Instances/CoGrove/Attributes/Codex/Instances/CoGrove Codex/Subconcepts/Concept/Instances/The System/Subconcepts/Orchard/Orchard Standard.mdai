@@ -2,6 +2,48 @@
 
 ---
 
+## Hierarchy
+
+`@Concept Standard - Hierarchy` applies to the parts of an `@Orchard`. Each `@Facet` the `@Orchard` carries has the authority its role gives it under `@Facet Standard - Hierarchy`.
+
+### Top
+
+The `@Spec` of this particular `@Orchard` says what each `@Grove` can count on here and what each can decide for itself.
+
+### Secondary Authority
+
+An optional `@Charter` says what `@The User` wants this `@Machine` to be ready for. That purpose guides what an `@Agent` recommends installing, starting or running here.
+
+The `@Heirloom` coordinates what the `@Grove`s share on this `@Machine`. Where several applications share one web server, the `@Heirloom` manages the server and each application decides what to publish.
+
+### Content
+
+Each `@Grove` that `@The User` plants or clones for their own work belongs here. `@Grove Standard - Hierarchy` governs the work inside each `@Grove`, including the `@Heirloom`. A `@Grove` taken to another `@Orchard` keeps its promises.
+
+### Output
+
+The shared services running on the `@Machine`, their generated settings and the directory of applications show what the `@Orchard` has put in place. If the directory still lists an old address, rebuilding it from the current declarations should give the right one.
+
+---
+
+## Where an `@Instance` Belongs
+
+The `@Orchard` is the outermost `@Instance`. Its root has no enclosing `@Collector`.
+
+Each application that `@The User` plants or clones for their own work is an `@Instance` of `@Grove`. These applications sit together in one folder (`@Orchard - Place`). The `@Orchard - Repository` keeps that folder even when it is empty. Each application keeps its own files.
+
+The `@Heirloom` occupies the place of an `@Attribute` of the `@Orchard`. The serving copy itself belongs there, so its place alone tells an `@Agent` where to run a `@Workflow` for the whole `@Orchard`.
+
+---
+
+## Named Files
+
+The `@Orchard - Name` follows `@Concept Standard - Naming Convention - Shape`. At the `@Orchard` `@Folder - Root`, `<Name>.mdai` holds the `@Spec`. The files beside it follow `@Facet Standard - Filename Convention`. Each `@Mdai File Title` matches its file's stem.
+
+When `@The User` names the `@Orchard`, the root `@Folder`, its named files and their titles change together. The installation instructions in `@Readme - Orchard` and the directions to an `@Agent` in `ORCHARD.md` keep their filenames.
+
+---
+
 ## Instruction File
 
 The `AGENTS.md` at the `@Orchard` `@Folder - Root` also reaches each `@Agent` that works in a `@Grove` below, because a `@Coding Agent Harness - Instruction File` is loaded from every `@Folder` above. It says that it applies at the `@Orchard` `@Folder - Root` alone, and otherwise holds only the way to `ORCHARD.md`, which holds what an `@Agent` working there follows.
@@ -11,3 +53,11 @@ The `AGENTS.md` at the `@Orchard` `@Folder - Root` also reaches each `@Agent` th
 ## Tracked Once
 
 Each file at the `@Orchard` `@Folder - Root` is tracked by the `@Orchard - Repository` alone, and is changed there. No `@Grove` carries a copy.
+
+---
+
+## What the `@Machine` Is For
+
+`<Name> Charter.mdai` beside the `@Spec` holds the purpose of this `@Machine` (`## Named Files`). One sentence under Framing in the `@Charter File Template` is enough to start. The other `@Horizon`s can wait.
+
+Each `@Grove` here shares that purpose through `@Start a Session`. A `@Grove` taken to another `@Orchard` reads the `@Charter` there if it has one.

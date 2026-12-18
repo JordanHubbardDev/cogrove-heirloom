@@ -4,17 +4,17 @@ Create a private `@Remote Repository` for a `@Grove` on the account of `@The Use
 
 ---
 
-## When It Runs
-
-When a `@Grove` has no `@Remote Repository`, `@Set Up a Grove` offers to create one. `@The User` can also ask for a `@Remote Repository` at any later time. Under `@Remote Repository - A Grove Has One`, a `@Grove` works just as well without a `@Remote Repository`, so `@Create a Remote Repository` runs only on request.
-
----
-
-## `@AI Risk Acceptance`
+## `@Tag Hook`
 
 ### `@Repository Administration`
 
 `@Create a Remote Repository` uses the token that `gh` holds for its login on this `@Machine`, as described in `@Remote Repository - The Token`.
+
+---
+
+## When It Runs
+
+When a `@Grove` has no `@Remote Repository`, `@Set Up a Grove` offers to create one. `@The User` can also ask for a `@Remote Repository` at any later time. Under `@Remote Repository - A Grove Has One`, a `@Grove` works just as well without a `@Remote Repository`, so `@Create a Remote Repository` runs only on request.
 
 ---
 
