@@ -148,6 +148,10 @@ Path: `Cultivar/Instances/GroveHost/Attributes/Codex/Instances/GroveHost Codex/S
 
 Path: `Cultivar/Instances/GroveHost/Attributes/Codex/Instances/GroveHost Codex/Subconcepts/Concept/Instances/GroveHost Machine Entry Point/Subconcepts/GroveHost Site/GroveHost Site Py Module.py`. `@GroveHost Site Py Module Wrapper`
 
+### heading_hook_py_module
+
+Path: `Cultivar/Instances/CoGrove/Attributes/Codex/Instances/CoGrove Codex/Subconcepts/Concept/Instances/The System/Subconcepts/Orchard/Subconcepts/Grove/Subconcepts/Cultivar/Attributes/Codex/Subconcepts/Concept/Subconcepts/Concept Hook/Variants/Heading Hook/Heading Hook Py Module.py`. `@Heading Hook Py Module Wrapper`
+
 ### ide_py_module
 
 Path: `Cultivar/Instances/MachineAI/Attributes/Codex/Instances/MachineAI Codex/Subconcepts/Concept/Instances/Machine/Subconcepts/IDE/IDE Py Module.py`. `@IDE Py Module Wrapper`
