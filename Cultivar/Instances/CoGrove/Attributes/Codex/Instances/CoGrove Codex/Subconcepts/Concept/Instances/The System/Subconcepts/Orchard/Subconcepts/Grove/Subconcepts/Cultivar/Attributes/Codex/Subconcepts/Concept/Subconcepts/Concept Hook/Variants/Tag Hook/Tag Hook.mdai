@@ -42,4 +42,4 @@ A `@Concept` can serve as a tag once its `@Spec` says what the tag asks of a rea
 
 A tag works only when someone notices it. An `@Agent` that reads a tag decides what to do about it, and nothing in `@The System` catches a tag that is missing or does not belong.
 
-That makes a tag easy to add and unsafe to build on. A `@Concept Hook - Provider` whose code starts to depend on a tag offers a `@Heading Hook` instead.
+That makes a tag easy to add and unsafe to build on. A `@Concept Hook - Provider` that has to collect every file that carries its tag offers a `@Heading Hook` instead.
