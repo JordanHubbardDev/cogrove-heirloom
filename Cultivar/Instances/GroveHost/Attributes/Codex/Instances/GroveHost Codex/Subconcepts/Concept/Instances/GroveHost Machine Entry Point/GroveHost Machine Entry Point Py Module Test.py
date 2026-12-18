@@ -1,4 +1,3 @@
-import os
 import plistlib
 import shutil
 import subprocess
@@ -329,7 +328,6 @@ def on_ubuntu(monkeypatch: pytest.MonkeyPatch) -> None:
 def mac(monkeypatch: pytest.MonkeyPatch) -> None:
 	monkeypatch.setattr(operating_system_py_module, "this_system", lambda: "Mac OS")
 	monkeypatch.setenv("HOME", "/Users/robin")
-	monkeypatch.setattr(os, "getuid", lambda: 501)
 	monkeypatch.setattr(shutil, "which", lambda command: f"/opt/homebrew/bin/{command}")
 
 

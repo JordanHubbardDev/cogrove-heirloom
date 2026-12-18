@@ -720,7 +720,6 @@ def _move_to_a_mac(machine: _Machine, *, monkeypatch: pytest.MonkeyPatch) -> Non
 	homebrew = machine.system_folder / "opt/homebrew"
 	monkeypatch.setattr(operating_system_py_module, "this_system", lambda: "Mac OS")
 	monkeypatch.setenv("HOME", str(machine.home))
-	monkeypatch.setattr(os, "getuid", lambda: 501)
 	monkeypatch.setattr(shutil, "which", lambda command: str(homebrew / "bin" / command))
 	(homebrew / "bin").mkdir(parents=True)
 	(homebrew / "bin/caddy").write_text("", encoding="utf-8")
