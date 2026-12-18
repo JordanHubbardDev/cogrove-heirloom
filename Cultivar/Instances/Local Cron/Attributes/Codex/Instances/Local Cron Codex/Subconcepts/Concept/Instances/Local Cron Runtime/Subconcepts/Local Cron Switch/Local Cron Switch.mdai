@@ -29,3 +29,15 @@ The `@Operating System` holds the path of the `@Grove` while the switch is on, a
 ### After the Rename
 
 Turn the switch on again where it was on before.
+
+---
+
+## Cleans Up on `@Grove` Deletion
+
+`@Delete a Grove - Offers a Heading Hook - Cleans Up on Grove Deletion`
+
+While the switch is on, the `@Operating System` starts `@Local Cron Tick` in the `@Folder` of the `@Grove` every minute, and goes on trying once the `@Folder` is gone.
+
+### Before the Delete
+
+`pycli local_cron_switch_py_script` in the `@Grove` says whether the switch is on. Where it is, turn it off. Once the `@Folder` is gone, the tick can no longer be turned off from the `@Grove`.

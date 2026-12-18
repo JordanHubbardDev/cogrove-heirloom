@@ -58,6 +58,22 @@ If the `@GroveHost Machine Entry Point` is `@GroveHost Machine Entry Point - In 
 
 ---
 
+## Cleans Up on `@Grove` Deletion
+
+`@Delete a Grove - Offers a Heading Hook - Cleans Up on Grove Deletion`
+
+A deleted `@Grove` has no `## Hostname`, so its address stops working. Until the next sync, `@GroveHost` still holds the `@GroveHost Machine Entry Point - Site Config` of the `@Grove` and keeps its `@GroveHost Program` running.
+
+### Before the Delete
+
+Someone may have saved the address, so tell `@The User` which address will stop working.
+
+### After the Delete
+
+If the `@GroveHost Machine Entry Point` is `@GroveHost Machine Entry Point - In Place`, `@Command - Run` `@Sync a GroveHost Machine Entry Point Py Script Wrapper` in the `@Heirloom`. The sync removes the address and stops the `@GroveHost Program`.
+
+---
+
 ## Assets Table
 
 ### Placeholder Page

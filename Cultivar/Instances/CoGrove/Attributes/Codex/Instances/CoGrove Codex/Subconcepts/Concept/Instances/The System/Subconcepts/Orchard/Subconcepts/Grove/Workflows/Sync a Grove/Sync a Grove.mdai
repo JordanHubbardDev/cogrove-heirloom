@@ -131,3 +131,19 @@ A `@Grove` planted from another stores the path to its source as `upstream`.
 ### After the Rename
 
 In each other `@Grove` in the `@Orchard` where `git remote get-url upstream` returns the old path, run `git remote set-url upstream "<new path>"`.
+
+---
+
+## Cleans Up on `@Grove` Deletion
+
+`@Delete a Grove - Offers a Heading Hook - Cleans Up on Grove Deletion`
+
+A `@Grove` planted from the deleted one still names its path as `upstream`, and a sync there would look for a `@Folder` that is gone.
+
+### Before the Delete
+
+Note the `origin` address of the `@Grove`, where it has one.
+
+### After the Delete
+
+In each other `@Grove` in the `@Orchard` where `git remote get-url upstream` returns the path of the deleted `@Grove`, run `git remote set-url upstream <address>` with the `origin` address you noted. Where the deleted `@Grove` had no `origin`, run `git remote remove upstream`, and `@Sync a Grove` there then uses the `@Heirloom`.

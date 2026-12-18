@@ -67,3 +67,13 @@ A `@Remote Repository` often shares the name of its `@Grove` but works just as w
 Ask `@The User` whether to rename the `@Remote Repository` too. Keep the name of the `@Remote Repository` the `@Heirloom` was cloned from.
 
 If `@The User` agrees to the rename, run `gh repo rename <new-name> --repo <owner>/<old-name>` using the hostname form of `@Grove - Name`. Then run `git remote set-url origin <new address>` in each clone. GitHub redirects the old address to the new one until another repository takes the old name.
+
+---
+
+## Stays After `@Grove` Deletion
+
+`@Delete a Grove - Offers a Heading Hook - Stays After Grove Deletion`
+
+A `@Remote Repository` keeps everything that landed there after a `@Machine` deletes its clone, and another clone may still land there.
+
+Tell `@The User` the address of the `@Remote Repository`, and name each other `@Grove` of the `@Orchard` whose `origin` is the same, the `@Heirloom` among them. `gh repo archive <owner>/<name>` closes it to new work and keeps it readable, and `gh repo delete <owner>/<name>` removes it for good.
