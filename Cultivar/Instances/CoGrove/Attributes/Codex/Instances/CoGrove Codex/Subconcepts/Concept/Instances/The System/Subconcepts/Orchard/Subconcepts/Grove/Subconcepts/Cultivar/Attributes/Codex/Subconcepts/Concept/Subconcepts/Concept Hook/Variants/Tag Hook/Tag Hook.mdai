@@ -6,9 +6,7 @@ Reminds whoever opens a file of a `@Concept` that bears on it.
 
 ## Using a Tag
 
-A file lists its tags under `` ## `@Tag Hook` ``. Each tag is a `@Concept Reference` in an `@Mdai Heading` of its own, so a reader who does not recognize a tag can follow it to find out what it means.
-
-The text below a tag can say why the file carries the tag or name something the tag needs. Many tags need no text at all.
+A file keeps the tags it carries together, so a reader can tell a tag from a section about the same `@Concept`. A reader who does not recognize a tag can follow the tag to its `@Concept Hook - Provider` and find out what the tag asks of them.
 
 Any `@Mdai File` can carry a tag, whatever its `@Facet`.
 
