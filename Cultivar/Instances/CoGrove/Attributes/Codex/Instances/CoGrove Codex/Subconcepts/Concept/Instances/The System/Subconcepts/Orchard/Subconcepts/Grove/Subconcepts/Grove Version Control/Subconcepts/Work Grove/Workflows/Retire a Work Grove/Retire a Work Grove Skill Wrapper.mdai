@@ -1,0 +1,32 @@
+# Retire a Work Grove Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Retire a Work Grove Skill`
+`@Work Grove`: <Name>
+```
+
+---
+
+## Arguments Table
+
+### `@Work Grove`
+
+#### Description
+
+The name of the `@Work Grove` to retire.
+
+---
+
+## Outcome
+
+The `@AI Chat - Recap` will describe each difference between the `@Work Grove` and the `@Grove - Primary` and how it was settled.
+
+---
+
+## Promise
+
+When the `@Work Grove` is removed, no changes to an `@Artifact` will be lost and all work already in the `@Grove - Primary` will be preserved.

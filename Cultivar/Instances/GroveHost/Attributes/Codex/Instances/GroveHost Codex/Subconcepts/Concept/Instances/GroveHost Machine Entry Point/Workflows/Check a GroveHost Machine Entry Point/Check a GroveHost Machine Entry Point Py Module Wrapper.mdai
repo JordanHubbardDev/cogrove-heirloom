@@ -12,7 +12,9 @@ import check_a_grovehost_machine_entry_point_py_module
 
 ## entry_point_report
 
-What the `@Machine` holds of the entry point for `orchard`, served at `address`. Returns `ok`, `orchard`, `address`, `main_config`, `main_config_path`, `grovehost_machine_entry_point_site_config_folder`, `machine_files`, what `@GroveHost Machine Entry Point Py Module Wrapper - machine_files` gives, and `checks`, each `{ "name", "status", "detail" }` with `status` one of `ok` and `lacking`. `ok` is true when no check is lacking. It writes nothing, and runs nothing as root.
+Check the `@GroveHost Machine Entry Point` for `orchard` at `address` without writing anything or running anything as root. Return `ok`, `orchard`, `address`, `main_config`, `main_config_path`, `grovehost_machine_entry_point_site_config_folder`, `machine_files` and `checks`.
+
+`machine_files` comes from `@GroveHost Machine Entry Point Py Module Wrapper - machine_files`. Each entry in `checks` has the form `{ "name", "status", "detail" }`, with `status` either `ok` or `lacking`. The report sets `ok` to true only when every check passes.
 
 On an `@Operating System` that keeps no service, the report holds the `caddy` and `service` checks alone. `main_config`, `main_config_path` and `grovehost_machine_entry_point_site_config_folder` are each `None` there, and `machine_files` is empty.
 
@@ -35,7 +37,7 @@ entry_point_report(
 
 ##### Description
 
-The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+The `@Orchard` `@Folder - Root` returned by `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard`.
 
 ##### Required
 
@@ -47,7 +49,7 @@ Path
 
 ##### Description
 
-As `@GroveHost Machine Entry Point Py Module Wrapper - orchard_address` returns it.
+The address returned by `@GroveHost Machine Entry Point Py Module Wrapper - orchard_address`.
 
 ##### Required
 
@@ -59,7 +61,7 @@ str
 
 ##### Description
 
-The folder that holds Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`, as `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path` takes it.
+The folder passed to `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path` contains Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`.
 
 ##### Type
 
@@ -73,7 +75,7 @@ None
 
 ##### Description
 
-As `@GroveHost Machine Entry Point Py Module Wrapper - machine_files` takes it.
+The folder that stands for `/` in `@GroveHost Machine Entry Point Py Module Wrapper - machine_files`.
 
 ##### Type
 
@@ -87,7 +89,7 @@ None
 
 ##### Description
 
-The name of the account of `@The User`. Defaults to the user it runs as.
+`user` is the account name of `@The User` and defaults to the name of the account running the check.
 
 ##### Type
 
@@ -101,7 +103,7 @@ None
 
 ##### Description
 
-What runs a `@Command - Line` on the `@Machine`, called as `@Py Lib Py Module Wrapper - run_command_line` is. A `@Command - Run` that exits other than 0 gives no answer. Defaults to it.
+`run` executes a `@Command - Line` on the `@Machine` and takes the same arguments as its default, `@Py Lib Py Module Wrapper - run_command_line`. A `@Command - Run` with a nonzero exit code counts as no answer.
 
 ##### Type
 
@@ -119,20 +121,20 @@ dict
 
 ### caddy
 
-`lacking` when `caddy --version` gives `run` no answer.
+The check returns `lacking` if `run` reports a nonzero exit code for `caddy --version`.
 
 ### service
 
-`lacking` when `@Operating System Service Py Module Wrapper - service_state` raises for the service of Caddy, or gives it as not installed, not running, or not starting with the `@Machine`.
+The check returns `lacking` if `@Operating System Service Py Module Wrapper - service_state` raises an exception or reports that the Caddy service is missing, is stopped or does not start with the `@Machine`.
 
 ### main config
 
-`lacking` when the file `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path` gives is missing, or differs by a byte from what `@GroveHost Machine Entry Point Py Module Wrapper - main_config` gives for `address`.
+The check returns `lacking` if the file at `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path` is missing or differs by even one byte from the text `@GroveHost Machine Entry Point Py Module Wrapper - main_config` returns for `address`.
 
 ### site config folder
 
-`lacking` when the `@GroveHost Machine Entry Point - Site Config - Folder`, as `@GroveHost Machine Entry Point Py Module Wrapper - site_config_folder` gives it, is missing, or belongs to a user other than the one it runs as.
+The check looks for the `@GroveHost Machine Entry Point - Site Config - Folder` at the path returned by `@GroveHost Machine Entry Point Py Module Wrapper - site_config_folder`. The check returns `lacking` if the folder is missing or belongs to anyone other than the user running the check.
 
 ### Each File Beside Caddy's Config
 
-Each file of `machine_files` has a check of its own name, `lacking` with what `@Operating System Service Py Module Wrapper - install_file_lacks` gives for it. Where no file can be given for `orchard`, `user` or this `@Operating System`, `machine_files` is empty, and one check, `machine files`, is `lacking` with the reason.
+Each file in `machine_files` has a check with the same name. The check returns `lacking` with the reason if `@Operating System Service Py Module Wrapper - install_file_lacks` reports a problem. If the files cannot be generated for `orchard`, `user` or this `@Operating System`, `machine_files` is empty and a single `machine files` check returns `lacking` with the reason.

@@ -1,6 +1,6 @@
 # Digest
 
-A place to keep helpful context information in a manner that can be easily traced and accounted for. 
+A `@Digest` brings together what a reader could work out for themselves given time and familiarity with `@The System`.
 
 ---
 
@@ -12,6 +12,12 @@ A place to keep helpful context information in a manner that can be easily trace
 
 ## The Problem
 
-Keeping to `@One Home` is best for long-term maintainability, however, its unrealistic to expect an `@Agent` to always be able to make the connections we need it to, just because it exists somewhere technically within its reach.
+Under `@One Home`, a rule can be stated once for everyone it concerns. A reader familiar with the whole of `@The System` might see at once how the rule applies to a particular case. An `@Agent` working on that case may never think to look for the rule.
 
-In the cases we need to recompile information, state the obvious, or give other information we don't want to have to commit as part of `@The System` long-term, we need a way to store that information, clearly mark it, and keep it maintained.
+A `@Digest` can explain the connection where the reader needs it. Even a reader who knows where to look can save time when a `@Digest` brings together information scattered across several files. A reader can trace each conclusion in a `@Digest` back to the files it follows from.
+
+---
+
+## What Lasts
+
+An explanation that once saved hours may one day leave a reader wondering why anyone needed it. Keeping the explanation in a `@Digest` lets it change or fall away while the rule stays as it was.

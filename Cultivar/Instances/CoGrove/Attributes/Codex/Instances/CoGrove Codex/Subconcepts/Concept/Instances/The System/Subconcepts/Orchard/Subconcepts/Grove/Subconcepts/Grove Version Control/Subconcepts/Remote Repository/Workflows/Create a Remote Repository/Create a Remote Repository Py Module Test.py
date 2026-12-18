@@ -17,7 +17,7 @@ import github_forge_py_module
 # ---------------------------------------------------------------------------
 
 # A `@Grove` named `Tea Shop` was planted a while ago. It is on the `@Dev Branch`, it
-# has a `@Main Branch` and a `@Staging Branch` and the tag `v0`, and it has no `@Remote Repository`. One
+# has a `@Main Branch` and a `@Staging Branch` and the tag `v0.0`, and it has no `@Remote Repository`. One
 # commit on the `@Dev Branch` has not landed, and the `gh` of this `@Machine` is logged in. `gh` is a
 # stand-in, and so is GitHub, which makes each `@Remote Repository` as a bare `@Version Control Repository` on this `@Machine`, where git is told to
 # find the address GitHub gives it, so a run pushes whole and reaches nothing.
@@ -40,12 +40,12 @@ def test_a_planted_grove_is_given_a_private_remote_with_its_main_branch_its_stag
 	assert json.loads(github.asked[0]["body"]) == {"name": "tea-shop", "private": True}
 	assert _git("config", "--get", "remote.origin.url", root=grove).strip() == _ADDRESS
 	bare = github.bare()
-	for ref in ("refs/heads/main", "refs/heads/staging", "refs/tags/v0"):
+	for ref in ("refs/heads/main", "refs/heads/staging", "refs/tags/v0.0"):
 		assert _head(bare, ref=ref) == _head(grove, ref=ref)
 	assert result["pushed"] == {
 		"main_branch": _head(grove, ref="main"),
 		"staging_branch": _head(grove, ref="staging"),
-		"tags": ["v0"],
+		"tags": ["v0.0"],
 	}
 	assert [step["state"] for step in result["steps"]] == ["done"] * 8
 
@@ -76,7 +76,7 @@ def test_the_main_branch_is_pushed_first_and_alone_and_nothing_is_forced(
 	assert pushes == [
 		["refs/heads/main:refs/heads/main"],
 		["refs/heads/staging:refs/heads/staging"],
-		["refs/tags/v0:refs/tags/v0"],
+		["refs/tags/v0.0:refs/tags/v0.0"],
 	]
 
 
@@ -246,10 +246,10 @@ def test_a_run_made_again_finishes_what_is_left_and_repeats_nothing(
 	assert [asked["url"] for asked in github.asked].count(_MAKE) == 1
 	assert pushes == [
 		["refs/heads/staging:refs/heads/staging"],
-		["refs/tags/v0:refs/tags/v0"],
+		["refs/tags/v0.0:refs/tags/v0.0"],
 	]
 	bare = github.bare()
-	for ref in ("refs/heads/main", "refs/heads/staging", "refs/tags/v0"):
+	for ref in ("refs/heads/main", "refs/heads/staging", "refs/tags/v0.0"):
 		assert _head(bare, ref=ref) == _head(grove, ref=ref)
 	assert "private" not in result
 
@@ -677,12 +677,12 @@ def pushes(monkeypatch: pytest.MonkeyPatch) -> list[list[str]]:
 
 def _plant(root: Path, *, hub: Path) -> Path:
 	# A `@Grove` as a plant leaves it: the `@Main Branch`, the `@Staging Branch` and the
-	# `@Dev Branch` from one commit, tagged `v0`, on the last of them, with no `@Remote Repository`.
+	# `@Dev Branch` from one commit, tagged `v0.0`, on the last of them, with no `@Remote Repository`.
 	root.mkdir(parents=True)
 	_git("init", "-q", "-b", "main", root=root)
 	_commit(root, rel=".gitignore", text=".env\n")
 	_git("branch", "staging", root=root)
-	_git("tag", "v0", root=root)
+	_git("tag", "v0.0", root=root)
 	_git("switch", "-q", "-c", "dev", root=root)
 	_commit(root, rel="unlanded.txt", text="not landed yet")
 	# GitHub's address for the account is found on this `@Machine`.

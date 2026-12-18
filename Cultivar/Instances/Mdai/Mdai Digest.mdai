@@ -4,36 +4,38 @@
 
 ## `@Mdai`
 
-`@Mdai` is Markdown with a few firm rules, optimized for use with AI.
+`@Mdai` adds a few firm rules to Markdown so an `@Agent` can tell how a file is organized and find any part of it by name.
 
-### Implements `@Concept Reference`
+### How a `@Concept Reference` Works
 
-`@Mdai` is built around the `@Concept Reference`: a name in backticks with an `@` in front, which resolves to a single file in the `@Cultivar - Ecosystem`, wherever that file sits, or to an `@Mdai Heading` in that file.
+`@Mdai` is built around the `@Concept Reference`, a name in backticks with an `@` in front. A `@Concept Reference` points to a single file in the `@Cultivar - Ecosystem`, wherever the file sits.
 
 #### An `@Mdai Heading` Is an Address
 
-An `@Mdai Heading` is written the way Markdown writes one, and is also a name that a `@Concept Reference` can point to. Rewording one is closer to renaming something in code than to editing a sentence.
+An `@Mdai Heading` uses ordinary Markdown syntax and serves as an address within a file. Rewording an `@Mdai Heading` can break a `@Concept Reference` that points to it, just as changing a name in code can break a call.
 
-### An `@Mdai File` Opens With What It Is
+### How an `@Mdai File` Begins
 
-An `@Mdai File` is its `@Mdai Preamble`, which says what the file is, and then its `@Mdai Body`. The `@Mdai Preamble` is often all an `@Agent` sees before deciding whether to open the file, so it can carry an `@Mdai Definition`: one line for what the name leaves unsaid.
+An `@Mdai File` begins with an `@Mdai Preamble` that says what the file is, followed by the `@Mdai Body`.
 
-### `@Mdai Structure` Takes the Place of Lists and Tables
+An `@Agent` often sees only the `@Mdai Preamble` before deciding whether to open an `@Mdai File`. The `@Mdai Preamble` can include an `@Mdai Definition` that says in one line what the name leaves unsaid.
 
-An `@Mdai File` has no bullet lists and no pipe tables. It has the `@Heading List` and the `@Mdai Table`, which are built from `@Mdai Heading`s, so a single item or a single cell has an address too.
+### Choosing an `@Mdai Structure`
 
-Other content that keeps coming up has an `@Mdai Structure` of its own, such as an `@Example Block`, or a `@Threshold` for a decision that takes judgment.
+An `@Mdai File` uses a `@Heading List` in place of a bulleted list and an `@Mdai Table` in place of a pipe table. A `@Concept Reference` can point to a single item in a `@Heading List` or a single cell in an `@Mdai Table` because each has its own `@Mdai Heading`.
+
+Other recurring kinds of content have their own `@Mdai Structure`, such as an `@Example Block` or a `@Threshold` for a decision that calls for judgment.
 
 ### `@Code` Reads an `@Mdai File` Too
 
-Some of what looks like documentation is also what runs. The `@Py Script Wrapper` that tells an `@Agent` how to call a `@Py Script` is where the `@Py Script` itself gets its arguments, so there is no second copy to fall behind.
+The author of a `@Py Script Wrapper` maintains one set of argument definitions. An `@Agent` reads the `@Py Script Wrapper` to learn how to call a `@Py Script`, and the `@Py Script` reads the same `@Py Script Wrapper` to decide which arguments to accept.
 
 ### Tools
 
 #### `@Mdai Linter`
 
-The `@Mdai Linter` checks the `@Prose` of a `@Grove`, and the `@Concept Reference`s in its `@Code`, for naming, structure, uniqueness, and other best practices. Whether content has taken the right `@Mdai Structure` is still a judgment for whoever writes it.
+The `@Mdai Linter` checks the `@Prose` of a `@Grove` and each `@Concept Reference` in its `@Code` for naming, structure, uniqueness and other best practices. The writer still decides which `@Mdai Structure` fits the content.
 
 #### `@CoGrove IDE Extension`
 
-`@CoGrove IDE Extension` makes `@Mdai` a language the editor knows, where a `@Concept Reference` can be followed, and a finding of `@Mdai Linter` shows on the line it is about.
+The `@CoGrove IDE Extension` teaches the editor to read `@Mdai` so a reader can follow a `@Concept Reference` and see each finding from the `@Mdai Linter` on the line where the problem occurs.

@@ -12,7 +12,7 @@ import declare_a_grovehost_program_py_module
 
 ## declare_grovehost_program
 
-Give the `@Grove` named `primary_grove` its port and write its declaration. The port is the one it already declares where no other `@Grove` declares it too, and otherwise the lowest from 18100 that no other `@Grove` of `orchard` declares and `listening` answers no for. Returns `primary_grove`, `declaration`, `service`, `arguments` and `port`. It starts nothing.
+Assign a port to the `@Grove` named `primary_grove` and write its declaration without starting the service. The `@Grove` keeps its declared port unless another `@Grove` in `orchard` declares the same port. For a new assignment, choose the lowest port at or above 18100 that no other `@Grove` in `orchard` declares and for which `listening` returns `False`. Return `primary_grove`, `declaration`, `service`, `arguments` and `port`.
 
 ### Use
 
@@ -32,7 +32,7 @@ declare_grovehost_program(
 
 ##### Description
 
-The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+The `@Orchard` `@Folder - Root` returned by `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard`.
 
 ##### Required
 
@@ -56,7 +56,7 @@ str
 
 ##### Description
 
-The `@Py Service` it runs, by its name on `pycli`.
+The `pycli` name of the `@Py Service` the `@Grove` runs.
 
 ##### Required
 
@@ -68,7 +68,7 @@ str
 
 ##### Description
 
-Each word the service is started with, in order. The port is left out.
+The startup arguments in order, without the port.
 
 ##### Type
 
@@ -82,7 +82,7 @@ Sequence[str]
 
 ##### Description
 
-Whether something on the `@Machine` listens on a port, called as `listening(<port>)`. Defaults to trying the port on `127.0.0.1`.
+Call `listening(<port>)` to find out whether anything on the `@Machine` listens on that port. The default check tries to bind to the port on `127.0.0.1`.
 
 ##### Type
 
@@ -100,4 +100,4 @@ dict
 
 ### Raises
 
-`ValueError` where `orchard` holds no `@Grove` of that name, where `@GroveHost Program Py Module Wrapper - write_declaration` would turn the service or an argument back, and where no port is free. Nothing is written first.
+Raises `ValueError` before writing anything if `orchard` has no `@Grove` of that name, `@GroveHost Program Py Module Wrapper - write_declaration` rejects the service or an argument, or no port is free.

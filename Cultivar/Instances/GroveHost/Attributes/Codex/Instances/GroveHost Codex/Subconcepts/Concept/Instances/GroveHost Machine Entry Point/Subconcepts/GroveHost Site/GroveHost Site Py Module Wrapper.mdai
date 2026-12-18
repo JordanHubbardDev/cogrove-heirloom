@@ -12,11 +12,19 @@ import grovehost_site_py_module
 
 ## GroveHostSiteRecord
 
-Frozen, for one `@Grove` of the `@Orchard` as `grovehost_site_records` reads it: `grove`, its `@Folder - Root`; `name`, its `@Concept - Url Name`; `hostname` and `address`, each `None` where its name makes no hostname; `folder`, the folder it shows, `None` where it is not served; `asked`, whether it asks for a password; `password`, the password itself, held so it can be hashed and left out of its `repr`; `reason`, set where it is not served; `grovehost_program`, what it declares of its `@GroveHost Program` as `@GroveHost Program Py Module Wrapper - declared_grovehost_program` returns it; and `grovehost_program_reason`, why that is not run.
+A frozen `GroveHostSiteRecord` for one `@Grove` in the `@Orchard`, as read by `grovehost_site_records`.
+
+`grove` is the `@Folder - Root` of the `@Grove` and `name` is its `@Concept - Url Name`. If the name cannot form a hostname, `hostname` and `address` are both `None`.
+
+`folder` is the folder that `@GroveHost` serves. If `@GroveHost` cannot serve the `@Grove`, `folder` is `None` and `reason` explains why.
+
+`asked` indicates whether the `@Grove` requires a password, while `GroveHostSiteRecord` keeps the password itself in `password` for hashing and omits it from `repr`.
+
+`grovehost_program` is the declaration returned by `@GroveHost Program Py Module Wrapper - declared_grovehost_program`. If the declaration is rejected, `grovehost_program_reason` explains why.
 
 ### runs_grovehost_program
 
-Whether the `@Grove` is served, declares a `@GroveHost Program`, and has it turned back for no reason.
+`True` if `@GroveHost` serves the `@Grove`, the `@Grove` declares a `@GroveHost Program` and `grovehost_program_reason` is `None`.
 
 #### Type
 
@@ -24,7 +32,7 @@ bool
 
 ### entry
 
-The `@Grove` as `grovehost_sites` gives it, with no password.
+Returns the dictionary that `grovehost_sites` lists for this `@Grove`, without the password itself.
 
 #### Use
 
@@ -42,7 +50,7 @@ dict
 
 ## grovehost_site_records
 
-Each `@Grove` of `orchard`, as a `GroveHostSiteRecord`, in the order `@Orchard Py Module Wrapper - orchard_groves` gives them. It reads the declaration and `.env` of each `@Grove`, writes nothing, and runs nothing. What `@GroveHost Site Standard` turns back is read here, and given in `reason` and `grovehost_program_reason` as `grovehost_sites` says.
+Returns a `GroveHostSiteRecord` for each `@Grove` in `orchard`, in the order returned by `@Orchard Py Module Wrapper - orchard_groves`. `grovehost_site_records` reads declarations and `.env` files without writing or running anything. The `reason` and `grovehost_program_reason` fields explain refusals under `@GroveHost Site Standard` as described in `grovehost_sites`.
 
 ### Use
 
@@ -59,7 +67,7 @@ grovehost_site_records(
 
 ##### Description
 
-As `grovehost_sites` takes it.
+The same argument as in `grovehost_sites`.
 
 ##### Required
 
@@ -71,7 +79,7 @@ Path
 
 ##### Description
 
-As `grovehost_sites` takes it.
+The same argument as in `grovehost_sites`.
 
 ##### Required
 
@@ -93,9 +101,17 @@ As `@GroveHost Machine Entry Point Py Module Wrapper - site_address` raises.
 
 ## grovehost_sites
 
-Each `@Grove` of `orchard` and its address, as `grovehost_site_records` reads them, each given as its `entry`. It writes nothing, runs nothing, and holds no password.
+Returns the `entry` dictionary for each `GroveHostSiteRecord` from `grovehost_site_records`, including the address of each `@Grove` in `orchard`. `grovehost_sites` writes nothing, runs nothing and returns no passwords.
 
-Each `@Grove` is `{ "grove", "root", "address", "served", "reason", "folder", "password", "service", "port", "grovehost_program_reason" }`. `grove` is its folder's name and `root` that folder. `address` is where it opens, as `@GroveHost Machine Entry Point Py Module Wrapper - site_address` gives it for its hostname, and `None` where its name makes no hostname. `served` is whether it can be served as it declares, and `reason` says why not. `folder` is the folder it shows, which is the `@Heirloom`'s copy of the `@GroveHost Site - Assets Table - Placeholder Page` where it declares none, and `None` where it is not served. `password` is whether one is asked. The password itself is in no part of it. `service` and `port` are what the `@Grove` declares of its `@GroveHost Program`, each `None` where it declares none, and `grovehost_program_reason` says why a declared `@GroveHost Program` is not run.
+Each dictionary has the keys `{ "grove", "root", "address", "served", "reason", "folder", "password", "service", "port", "grovehost_program_reason" }`.
+
+`grove` is the folder name of the `@Grove` and `root` is the path to that folder. The `address` is where the `@Grove` opens, as `@GroveHost Machine Entry Point Py Module Wrapper - site_address` gives it for its hostname, or `None` if the name cannot form a hostname.
+
+`served` indicates whether `@GroveHost` can serve the `@Grove` as declared. When `served` is true, `folder` points to the declared folder or, by default, to the folder in the `@Heirloom` that contains the `@GroveHost Site - Assets Table - Placeholder Page`. When `served` is false, `folder` is `None` and `reason` explains why.
+
+`password` indicates only whether the `@Grove` requires a password.
+
+`service` and `port` come from the `@GroveHost Program` declaration and are both `None` when the `@Grove` declares no `@GroveHost Program`. If the declaration is rejected, `grovehost_program_reason` explains why.
 
 ### Use
 
@@ -112,7 +128,7 @@ grovehost_sites(
 
 ##### Description
 
-The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+The `@Orchard` `@Folder - Root` returned by `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard`.
 
 ##### Required
 
@@ -124,7 +140,7 @@ Path
 
 ##### Description
 
-Where the `@Orchard` is served, as `@GroveHost Machine Entry Point Py Module Wrapper - orchard_address` returns it.
+The `@Orchard` address returned by `@GroveHost Machine Entry Point Py Module Wrapper - orchard_address`.
 
 ##### Required
 
@@ -144,17 +160,17 @@ As `grovehost_site_records` raises.
 
 ### reason
 
-Set where the `@Grove` is not served, which is wherever `@GroveHost Site Standard` says one is not. It says what breaks the rule, and each `@Grove` that shares a hostname names the others.
+When `@GroveHost` cannot serve a `@Grove`, `reason` identifies the rule the `@Grove` breaks under `@GroveHost Site Standard`. If several `@Grove`s share a hostname, `reason` for each one names the others.
 
 ### grovehost_program_reason
 
-Set where `@GroveHost Program Py Module Wrapper - declared_grovehost_program` turns the declaration of the `@Grove` back, or another `@Grove` of the `@Orchard` declares the same port. Each `@Grove` that shares a port names the others. Its folder is served all the same.
+`grovehost_program_reason` explains why `@GroveHost Program Py Module Wrapper - declared_grovehost_program` rejected a declaration or names every other `@Grove` in the `@Orchard` that declared the same port. Neither problem prevents `@GroveHost` from serving the folder.
 
 ---
 
 ## write_grovehost_site_list
 
-Write, in the `@Heirloom` of `orchard`, each `@Grove` of `groves` as `{ "grove", "address" }`, in the order given, to `.cache/grovehost-sites.json`, and return that path. The file is written beside its place and then moved, so no reader finds half of it. Nothing else of a `@Grove` is written there, and no word of a password.
+Writes `.cache/grovehost-sites.json` in the `@Heirloom` of `orchard` and returns the path. The file lists each `@Grove` in `groves` in the order supplied and includes only `{ "grove", "address" }`, never a password. `write_grovehost_site_list` writes a temporary file in the same folder and moves it into place so readers always see a complete file.
 
 ### Use
 
@@ -171,7 +187,7 @@ write_grovehost_site_list(
 
 ##### Description
 
-As `grovehost_sites` takes it.
+The same argument as in `grovehost_sites`.
 
 ##### Required
 
@@ -183,7 +199,7 @@ Path
 
 ##### Description
 
-Each `@Grove`, with at least `grove` and `address`, as `grovehost_sites` gives them.
+A list of dictionaries in the format returned by `grovehost_sites`, with only `grove` and `address` required.
 
 ##### Required
 
@@ -201,7 +217,7 @@ Path
 
 ## listed_grovehost_sites
 
-Each `@Grove` as `write_grovehost_site_list` last wrote it in the `@Grove` at `root`, which reads nothing outside that `@Grove`.
+`listed_grovehost_sites` reads only within the `@Grove` at `root` and returns the list that `write_grovehost_site_list` last wrote there.
 
 ### Use
 
@@ -217,7 +233,7 @@ listed_grovehost_sites(
 
 ##### Description
 
-The `@Grove` `@Folder - Root`: the `@Heirloom`, where the sync keeps the list. Defaults to `py_bootstrap.GROVE_FOLDER_ROOT`.
+The `@Folder - Root` of the `@Heirloom`, where the sync keeps the list. If `root` is `None`, `listed_grovehost_sites` uses `py_bootstrap.GROVE_FOLDER_ROOT`.
 
 ##### Type
 
@@ -235,4 +251,4 @@ list[dict]
 
 ### Raises
 
-`ValueError` where `root` holds no list, naming `@Sync a GroveHost Machine Entry Point`, and where the list is not JSON.
+`ValueError` if the list is missing from `root` or contains invalid JSON. For a missing list, the error names `@Sync a GroveHost Machine Entry Point`.

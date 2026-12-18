@@ -15,7 +15,7 @@ import sync_heirloom_py_module
 # `@The System` is developed in one `@Grove`, here called the home, and what lands
 # and is released there is pushed to the official remote, a bare `@Version Control Repository` on this
 # `@Machine`. The remote holds the `@Main Branch` and the `@Staging Branch` at one commit,
-# tagged `v0`.
+# tagged `v0.0`.
 #
 # The `@Orchard` of `@The User` holds an `@Heirloom`, a clone of that remote on the
 # `@Heirloom - Channel` they chose, beside an empty `Groves/`. They filled one `@Artifact` in it,
@@ -62,7 +62,7 @@ def test_a_heirloom_fast_forwards_its_heirloom_channel(
 	_git("branch", "main" if heirloom_channel == "staging" else "staging", root=orchard.heirloom)
 	others = _every_other_version_control_branch(orchard.heirloom, heirloom_channel=heirloom_channel)
 	orchard.land("a-new-page", files={"page.txt": "new\n"})
-	orchard.release("v1")
+	orchard.release("v0.1")
 	result = orchard.sync()
 	assert (result["status"], result["version_control_branch"]) == ("synced", heirloom_channel)
 	assert (result["was"], result["head"]) == (was, orchard.remote_commit(heirloom_channel))
@@ -294,7 +294,7 @@ def test_a_tracked_file_a_step_left_changed_is_named(orchard: _Orchard) -> None:
 
 # What arrived
 #
-# A first, a second and a third `@Landing` were made, and the second was released as `v1`...
+# A first, a second and a third `@Landing` were made, and the second was released as `v0.1`...
 
 
 # ...so an `@Heirloom` that follows the `@Staging Branch` is told each `@Landing` by its
@@ -302,7 +302,7 @@ def test_a_tracked_file_a_step_left_changed_is_named(orchard: _Orchard) -> None:
 def test_each_landing_is_named_and_each_version_passed(orchard: _Orchard) -> None:
 	orchard.land("a-new-page", files={"page.txt": "new\n"})
 	orchard.land("a-second-page", files={"second.txt": "new\n", "page.txt": "newer\n"})
-	orchard.release("v1")
+	orchard.release("v0.1")
 	orchard.land("a-third-page", files={"third.txt": "new\n"})
 	result = orchard.sync()
 	assert [landing["title"] for landing in result["landings"]] == [
@@ -311,7 +311,7 @@ def test_each_landing_is_named_and_each_version_passed(orchard: _Orchard) -> Non
 		"a-new-page",
 	]
 	assert result["landings"][0]["commit"] == orchard.remote_commit("staging")
-	assert result["versions"] == ["v1"]
+	assert result["versions"] == ["v0.1"]
 	# Each `@Landing` is a merge commit over one commit of its own.
 	assert (result["commits"], result["files"]) == (6, 3)
 
@@ -324,11 +324,11 @@ def test_a_heirloom_on_the_main_branch_is_told_what_the_release_holds(
 	orchard = orchard_on("main")
 	orchard.land("a-new-page", files={"page.txt": "new\n"})
 	orchard.land("a-second-page", files={"second.txt": "new\n"})
-	orchard.release("v1")
+	orchard.release("v0.1")
 	orchard.land("a-third-page", files={"third.txt": "new\n"})
 	result = orchard.sync()
 	assert [landing["title"] for landing in result["landings"]] == ["a-second-page", "a-new-page"]
-	assert result["versions"] == ["v1"]
+	assert result["versions"] == ["v0.1"]
 	assert not (orchard.heirloom / "third.txt").exists()
 
 
@@ -407,7 +407,7 @@ def _template(concept: str, *, mdai_file_title: str) -> str:
 	)
 
 
-# Each file the remote holds at `v0`, with what it says.
+# Each file the remote holds at `v0.0`, with what it says.
 _TRACKED: dict[str, str] = {
 	".gitignore": "**/Artifacts/\nlocal.cfg\n",
 	"README.md": "An Heirloom.\n",
@@ -550,7 +550,7 @@ def orchard_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[[str
 			_write(home / rel, text=text)
 		_git("add", "-A", root=home)
 		_git("commit", "-q", "-m", "root", root=home)
-		_git("tag", "v0", root=home)
+		_git("tag", "v0.0", root=home)
 		_git("switch", "-q", "-c", "staging", root=home)
 		official = tmp_path / "official.git"
 		_git("clone", "-q", "--bare", str(home), str(official), root=home)

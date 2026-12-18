@@ -10,7 +10,7 @@ import py_bootstrap
 
 import artifact_history_py_module
 from concept_py_module import Concept
-from mdai_file_py_module import MdaiFile, MdaiResolutionAbsentError, MdaiWriteConflictError
+from mdai_file_py_module import MdaiFile
 import assemble_files_py_module
 import bring_staging_in_py_module
 import coding_agent_harness_py_module
@@ -29,9 +29,6 @@ _BUNDLE_RELATIVE = ".cache/start-a-session.json"
 _TENDED_CODEBASES_RELATIVE = "Tended Codebases"
 _README = "README.md"
 _GROVE_CHARTER = "Grove Charter"
-_LEDGER_STEM = "Sync Ledger Artifact"
-_MADE_HERE = "Made Here"
-_WAITING_HERE = "Waiting Here"
 _WORK_GROVE = "work_grove"
 _TRIAL_WORK_GROVE = "trial_work_grove"
 # The `@Mdai Body Section` a `@Spec` carries to raise problems here (`@Start a Session - Raised Problems`).
@@ -141,11 +138,11 @@ def _tend_folder(payload: dict, *, warnings: list[str]) -> None:
 	if work_groves is not None:
 		payload["work_groves"] = work_groves
 	payload["bring_staging_in"] = _bring_staging_in(warnings=warnings)
-	# A trial syncs nothing, so one left open keeps no note. The ledger's
-	# write is conflict-aware, so runs of `@Start a Session` at once in one folder each
-	# clear Made Here without losing a note.
-	syncing = work_groves is None or any(each["kind"] == _WORK_GROVE for each in work_groves)
-	_tend_ledger(payload, clear=not syncing, warnings=warnings)
+	# Read once the `@Staging Branch` is up to date, so each `@Landing` it brought is counted.
+	try:
+		payload["version"] = grove_version_control_py_module.current_version()
+	except Exception as exc:
+		warnings.append(f"Reading the version of this `@Grove` failed: {_said(exc)}")
 
 
 def _kind_of(version_control_branch: str | None) -> str:
@@ -195,53 +192,6 @@ def _open_work_groves(*, grove: Path, warnings: list[str]) -> list[dict] | None:
 		for path, worktree in registered.items()
 		if not worktree.bare and not worktree.gone and path != grove.resolve()
 	]
-
-
-def _tend_ledger(payload: dict, *, clear: bool, warnings: list[str]) -> None:
-	# A `@Grove` not yet set up has no ledger, and nothing to tend.
-	try:
-		try:
-			doc = MdaiFile.from_stem(_LEDGER_STEM)
-		except MdaiResolutionAbsentError:
-			return
-		cleared: list[str] = []
-		if clear:
-			try:
-				cleared = _clear_made_here(doc)
-			except MdaiWriteConflictError:
-				# Someone wrote to the ledger meanwhile: their note stays, and
-				# the next run of `@Start a Session` clears it.
-				doc = MdaiFile.from_stem(_LEDGER_STEM)
-		made = _note_mdai_headings(doc, mdai_body_section_title=_MADE_HERE)
-		waiting = _note_mdai_headings(doc, mdai_body_section_title=_WAITING_HERE)
-	except Exception as exc:
-		warnings.append(f"Tending `{_LEDGER_STEM}` failed: {_said(exc)}")
-		return
-	ledger = {"path": str(doc.path), "made_here": made, "waiting_here": waiting}
-	if cleared:
-		ledger["cleared"] = cleared
-	payload["sync_ledger"] = ledger
-	files: dict[str, str] = payload[_FILES]
-	if (made or waiting) and _LEDGER_STEM not in files:
-		files[_LEDGER_STEM] = doc.render()
-
-
-def _clear_made_here(doc: MdaiFile) -> list[str]:
-	made = doc.get_mdai_heading(_MADE_HERE, required=False)
-	if made is None:
-		return []
-	notes = list(made.mdai_headings)
-	mdai_headings = [note.mdai_heading for note in notes]
-	for note in notes:
-		note.remove()
-	if notes:
-		doc.write()
-	return mdai_headings
-
-
-def _note_mdai_headings(doc: MdaiFile, *, mdai_body_section_title: str) -> list[str]:
-	found = doc.get_mdai_heading(mdai_body_section_title, required=False)
-	return [] if found is None else [note.mdai_heading for note in found.mdai_headings]
 
 
 def _acted_on_first(payload: dict) -> dict:

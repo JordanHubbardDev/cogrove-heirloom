@@ -197,7 +197,7 @@ def test_plant_starts_each_version_control_branch_at_that_commit_and_is_on_the_d
 		assert _read("rev-parse", version_control_branch, root=sandbox) == head
 	# The `@Version Control Branch` the source `@Grove` was on is not carried under its own name.
 	assert _read("for-each-ref", "--format=%(refname)", root=sandbox).split() == [
-		"refs/heads/dev", "refs/heads/main", "refs/heads/staging", "refs/tags/v0"
+		"refs/heads/dev", "refs/heads/main", "refs/heads/staging", "refs/tags/v0.0"
 	]
 
 
@@ -240,26 +240,26 @@ def test_plant_from_the_heirloom_names_no_upstream(tmp_path: Path, monkeypatch) 
 	assert _read("remote", root=sandbox) == ""
 
 
-def test_plant_carries_no_tag_of_its_source_and_tags_its_start_v0(tmp_path: Path, monkeypatch) -> None:
+def test_plant_carries_no_tag_of_its_source_and_tags_its_start_v0_0(tmp_path: Path, monkeypatch) -> None:
 	source = _make_committed_grove(tmp_path / "Base")
 	# The source's own count: a first tag, one `@Release` and then another, and a tag of no `@Release`.
-	_git("tag", "v0", root=source)
+	_git("tag", "v0.0", root=source)
 	(source / "tracked.txt").write_text("later", encoding="utf-8")
 	_git("add", "tracked.txt", root=source)
 	_commit("later", root=source)
-	_git("tag", "v1", root=source)
-	_git("-c", "user.name=t", "-c", "user.email=t@t", "tag", "-a", "v2", "-m", "second", root=source)
+	_git("tag", "v0.1", root=source)
+	_git("-c", "user.name=t", "-c", "user.email=t@t", "tag", "-a", "v0.2", "-m", "second", root=source)
 	_git("tag", "keepsake", root=source)
 	(source / "tracked.txt").write_text("latest", encoding="utf-8")
 	_git("add", "tracked.txt", root=source)
 	head = _commit("latest", root=source)
 	sandbox = tmp_path / "Sandbox"
 	_plant(source, sandbox=sandbox, monkeypatch=monkeypatch)
-	assert _read("tag", root=sandbox).split() == ["v0"]
-	# Its v0 is its own start, where the source's v0 is two commits back.
-	assert _read("rev-parse", "v0^{commit}", root=sandbox) == head
-	assert _read("rev-parse", "v0^{commit}", root=source) != head
-	assert _read("rev-list", "--count", "v0..staging", root=sandbox) == "0"
+	assert _read("tag", root=sandbox).split() == ["v0.0"]
+	# Its v0.0 is its own start, where the source's v0.0 is two commits back.
+	assert _read("rev-parse", "v0.0^{commit}", root=sandbox) == head
+	assert _read("rev-parse", "v0.0^{commit}", root=source) != head
+	assert _read("rev-list", "--count", "v0.0..staging", root=sandbox) == "0"
 
 
 # ...and the git of the `@Machine` signs each tag.
@@ -270,7 +270,7 @@ def test_plant_tags_its_start_with_a_plain_tag_where_git_signs_each_tag(tmp_path
 	monkeypatch.setenv("GIT_CONFIG_VALUE_0", "true")
 	sandbox = tmp_path / "Sandbox"
 	_plant(source, sandbox=sandbox, monkeypatch=monkeypatch)
-	assert _read("cat-file", "-t", "refs/tags/v0", root=sandbox) == "commit"
+	assert _read("cat-file", "-t", "refs/tags/v0.0", root=sandbox) == "commit"
 
 
 def test_plant_carries_only_the_history_that_leads_to_its_start(tmp_path: Path, monkeypatch) -> None:
@@ -366,7 +366,7 @@ def test_plant_commits_what_the_install_wrote_on_the_dev_branch_through_commit_a
 	# The commit is on the `@Dev Branch` alone. The `@Staging Branch`, the `@Main Branch`
 	# and the tag stay at the start.
 	assert _read("rev-list", "--count", "staging..dev", root=sandbox) == "1"
-	for name in ("staging", "main", "v0^{commit}"):
+	for name in ("staging", "main", "v0.0^{commit}"):
 		assert _read("rev-parse", name, root=sandbox) == head
 	assert planted["commit"] == head
 

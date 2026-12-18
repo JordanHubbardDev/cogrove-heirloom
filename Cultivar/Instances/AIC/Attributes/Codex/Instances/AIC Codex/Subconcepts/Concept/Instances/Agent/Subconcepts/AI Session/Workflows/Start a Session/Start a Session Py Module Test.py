@@ -67,7 +67,7 @@ def _start_a_session(
 		"_tended_codebases_root",
 		lambda: codebases or tmp_path / "no-tended-codebases",
 	)
-	# The real one would run `@Bring Staging In` in this `@Grove` and tend its ledger.
+	# The real one would run `@Bring Staging In` in this `@Grove`.
 	monkeypatch.setattr(
 		start_a_session_py_module,
 		"_tend_folder",
@@ -355,11 +355,7 @@ def test_what_is_acted_on_is_written_before_the_files(monkeypatch, tmp_path) -> 
 
 
 # Each test below runs in a throwaway `@Version Control Repository` with a `@Main Branch`, a `@Staging Branch`
-# and a `@Dev Branch`, so no test runs `@Bring Staging In` in this `@Grove` or touches its ledger.
-
-_LEDGER = "Cultivar/Instances/Grove/Artifacts/Sync Ledger Artifact/Sync Ledger Artifact.mdai"
-_MADE_NOTE = "\n### Copied a card\n\nThe card changed in alpha. Copy it over at the sync.\n"
-_WAITING_NOTE = "\n### Install the new package\n\nRun Install Dependencies. Left by alpha; waits on the lock file.\n"
+# and a `@Dev Branch`, so no test runs `@Bring Staging In` in this `@Grove`.
 
 
 def _run(*args: str, root: Path) -> str:
@@ -403,17 +399,6 @@ def _merge_open(root: Path) -> bool:
 	).returncode == 0
 
 
-def _ledger(root: Path, *, made: str = "", waiting: str = "") -> Path:
-	return _write(
-		root,
-		rel=_LEDGER,
-		text=(
-			f"# Sync Ledger Artifact\n\n---\n\n## Made Here\n{made}\n"
-			f"---\n\n## Waiting Here\n{waiting}"
-		),
-	)
-
-
 def _grove(tmp_path: Path, *, monkeypatch: pytest.MonkeyPatch, first: str, name: str = "grove") -> Path:
 	for role in ("AUTHOR", "COMMITTER"):
 		monkeypatch.setenv(f"GIT_{role}_NAME", "t")
@@ -455,10 +440,8 @@ _NO_ORCHARD = {"place": "no_orchard", "path": None}
 
 
 def test_off_the_dev_branch_start_a_session_names_the_place_and_no_more(tmp_path, monkeypatch) -> None:
-	root = _grove(tmp_path, monkeypatch=monkeypatch, first="master")
-	_ledger(root, made=_MADE_NOTE)
+	_grove(tmp_path, monkeypatch=monkeypatch, first="master")
 	assert _tend() == ({"files": {}, "orchard": _NO_ORCHARD}, [])
-	assert "Copied a card" in (root / _LEDGER).read_text(encoding="utf-8")
 
 
 def test_a_heirloom_left_on_the_main_branch_is_named(tmp_path, monkeypatch) -> None:
@@ -486,7 +469,14 @@ def test_on_the_dev_branch_with_the_staging_branch_current(grove: Path) -> None:
 	assert payload["folder"] == {"kind": "primary_grove", "dev_branch": "dev", "path": str(grove)}
 	assert payload["bring_staging_in"]["status"] == "current"
 	assert payload["work_groves"] == []
-	assert "sync_ledger" not in payload
+	assert payload["version"] is None
+	assert warnings == []
+
+
+def test_on_the_dev_branch_the_version_is_named(grove: Path) -> None:
+	_run("tag", "v0.2", "staging", root=grove)
+	payload, warnings = _tend()
+	assert payload["version"] == "v0.2.0-pre-alpha"
 	assert warnings == []
 
 
@@ -653,9 +643,8 @@ def test_an_ai_session_opened_beside_another_waits_its_turn(grove: Path) -> None
 
 def test_a_bring_in_at_work_elsewhere_leaves_the_staging_branch_to_it(grove: Path, monkeypatch) -> None:
 	# A run that holds the folder's turn for longer than `@Start a Session` waits, as one of
-	# `@Sync a Grove` can. The ledger is tended all the same.
+	# `@Sync a Grove` can.
 	monkeypatch.setattr(start_a_session_py_module, "_TURN_WAIT_SECONDS", 0.0)
-	ledger = _ledger(grove, made=_MADE_NOTE)
 	_on_staging_branch(grove, rel="m.txt", text="m")
 	head = _head(grove)
 	with start_a_session_py_module.grove_version_control_py_module.merge_turn() as mine:
@@ -663,78 +652,37 @@ def test_a_bring_in_at_work_elsewhere_leaves_the_staging_branch_to_it(grove: Pat
 		payload, warnings = _tend()
 	assert payload["bring_staging_in"]["status"] == "busy"
 	assert _head(grove) == head
-	assert payload["sync_ledger"]["cleared"] == ["Copied a card"]
-	assert "Copied a card" not in ledger.read_text(encoding="utf-8")
 	assert warnings == []
 
 
-def test_an_open_work_grove_keeps_made_here(grove: Path) -> None:
-	ledger = _ledger(grove, made=_MADE_NOTE, waiting=_WAITING_NOTE)
+def test_each_open_work_grove_is_named(grove: Path) -> None:
 	work_grove = grove / ".worktrees" / "alpha"
 	_run("worktree", "add", "-q", "-b", "work/alpha", str(work_grove), "staging", root=grove)
 	payload, warnings = _tend()
 	assert payload["work_groves"] == [
 		{"name": "alpha", "kind": "work_grove", "work_grove_branch": "work/alpha", "path": str(work_grove.resolve())},
 	]
-	assert payload["sync_ledger"] == {
-		"path": str(ledger),
-		"made_here": ["Copied a card"],
-		"waiting_here": ["Install the new package"],
-	}
-	assert "Copied a card" in payload["files"]["Sync Ledger Artifact"]
-	assert "Copied a card" in ledger.read_text(encoding="utf-8")
 	assert warnings == []
 
 
-def test_no_work_grove_open_clears_made_here_and_keeps_waiting_here(grove: Path) -> None:
-	ledger = _ledger(grove, made=_MADE_NOTE, waiting=_WAITING_NOTE)
-	payload, warnings = _tend()
-	assert payload["sync_ledger"] == {
-		"path": str(ledger),
-		"made_here": [],
-		"waiting_here": ["Install the new package"],
-		"cleared": ["Copied a card"],
-	}
-	on_disk = ledger.read_text(encoding="utf-8")
-	assert "Copied a card" not in on_disk
-	assert "Install the new package" in on_disk
-	assert payload["files"]["Sync Ledger Artifact"] == on_disk
-	assert warnings == []
-
-
-def test_an_open_trial_does_not_keep_made_here(grove: Path) -> None:
-	ledger = _ledger(grove, made=_MADE_NOTE)
+def test_an_open_trial_is_named_as_a_trial(grove: Path) -> None:
 	trial = grove / ".worktrees" / "alpha"
 	_run("worktree", "add", "-q", "-b", "trial/alpha", str(trial), "dev", root=grove)
 	payload, warnings = _tend()
 	assert payload["work_groves"] == [
 		{"name": "alpha", "kind": "trial_work_grove", "work_grove_branch": "trial/alpha", "path": str(trial.resolve())},
 	]
-	assert payload["sync_ledger"]["cleared"] == ["Copied a card"]
-	assert "Copied a card" not in ledger.read_text(encoding="utf-8")
 	assert warnings == []
 
 
-def test_a_trial_open_beside_a_work_grove_leaves_made_here_kept(grove: Path) -> None:
-	ledger = _ledger(grove, made=_MADE_NOTE)
+def test_a_trial_and_a_work_grove_open_side_by_side_are_told_apart(grove: Path) -> None:
 	_run("worktree", "add", "-q", "-b", "trial/alpha", str(grove / ".worktrees" / "alpha"), "dev", root=grove)
 	_run("worktree", "add", "-q", "-b", "work/beta", str(grove / ".worktrees" / "beta"), "staging", root=grove)
 	payload, _ = _tend()
 	assert [each["kind"] for each in payload["work_groves"]] == ["trial_work_grove", "work_grove"]
-	assert "cleared" not in payload["sync_ledger"]
-	assert "Copied a card" in ledger.read_text(encoding="utf-8")
-
-
-def test_a_ledger_with_no_note_is_not_bundled(grove: Path) -> None:
-	_ledger(grove)
-	payload, _ = _tend()
-	assert payload["sync_ledger"]["made_here"] == []
-	assert payload["sync_ledger"]["waiting_here"] == []
-	assert payload["files"] == {}
 
 
 def test_an_ai_session_in_a_work_grove_is_told_where_it_is(grove: Path, monkeypatch) -> None:
-	ledger = _ledger(grove, made=_MADE_NOTE)
 	work_grove = grove / ".worktrees" / "alpha"
 	_run("worktree", "add", "-q", "-b", "work/alpha", str(work_grove), "staging", root=grove)
 	_on_staging_branch(grove, rel="m.txt", text="m")
@@ -754,7 +702,6 @@ def test_an_ai_session_in_a_work_grove_is_told_where_it_is(grove: Path, monkeypa
 	}
 	assert warnings == []
 	assert _head(work_grove) == head
-	assert "Copied a card" in ledger.read_text(encoding="utf-8")
 
 
 def test_an_ai_session_in_a_trial_is_told_its_kind(grove: Path, monkeypatch) -> None:

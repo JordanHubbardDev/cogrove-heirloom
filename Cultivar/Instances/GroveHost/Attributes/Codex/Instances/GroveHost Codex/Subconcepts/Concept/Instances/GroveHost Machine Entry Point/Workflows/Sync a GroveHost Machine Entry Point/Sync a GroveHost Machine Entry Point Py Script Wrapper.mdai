@@ -1,6 +1,6 @@
 # Sync a GroveHost Machine Entry Point Py Script Wrapper
 
-Write the `@GroveHost Machine Entry Point - Site Config` of each `@Grove` into the `@GroveHost Machine Entry Point - Site Config - Folder`, reload Caddy, bring the `@GroveHost Program` of each `@Grove` in line, and report each `@Grove` with its address and whether it answered.
+Write each `@GroveHost Machine Entry Point - Site Config` to the `@GroveHost Machine Entry Point - Site Config - Folder`, reload Caddy, update each `@GroveHost Program` as declared and report the address of each `@Grove` and whether it answered.
 
 ---
 
@@ -14,6 +14,18 @@ pycli sync_a_grovehost_machine_entry_point_py_script
 
 ## Returns
 
-JSON. Exit 0: `ok` (each `@GroveHost Machine Entry Point - Site Config` landed and Caddy reloaded), `detail`, `orchard`, `address`, `grovehost_machine_entry_point_site_config_folder`, `written` and `removed` (each a list of file names, one for each `@GroveHost Machine Entry Point - Site Config`), `units` (`written`, `removed`, `started` and `restarted`, each a list of unit names, or `null` where no `@GroveHost Program` was touched), and `groves`, a list of `{ "grove", "root", "address", "served", "reason", "folder", "password", "service", "port", "grovehost_program_reason", "status", "answered", "unit", "running", "port_answered" }`. Where Caddy refuses a new `@GroveHost Machine Entry Point - Site Config`, `ok` is false, with Caddy's word in `detail`, and nothing changes.
+On exit 0, the JSON object includes `ok`, `detail`, `orchard`, `address`, `grovehost_machine_entry_point_site_config_folder`, `written`, `removed`, `units` and `groves`.
 
-Exit 1: `{ "error": "<message>" }`. It refuses in a `@Grove` inside `Groves/` and in a `@Work Grove`, where it gives the `@Py CLI - Command - Line` that runs it in the right folder. It refuses outside an `@Orchard`. And it refuses where the `@Orchard` has no entry point (`@GroveHost Machine Entry Point - In Place`), where it names `@Install a GroveHost Machine Entry Point`.
+`ok` is true only if the sync applied the configuration changes and Caddy reloaded. When validation or reload fails, `ok` is false and `detail` includes the message from Caddy. If Caddy rejects a new `@GroveHost Machine Entry Point - Site Config` during validation, nothing changes.
+
+`written` and `removed` list the names of the `@GroveHost Machine Entry Point - Site Config` files the sync wrote and removed, respectively.
+
+`units` contains lists of unit names under `written`, `removed`, `started` and `restarted`. When validation fails, the sync leaves all `@GroveHost Program`s untouched and `units` is `null`.
+
+`groves` lists each `@Grove` as `{ "grove", "root", "address", "served", "reason", "folder", "password", "service", "port", "grovehost_program_reason", "status", "answered", "unit", "running", "port_answered" }`.
+
+On exit 1, the JSON object is `{ "error": "<message>" }`.
+
+`@Sync a GroveHost Machine Entry Point Py Script` refuses to run outside an `@Orchard`, in a `@Grove` inside `Groves/` or in a `@Work Grove`. In either kind of `@Grove`, the error includes the `@Py CLI - Command - Line` to run in the `@Heirloom`.
+
+If the `@GroveHost Machine Entry Point` is not `@GroveHost Machine Entry Point - In Place`, the sync fails and the error names `@Install a GroveHost Machine Entry Point`.

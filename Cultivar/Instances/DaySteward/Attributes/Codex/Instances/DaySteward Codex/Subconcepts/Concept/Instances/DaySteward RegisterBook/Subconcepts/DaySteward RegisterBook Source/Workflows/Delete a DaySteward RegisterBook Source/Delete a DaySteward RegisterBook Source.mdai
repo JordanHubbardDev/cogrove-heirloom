@@ -1,11 +1,11 @@
 # Delete a DaySteward RegisterBook Source
 
-Drop one source, with each event the calendar holds from it.
+Remove one source and every event it supplied to `@DaySteward Calendar`.
 
 ---
 
 ## Body
 
-Dropping a source drops its events, and each reminder still to fire for one of them. The answers of `@The User` for those events go with them, so an `@Agent` drops a source only once `@The User` confirms it.
+Deleting a source removes each `@DaySteward Event` from that source, the answers `@The User` gave for those events and each associated `@DaySteward Reminder` that has yet to fire. An `@Agent` deletes the source only after `@The User` confirms the deletion.
 
-Each matter and each note the source fed stays. Each is the `@Grove`'s own memory, whichever source began it.
+The `@Grove` keeps every `@DaySteward Correspondence Matter` and `@DaySteward Note` from the source because both belong to the `@Grove` regardless of where they came from.

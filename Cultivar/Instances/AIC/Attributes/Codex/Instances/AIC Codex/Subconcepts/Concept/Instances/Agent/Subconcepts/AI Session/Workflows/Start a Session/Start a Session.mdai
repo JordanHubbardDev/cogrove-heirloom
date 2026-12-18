@@ -20,7 +20,7 @@ Each `@AI Session` in an installed `@Grove` opens with `@Start a Session`, which
 
 All that an `@Agent` reads first reaches it in one bundle, so that none of it is skipped.
 
-The bundle carries each file, or part of one, that passes `@Start a Session Standard - Preload Threshold`, the `README.md` of the `@Grove` and its `@Grove Charter`, the `@User Profile`, the name of each `@Operating System` the `@Machine` is on, the state of each `@Tended Codebase`, each problem a `@Concept` raises here, and which `@Folder` the `@AI Session` is in.
+The bundle carries each file, or part of one, that passes `@Start a Session Standard - Preload Threshold`.
 
 ---
 
@@ -44,12 +44,6 @@ In the `@Grove - Primary`, `@Start a Session` sweeps `@Artifact History` before 
 
 ---
 
-## The Ledger
-
-In the `@Grove - Primary` on the `@Dev Branch`, `@Start a Session` reports each open `@Work Grove` and its kind, so an `@Agent` knows to keep `@Sync Ledger - Made Here`, and clears it when nothing there has to be kept. Once the `@Staging Branch` is in, it carries out each note under `@Sync Ledger - Waiting Here`.
-
----
-
 ## The Place Is Named
 
 On every `@Version Control Branch`, `@Start a Session` names where the `@Grove` sits in its `@Orchard` (`@Orchard - Place`). A `@Grove` outside an `@Orchard` is named as such, and `@Start a Session` still runs in it.
@@ -59,6 +53,8 @@ On every `@Version Control Branch`, `@Start a Session` names where the `@Grove` 
 ## A `@Work Grove` Is Named
 
 Run inside a `@Work Grove`, `@Start a Session` names it, its kind, its `@Work Grove - Branch`, and the `@Grove - Primary` `@Folder`, which is how an `@Agent` dispatched there learns where it is.
+
+In the `@Grove - Primary` on the `@Dev Branch`, `@Start a Session` names each open `@Work Grove` and its kind, so an `@Agent` there knows what work stands apart from the `@Dev Branch`.
 
 ---
 

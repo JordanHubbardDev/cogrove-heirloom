@@ -1,6 +1,6 @@
 # Declare a GroveHost Program
 
-Write what one `@Grove` declares of its `@GroveHost Program`, and give it its port.
+Assign a port and write the `@GroveHost Program` declaration for one `@Grove`.
 
 ---
 
@@ -8,8 +8,8 @@ Write what one `@Grove` declares of its `@GroveHost Program`, and give it its po
 
 ### A Port of Its Own
 
-The port is one that no other `@Grove` of the `@Orchard` declares, and that nothing else on the `@Machine` listens on. A `@Grove` that already declares a port keeps it, where no other `@Grove` declares the same one.
+A `@Grove` keeps its declared port if no other `@Grove` in the `@Orchard` declares it. A `@Grove` with no declared port or a shared port gets one that no other `@Grove` in the `@Orchard` declares and nothing on the `@Machine` listens on.
 
 ### Nothing Starts
 
-A declaration starts nothing. `@Sync a GroveHost Machine Entry Point` runs what each `@Grove` declares.
+Declaring a service does not start it. `@Sync a GroveHost Machine Entry Point` runs what each `@Grove` declares.

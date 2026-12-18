@@ -1,6 +1,6 @@
 # Set Up a Remote Machine
 
-Bring a `@Remote Machine`, from wherever it stands, to what `@The User` wants of it: a way in to use it freely, this `@Grove` running there, or both.
+Give `@The User` access to a `@Remote Machine` they can use as they please, deploy this `@Grove` there or do both, as requested.
 
 ---
 
@@ -8,15 +8,15 @@ Bring a `@Remote Machine`, from wherever it stands, to what `@The User` wants of
 
 ### Picked Up Where It Stands
 
-Only what is missing is done, whether nothing is rented yet, the `@Remote Machine` is already in use, or an earlier run stopped short.
+Setup starts where the last run stopped and skips any work already done, whether `@The User` has yet to rent a server or already uses the `@Remote Machine`.
 
 ### What `@The User` Pays For Is Theirs
 
-`@The User` rents the `@Remote Machine` in their own browser, on their own account. No key to that account reaches an `@Agent` or the `@Remote Machine`.
+`@The User` rents the `@Remote Machine` in their own browser, on their own account, and no key to that account reaches an `@Agent` or the `@Remote Machine`.
 
 ### No `@Grove` Goes Unasked
 
-A way in puts nothing on the `@Remote Machine`. Where this `@Grove` is put there, the key a `@Remote Machine` reads GitHub with reads the `@Remote Repository` of this `@Grove`, and no other. It pushes nothing.
+Setting up access alone installs nothing on the `@Remote Machine`. If `@The User` asks to deploy this `@Grove`, the server uses a GitHub deploy key that can read only the `@Remote Repository` for this `@Grove` and cannot push changes.
 
 ---
 
@@ -24,8 +24,8 @@ A way in puts nothing on the `@Remote Machine`. Where this `@Grove` is put there
 
 ### `@Grove Access`
 
-For what is installed on the `@Remote Machine`, as root where it takes root.
+Installing software on the `@Remote Machine` requires `@Grove Access`, including root access when necessary.
 
 ### `@Repository Administration`
 
-For the key that the `@Remote Repository` is given.
+Adding the deploy key to the `@Remote Repository` requires `@Repository Administration`.

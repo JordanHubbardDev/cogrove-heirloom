@@ -1,6 +1,6 @@
 # Sync a GroveHost Machine Entry Point
 
-Bring what `@GroveHost` serves for each `@Grove` of the `@Orchard` in line with what that `@Grove` declares.
+Update `@GroveHost` to serve each `@Grove` in the `@Orchard` as it now declares.
 
 ---
 
@@ -8,16 +8,16 @@ Bring what `@GroveHost` serves for each `@Grove` of the `@Orchard` in line with 
 
 ### The Whole `@Orchard` in One Run
 
-After a run, each `@Grove` of the `@Orchard` is served as it now declares, its `@GroveHost Program` with it, and a `@Grove` that is gone, or can no longer be served, has stopped answering. The run finds each `@Grove` in the `@Orchard` itself, so nothing has to be told which ones there are.
+The sync finds every `@Grove` in the `@Orchard` without asking for a list. After the sync, `@GroveHost` serves each `@Grove` and runs its `@GroveHost Program` as declared. A `@Grove` that has been removed or can no longer be served stops answering.
 
 ### A Fault Stays Where It Is
 
-A `@Grove` that cannot be served is left out, and each other `@Grove` is served all the same. Where the `@GroveHost Machine Entry Point` would refuse what a run gives it, nothing lands, and each `@Grove` goes on being served as it was.
+The sync skips any `@Grove` that `@GroveHost` cannot serve and serves the rest. If the `@GroveHost Machine Entry Point` rejects the proposed changes, the sync changes nothing and `@GroveHost` continues serving each `@Grove` as before.
 
 ### No Root
 
-A run takes nothing `@The User` does not hold. Once the `@GroveHost Machine Entry Point` is installed, a `@Grove` is added, changed or dropped with no root.
+The sync needs only the permissions `@The User` already has. Once the `@GroveHost Machine Entry Point` is installed, `@The User` can add, change or remove a `@Grove` without root access.
 
 ### Says What It Found
 
-A run ends by saying where each `@Grove` opens, whether it is served and why not, and whether it answered, with the same of its `@GroveHost Program`.
+For each `@Grove` and each `@GroveHost Program`, the sync reports the address, whether `@GroveHost` serves it and whether it answered. The sync explains why any `@Grove` or `@GroveHost Program` could not be served.

@@ -18,7 +18,7 @@ Source: <Source>
 
 #### Description
 
-The place to set up, as `@The User` names it.
+The place `@The User` wants to set up, in their own words.
 
 #### Required
 
@@ -34,16 +34,16 @@ Any `@Variant` of `@DaySteward RegisterBook`.
 
 #### Default
 
-The one `@The User` says the source feeds, once asked.
+Ask `@The User` which `@DaySteward RegisterBook` the source feeds.
 
 ---
 
 ## Outcome
 
-The `@Artifact` of the source, and what its first read brought in.
+The `@Artifact` for the source and the results of the first read.
 
 ---
 
 ## Promise
 
-Whatever comes in from the source will be what `@The User` wants from it, on terms they understand.
+`@The User` will understand how `@DaySteward` reads the source and will receive only what they want from it.

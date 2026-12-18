@@ -10,7 +10,6 @@ import work_grove_py_module
 
 
 _STAGING_BRANCH = grove_version_control_py_module.STAGING_BRANCH
-_LEDGER = work_grove_py_module.SYNC_LEDGER_ARTIFACT
 _CHUNK = 1 << 20
 _TOKEN_LENGTH = 16
 
@@ -70,8 +69,6 @@ def _by_artifact(folder: Path) -> dict[str, list[str]]:
 	held: dict[str, list[str]] = {}
 	for path in work_grove_py_module.artifact_files(folder):
 		_concept, artifact = work_grove_py_module.artifact_of(path)
-		if Path(artifact).name == _LEDGER:
-			continue
 		held.setdefault(artifact, []).append(path)
 	return held
 

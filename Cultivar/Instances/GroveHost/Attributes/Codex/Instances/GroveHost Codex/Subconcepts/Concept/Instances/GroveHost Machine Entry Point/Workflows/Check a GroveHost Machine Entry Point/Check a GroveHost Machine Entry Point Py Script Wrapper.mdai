@@ -1,6 +1,6 @@
 # Check a GroveHost Machine Entry Point Py Script Wrapper
 
-Give the main config that `@GroveHost Machine Entry Point Artifact` calls for in this `@Orchard`, and each file the install writes beside it, and report what the `@Machine` still lacks of its `@GroveHost Machine Entry Point`. It reads, and changes nothing.
+Show the main configuration required by the `@GroveHost Machine Entry Point Artifact` for this `@Orchard` and each file installed alongside it. Report which parts of the `@GroveHost Machine Entry Point` the `@Machine` still lacks without changing anything.
 
 ---
 
@@ -14,6 +14,8 @@ pycli check_a_grovehost_machine_entry_point_py_script
 
 ## Returns
 
-JSON. Exit 0: `ok` (no check lacking), `orchard`, `address`, `main_config`, the whole text of the file at `main_config_path`, `grovehost_machine_entry_point_site_config_folder`, `machine_files`, a list of `{ "name", "path", "text" }` for each file the install writes beside Caddy's config, and `checks`, a list of `{ "name", "status", "detail" }` with `status` one of `ok`, `lacking`.
+`@Check a GroveHost Machine Entry Point Py Script` exits with code 0 when it returns a JSON report, even if a check fails. The report includes `ok`, `orchard`, `address`, `main_config`, `main_config_path`, `grovehost_machine_entry_point_site_config_folder`, `machine_files` and `checks`.
 
-Exit 1: `{ "error": "<message>" }`. It refuses in a `@Grove` inside `Groves/` and in a `@Work Grove`, where it gives the `@Py CLI - Command - Line` that runs it in the right folder. It refuses outside an `@Orchard`. And it refuses where `@GroveHost Machine Entry Point Artifact` is unfilled or holds no address.
+`main_config` contains the full text expected at `main_config_path`. `machine_files` lists each file installed alongside Caddy's configuration as `{ "name", "path", "text" }`. Each entry in `checks` has the form `{ "name", "status", "detail" }`, with `status` either `ok` or `lacking`. The report sets `ok` to true when every check passes.
+
+On refusal, `@Check a GroveHost Machine Entry Point Py Script` exits with code 1 and returns `{ "error": "<message>" }` as JSON. In a `@Grove` inside `Groves/` or a `@Work Grove`, the refusal includes the `@Py CLI - Command - Line` to run in the right folder. `@Check a GroveHost Machine Entry Point Py Script` also refuses to run outside an `@Orchard` or when the `@GroveHost Machine Entry Point Artifact` is unfilled or lacks a valid address.

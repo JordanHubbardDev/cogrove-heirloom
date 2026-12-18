@@ -1,12 +1,14 @@
 # Claude Code Harness
 
-Anthropic's Claude Code, which runs an `@Agent` in the terminal and in the editor, and its `claude` CLI. It is the one `@Coding Agent Harness` `@The System` supports, and `@Coding Agent Harness Py Module` holds each of its values that code uses.
+Anthropic's Claude Code is the only `@Coding Agent Harness` that `@The System` supports. An `@Agent` runs in the terminal through the `claude` CLI or in the `@IDE` through an extension. `@Coding Agent Harness Py Module` holds every value the code needs from `@Claude Code Harness`.
 
 ---
 
 ## Connectors
 
-`claude mcp list` lists each connector turned on as `claude.ai <name>: <address> - <state>`, among the MCP servers it lists, and leaves out a connector that is not turned on. A connector is connected where its state is `✔ Connected`. `claude mcp list` checks each server over the network as it lists, so it takes several seconds. A person turns a connector on, and signs in to it, at `https://claude.ai/settings/connectors`.
+To turn on a connector and sign in to it, go to `https://claude.ai/settings/connectors`.
+
+`claude mcp list` takes several seconds because it checks each MCP server over the network. Each connector you have turned on appears in the list of servers as `claude.ai <name>: <address> - <state>`. A connector that is off has no entry. The state `✔ Connected` confirms a connection.
 
 ---
 
@@ -14,32 +16,50 @@ Anthropic's Claude Code, which runs an `@Agent` in the terminal and in the edito
 
 ### Instruction Files
 
-An `@Agent - Subagent` of the built-in type `Explore`, `Plan` or `web-fetch` starts with no instruction file, and so never runs `@Start a Session`. An `@Agent - Subagent` of any other type is given the `@Coding Agent Harness - Instruction File`.
+An `@Agent - Subagent` of the built-in type `Explore`, `Plan` or `web-fetch` starts without the `@Coding Agent Harness - Instruction File` and so never runs `@Start a Session`. An `@Agent - Subagent` of any other type receives the `@Coding Agent Harness - Instruction File`.
 
 ### Detection
 
-`AGENTS.md` loads from v2.1.277, and `CLAUDE_CODE_CHILD_SESSION` is set from v2.1.172, so any version that reads `AGENTS.md` is detected. Detection skips `CLAUDECODE`: Claude Code's IDE extensions also set it in their integrated terminals, where another AI tool could be running.
+`@Claude Code Harness` has set `CLAUDE_CODE_CHILD_SESSION` since v2.1.172 and has read `AGENTS.md` since v2.1.277. Checking `CLAUDE_CODE_CHILD_SESSION` therefore detects every version that reads `AGENTS.md`.
+
+`@Coding Agent Harness Py Module` ignores `CLAUDECODE` because the extensions for `@Claude Code Harness` also set it in the integrated terminal of the `@IDE`, where another AI tool could be running.
 
 ### `@AI Chat` Links
 
-The prompt of an `@AI Chat - Link` caps at 5,000 characters, and `@AI Chat` marks it as a prompt from an external link. The link into the `@IDE` takes the `@IDE - URL Scheme` as its scheme, and the extension of the harness there answers it. `claude-cli://` registers only once a prompt is sent in an interactive `claude` terminal `@AI Session`, so where `@The User` uses only the editor extension, they have no terminal link until then.
+An `@AI Chat - Link` can carry a prompt of up to 5,000 characters. `@AI Chat` marks the prompt as coming from an external link.
+
+A link into the `@IDE` uses the `@IDE - URL Scheme` and opens in the `@Claude Code Harness` extension.
+
+`@Claude Code Harness` registers `claude-cli://` the first time someone sends a prompt in an interactive `@AI Session` with `claude` in the terminal. The terminal link will not work for `@The User` if they have used only the extension.
 
 ### Login
 
-On Linux a login is stored in `~/.claude/.credentials.json` and lasts one month. A dispatch no terminal started reads it there, so it needs no variable passed in. `ANTHROPIC_API_KEY`, where it is set, is used in place of the login. With no browser to return to, `claude auth login` prints an address and takes a code pasted into the terminal.
+On Linux, a login lasts one month and `@Claude Code Harness` saves it in `~/.claude/.credentials.json`. When an `@Agent` is dispatched without a terminal, `@Claude Code Harness` reads the saved login, so the caller need not pass an environment variable. If `ANTHROPIC_API_KEY` is set, `@Claude Code Harness` uses the key in place of the saved login.
+
+When no browser is available, `claude auth login` prints an address and waits for you to paste a code into the terminal.
 
 ### A Request for Reasoning Is Refused
 
-The safeguards of the model stop a prompt that asks an `@Agent` to reproduce its reasoning: its thinking written out word for word or in a set form, a dump of its context, or a transcript of its `@AI Session`. The run ends there and returns nothing, and its error contains `reasoning_extraction`. Later messages in that `@AI Session` can be stopped too, so the work is picked up in a new `@AI Session`.
+The model refuses a prompt that asks an `@Agent` to reproduce its thinking word for word or in a prescribed form. The model also refuses a request for a dump of the context or a transcript of the `@AI Session`.
 
-The request is caught wherever it is: in the prompt, or in anything that loads with the prompt, such as an instruction file, a `@Skill` or a brief. It is fine to ask for a short explanation, the evidence behind a result, or a summary of what was done.
+The safeguards apply to the prompt and to anything that loads with it, such as the `@Coding Agent Harness - Instruction File`, a `@Skill` or an `@Agent - Orchestrator - Dispatch Brief`.
+
+When the model refuses such a request, the run ends without a reply and the error contains `reasoning_extraction`. Resume the work in a new `@AI Session` because the safeguards can also block later messages in the original `@AI Session`.
+
+You can ask for a short explanation, the evidence behind a result or a summary of what the `@Agent` did.
 
 ---
 
 ## Relies on the Name of Its `@Grove`
 
-Claude Code keeps each `@AI Chat` of a `@Folder`, and its `@Coding Agent Harness - Memory`, in a folder of `~/.claude/projects/` that is named for the whole path: each character that is no letter and no digit is a hyphen, so `/home/me/First Book` is `-home-me-First-Book`.
+For each `@Folder`, `@Claude Code Harness` keeps every `@AI Chat` and the `@Coding Agent Harness - Memory` together in a project folder under `~/.claude/projects/`.
+
+To get the name of the project folder, take the full path of the `@Folder` and replace each character other than a letter or digit with a hyphen. The project folder for `/home/me/First Book` is `-home-me-First-Book`.
 
 ### After the Rename
 
-Rename that folder to what the new path makes, before Claude Code is started in the `@Grove` under its new name, since it makes a new one there as it starts. Where there is already one, move what the old one holds into it, and overwrite nothing. Claude Code asks `@The User` once more whether they trust the `@Folder`.
+Move each `@AI Chat` and the `@Coding Agent Harness - Memory` before opening `@Claude Code Harness` in the renamed `@Grove`. At startup, `@Claude Code Harness` creates a project folder if none exists for the current path.
+
+If the project folder for the new path does not yet exist, rename the old project folder to match the new path. If the new project folder already exists, move the contents of the old project folder into the new one without overwriting anything.
+
+`@Claude Code Harness` asks `@The User` again whether they trust the `@Folder`.

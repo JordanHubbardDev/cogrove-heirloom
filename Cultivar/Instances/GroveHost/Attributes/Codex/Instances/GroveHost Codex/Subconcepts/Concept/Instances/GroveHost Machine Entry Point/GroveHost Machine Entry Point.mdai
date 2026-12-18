@@ -1,6 +1,6 @@
 # GroveHost Machine Entry Point
 
-Lets every `@Grove` on a `@Machine` be on the web without running a web server of its own.
+The `@GroveHost Machine Entry Point` lets every `@Grove` on a `@Machine` share one web server.
 
 ---
 
@@ -8,7 +8,7 @@ Lets every `@Grove` on a `@Machine` be on the web without running a web server o
 
 ### Set Up Once
 
-`@The User` sets up the `@Machine` one time. After that, a `@Grove` can go on the web, change what it shows, or come off again, and nothing on the `@Machine` has to be touched.
+Once `@The User` sets up the `@Machine`, a `@Grove` can go online, change what it shows or go offline without further changes to the `@Machine`.
 
 ### Private Stays Private
 
@@ -20,38 +20,38 @@ A `@Visitor` sees what a `@Grove` has chosen to show. Nothing else on the `@Mach
 
 ### `@Public Server`
 
-Where its `## Address` is a domain.
+Serving the `@Orchard` requires `@Public Server` when the `## Address` is a domain.
 
 ---
 
 ## In Place
 
-An `@Orchard` has its `@GroveHost Machine Entry Point` once its `## Address` is settled and the `@Machine` lacks no part of it.
+The `@GroveHost Machine Entry Point` is in place once the `@Orchard` has an `## Address` and every part is installed on the `@Machine`.
 
 ---
 
 ## Address
 
-Where the `@Orchard` on this `@Machine` is served, and so who can reach it: `localhost` keeps it to this `@Machine` alone, and a domain of `@The User`'s puts it on the internet. `@GroveHost Machine Entry Point Artifact` holds it.
+The `@GroveHost Machine Entry Point Artifact` holds the `## Address` that determines who can reach the `@Orchard`. With `localhost`, only this `@Machine` can reach the `@Orchard`. A domain that belongs to `@The User` makes the `@Orchard` accessible over the internet.
 
 ---
 
 ## Main Config
 
-The one file the `@GroveHost Machine Entry Point` starts from. It takes in each `## Site Config`.
+The `@GroveHost Machine Entry Point` starts from a single file that imports each `## Site Config`.
 
 ---
 
 ## Site Config
 
-The file the `@GroveHost Machine Entry Point` is given for one `@GroveHost Site`, made from what its `@Grove` declares.
+A `## Site Config` is a file generated for one `@GroveHost Site` from what its `@Grove` declares.
 
 ### Folder
 
-The folder that holds each `## Site Config`.
+One folder holds all the `## Site Config` files for the `@GroveHost Machine Entry Point`.
 
 ---
 
 ## Account
 
-The user of the `@Machine` that the `@GroveHost Machine Entry Point` runs as. Where its package gives it an account of its own, apart from `@The User`, it runs as that one.
+The account on the `@Machine` that the `@GroveHost Machine Entry Point` runs under. Where its package provides an account of its own, separate from the account of `@The User`, it runs under that one.
