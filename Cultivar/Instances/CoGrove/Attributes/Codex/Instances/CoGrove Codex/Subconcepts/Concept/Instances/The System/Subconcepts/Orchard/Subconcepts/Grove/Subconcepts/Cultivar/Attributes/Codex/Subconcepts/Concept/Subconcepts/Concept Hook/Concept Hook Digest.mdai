@@ -12,7 +12,9 @@ A `@Tag Hook` is a reminder in `@Prose` that points back to a `@Concept`, and a 
 
 ### `@Heading Hook`
 
-A `@Heading Hook` is a section that a script finds and acts on. It fits when every answer has to be acted on and each answer fits in one section.
+A `@Heading Hook` is a section that the `@Concept Hook - Provider` collects from every `@Concept Hook - Consumer` at one moment of its work. It fits when every answer has to be acted on and each answer fits in one section.
+
+Where a `@Concept` reads a section from each file of its own kind, such as each `@Instance` of it, the section is part of the layout of that file.
 
 ### `@Instance Hook`
 
