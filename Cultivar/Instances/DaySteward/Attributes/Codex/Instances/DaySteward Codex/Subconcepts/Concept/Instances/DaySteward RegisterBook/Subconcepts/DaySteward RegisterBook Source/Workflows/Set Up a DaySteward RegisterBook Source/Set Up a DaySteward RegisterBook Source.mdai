@@ -4,6 +4,12 @@ Work with `@The User` to connect one source, set their preferences for it and ru
 
 ---
 
+## `@Tag Hook`
+
+### `@Untrusted Text`
+
+---
+
 ## One `@DaySteward RegisterBook`
 
 Each source feeds one `@DaySteward RegisterBook`, so a place that feeds another `@DaySteward RegisterBook` needs a second source with its own name and `@Artifact`.

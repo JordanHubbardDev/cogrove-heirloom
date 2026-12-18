@@ -6,6 +6,8 @@
 
 The `@Spec` shares the name of its `@Concept` and tells you what you can count on. To check whether a particular use of a `@Concept` follows the rules, read its `@Standard`. A `@Digest` can help when you know the rule but are unsure how it applies.
 
+To see where a `@Concept` is headed, read its `@Charter` when it has one.
+
 To see how a file is laid out, look for a `@Template`. An `@Example` shows what the finished file looks like.
 
 The `@Executable Wrapper` tells a caller how to use an `@Executable`, what to supply and what to expect in return.
@@ -42,7 +44,7 @@ A neighbor of the `@Concept` under review helps to show what that `@Concept` is.
 
 #### One Home
 
-A statement about a `@Concept` sits in one file, which is the one that plays the `@Facet` the statement belongs to. No other file repeats the statement or summarizes it. A `@Concept Reference` to it is not a repeat, and a file at `@Facet Standard - Hierarchy - Derived` is allowed to repeat it.
+A statement about a `@Concept` sits in one file, which is the one that plays the `@Facet` the statement belongs to. No other file repeats the statement or summarizes it. A `@Concept Reference` to it is not a repeat, and a file at `@Facet Standard - Hierarchy - Output` is allowed to repeat it.
 
 When the file it belongs in does not exist yet, it is created, however small.
 
@@ -50,7 +52,7 @@ When the file it belongs in does not exist yet, it is created, however small.
 
 Authority flows from intent to implementation, and the levels below are in that order. To place a statement, ask whether it would still hold if the implementation were rewritten.
 
-When it would, ask who is owed it. What the `@Concept` owes `@The System`, or a rule that keeps it, belongs in `### Top Authority` or `### Secondary Authority`. What one part owes its caller belongs in the `@Executable Wrapper` of that part.
+When it would, ask who is owed it. What the `@Concept` owes `@The System`, or a rule that keeps it, belongs in `### Top` or `### Secondary Authority`. What one part owes its caller belongs in the `@Executable Wrapper` of that part.
 
 When it would not, the statement either belongs in `### Content`, or is a narration of what is there. A narration is cut.
 
@@ -58,7 +60,7 @@ When it would not, the statement either belongs in `### Content`, or is a narrat
 
 One `@Facet` can be a `@Variant` of another, which makes a `@Variant - Family`. A `@Facet - Record` is then one of each `@Facet - Schema` above it as well.
 
-### Top Authority
+### Top
 
 The `@Facet` at this level sets the bounds. Each other `@Facet`, each `@Concept Kind - Record` and the code say more than it does, and each of them is interpreted within it.
 
@@ -66,7 +68,7 @@ The `@Facet` at this level sets the bounds. Each other `@Facet`, each `@Concept 
 
 "Its identity, said as what it promises."
 
-A `@Spec` holds the identity of its `@Concept`, in full, and says what the `@Concept` is as what it promises `@The System`. It holds the definition of the `@Concept`, and its contract in the most general terms: each promise it upholds. It also says what a key part of the `@Concept` is, when that part has no `@Concept` of its own, and carries each marker that another `@Concept` reads it by.
+A `@Spec` holds the identity of its `@Concept`, in full, and says what the `@Concept` is as what it promises `@The System`. It holds the definition of the `@Concept`, and its contract in the most general terms: each promise it upholds. It also says what a key part of the `@Concept` is, when that part has no `@Concept` of its own, and carries each `@Tag Hook - Tag` that says what the `@Concept` is to another `@Concept`.
 
 A `@Spec` holds only intent. A statement of how the `@Concept` is built belongs to a level below.
 
@@ -96,13 +98,23 @@ The `@Spec` also says, "The title is on the cover, so the `@<Book>` has a title.
 
 A `@Threshold` sits inside a file of the `@Concept` whose decision it gates. That file is most often the `@Standard`.
 
+#### `@Charter`
+
+"What would it take to fulfill the promise?"
+
+A `@Spec` can promise that a `@<Library>` lends books. The `@Charter` might say that a neighbor can borrow a book even when the library has only one shelf, that every resident can borrow from the whole collection when the service is complete, and that someday getting the right book could be as easy as asking a friend.
+
 #### `@Narrative`
 
 "A story of use."
 
 A `@Narrative` tells the story of how we want to be able to use the `@Concept`, with no regard to how it is built. The story is written from the use, and whatever builds the `@Concept` is held to it: the code, the `@Skill`, and each `@Executable Test`.
 
-### Content Wrapper
+### Content
+
+A `@Facet` at this level is itself one part of the implementation. It is the content that carries out the rules.
+
+#### Content Wrapper
 
 An `@Executable Wrapper` goes with one part of how the `@Concept` is built, and carries the intent of that part.
 
@@ -110,7 +122,7 @@ It is the whole outward contract of its `@Executable Source`: the intent, the si
 
 When the `@Executable Source` restates the contract, in a `@Docstring` or a `@Comment`, the restatement is an echo, and is cut. When an `@Executable Wrapper` names one of its callers, that mention is cut too, because the relationship belongs in the file of the caller.
 
-#### `@Skill Wrapper`
+##### `@Skill Wrapper`
 
 "What the `@Skill` promises its caller."
 
@@ -118,27 +130,23 @@ A `@Skill Wrapper` fills the `@Spec - Role` in relation to its `@Skill`. It hold
 
 Could a manager read the `@Skill Wrapper` and know what they are buying, without knowing how the `@Agent` goes about it? A statement that prescribes how the `@Agent` thinks or speaks belongs in the `@Skill`.
 
-##### `@Example Block`
+###### `@Example Block`
 
 The `@Spec` of `@<Print a Book>` says that what is written reaches readers its author will never meet. Its `@Skill Wrapper` says that the copy will be true to the manuscript, and neatly bound. Its `@Skill` says to print a copy, then bind it.
 
-#### `@Executable Script Wrapper`
+##### `@Executable Script Wrapper`
 
 An `@Executable Script Wrapper` says what the `@Executable Script` does, as its role, and exactly what it accepts.
 
 When to use the `@Executable Script` is left to a `@Router`. The sentence "`@Move Files` moves files" belongs in the `@Executable Script Wrapper`, and the sentence "Use `@Move Files` when you need to move files" belongs in a `@Router`.
 
-#### `@Executable Module Wrapper`
+##### `@Executable Module Wrapper`
 
 An `@Executable Module Wrapper` is the import contract of its `@Executable Module`. It shows how a consumer reaches the `@Executable Module`, and then has one entry for each public name.
 
-#### `@Executable Service Wrapper`
+##### `@Executable Service Wrapper`
 
 An `@Executable Service Wrapper` says what the `@Executable Service` does while it runs, and exactly what it accepts.
-
-### Content
-
-A `@Facet` at this level is itself one part of the implementation. It is the content that carries out the rules.
 
 #### `@Skill`
 
@@ -172,10 +180,6 @@ A `@Template` says how a file or a `@Folder` of the `@Concept` is structured. It
 
 An `@Example` is a populated illustration of what something looks like filled in, as a file of its own. An illustration written inside an `@Mdai Body` is an `@Example Block`. It stays in that `@Mdai Body`, its `@Mdai Heading` one level below that of what it illustrates.
 
-#### `@Router`
-
-A `@Router` announces what the `@Concept` already has. It holds each situation where an `@Agent` would otherwise do the work itself.
-
 #### `@Asset`
 
 An `@Asset` is a file whose name and place are fixed by a tool. Its path is declared on the `@Spec` of its `@Concept`.
@@ -184,9 +188,9 @@ An `@Asset` is a file whose name and place are fixed by a tool. Its path is decl
 
 A `@Probe Cache` declares an index for `@Sync Probe Caches` to write: the `@System Probe` filter that picks each entry, and how each is rendered.
 
-### Derived
+### Output
 
-Anything derived from anything else.
+A file at this level can help a reader find or understand what its sources say. The sources settle any disagreement.
 
 #### `@Digest`
 
@@ -204,16 +208,20 @@ A librarian needs to know that a renewal adds three weeks to the current due dat
 
 A `@Digest` is no place to hide a new, solid rule. Where an entry holds one, the rule moves to the `@Facet` that owns it, and the `@Digest` keeps what derives from it. An entry that `@The System` does not state to the same degree is not cut for that alone.
 
+#### `@Router`
+
+A `@Router` announces what the `@Concept` already has. It holds each situation where an `@Agent` would otherwise do the work itself.
+
 #### `@Probe Cache Output`
 
 A `@Probe Cache Output` is generated whole from its `@Probe Cache`. No statement is routed to it.
 
 ### None
 
-A `@Facet` at this level sits outside the `@Facet Standard - Hierarchy`.
+A file with no authority sits outside the hierarchy.
 
 #### `@Scratch`
 
 A `@Scratch` holds working notes beside the `@Spec`. 
 
-Important information that does not fit any `@Facet - Schema` may go in one. 
+Important information that does not fit any `@Facet - Schema` may go in one.

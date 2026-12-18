@@ -1,0 +1,35 @@
+# CoGrove Charter
+
+---
+
+## Framing
+
+The work a developer and their `@Agent`s tend together grows beyond what anyone can take in at once. Without a clear structure, the files pile up. Readers struggle to tell which files belong together, where to find a rule and when they can safely stop reading. When several actors work at once, it also becomes hard to tell who changed what.
+
+`@CoGrove` organizes the work into bounded wholes. The structure explains itself, and the `@Grove` stays whole no matter how many actors work in it.
+
+---
+
+## Minimum Working State
+
+A `@Cultivar` can be treated as a bounded whole and assumed working until it needs attention.
+
+---
+
+## Production
+
+`@The User` and each `@Agent` they work with tend a `@Grove` that stays whole as it grows.
+
+Whether planted from the `@Heirloom` or cloned, the `@Grove` installs on a new `@Machine`. Until the `@Grove` runs, it tells `@The User` what is still missing and asks only for what they alone can supply.
+
+New and returning readers alike can find any rule by following the file tree and work on one `@Cultivar` without rereading the rest. Each new capability fits where it belongs, and each `@Cultivar` keeps its bounds as responsibilities move between them.
+
+`@The User` and several `@Agent`s can work at once without losing work to one another. Each change stays with its author, and no one rewrites shared history. Changes that break the structure are caught before they land.
+
+The `@Grove` takes in updates from the `@Heirloom` when `@The User` asks and keeps the changes they made on purpose.
+
+---
+
+## Dream
+
+`@CoGrove` is a living commons where each `@Grove` is descended from shared `@Heirloom` stock. People raise a `@Cultivar` for their own ground, then exchange it so useful growth travels from one whole `@Grove` to another without making them the same.

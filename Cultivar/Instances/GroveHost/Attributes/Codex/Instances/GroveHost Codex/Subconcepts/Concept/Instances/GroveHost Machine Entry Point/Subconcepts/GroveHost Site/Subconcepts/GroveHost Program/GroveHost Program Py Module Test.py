@@ -186,15 +186,15 @@ class _Machine:
 
 	@property
 	def heirloom(self) -> Path:
-		return self.orchard / "Heirloom"
+		return orchard_py_module.heirloom_folder(self.orchard)
 
 	@property
 	def guest_book(self) -> Path:
-		return self.orchard / "Groves/Guest Book"
+		return orchard_py_module.groves_folder(self.orchard) / "Guest Book"
 
 	@property
 	def sandbox(self) -> Path:
-		return self.orchard / "Groves/Sandbox"
+		return orchard_py_module.groves_folder(self.orchard) / "Sandbox"
 
 	# The declaration of the `@Grove` named `grove`, as `@Declare a GroveHost Program` writes it.
 	def write(
@@ -205,17 +205,14 @@ class _Machine:
 		arguments: Sequence[str] = (),
 		port: int = 18100,
 	) -> Path:
-		return grovehost_program_py_module.write_declaration(self.orchard / ("Groves/" + grove), service=service, arguments=arguments, port=port)
+		return grovehost_program_py_module.write_declaration(orchard_py_module.groves_folder(self.orchard) / grove, service=service, arguments=arguments, port=port)
 
 
 # The `@Machine` as the Scenario tells it, before any `@GroveHost Program` is declared.
 @pytest.fixture
-def machine(tmp_path: Path) -> _Machine:
+def machine(tmp_path: Path, stage_orchard) -> _Machine:
 	staged = _Machine(orchard=tmp_path / "home/robin/Orchard")
-	for grove in (staged.heirloom, staged.guest_book, staged.sandbox):
-		grove.mkdir(parents=True)
-		for marker in orchard_py_module.GROVE_MARKERS:
-			(grove / marker).write_text("", encoding="utf-8")
+	stage_orchard(staged.orchard, ("Guest Book", "Sandbox"))
 	return staged
 
 

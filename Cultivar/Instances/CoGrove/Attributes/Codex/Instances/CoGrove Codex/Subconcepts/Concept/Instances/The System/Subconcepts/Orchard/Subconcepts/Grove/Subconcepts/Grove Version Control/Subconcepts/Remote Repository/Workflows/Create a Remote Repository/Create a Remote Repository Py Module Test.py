@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 import py_bootstrap
+import orchard_py_module
 import create_a_remote_repository_py_module
 import create_a_remote_repository_py_script
 import github_forge_py_module
@@ -429,8 +430,8 @@ def test_the_token_appears_in_nothing_the_py_script_prints(
 def test_a_heirloom_is_left_as_cloned_and_is_given_no_remote(
 	tmp_path: Path, github: _GitHub, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-	(tmp_path / "Orchard" / "Groves").mkdir(parents=True)
-	heirloom = _plant(tmp_path / "Orchard" / "Heirloom", hub=github.hub)
+	orchard_py_module.groves_folder(tmp_path / "Orchard").mkdir(parents=True)
+	heirloom = _plant(orchard_py_module.heirloom_folder(tmp_path / "Orchard"), hub=github.hub)
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", heirloom)
 	result = _create()
 	assert (result["ok"], result["status"]) == (False, "heirloom")
@@ -443,8 +444,8 @@ def test_a_heirloom_is_left_as_cloned_and_is_given_no_remote(
 def test_a_grove_inside_groves_is_given_one(
 	tmp_path: Path, github: _GitHub, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-	(tmp_path / "Orchard" / "Heirloom").mkdir(parents=True)
-	planted = _plant(tmp_path / "Orchard" / "Groves" / "Tea Shop", hub=github.hub)
+	orchard_py_module.heirloom_folder(tmp_path / "Orchard").mkdir(parents=True)
+	planted = _plant(orchard_py_module.groves_folder(tmp_path / "Orchard") / "Tea Shop", hub=github.hub)
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", planted)
 	assert _create()["status"] == "created"
 

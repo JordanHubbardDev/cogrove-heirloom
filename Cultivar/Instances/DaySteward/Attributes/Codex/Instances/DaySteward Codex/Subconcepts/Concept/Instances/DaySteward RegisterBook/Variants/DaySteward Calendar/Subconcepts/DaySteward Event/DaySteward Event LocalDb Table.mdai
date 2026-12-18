@@ -2,6 +2,12 @@
 
 ---
 
+## `@Tag Hook`
+
+### `@Untrusted Text`
+
+---
+
 ## `@DaySteward Event` LocalDb Table
 
 ### key
@@ -91,9 +97,3 @@ string
 #### description
 
 What was unclear about the event as it was read, for `@The User` to settle when they answer for it.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Untrusted Text`

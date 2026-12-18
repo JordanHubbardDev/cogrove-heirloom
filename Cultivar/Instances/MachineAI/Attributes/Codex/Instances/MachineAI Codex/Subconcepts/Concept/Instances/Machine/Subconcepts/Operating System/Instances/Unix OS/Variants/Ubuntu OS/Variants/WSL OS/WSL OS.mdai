@@ -1,0 +1,69 @@
+# WSL OS
+
+Windows Subsystem for Linux: Ubuntu running inside Windows, and the only way a `@Grove` is answered for on a Windows `@Machine`.
+
+---
+
+## `@Tag Hook`
+
+### `@Amendment`
+
+`@Ubuntu OS`
+
+---
+
+## Detection
+
+kernel microsoft
+
+---
+
+## Package Manager
+
+Inside Linux `sudo` asks for the password of `@The User`. From Windows, and from inside Linux through `wsl.exe`, `wsl.exe -u root` enters as the administrator with no password, so an `@Agent` installs one of `@Operating System - Package Manager - Packages` with `wsl.exe -u root -e apt-get install -y <package>`.
+
+A fresh `@Operating System` knows no package until `apt-get update` has run.
+
+---
+
+## Quirks
+
+### No Desktop
+
+The Linux side has no desktop session. Nothing fired there shows on a screen of its own.
+
+### cron Gives a Job No WSL Variable
+
+A WSL session holds `WSL_DISTRO_NAME` and the other variables WSL gives it. A job cron starts holds none of them: its variables are `HOME`, `LANG`, `LOGNAME`, `PATH`, `PWD` and `SHELL`. Its `PATH` holds no Windows folder, and neither does a login shell it starts, since WSL appends the Windows `PATH` only within a WSL session. The kernel's release names WSL to every process, and `wslpath -w /` gives the distribution's name from an environment cut down to those variables.
+
+### The `@IDE` Works From Windows
+
+The `@IDE` runs on Windows and opens a window into the Linux side. What it does there sits under `@IDE - Quirks` on its `@Instance`.
+
+### Windows `@Command`s Leak In
+
+WSL appends the Windows `PATH` to its own. A `@Command` installed on Windows and not yet on the Linux side resolves to the Windows copy under `/mnt/c`, which does not run there, so it looks installed. `command -v <name>` shows which copy answers.
+
+### The Windows Drive Is No Place for a `@Grove`
+
+Linux sees the Windows drive under `/mnt/c`. That drive ignores letter case and is slow, so a `@Grove` is cloned into the Linux home.
+
+### The First Install May Install No Linux
+
+`wsl --install` and a restart can enable WSL and install no distribution. The `WSL` entry in the Start menu then opens and closes at once. `wsl --install -d Ubuntu` installs one and asks for the Linux account.
+
+### GitHub Sign-In Comes From Windows
+
+Git on the Linux side starts with no GitHub login, so it cannot clone a private `@Remote Repository`. Git on the Windows side already holds one, and Linux git borrows it: `git config --global credential.helper '/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe'`. Its first use can open a sign-in window on the Windows desktop, and a `@Command - Run` with no terminal waits on that window without a word.
+
+### A Link Opens on Windows
+
+`xdg-open` knows it is under WSL and passes a web link to Windows, through `rundll32.exe url.dll,FileProtocolHandler`. It exits 0 with no browser on the Linux side.
+
+### An Alert Crosses to Windows
+
+A Windows program starts from the Linux side by its full path under `/mnt/c`, from a process no terminal started as well. A toast `powershell.exe` shows that way appears on the Windows desktop. Its links open there, and `@AI Chat` opens through the `editor` `@AI Chat - Link` of the harness, in the window already open.
+
+### Reaching It From Windows
+
+`wsl.exe -e bash -lc '<command_line>'` runs one `@Command - Line` on the Linux side from a Windows shell.

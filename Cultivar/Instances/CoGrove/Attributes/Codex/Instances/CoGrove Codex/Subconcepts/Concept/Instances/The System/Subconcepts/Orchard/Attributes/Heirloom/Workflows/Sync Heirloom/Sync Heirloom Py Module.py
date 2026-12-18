@@ -125,7 +125,7 @@ def _elsewhere() -> dict | None:
 	elif place == orchard_py_module.INSIDE_GROVES:
 		heirloom = orchard_py_module.heirloom_folder(orchard)
 		reason = (
-			f"{folder.name} is a `@Grove` inside `@Orchard Groves`, where work is made, and "
+			f"{folder.name} is a `@Grove` where work is made, and "
 			"`@Sync Heirloom` moves the `@Heirloom` of an `@Orchard` alone. A `@Grove` takes in its own work with "
 			"`@Bring Staging In`. Nothing changed. To bring the `@Heirloom` of this `@Orchard` up to date, run it "
 			f'there: pycli -C "{heirloom}" {_PY_SCRIPT}'
@@ -165,7 +165,7 @@ def _not_as_cloned(base: dict, *, head: str, remote: str) -> dict | None:
 			"This `@Heirloom` was not left as cloned, so nothing moved. "
 			+ " ".join(found)
 			+ " No work is made in an `@Heirloom`: what was made here is for `@The User` to carry to "
-			"a `@Grove` inside `@Orchard Groves`, or to drop."
+			"a `@Grove` of their own, or to drop."
 		),
 		commits=commits,
 		changed=changed,

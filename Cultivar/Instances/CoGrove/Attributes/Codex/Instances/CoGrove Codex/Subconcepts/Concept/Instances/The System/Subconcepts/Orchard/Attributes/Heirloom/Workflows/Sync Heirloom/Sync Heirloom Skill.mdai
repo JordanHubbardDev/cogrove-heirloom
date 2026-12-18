@@ -76,7 +76,7 @@ Each entry names a tracked file an installation step changed. Under `@Sync Heirl
 
 ### Offer Each `@Grove`
 
-Once the `@Heirloom` is ready, preview a sync for each folder in `@Orchard Groves`, one at a time. Use the copy of `@Sync a Grove` in the `@Heirloom` because the copy in a `@Grove` may be older.
+Once the `@Heirloom` is ready, preview a sync for each other `@Grove` in this `@Orchard`, one at a time (`@Orchard - Place`). Use the copy of `@Sync a Grove` in the `@Heirloom` because the copy in a `@Grove` may be older.
 
 ```
 pycli -C "<Heirloom>" sync_a_grove_py_script --folder "<grove>" --source "<Heirloom>" --preview

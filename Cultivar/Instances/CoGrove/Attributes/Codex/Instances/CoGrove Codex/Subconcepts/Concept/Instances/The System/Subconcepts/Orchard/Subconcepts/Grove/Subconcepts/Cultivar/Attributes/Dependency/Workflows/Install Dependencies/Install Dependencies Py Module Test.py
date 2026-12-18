@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 import py_bootstrap
+import orchard_py_module
 
 import install_dependencies_py_module
 import install_dependencies_py_script
@@ -702,10 +703,9 @@ def _git(*args: str, root: Path) -> str:
 
 
 def _heirloom(tmp_path: Path) -> Path:
-	# The `@Grove` at `Heirloom/`, beside the `Groves/` of its `@Orchard`.
-	heirloom = tmp_path / "Orchard/Heirloom"
+	heirloom = orchard_py_module.heirloom_folder(tmp_path / "Orchard")
 	heirloom.mkdir(parents=True)
-	(tmp_path / "Orchard/Groves").mkdir()
+	orchard_py_module.groves_folder(tmp_path / "Orchard").mkdir(parents=True)
 	_git("init", "-q", root=heirloom)
 	return heirloom
 
@@ -757,7 +757,7 @@ def _asked(folder: Path) -> list[str]:
 
 def test_an_heirloom_is_told_apart_by_where_it_sits(tmp_path: Path) -> None:
 	heirloom = _heirloom(tmp_path)
-	planted = tmp_path / "Orchard/Groves/Sandbox"
+	planted = orchard_py_module.groves_folder(tmp_path / "Orchard") / "Sandbox"
 	planted.mkdir()
 	_git("init", "-q", root=planted)
 	loose = tmp_path / "loose"

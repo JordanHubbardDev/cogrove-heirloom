@@ -1,33 +1,35 @@
 import importlib
 import sys
+from pathlib import Path
 
 import pytest
 
 import py_bootstrap  # noqa: F401
 
 import operating_system_py_module
+import version_control_py_module
 from concept_py_module import Concept
 from mdai_file_py_module import MdaiFile
 from operating_system_py_module import SystemRecord
 
 
-def _record(name: str, *, detection: tuple[str, ...] = (), amends: str | None = None) -> SystemRecord:
+def _record(name: str, *, detection: tuple[str, ...] = (), parent: str | None = None) -> SystemRecord:
 	tests = MdaiFile.from_text(f"# {name}\n\n---\n\n## Detection\n\n" + "\n".join(detection) + "\n")
 	return SystemRecord(
 		name=name,
 		detection=tests.key_block("Detection"),
-		amends=amends,
+		parent=parent,
 		text=f"# {name}\n",
 	)
 
 
 FAMILY = _record("Family")
-DISTRO = _record("Distro", amends="Family")
-INSIDE = _record("Inside", detection=("env INSIDE_NAME",), amends="Distro")
-VERSION = _record("Version", detection=("platform linux", "env VERSION_MARK"), amends="Distro")
+DISTRO = _record("Distro", parent="Family")
+INSIDE = _record("Inside", detection=("env INSIDE_NAME",), parent="Distro")
+VERSION = _record("Version", detection=("platform linux", "env VERSION_MARK"), parent="Distro")
 OTHER = _record("Other", detection=("platform win32",))
-NAMED = _record("Named", detection=("release ID=named",), amends="Family")
-HOSTED = _record("Hosted", detection=("kernel hosted-by",), amends="Distro")
+NAMED = _record("Named", detection=("release ID=named",), parent="Family")
+HOSTED = _record("Hosted", detection=("kernel hosted-by",), parent="Distro")
 RECORDS = [DISTRO, FAMILY, HOSTED, INSIDE, NAMED, OTHER, VERSION]
 
 
@@ -44,15 +46,15 @@ def _names(
 	return [record.name for record in carried], warnings
 
 
-def test_a_match_carries_each_instance_it_amends() -> None:
+def test_a_match_carries_each_parent_above_it() -> None:
 	assert _names({"INSIDE_NAME": "x"}, platform="linux") == (["Inside", "Distro", "Family"], [])
 
 
-def test_an_instance_with_no_base_is_carried_alone() -> None:
+def test_an_instance_with_no_parent_is_carried_alone() -> None:
 	assert _names({}, platform="win32") == (["Other"], [])
 
 
-def test_two_matches_share_their_base_once() -> None:
+def test_two_matches_share_their_parent_once() -> None:
 	names, warnings = _names({"INSIDE_NAME": "x", "VERSION_MARK": "1"}, platform="linux")
 	assert names == ["Inside", "Distro", "Family", "Version"]
 	assert warnings == []
@@ -135,6 +137,17 @@ def test_a_kernel_test_that_names_no_text_is_unknown() -> None:
 	assert warnings == ["Bare: unknown detection test 'kernel'"]
 
 
+# Harbor OS is filed as an `@Instance`, Pier OS as its `@Variant`, and Dock OS as a
+# `@Variant` of Pier OS.
+def test_an_instance_takes_the_one_it_is_a_variant_of_as_its_parent(harbor: Path) -> None:
+	parents = {record.name: record.parent for record in operating_system_py_module.system_records()}
+	assert {name: parents[name] for name in _HARBOR} == {
+		"Harbor OS": None,
+		"Pier OS": "Harbor OS",
+		"Dock OS": "Pier OS",
+	}
+
+
 def test_the_filed_instances_resolve_under_wsl_on_ubuntu_alone_and_on_windows() -> None:
 	records = operating_system_py_module.system_records()
 	ubuntu = {"ID": "ubuntu"}
@@ -201,3 +214,24 @@ def test_the_ways_of_each_job_name_every_operating_system() -> None:
 	for job in jobs:
 		module = importlib.import_module(job.stem.lower().replace(" ", "_"))
 		assert set(module._WAYS) == systems, job.stem
+
+
+# Where each `@Operating System` of the harbor is filed, from the `@Collector` of `@Instance`.
+_HARBOR = {
+	"Harbor OS": "Harbor OS",
+	"Pier OS": "Harbor OS/Variants/Pier OS",
+	"Dock OS": "Harbor OS/Variants/Pier OS/Variants/Dock OS",
+}
+
+
+# The harbor, filed in a copy of the `@Grove` that lasts for one test, and committed there.
+@pytest.fixture
+def harbor(test_grove: Path) -> Path:
+	instances = Concept.parse(value="Operating System").collector("Instances")
+	for name, folder in _HARBOR.items():
+		spec = instances / folder / f"{name}.mdai"
+		spec.parent.mkdir(parents=True)
+		spec.write_text(f"# {name}\n\n---\n", encoding="utf-8")
+	version_control_py_module.run_git("add", "-A", root=test_grove)
+	version_control_py_module.run_git("commit", "-q", "-m", "File the harbor", root=test_grove)
+	return test_grove

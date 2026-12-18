@@ -14,8 +14,8 @@ from mdai_file_py_module import MdaiError, MdaiFile
 _ARTIFACT = "DaySteward Brief Artifact"
 _MATTER = "DaySteward Correspondence Matter"
 _SUMMARY = "Summary"
-# A file that holds untrusted text names it under `@AI Risk Acceptance` (`@AI Risk Acceptance - Naming a Permission`).
-_AI_RISK_ACCEPTANCE = "`@AI Risk Acceptance`"
+# A file that holds untrusted text carries the tag, as `@Untrusted Text - Offers a Tag Hook` says.
+_TAG_HOOK = "`@Tag Hook`"
 _UNTRUSTED_TEXT = "Untrusted Text"
 _SUGGESTED = "Suggested User Actions"
 _PREVIOUS_RELATIVE = ".cache/daysteward-brief/previous.mdai"
@@ -288,7 +288,7 @@ def build_brief() -> dict:
 	sources, failing = _sources(now=now)
 	matters = _matters()
 	mdai_body = [
-		f"## {_AI_RISK_ACCEPTANCE}",
+		f"## {_TAG_HOOK}",
 		"",
 		f"### `@{_UNTRUSTED_TEXT}`",
 		"",

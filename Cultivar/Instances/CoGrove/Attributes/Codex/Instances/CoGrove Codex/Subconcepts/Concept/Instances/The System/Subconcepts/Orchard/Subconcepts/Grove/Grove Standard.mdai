@@ -4,7 +4,7 @@
 
 ## Hierarchy
 
-These levels rank the parts of a `@Grove` against each other. Inside each `@Cultivar`, `@Cultivar Standard - Hierarchy` ranks its parts.
+`@Concept Standard - Hierarchy` applies to the parts of a `@Grove`. Inside each `@Cultivar`, `@Cultivar Standard - Hierarchy` ranks its parts.
 
 ### Top
 
@@ -14,7 +14,7 @@ The `README.md` of the `@Grove` is the highest authority on it. It says what the
 
 A part at this level applies to the whole `@Grove`, whatever the `@Grove` is for.
 
-The `@Grove Charter` expands the `README.md` into what the `@Grove` is meant to become, read at each `@Horizon` altitude.
+An optional `@Grove Charter` expands the `README.md` into what the `@Grove` is meant to become, read at each `@Horizon` altitude.
 
 Each `@Cultivar` that the `@Grove` stands on gives it a way of working, such as how its files are shaped or how its recurring work is run. Every other part of the `@Grove` works that way too.
 
@@ -24,7 +24,7 @@ Each `@Cultivar` that does what the `README.md` says the `@Grove` is for, with e
 
 What the `@Grove` uses a `@Cultivar` for settles its level, and where the `@Cultivar` came from does not. A `@Cultivar` made for one `@Grove` is nearly always here. One that the `@Heirloom` ships is here when it does what the `@Grove` is for, and at `### Secondary Authority` in a `@Grove` that only stands on it.
 
-### Derived
+### Output
 
 What the `@Grove` puts out, whether that is a chapter, a page on the web, or another `@Grove` planted from it. It comes from the `@Grove`, and has no authority over it. When it comes out wrong, what made it is changed.
 

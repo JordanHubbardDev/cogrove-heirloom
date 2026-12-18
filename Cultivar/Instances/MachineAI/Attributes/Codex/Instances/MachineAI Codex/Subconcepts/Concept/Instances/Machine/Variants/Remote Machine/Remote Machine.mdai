@@ -31,3 +31,13 @@ The server copy of a `@Grove` holds and runs only released work, and all develop
 ## What the Next `@Agent` Needs to Know
 
 The `@Artifact` for a `@Remote Machine` tells a new `@Agent` how to connect, what the server already hosts and who owns the account. Each `@Grove` that uses the server keeps its own `@Artifact`, even if the `@Grove` runs elsewhere.
+
+---
+
+## Stays After `@Grove` Deletion
+
+`@Delete a Grove - Offers a Heading Hook - Stays After Grove Deletion`
+
+The server copy of a `@Grove` goes on running after the `@Machine - Local` deletes its own copy. The `@Artifact` that says how to reach the server goes with the `@Folder`.
+
+Give `@The User` what the `@Artifact` of each `@Remote Machine` says of the server and its `## Way In`, and tell them that the server copy keeps running until someone with a `## Way In` takes it down.

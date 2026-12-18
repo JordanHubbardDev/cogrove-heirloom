@@ -2,29 +2,13 @@
 
 ---
 
-## Amends Slot
-
-```
-## Amends
-
-`@<Stem>`
-```
-
-The first H2 of the amending file. It names one base, on its own line.
-
----
-
 ## Reading
 
-A base and the file that amends it are read as one, so a reader that meets an Amends `@Mdai Body Section` reads the base in full first. Sections pair by their `@Mdai Heading`, under the same parent `@Mdai Heading`. An `@Mdai Heading` the amending file leaves out stands as its base wrote it. One it writes again adds to its base's, and where the two disagree, the amending file wins. An amending file drops a part of its base by saying so.
+A base and the file that amends it are read as one. Sections pair by their `@Mdai Heading`, under the same parent `@Mdai Heading`. An `@Mdai Heading` the amending file leaves out stands as its base wrote it. One it writes again adds to its base's, and where the two disagree, the amending file wins. An amending file drops a part of its base by saying so.
 
 ### Chaining
 
 A base can amend a base of its own, and a change to a base reaches each file that stands on it.
-
-### In Code
-
-Code reads the base through `@Mdai File Py Module Wrapper - MdaiFile - base`, or its stem alone through `@Mdai File Py Module Wrapper - MdaiFile - base_stem`, and never reads the Amends `@Mdai Body Section` itself.
 
 ---
 

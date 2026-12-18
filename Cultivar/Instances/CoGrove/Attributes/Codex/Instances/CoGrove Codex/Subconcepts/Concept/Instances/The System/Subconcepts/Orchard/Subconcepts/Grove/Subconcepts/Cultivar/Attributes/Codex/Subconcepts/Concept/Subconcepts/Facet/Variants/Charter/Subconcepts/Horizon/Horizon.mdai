@@ -1,0 +1,47 @@
+# Horizon
+
+One way to judge how fully a `@Concept` keeps its promise.
+
+---
+
+## Overview
+
+A `@Charter` gives all four `@Horizon`s in the order below. Each describes the same subject, from the problem it answers to the full reach of its promise.
+
+A reader can judge a change against each `@Horizon` even when nobody foresaw the change. Write what the reader should be able to count on however the work is done.
+
+---
+
+## Framing
+
+The immutable thesis of the subject — the issue it exists to address, and the stance it takes. The issue exists even if the subject does not.
+
+Edits only when the underlying issue itself shifts, never to track progress on what is being done about it.
+
+---
+
+## Minimum Working State
+
+The standing local usefulness — a re-readable condition, not a milestone. A true answer means the subject is still locally helpful, not that it once was.
+
+Narrower than Framing, smaller than Production: one usefulness, not a kit. The `@Mdai Body Section - Title` is spelled out; never `MVP`, never `MWS`.
+
+Edits when the usefulness itself changes, not to track which artifact currently delivers it.
+
+---
+
+## Production
+
+The complete operating state — the whole of what it promises works for its intended consumers under normal use, and can remain dependable while the implementation continues to improve.
+
+This is the standing bar for shipping, not a launch event and not a description of what is currently being built. What changes is the subject; this altitude names the bar those changes must continue to clear.
+
+Edits when the meaning of completeness itself shifts, never to narrow the target to match current maturity.
+
+---
+
+## Dream
+
+The distant, durable aesthetic at full reach — Framing carried to its furthest expression. Production continually approaches it after what it promises is already complete. It is not missing scope, what ships next, or a state the subject finally enters.
+
+Rarely changes; the far end of the gradient that gives Production its direction.

@@ -12,7 +12,7 @@ The `@Dev Branch` is the `@Version Control Branch` a `@Grove` stays on for Direc
 
 ## The `@Version Control Branch` of the `@Grove` Folder
 
-In `@Orchard Groves`, the `@Folder` of each `@Grove - Primary` starts on the `@Dev Branch` before work begins and stays there. The `@Dev Branch` receives Direct work as it happens, finished or not, so it usually runs ahead of the `@Staging Branch`.
+The `@Grove - Primary` starts on the `@Dev Branch` before Direct work begins and stays there. The `@Dev Branch` receives Direct work as it happens, finished or not, so it usually runs ahead of the `@Staging Branch`.
 
 `@Make a Landing` takes Direct work from the `@Dev Branch` as a `@Staging Changeset`. When a `@Work Grove` or another clone lands changes, `@Bring Staging In` brings them into the `@Dev Branch`.
 

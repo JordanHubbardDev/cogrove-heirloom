@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 import py_bootstrap
+import orchard_py_module
 import make_a_landing_py_module
 import start_a_session_py_module
 import version_control_py_module
@@ -266,20 +267,19 @@ def test_raised_problems_become_warnings(monkeypatch, tmp_path) -> None:
 
 # A library: its loans raise problems here, and so does the count of its shelves.
 _LIBRARY = "Cultivar/Instances/AIC/Attributes/Codex/Instances/AIC Codex/Subconcepts/Concept/Instances"
-_RAISES = "## Raises `@Start a Session` Problems"
+_RAISES = "## Raises Problems\n\n`@Start a Session - Offers a Heading Hook - Raises Problems`"
 _LIBRARY_SPECS = {
 	"Loan Ledger": f"# Loan Ledger\n\nWho holds each book.\n\n---\n\n{_RAISES}\n\nA loan past its due date.\n",
 	"Shelf Count": f"# Shelf Count\n\nHow many books each shelf holds.\n\n---\n\n{_RAISES}\n\nA shelf that cannot be counted.\n",
-	# It speaks of the section without carrying it.
+	# It speaks of the offer without answering it.
 	"Reading Room": (
 		"# Reading Room\n\nWhere a book is read without a loan.\n\n---\n\n## Body\n\n"
-		"Nothing here is lent, so it carries no section titled Raises `@Start a Session` Problems.\n\n"
-		f"#{_RAISES}\n\nA heading below an `@Mdai Body Section` is not the tag.\n"
+		"Nothing here is lent, so nothing here answers `@Start a Session - Offers a Heading Hook - Raises Problems`.\n"
 	),
 }
 
 
-def test_each_concept_that_carries_the_section_raises_problems(test_grove: Path) -> None:
+def test_each_concept_that_answers_the_offer_raises_problems(test_grove: Path) -> None:
 	for concept, text in _LIBRARY_SPECS.items():
 		path = test_grove / _LIBRARY / concept / f"{concept}.mdai"
 		path.parent.mkdir(parents=True)
@@ -399,11 +399,10 @@ def _merge_open(root: Path) -> bool:
 	).returncode == 0
 
 
-def _grove(tmp_path: Path, *, monkeypatch: pytest.MonkeyPatch, first: str, name: str = "grove") -> Path:
+def _grove(root: Path, *, monkeypatch: pytest.MonkeyPatch, first: str) -> Path:
 	for role in ("AUTHOR", "COMMITTER"):
 		monkeypatch.setenv(f"GIT_{role}_NAME", "t")
 		monkeypatch.setenv(f"GIT_{role}_EMAIL", "t@t")
-	root = tmp_path / name
 	root.mkdir(parents=True)
 	_run("init", "-q", "-b", first, root=root)
 	_write(root, rel="README.md", text="one\ntwo\nthree\n")
@@ -423,7 +422,7 @@ def _grove(tmp_path: Path, *, monkeypatch: pytest.MonkeyPatch, first: str, name:
 
 @pytest.fixture
 def grove(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-	root = _grove(tmp_path, monkeypatch=monkeypatch, first="main")
+	root = _grove(tmp_path / "grove", monkeypatch=monkeypatch, first="main")
 	_run("branch", "staging", root=root)
 	_run("switch", "-q", "-c", "dev", root=root)
 	return root
@@ -440,27 +439,96 @@ _NO_ORCHARD = {"place": "no_orchard", "path": None}
 
 
 def test_off_the_dev_branch_start_a_session_names_the_place_and_no_more(tmp_path, monkeypatch) -> None:
-	_grove(tmp_path, monkeypatch=monkeypatch, first="master")
+	_grove(tmp_path / "grove", monkeypatch=monkeypatch, first="master")
 	assert _tend() == ({"files": {}, "orchard": _NO_ORCHARD}, [])
 
 
 def test_a_heirloom_left_on_the_main_branch_is_named(tmp_path, monkeypatch) -> None:
 	orchard = tmp_path / "Orchard"
-	(orchard / "Groves").mkdir(parents=True)
-	_grove(orchard, monkeypatch=monkeypatch, first="main", name="Heirloom")
+	orchard_py_module.groves_folder(orchard).mkdir(parents=True)
+	_grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
 	payload, warnings = _tend()
-	assert payload["orchard"] == {"place": "heirloom_grove", "path": str(orchard.resolve())}
+	assert payload["orchard"] == {"place": "heirloom_grove", "path": str(orchard.resolve()), "name": orchard.name}
 	assert "folder" not in payload
+	assert payload["files"] == {}
 	assert warnings == []
+
+
+def test_the_heirloom_and_another_grove_read_the_same_machine_purpose(tmp_path, monkeypatch) -> None:
+	orchard = tmp_path / "Bakery Orchard"
+	heirloom = _grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
+	sandbox = _grove(orchard_py_module.groves_folder(orchard) / "Sandbox", monkeypatch=monkeypatch, first="main")
+	work = sandbox / ".worktrees" / "alpha"
+	_run("worktree", "add", "-q", "-b", "work/alpha", str(work), "main", root=sandbox)
+	spec = "# Bakery Orchard\n\nThe bakery can try a new recipe without changing the menu.\n"
+	purpose = "# Bakery Orchard Charter\n\n---\n\n## Framing\n\nWe test new recipes here.\n"
+	(orchard / "Bakery Orchard.mdai").write_text(spec, encoding="utf-8")
+	(orchard / "Bakery Orchard Charter.mdai").write_text(purpose, encoding="utf-8")
+	(orchard / "Other Charter.mdai").write_text("Another purpose", encoding="utf-8")
+	for root, place in ((sandbox, "inside_groves"), (work, "inside_groves"), (heirloom, "heirloom_grove")):
+		monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", root)
+		payload, warnings = _tend()
+		assert payload["orchard"]["place"] == place
+		assert payload["orchard"]["name"] == "Bakery Orchard"
+		assert payload["files"] == {"Bakery Orchard": spec, "Bakery Orchard Charter": purpose}
+		assert warnings == []
+
+
+def test_an_empty_orchard_charter_is_optional_and_an_unreadable_one_gives_a_warning(tmp_path, monkeypatch) -> None:
+	orchard = tmp_path / "Workshop"
+	orchard_py_module.groves_folder(orchard).mkdir(parents=True)
+	_grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
+	spec = "# Workshop\n\nEach project has its own tools.\n"
+	orchard_py_module.spec_path(orchard).write_text(spec, encoding="utf-8")
+	charter = orchard_py_module.charter_path(orchard)
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop": spec}
+	assert warnings == []
+	charter.write_text("  \n", encoding="utf-8")
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop": spec}
+	assert warnings == []
+
+	charter.write_bytes(b"\xff")
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop": spec}
+	assert len(warnings) == 1
+	assert str(charter) in warnings[0]
+
+
+def test_the_named_charter_survives_a_missing_or_unreadable_spec(tmp_path, monkeypatch) -> None:
+	orchard = tmp_path / "Workshop"
+	orchard_py_module.groves_folder(orchard).mkdir(parents=True)
+	_grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
+	orchard_py_module.charter_path(orchard).write_text("Try new tools here.", encoding="utf-8")
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop Charter": "Try new tools here."}
+	assert warnings == []
+	spec = orchard_py_module.spec_path(orchard)
+	spec.write_bytes(b"\xff")
+	payload, warnings = _tend()
+	assert payload["files"] == {"Workshop Charter": "Try new tools here."}
+	assert len(warnings) == 1
+	assert str(spec) in warnings[0]
+
+
+def test_the_orchard_spec_cannot_replace_another_bundled_file(tmp_path: Path) -> None:
+	spec = _write(tmp_path, rel="Workshop.mdai", text="Machine")
+	files = {"Workshop": "Application"}
+	warnings = []
+	start_a_session_py_module._bundle_orchard_file(spec, files=files, warnings=warnings)
+	assert files == {"Workshop": "Application"}
+	assert len(warnings) == 1
+	assert str(spec) in warnings[0]
 
 
 def test_a_grove_inside_groves_is_named_on_the_dev_branch(tmp_path, monkeypatch) -> None:
 	orchard = tmp_path / "Orchard"
-	(orchard / "Heirloom").mkdir(parents=True)
-	root = _grove(orchard / "Groves", monkeypatch=monkeypatch, first="main", name="Sandbox")
+	orchard_py_module.heirloom_folder(orchard).mkdir(parents=True)
+	root = _grove(orchard_py_module.groves_folder(orchard) / "Sandbox", monkeypatch=monkeypatch, first="main")
 	_run("switch", "-q", "-c", "dev", root=root)
 	payload, _ = _tend()
-	assert payload["orchard"] == {"place": "inside_groves", "path": str(orchard.resolve())}
+	assert payload["orchard"] == {"place": "inside_groves", "path": str(orchard.resolve()), "name": orchard.name}
 	assert payload["folder"]["kind"] == "primary_grove"
 
 
@@ -496,7 +564,7 @@ def test_on_the_dev_branch_each_artifact_is_swept_into_artifact_history(grove: P
 def test_a_heirloom_on_the_main_branch_has_each_artifact_swept_too(tmp_path, monkeypatch) -> None:
 	orchard = tmp_path / "Orchard"
 	(orchard / "Groves").mkdir(parents=True)
-	heirloom = _grove(orchard, monkeypatch=monkeypatch, first="main", name="Heirloom")
+	heirloom = _grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
 	_write(heirloom, rel=_SWEPT, text="noted")
 	payload, warnings = _tend()
 	assert (warnings, "folder" in payload) == ([], False)
@@ -593,7 +661,7 @@ def test_a_merge_left_open_is_a_warning(grove: Path) -> None:
 
 
 def test_a_grove_with_no_staging_branch_is_a_warning(tmp_path, monkeypatch) -> None:
-	_grove(tmp_path, monkeypatch=monkeypatch, first="dev")
+	_grove(tmp_path / "grove", monkeypatch=monkeypatch, first="dev")
 	payload, warnings = _tend()
 	assert payload["bring_staging_in"]["status"] == "failed"
 	assert warnings == [payload["bring_staging_in"]["reason"]]

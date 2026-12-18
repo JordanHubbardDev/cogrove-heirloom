@@ -1,0 +1,197 @@
+# Horizon Standard
+
+---
+
+## Width
+
+The four altitudes describe one `@Concept`. Where Dream calls for a different underlying issue, or a different ownership boundary, that is a decision about Framing.
+
+---
+
+## Framing
+
+### Two Beats
+
+The Problem Beat states the issue, and can take more than one sentence. It is still one problem.
+
+The Stance Beat states the stance. It enumerates no capability, `@Attribute`, `@Workflow` or `@Facet`, and would still hold if the implementation were rewritten.
+
+### Causal Hinge
+
+A reader can insert "therefore" between the beats. The stance responds to the cause of the particular problem, and not to a nearby symptom.
+
+### Problem Alignment
+
+Alignment, consistency, and shared setup are often side effects, and not the primary problem.
+
+#### `@Example Block`
+
+##### Bad
+
+Do not name the setup that everyone was to share.
+
+```
+Every branch needed to keep its loans the same way.
+```
+
+##### Good
+
+Name the problem that is there before anything is shared.
+
+```
+A loan still has to come back when nobody remembers who has it.
+```
+
+---
+
+## Minimum Working State
+
+### Standing, Not a Trophy
+
+When the first artifact is gone and another has taken its place, the sentence is still the right check. When the usefulness has rotted, the sentence reads false.
+
+### Stative
+
+The sentence is a capability that can still hold: *can*. It is not *we did*, *one X proved on Y*, or *is being created*, which can mean work in progress, or a successful run in git.
+
+### One Usefulness
+
+The sentence pins the *kind* of help. It lists no parts, and names neither the first case nor one that proves it.
+
+---
+
+## Production
+
+### Complete Operating State
+
+No core step is left for the consumer to invent. Complete is scoped by the promise of the `@Concept`, and not by everything it might ever become: a foundation need not contain every application library, and an internal product need not be public.
+
+### Complete, Not Perfect
+
+Production can contain friction, defects, awkward edges, human approvals, and future improvements. Those imperfections do not leave the promise unfinished.
+
+Human involvement is not evidence of incompleteness. A `@Concept` can understand and act across the whole of its work while judgment, approval, platform limits, or collaboration keep a person in control.
+
+### Target, Not Status
+
+Production is the correct complete operating state for the `@Concept`, whether or not the `@Concept` meets it today. A truthful Production can expose substantial missing work.
+
+### Standing Bar for Shipping
+
+When a change breaks the promise, the `@Concept` has fallen below Production until the promise is restored.
+
+### Qualitative Language
+
+Subjective language is load-bearing. Words such as "easy," "clean," "dependable," "trusted," "adaptable," "right," and "coherent" ask for judgment in the current context and uses of the `@Concept`. Each is chosen for the consumers, uses, failures, and changes the `@Concept` actually expects.
+
+### The Full Promise Is Visible
+
+The statement makes clear what enters, who or what uses the `@Concept`, what complete outcome leaves, and any transfer central to the promise. It need not enumerate every internal step.
+
+Named stages can establish the span of the promise without prescribing its implementation. The audience or consumer promise comes first, and machinery explains how the `@Concept` sustains it only when that boundary would otherwise be unclear.
+
+Normal failure belongs to the promise where trust requires it. Recurring work does not fail invisibly, changing data remains recoverable, and continuity survives each transfer the `@Concept` promises.
+
+### Journey, Not Inventory
+
+The statement names the journey of the consumer, and only the machinery necessary to understand it. It does not become a list of current components whose mere presence is treated as completeness for shipping.
+
+A component list can contain the right span in the wrong form. A claim such as "every reusable piece" can claim completeness without revealing the span at all.
+
+### Ready for Its Intended Consumers
+
+Minimum Working State can be useful to one local consumer. Production accounts for the real consumer set implied by Framing: other humans, multiple applications, multiple parents, or another relationship specific to the `@Concept`.
+
+A `@Concept` need not serve every kind of consumer. A language base works across language layers, shared infrastructure across each `@Cultivar` that consumes it, and a product across the audience experience it promises.
+
+### Complete Ownership Boundary
+
+Completeness does not mean centralizing the whole of the work in one `@Concept`. A shared foundation owns the common concerns completely, while the consuming application owns what is genuinely its own. A service boundary absorbs its external machinery without taking ownership of the consumer's product.
+
+The statement can span a transfer between one `@Concept` and another when the transfer itself is part of the promise. It remains clear what this `@Concept` carries, and where the responsibility of another begins.
+
+### Particular to the `@Concept`
+
+Production preserves the issue of Framing at the scale of shipping. Swapping its nouns does not produce an equally valid Production for a different `@Concept`.
+
+One `@Concept` structurally similar to another can still have a different meaning of completeness: storage must survive data change, scheduling must survive operational failure, a language floor must fit its consumers, and a coordinator must preserve the relationships it governs.
+
+---
+
+## Dream
+
+### Distant Full Reach
+
+More coverage, fewer defects, another consumer, and unfinished capability belong to Production.
+
+### Particular to the `@Concept`
+
+Dream is particular enough that swapping one `@Concept - Name` for another does not preserve the statement.
+
+### A Generative Tension
+
+A strong Dream often preserves two desirable qualities in tension. That tension generates future judgments without prescribing features: it tells a reader what must grow, and what must not be lost as it does.
+
+#### `@Example Block`
+
+```
+Lending disappears as a chore without disappearing from view.
+```
+
+### Effortlessness Without Erasure
+
+Dream often makes machinery stop competing with the work. The disappearance preserves intent, legibility, control, and ownership.
+
+Autonomy is a valid Dream when the `@Concept` carries the judgment needed to act well, which is enough to choose and deliver good work. Human absence or automation alone is not.
+
+### Image Must Earn Its Place
+
+Metaphor is optional. An image is used when it compresses the true aspiration of the `@Concept` and continues to produce accurate decisions. Plain qualitative language is better than a decorative slogan.
+
+An image does not license a false ownership model.
+
+#### `@Example Block`
+
+##### Bad
+
+Do not let the image claim what the `@Concept` does not own.
+
+```
+`@<Lending Desk>` is the library.
+```
+
+##### Good
+
+```
+`@<Lending Desk>` is the librarian.
+```
+
+### Distance Without Vagueness
+
+Dream can be unreachable, and still exerts specific pressure: it states what becomes better, and what future work should optimize toward. "Leading," "full," "every," and "autonomous" do little by themselves.
+
+### Intrinsic Before External
+
+Adoption, recognition, scale, speed, and automation can demonstrate full reach, and none is a sufficient aspiration by itself. They are consequences or measurements, and not the ideal character of the `@Concept`.
+
+The aspiration begins with the changed relationship between the `@Concept` and its work, consumers, or surroundings.
+
+### Relationship Over Mechanism
+
+Dream states the durable relationship, in place of its current mechanism.
+
+#### `@Example Block`
+
+##### Bad
+
+Do not name the mechanism of today.
+
+```
+Each due date is stamped on a card.
+```
+
+##### Good
+
+```
+A loan is remembered by whoever lent it and whoever holds it.
+```

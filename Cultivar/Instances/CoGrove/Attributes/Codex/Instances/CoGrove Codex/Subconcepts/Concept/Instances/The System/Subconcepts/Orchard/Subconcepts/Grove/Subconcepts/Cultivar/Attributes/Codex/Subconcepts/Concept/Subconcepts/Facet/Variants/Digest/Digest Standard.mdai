@@ -2,9 +2,9 @@
 
 ---
 
-## Derived
+## Output
 
-Everything in a `@Digest` can be derived from something else, and could go unstated. A `@Digest` is the one area of `@The System` allowed to repeat and to explain, while the `@Spec` and each other `@Facet` of its `@Concept` stay tight.
+Each entry in a `@Digest` follows from what its sources say. A `@Digest` can repeat the part a reader needs to understand an explanation.
 
 ### A `@Digest` `@Earns Its Place` When
 

@@ -60,7 +60,7 @@ def _regenerate() -> list[str]:
 
 
 def _follow_remote() -> dict:
-	# In a `@Grove` in `@Orchard Groves`, neither the `@Grove` nor a
+	# In a `@Grove` where work is done, neither the `@Grove` nor a
 	# `@Work Grove` has the `@Staging Branch` checked out, so
 	# `@Staging Branch - Fetch` moves it and touches no file. Git refuses where the one
 	# on this `@Machine` and that of the `@Remote Repository` have parted, and nothing is

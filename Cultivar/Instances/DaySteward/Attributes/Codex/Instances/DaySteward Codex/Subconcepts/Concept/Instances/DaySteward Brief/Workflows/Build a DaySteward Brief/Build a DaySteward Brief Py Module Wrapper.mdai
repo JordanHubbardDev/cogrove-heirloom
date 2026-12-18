@@ -12,7 +12,7 @@ import build_a_daysteward_brief_py_module
 
 ## build_brief
 
-Writes `@DaySteward Brief Artifact` anew, per `@DaySteward Brief File Template`: each list from the native calendar, the reminders, the `@Artifact` of each source, and each matter, naming `@Untrusted Text` under its `@AI Risk Acceptance` `@Mdai Heading`, with the Summary left empty for the `@Agent`. Returns `{brief, previous, reminders, today, this_week, sources, failing_sources, approvals, matters}`: the `@Grove - Path` of the Brief, the path of the previous Brief, and how many items each list holds.
+Writes `@DaySteward Brief Artifact` anew, per `@DaySteward Brief File Template`: each list from the native calendar, the reminders, the `@Artifact` of each source, and each matter, carrying `@Untrusted Text` as a `@Tag Hook - Tag`, with the Summary left empty for the `@Agent`. Returns `{brief, previous, reminders, today, this_week, sources, failing_sources, approvals, matters}`: the `@Grove - Path` of the Brief, the path of the previous Brief, and how many items each list holds.
 
 Before it writes, it copies the Brief it replaces to `.cache/daysteward-brief/previous.mdai`, where that Brief holds a Summary or its parts cannot be told apart. A Brief with no Summary leaves the copy as it is, so `previous` is the last Brief `@The User` was shown, or `None` where none is kept.
 

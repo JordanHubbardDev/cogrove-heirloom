@@ -1,0 +1,39 @@
+# Charter File Template
+
+---
+
+## Instructions
+
+Use the name of the `@Concept` whose promise the `@Charter` develops. Omit the `@Mdai Definition`. Write each `@Horizon` as `@Horizon Standard` describes.
+
+---
+
+## Format
+
+```mdai
+# [ `@Concept - Name` ] Charter
+
+---
+
+## Framing
+
+[ `@Horizon - Framing` ]
+
+---
+
+## Minimum Working State
+
+[ `@Horizon - Minimum Working State` ]
+
+---
+
+## Production
+
+[ `@Horizon - Production` ]
+
+---
+
+## Dream
+
+[ `@Horizon - Dream` ]
+```

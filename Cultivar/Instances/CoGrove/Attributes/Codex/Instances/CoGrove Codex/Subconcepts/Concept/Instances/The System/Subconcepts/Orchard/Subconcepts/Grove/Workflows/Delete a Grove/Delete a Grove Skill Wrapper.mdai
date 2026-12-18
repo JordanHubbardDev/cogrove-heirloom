@@ -1,0 +1,30 @@
+# Delete a Grove Skill Wrapper
+
+---
+
+## Use
+
+```
+`@Delete a Grove Skill`
+`@Grove`: <Grove>
+```
+
+Run it from another `@Folder` of the `@Orchard` than that of the `@Grove`.
+
+---
+
+## Arguments Table
+
+### `@Grove`
+
+#### Description
+
+The `@Grove` to delete, by its `@Folder`.
+
+#### Required
+
+---
+
+## Promise
+
+Nothing will be lost that `@The User` did not agree to lose, and nothing on the `@Machine` will go on running for a `@Grove` that is gone.

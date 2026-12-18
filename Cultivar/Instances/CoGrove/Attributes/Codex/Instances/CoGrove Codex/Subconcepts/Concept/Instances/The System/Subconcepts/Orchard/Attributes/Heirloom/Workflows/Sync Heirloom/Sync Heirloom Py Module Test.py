@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 import py_bootstrap
+import orchard_py_module
 import sync_heirloom_py_module
 
 
@@ -131,12 +132,12 @@ def test_a_commit_the_remote_lacks_is_refused_by_commit_and_nothing_moves(
 	assert not (orchard.heirloom / "page.txt").exists()
 
 
-# `@Sync Heirloom` is run in a `@Grove` in `@Orchard Groves`, and in a `@Folder`
+# `@Sync Heirloom` is run in another `@Grove` of the same `@Orchard`, and in a `@Folder`
 # that sits in no `@Orchard`.
 def test_a_grove_inside_groves_is_refused_and_told_where_the_heirloom_is(
 	orchard: _Orchard, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-	grove = orchard.heirloom.parent / "Groves" / "Bakery"
+	grove = orchard_py_module.groves_folder(orchard.root) / "Bakery"
 	_git("clone", "-q", "-b", "staging", str(orchard.official), str(grove), root=orchard.official)
 	was = _head(grove)
 	orchard.land("a-new-page", files={"page.txt": "new\n"})
@@ -150,7 +151,7 @@ def test_a_grove_inside_groves_is_refused_and_told_where_the_heirloom_is(
 
 
 def test_a_folder_in_no_orchard_is_refused(orchard: _Orchard, monkeypatch: pytest.MonkeyPatch) -> None:
-	alone = orchard.heirloom.parent.parent / "Alone"
+	alone = orchard.root.parent / "Alone"
 	_git("clone", "-q", "-b", "staging", str(orchard.official), str(alone), root=orchard.official)
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", alone)
 	result = orchard.sync()
@@ -494,10 +495,11 @@ def _ok(name: str) -> dict:
 
 # The remote, the home that pushes to it, and the `@Heirloom` of `@The User`.
 class _Orchard:
-	def __init__(self, *, official: Path, home: Path, heirloom: Path, machine: _Machine) -> None:
+	def __init__(self, *, official: Path, home: Path, root: Path, machine: _Machine) -> None:
 		self.official = official
 		self.home = home
-		self.heirloom = heirloom
+		self.root = root
+		self.heirloom = orchard_py_module.heirloom_folder(root)
 		self.machine = machine
 
 	def sync(self) -> dict:
@@ -556,15 +558,16 @@ def orchard_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[[str
 		_git("clone", "-q", "--bare", str(home), str(official), root=home)
 		_git("remote", "add", "origin", str(official), root=home)
 
-		heirloom = tmp_path / "Orchard" / "Heirloom"
-		(tmp_path / "Orchard" / "Groves").mkdir(parents=True)
+		root = tmp_path / "Orchard"
+		heirloom = orchard_py_module.heirloom_folder(root)
+		orchard_py_module.groves_folder(root).mkdir(parents=True)
 		_git("clone", "-q", "-b", heirloom_channel, str(official), str(heirloom), root=tmp_path)
 		_write(heirloom / _FILLED, text=_FILLED_TEXT)
 		_write(heirloom / "my-note.txt", text="mine\n")
 
 		machine = _Machine()
 		monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", heirloom)
-		return _Orchard(official=official, home=home, heirloom=heirloom, machine=machine)
+		return _Orchard(official=official, home=home, root=root, machine=machine)
 
 	return build
 

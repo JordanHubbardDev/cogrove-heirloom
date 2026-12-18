@@ -4,7 +4,7 @@
 
 ## Hierarchy
 
-These levels rank the parts of `@The System` against each other.
+`@Concept Standard - Hierarchy` applies to `@The System` as a whole.
 
 ### Top
 
@@ -34,6 +34,6 @@ The main `@Prose Language` that `@The System` is written in.
 
 Every other `@Cultivar`.
 
-### Derived
+### Output
 
 `@The System Digest` is the entry point for understanding `@The System` from the top down, and `@Router Probe Cache Output` the entry point for using it in action. Each other `@Probe Cache Output` drawn from every `@Cultivar` is an index of the whole.

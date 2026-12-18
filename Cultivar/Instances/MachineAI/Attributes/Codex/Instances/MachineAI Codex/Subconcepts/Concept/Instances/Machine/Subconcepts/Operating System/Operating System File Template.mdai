@@ -4,7 +4,7 @@
 
 ## Instructions
 
-Write an `@Mdai Body Section` only where this `@Operating System` adds to its base or differs from it (`@Operating System Standard - One Base Each`).
+Write an `@Mdai Body Section` only where this `@Operating System` adds to its parent or differs from it (`@Operating System Standard - A Kind of Another`).
 
 ---
 
@@ -17,9 +17,11 @@ Write an `@Mdai Body Section` only where this `@Operating System` adds to its ba
 
 ---
 
-## Amends
+## `@Tag Hook`
 
-[ The `@Operating System` `@Instance` this one amends. | Omit the `@Mdai Body Section` when there is none. ]
+### `@Amendment`
+
+[ The parent of this `@Instance`. | Write the `@Tag Hook - Tag` only where this `@Operating System` changes what its parent says. ]
 
 ---
 

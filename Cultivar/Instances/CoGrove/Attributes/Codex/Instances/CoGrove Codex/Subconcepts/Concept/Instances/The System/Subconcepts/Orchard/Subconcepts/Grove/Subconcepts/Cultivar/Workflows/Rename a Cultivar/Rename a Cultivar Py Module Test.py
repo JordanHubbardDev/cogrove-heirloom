@@ -20,8 +20,7 @@ import version_control_py_module
 # a new name, Gizmo Emporium, and each test below reads what that rename left
 # behind, or a rename that was refused.
 #
-# Its `@Cultivar Charter` and its Codex are each a `@Concept` of the shop
-# named for it.
+# The shop carries a `@Charter` beside its `@Spec` and a `@Codex` named for it.
 #
 # The Fancy Gadget and the Backroom Widget are not named for the shop. Nor
 # is Customer Complaints, which sits at the shop's root, incorrectly, since
@@ -62,12 +61,11 @@ def test_a_renamed_cultivar_takes_the_name_on_its_folder_its_spec_and_its_mdai_f
 	assert _text(emporium / "Gizmo Emporium.mdai").startswith("# Gizmo Emporium\n")
 
 
-#     ...And so does each `@Concept` named for the shop: its `@Cultivar Charter`
-#        and its Codex. No file of the shop is left under the old name, and
-#        none is lost.
-def test_each_concept_named_for_the_cultivar_takes_the_new_name(emporium: Path) -> None:
-	for spec in (_CHARTER, f"{_CODEX}/Gadget Shop Codex.mdai"):
-		assert _text(emporium / _renamed(spec)) == _renamed(_SHOP[spec])
+#     ...And so do the `@Charter` beside the shop's `@Spec` and the `@Codex`
+#        named for it. Each file keeps its contents under its new name.
+def test_the_charter_and_codex_take_the_new_name(emporium: Path) -> None:
+	for path in (_CHARTER, f"{_CODEX}/Gadget Shop Codex.mdai"):
+		assert _text(emporium / _renamed(path)) == _renamed(_SHOP[path])
 	assert _tracked(emporium) == sorted(_renamed(path) for path in _SHOP)
 
 
@@ -82,28 +80,28 @@ def test_a_concept_not_named_for_the_cultivar_is_left_as_it_was(emporium: Path) 
 
 #     ...And each `@Concept Reference` to what was renamed follows it: the
 #        one in the Fancy Gadget to the shop, the one in the shop to its
-#        `@Cultivar Charter`, and the one in the Repair Stall to the shop,
+#        `@Charter`, and the one in the Repair Stall to the shop,
 #        from another `@Cultivar`.
 def test_each_concept_reference_to_what_was_renamed_follows_it(emporium: Path) -> None:
 	gadget = f"{_CONCEPTS}/Fancy Gadget/Fancy Gadget.mdai"
 	assert _text(emporium / _renamed(gadget)) == _mdai("Fancy Gadget", body="What `@Gizmo Emporium` sells.")
 	assert _text(emporium / "Gizmo Emporium.mdai") == _mdai(
 		"Gizmo Emporium",
-		body="Sells each `@Fancy Gadget`, as `@Gizmo Emporium Cultivar Charter` sets out.",
+		body="Sells each `@Fancy Gadget`, as `@Gizmo Emporium Charter - Dream` sets out.",
 	)
 	assert _text(_stall(emporium) / _STALL_DEPENDENCY) == _renamed(_STALL[_STALL_DEPENDENCY])
 
 
 #     ...And each file and each folder that takes the name is moved by a
 #        commit of its own, and nothing is left for us to commit. That is
-#        six moves: a file and a folder each for the `@Cultivar Charter` and
-#        the Codex, the `@Spec` of the shop, and the shop's folder. One commit more
+#        five moves for the shop's folder, `@Spec` and `@Charter`, and the
+#        folder and `@Spec` of its `@Codex`. One commit more
 #        follows the last move, and holds each Probe Cache output.
 def test_each_move_of_a_rename_is_a_commit_of_its_own(emporium: Path, the_rename: dict) -> None:
-	assert the_rename["operations_planned"] == 6
-	assert the_rename["operations_executed"] == 6
+	assert the_rename["operations_planned"] == 5
+	assert the_rename["operations_executed"] == 5
 	commits = _commits_after_the_first(emporium)
-	assert len(commits) == 7
+	assert len(commits) == 6
 	assert commits[0] == "Generate probe cache files"
 	assert _uncommitted(emporium) == ""
 
@@ -188,7 +186,7 @@ _STALL_ROOT = "Cultivar/Instances/Repair Stall"
 
 # Where the shop files each `@Concept` named for it, and each that is
 # not.
-_CHARTER = "Attributes/Cultivar Charter/Instances/Gadget Shop Cultivar Charter/Gadget Shop Cultivar Charter.mdai"
+_CHARTER = "Gadget Shop Charter.mdai"
 _CODEX = "Attributes/Codex/Instances/Gadget Shop Codex"
 _CONCEPTS = f"{_CODEX}/Subconcepts/Concept/Instances"
 
@@ -206,11 +204,11 @@ def _mdai(mdai_file_title: str, *, body: str = "") -> str:
 _SHOP: dict[str, str] = {
 	"Gadget Shop.mdai": _mdai(
 		"Gadget Shop",
-		body="Sells each `@Fancy Gadget`, as `@Gadget Shop Cultivar Charter` sets out.",
+		body="Sells each `@Fancy Gadget`, as `@Gadget Shop Charter - Dream` sets out.",
 	),
 	"Customer Complaints.mdai": _mdai("Customer Complaints", body="Each is answered within the week."),
-	# Each `@Concept` named for the shop.
-	_CHARTER: _mdai("Gadget Shop Cultivar Charter"),
+	# The files named for the shop.
+	_CHARTER: _mdai("Gadget Shop Charter", body="---\n\n## Dream\n\nEveryone can mend their own gadgets."),
 	f"{_CODEX}/Gadget Shop Codex.mdai": _mdai("Gadget Shop Codex"),
 	# What the shop sells, and what it relies on.
 	f"{_CONCEPTS}/Fancy Gadget/Fancy Gadget.mdai": _mdai("Fancy Gadget", body="What `@Gadget Shop` sells."),

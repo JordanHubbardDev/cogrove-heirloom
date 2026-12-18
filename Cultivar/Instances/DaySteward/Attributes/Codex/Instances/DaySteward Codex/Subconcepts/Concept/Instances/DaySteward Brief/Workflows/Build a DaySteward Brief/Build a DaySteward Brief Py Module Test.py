@@ -21,7 +21,7 @@ REMINDER_DATABASE_TABLE = "daysteward_reminder"
 BRIEF = "Artifacts/DaySteward Brief Artifact/DaySteward Brief Artifact.mdai"
 PREVIOUS = ".cache/daysteward-brief/previous.mdai"
 MDAI_BODY_SECTION_TITLES = [
-	"`@AI Risk Acceptance`",
+	"`@Tag Hook`",
 	"Summary",
 	"Upcoming Reminders",
 	"Upcoming Events",

@@ -24,6 +24,6 @@ A `@Spec` gives the contract of its `@Concept` in the most general terms: each p
 
 When a part of the `@Concept` has no `@Concept` of its own, the `@Spec` says what that part is.
 
-### Markers
+### Tags
 
-A marker says what a `@Concept` is to another `@Concept` that reads it, as `@Heirloom - Shipped - Marker` does. That is identity, so it goes on the `@Spec`.
+A `@Tag Hook - Tag` that says what a `@Concept` is to another `@Concept`, as the `@Tag Hook - Tag` of `@Heirloom` does, is identity, so it goes on the `@Spec`.
