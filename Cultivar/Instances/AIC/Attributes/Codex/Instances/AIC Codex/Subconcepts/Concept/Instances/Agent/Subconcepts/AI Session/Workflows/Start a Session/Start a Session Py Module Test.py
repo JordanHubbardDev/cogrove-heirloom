@@ -564,7 +564,7 @@ def test_on_the_dev_branch_each_artifact_is_swept_into_artifact_history(grove: P
 def test_a_heirloom_on_the_main_branch_has_each_artifact_swept_too(tmp_path, monkeypatch) -> None:
 	orchard = tmp_path / "Orchard"
 	(orchard / "Groves").mkdir(parents=True)
-	heirloom = _grove(orchard, monkeypatch=monkeypatch, first="main", name="Heirloom")
+	heirloom = _grove(orchard_py_module.heirloom_folder(orchard), monkeypatch=monkeypatch, first="main")
 	_write(heirloom, rel=_SWEPT, text="noted")
 	payload, warnings = _tend()
 	assert (warnings, "folder" in payload) == ([], False)
