@@ -68,7 +68,7 @@ The `@Facet` at this level sets the bounds. Each other `@Facet`, each `@Concept 
 
 "Its identity, said as what it promises."
 
-A `@Spec` holds the identity of its `@Concept`, in full, and says what the `@Concept` is as what it promises `@The System`. It holds the definition of the `@Concept`, and its contract in the most general terms: each promise it upholds. It also says what a key part of the `@Concept` is, when that part has no `@Concept` of its own, and carries each marker that another `@Concept` reads it by.
+A `@Spec` holds the identity of its `@Concept`, in full, and says what the `@Concept` is as what it promises `@The System`. It holds the definition of the `@Concept`, and its contract in the most general terms: each promise it upholds. It also says what a key part of the `@Concept` is, when that part has no `@Concept` of its own, and carries each tag that says what the `@Concept` is to another `@Concept`.
 
 A `@Spec` holds only intent. A statement of how the `@Concept` is built belongs to a level below.
 

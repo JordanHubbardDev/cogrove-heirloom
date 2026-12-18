@@ -30,17 +30,15 @@ What gets better in the `@Heirloom` can reach every `@Grove` that grew from it, 
 
 ## Shipped
 
-Each `@Cultivar` in the `@Heirloom` is shipped with it, and carries the `### Marker`.
+Each `@Cultivar` in the `@Heirloom` is shipped with it.
 
-### Marker
+---
 
-An `@Mdai Body Section` on the `@Spec` of a `@Cultivar`, which says that the `@Cultivar` came from the `@Heirloom`.
+## Offers a `@Tag Hook`
 
-```
-## `@Heirloom`
-```
+The `@Spec` of each `@Cultivar` shipped with the `@Heirloom` carries `@Heirloom` as a tag. The tag tells a reader that the `@Cultivar` came from the `@Heirloom`, so `@Sync a Grove` can bring something new to the `@Cultivar`.
 
-The marker travels with the `@Cultivar`, and stays when a `@Grove` changes its copy. A search for it in any `@Grove` finds each `@Cultivar` that `@Sync a Grove` can bring something new to. A `@Cultivar` made in another `@Grove` never carries it, however many `@Grove`s are planted from that one.
+The tag travels with the `@Cultivar`, and stays when a `@Grove` changes its copy. A `@Cultivar` made in another `@Grove` never carries the tag, however many `@Grove`s are planted from that one.
 
 ---
 
