@@ -550,7 +550,7 @@ def test_without_a_remote_a_main_branch_that_parted_is_not_moved(grove: Path) ->
 
 
 # The `@Main Branch` is open here, as it should be in neither the `@Grove` nor a
-# `@Work Grove` of a `@Grove` in `@Orchard Groves`.
+# `@Work Grove` of a `@Grove` where work is done.
 def test_without_a_remote_a_main_branch_open_in_a_folder_is_not_moved_under_it(
 	grove: Path, tmp_path: Path
 ) -> None:

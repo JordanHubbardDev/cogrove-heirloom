@@ -105,7 +105,7 @@ def test_the_py_script_refuses_in_a_grove_inside_groves(
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", groves.guest_book)
 	assert restart_py_script.main(["--primary-grove", "Guest Book"]) == 1
 	refusal = json.loads(capsys.readouterr().out)["error"]
-	assert "is a `@Grove` inside `@Orchard Groves`" in refusal
+	assert "is another `@Grove` in this `@Orchard`" in refusal
 	assert f'pycli -C "{groves.heirloom}" restart_a_grovehost_program_py_script --primary-grove \'Guest Book\'' in refusal
 
 
@@ -137,15 +137,15 @@ class _Machine:
 
 	@property
 	def heirloom(self) -> Path:
-		return self.orchard / "Heirloom"
+		return orchard_py_module.heirloom_folder(self.orchard)
 
 	@property
 	def guest_book(self) -> Path:
-		return self.orchard / "Groves/Guest Book"
+		return orchard_py_module.groves_folder(self.orchard) / "Guest Book"
 
 	@property
 	def sandbox(self) -> Path:
-		return self.orchard / "Groves/Sandbox"
+		return orchard_py_module.groves_folder(self.orchard) / "Sandbox"
 
 	def run(self, argv: Sequence[str], *, stdin: str | None = None) -> subprocess.CompletedProcess[str]:
 		self.ran.append(list(argv))
@@ -161,13 +161,10 @@ class _Machine:
 # The `@Machine` as the Scenario tells it: the sync has left Guest Book's
 # `@GroveHost Program` running, and Sandbox has none.
 @pytest.fixture
-def machine(tmp_path: Path) -> _Machine:
+def machine(tmp_path: Path, stage_orchard) -> _Machine:
 	home = tmp_path / "home/robin"
 	staged = _Machine(home=home, orchard=home / "Orchard")
-	for grove in (staged.heirloom, staged.guest_book, staged.sandbox):
-		grove.mkdir(parents=True)
-		for marker in orchard_py_module.GROVE_MARKERS:
-			(grove / marker).write_text("", encoding="utf-8")
+	stage_orchard(staged.orchard, ("Guest Book", "Sandbox"))
 	operating_system_service_py_module.sync_services(
 		grovehost_program_py_module.service_kind(staged.orchard),
 		words={staged.guest_book: ["serve_guest_book_py_service", "--port", "18100"]},

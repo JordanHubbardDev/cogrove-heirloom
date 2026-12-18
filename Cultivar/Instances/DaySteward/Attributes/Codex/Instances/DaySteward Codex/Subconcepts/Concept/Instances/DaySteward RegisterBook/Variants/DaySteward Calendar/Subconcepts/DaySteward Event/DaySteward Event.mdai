@@ -4,6 +4,12 @@ One event on the native calendar, and where it stands with `@The User`.
 
 ---
 
+## `@Tag Hook`
+
+### `@Untrusted Text`
+
+---
+
 ## Standing
 
 An event's `attending` value says where it stands with `@The User`. One they have answered for is Approved, as Attending or Declined.
@@ -61,9 +67,3 @@ A sync writes only its own source's events. An event `@The User` or a `@Cultivar
 ## Batch
 
 Events that carry the same batch mark share one approval: `@The User` answers once for each of them still Unapproved. The `@Agent` that writes an event marks it, from the preferences of `@The User`.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Untrusted Text`

@@ -14,11 +14,11 @@
 
 ### Say What It Does
 
-Use the `@GroveHost Cultivar Charter` to explain `@GroveHost` to `@The User` and make clear that they decide where to serve the `@Orchard` and what this `@Grove` will show.
+Use the `@Spec` and any `@Charter` of `@GroveHost` to explain `@GroveHost` to `@The User` and make clear that they decide where to serve the `@Orchard` and what this `@Grove` will show.
 
 ### Read the Place
 
-Use `@Orchard - Place` to determine whether this `@Grove` is the `@Heirloom`, sits inside `Groves/` or lies outside an `@Orchard`.
+Use `@Orchard - Place` to determine whether this `@Grove` is the `@Heirloom`, is another application in the `@Orchard` or lies outside an `@Orchard`.
 
 ### Settle the `@Artifact`
 
@@ -30,7 +30,7 @@ Offer to run `@Install a GroveHost Machine Entry Point Skill` and run it only if
 
 If `@The User` wants to postpone setup of the `@GroveHost Machine Entry Point`, write a stub for `@GroveHost Machine Entry Point Artifact` as described in `@Artifact Standard - Filling`.
 
-#### In a `@Grove` Inside `@Orchard Groves`
+#### In Another `@Grove` of the `@Orchard`
 
 Under `@GroveHost Machine Entry Point Standard - Address`, only the address in the `@Heirloom` applies, so write a stub for `@GroveHost Machine Entry Point Artifact`.
 
@@ -40,7 +40,7 @@ Write a stub for `@GroveHost Machine Entry Point Artifact`. Tell `@The User` tha
 
 ### Settle the `@GroveHost Site`
 
-Run `@Check a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/`, `@Check a GroveHost Machine Entry Point Py Script` refuses to run, so run the `@Py CLI - Command - Line` it returns for the `@Heirloom`.
+Run `@Check a GroveHost Machine Entry Point Py Script Wrapper`. In another `@Grove` of the `@Orchard`, `@Check a GroveHost Machine Entry Point Py Script` refuses to run, so run the `@Py CLI - Command - Line` it returns for the `@Heirloom`.
 
 The `@Orchard` has a `@GroveHost Machine Entry Point` when `ok` is true in the report. Treat any other refusal as a missing `@GroveHost Machine Entry Point`, including a refusal outside an `@Orchard` or when the `@Artifact` is a stub.
 

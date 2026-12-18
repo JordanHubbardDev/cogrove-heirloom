@@ -117,7 +117,7 @@ Copy each `@Asset` of `@Web Builder Site` into the `Assets/` of a new `@Web Buil
 
 Where a `@Concept` was planned for what a page takes in, make it through `@Create a Concept Skill`, then run `@LocalDb Migrate`, so the `@Database Table` stands before its route is written.
 
-Where a route takes in what a `@Visitor` wrote, add the marker of `@Untrusted Text` to the `@Spec` and the `@LocalDb Table` of the `@Concept` whose `@Database Table` the route adds to.
+Where a route takes in what a `@Visitor` wrote, tag the `@Spec` and the `@LocalDb Table` of the `@Concept` whose `@Database Table` the route adds to with `@Untrusted Text`, in the form `@Tag Hook Standard - Using a Tag` gives.
 
 #### Write Each Route
 
@@ -135,7 +135,7 @@ Where the `@Web Builder Site` gained or lost a `@Py Module`, `@Command - Run` `@
 
 #### Give the `@Web Builder Site` to `@GroveHost`
 
-Learn whether the `@Orchard` has an entry point by running `@Check a GroveHost Machine Entry Point Py Script Wrapper`. It has one where the report's `ok` is true. In a `@Grove` inside `Groves/`, `@Check a GroveHost Machine Entry Point Py Script` refuses and gives the `@Py CLI - Command - Line` that runs it in the `@Heirloom`, so run that one. Any other refusal means it has none.
+Learn whether the `@Orchard` has an entry point by running `@Check a GroveHost Machine Entry Point Py Script Wrapper`. It has one where the report's `ok` is true. In another `@Grove` of the `@Orchard`, `@Check a GroveHost Machine Entry Point Py Script` refuses and gives the `@Py CLI - Command - Line` that runs it in the `@Heirloom`, so run that one. Any other refusal means it has none.
 
 Where it has none, or the `@Grove` sits in no `@Orchard` (`@Orchard - Place`), give `@GroveHost` nothing, and tell `@The User` where the `Assets/` folder of the `@Web Builder Site` is.
 

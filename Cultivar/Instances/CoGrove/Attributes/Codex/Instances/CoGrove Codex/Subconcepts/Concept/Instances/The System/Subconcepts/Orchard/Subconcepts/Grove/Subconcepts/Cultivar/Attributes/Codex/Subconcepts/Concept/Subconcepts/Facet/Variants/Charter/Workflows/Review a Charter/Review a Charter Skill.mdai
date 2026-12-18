@@ -1,0 +1,85 @@
+# Review a Charter Skill
+
+---
+
+## Use
+
+```
+`@Review a Charter Skill`
+`@Charter`: <Charter>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### `@Charter`
+
+#### Description
+
+The `@Charter` to review.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference` to the file that holds the `@Charter`.
+
+### Notes
+
+#### Description
+
+What brought `@The User` to the `@Charter`, such as a `@Horizon` that no longer says what they mean.
+
+#### Values
+
+Prose.
+
+---
+
+## Goal
+
+With `@The User`, make the `@Charter` clear enough for someone who knows the promise of the `@Concept` to judge how fully it is kept.
+
+---
+
+## Preparation
+
+### Learn What a `@Charter` Asks
+
+Read `@Charter`, `@Horizon`, and `@Horizon Standard`. Go on when you could tell a strong `@Horizon` from a weak one, and say what makes the difference.
+
+### Learn the `@Concept`
+
+Read the `@Spec` and `@Charter` of the `@Concept` together. Look at how people use the `@Concept`. Go on when you can say what problem it answers and where the `@Charter` says otherwise or leaves the answer unclear.
+
+---
+
+## The Steps
+
+### Plan the Round
+
+Start with what brought `@The User` here. Weigh each change against the promise in the `@Spec` and the conditions under which the `@Horizon` changes.
+
+#### Check In
+
+`@AI Chat - Report` - `@Triage Buckets`
+
+Say what you would change, and why.
+
+### Carry It Out
+
+Write what the round agreed. You can change whatever the work needs.
+
+---
+
+## Completeness Condition
+
+`@The User` recognizes the direction they want for this `@Concept` at each `@Horizon`. The `@Charter` meets `@Horizon Standard` and would still guide the work if the implementation changed. Where a question remains, the `@AI Chat - Report` says what still needs deciding.
+
+---
+
+## Returns
+
+`@AI Chat - Report`

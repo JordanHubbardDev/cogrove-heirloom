@@ -1,0 +1,29 @@
+# GroveHost Charter
+
+---
+
+## Framing
+
+At first, only someone at the `@Machine` can reach what `@The User` builds in a `@Grove`, through its files and `@AI Chat` with an `@Agent`. Letting a `@Visitor` reach it in a browser or letting other software use it raises questions for the whole `@Machine`. How will the `@Grove`s share its ports and names? How can each `@Grove` show only what it chooses and keep everything else on the `@Machine` private? Left to settle these questions alone, each `@Grove` would compete with its neighbors and face the same questions on every `@Machine`.
+
+`@GroveHost` keeps one entry point for the `@Orchard`. Each `@Grove` declares what it shows there and keeps control of how it works behind that entry point.
+
+---
+
+## Minimum Working State
+
+A `@Visitor` can open a `@Grove` by name in a browser and see what the `@Grove` declares.
+
+---
+
+## Production
+
+A `@Grove` needs to declare what it shows only once, whether it serves a folder of files or runs a `@GroveHost Program`. On a `@Machine - Local` or a `@Remote Machine`, `@The User` can rely on the `@Grove` to answer under its own name. If the `@Grove` fails to answer a request from a `@Visitor` in a browser or from other software, `@The User` can tell why.
+
+A `@Grove` has its name from the day it is created. `@The User` decides whether anyone can open the `@Grove` or only the `@Visitor`s they choose. Everything the `@Grove` leaves undeclared stays out of reach, whatever else the `@Machine` holds. `@The User` sets up either kind of `@Orchard` with their `@Agent`, without technical help.
+
+---
+
+## Dream
+
+Where a `@Grove` sits stops mattering. Once `@The User` says what the `@Grove` shows, the only question left is who should see it. However far a `@Grove` reaches, `@The User` still knows exactly which parts of their work are visible.

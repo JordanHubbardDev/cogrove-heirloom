@@ -1,0 +1,51 @@
+# Review a Charter Skill Wrapper
+
+Purpose, mission, vision, what done looks like.
+
+---
+
+## Use
+
+```
+`@Review a Charter Skill`
+`@Charter`: <Charter>
+Notes: <Notes>
+```
+
+---
+
+## Arguments Table
+
+### `@Charter`
+
+#### Description
+
+The `@Charter` to review.
+
+#### Required
+
+#### Values
+
+A `@Concept Reference` to the file that holds the `@Charter`.
+
+### Notes
+
+#### Description
+
+What brought `@The User` to the `@Charter`, such as a `@Horizon` that no longer says what they mean.
+
+#### Values
+
+Prose.
+
+---
+
+## Outcome
+
+The `@Charter` with the changes `@The User` agreed to.
+
+---
+
+## Promise
+
+The `@Charter` will say what `@The User` wants from the `@Concept` at each `@Horizon`, however the work is done.

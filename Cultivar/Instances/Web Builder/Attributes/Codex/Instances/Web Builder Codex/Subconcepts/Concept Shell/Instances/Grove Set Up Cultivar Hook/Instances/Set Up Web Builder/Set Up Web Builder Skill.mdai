@@ -14,11 +14,11 @@
 
 ### Say What It Does
 
-Tell `@The User` what `@Web Builder` is, from its `@Cultivar Charter`, and what this set up asks of them: what the `@Web Builder Site` of this `@Grove` is for, where it is to have one.
+Tell `@The User` what `@Web Builder` is, from its `@Spec` and any `@Charter` it carries, and what this set up asks of them: what the `@Web Builder Site` of this `@Grove` is for, where it is to have one.
 
 ### Read the Place
 
-Tell where the `@Grove` sits, per `@Orchard - Place`: in the folder of the `@Heirloom`, in a `@Grove` inside `Groves/`, or outside an `@Orchard`.
+Use `@Orchard - Place` to tell whether this `@Grove` is the `@Heirloom`, is another application in the `@Orchard` or lies outside an `@Orchard`.
 
 ### Set Up GroveHost First
 

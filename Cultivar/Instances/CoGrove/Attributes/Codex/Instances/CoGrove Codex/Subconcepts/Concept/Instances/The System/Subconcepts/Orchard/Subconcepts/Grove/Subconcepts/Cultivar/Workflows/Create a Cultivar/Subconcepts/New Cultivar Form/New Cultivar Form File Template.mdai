@@ -37,7 +37,7 @@ What no slot lands stays with the form.
 
 ### Shipped
 
-[ Whether `@Heirloom - Shipped` holds, and why. | Lands as `@Heirloom - Shipped - Marker` when it does. ]
+[ Whether `@Heirloom - Shipped` holds, and why. | Lands as the `@Tag Hook - Tag` of `@Heirloom` on the `@Cultivar` `@Spec` when it does. ]
 
 ### New `@Cultivar` Threshold
 
@@ -49,21 +49,15 @@ What no slot lands stays with the form.
 
 ---
 
+## `@Charter`
+
+[ What `@The User` wants this package to do for them, in their own words. | Start with what is known. Where a `@Charter` would help, develop each `@Horizon` as an H3 using `@Charter File Template`. The result lands as the `@Charter`. Otherwise keep the promise in Definition and omit this section. ]
+
+---
+
 ## Use Cases
 
 [ `@New Cultivar Form - Use Case` | One H3 each. ]
-
----
-
-## `@Cultivar Charter`
-
-[ The four `@Horizon` altitudes, one H3 each, per `@Cultivar Charter File Template`. | Lands as the `@Cultivar Charter`. ]
-
----
-
-## `@Cultivar Feature`s
-
-[ One H3 per `@Cultivar Feature`, with its four altitudes, or why there are none yet. | Each lands as a `@Cultivar Feature`. ]
 
 ---
 

@@ -605,15 +605,15 @@ class _Machine:
 
 	@property
 	def heirloom(self) -> Path:
-		return self.orchard / "Heirloom"
+		return orchard_py_module.heirloom_folder(self.orchard)
 
 	@property
 	def sandbox(self) -> Path:
-		return self.orchard / "Groves/Sandbox"
+		return orchard_py_module.groves_folder(self.orchard) / "Sandbox"
 
 	@property
 	def guest_book(self) -> Path:
-		return self.orchard / "Groves/Guest Book"
+		return orchard_py_module.groves_folder(self.orchard) / "Guest Book"
 
 	@property
 	def page(self) -> Path:
@@ -662,15 +662,12 @@ class _Machine:
 # sits under a dot-folder, no `@Grove` of it could be served, and there is no
 # such `@Machine` to stage.
 @pytest.fixture
-def machine(tmp_path: Path) -> _Machine:
+def machine(tmp_path: Path, stage_orchard) -> _Machine:
 	if any(part.startswith(".") for part in tmp_path.parts):
 		pytest.skip(f"the temporary folder sits under a dot-folder: {tmp_path}")
 	home = tmp_path / "home/robin"
 	staged = _Machine(home=home, orchard=home / "Orchard", config_folder=tmp_path / "etc/caddy", system_folder=tmp_path / "system")
-	for grove in (staged.heirloom, staged.sandbox, staged.guest_book):
-		grove.mkdir(parents=True)
-		for marker in orchard_py_module.GROVE_MARKERS:
-			(grove / marker).write_text("", encoding="utf-8")
+	stage_orchard(staged.orchard, ("Guest Book", "Sandbox"))
 	staged.page.mkdir(parents=True)
 	(staged.page / "index.html").write_text("<h1>This <code>@Grove</code> has nothing to show yet.</h1>\n", encoding="utf-8")
 	(staged.sandbox / "Web").mkdir()
@@ -710,9 +707,9 @@ def _hide(machine: _Machine) -> None:
 	_install(machine)
 
 
-# One more `@Grove` inside `@Orchard Groves`, which declares nothing.
+# One more `@Grove` in the `@Orchard`, which declares nothing.
 def _plant(machine: _Machine, *, name: str) -> Path:
-	grove = machine.orchard / "Groves" / name
+	grove = orchard_py_module.groves_folder(machine.orchard) / name
 	grove.mkdir()
 	for marker in orchard_py_module.GROVE_MARKERS:
 		(grove / marker).write_text("", encoding="utf-8")

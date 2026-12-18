@@ -341,7 +341,7 @@ class _Machine:
 		return _kind(self.orchard)
 
 	def grove(self, name: str) -> Path:
-		return self.orchard / "Groves" / name
+		return orchard_py_module.groves_folder(self.orchard) / name
 
 	def run(self, argv: Sequence[str], *, stdin: str | None = None) -> subprocess.CompletedProcess[str]:
 		self.ran.append(list(argv))
@@ -357,7 +357,7 @@ class _Machine:
 		)
 
 	def listed(self) -> str:
-		return (self.orchard / "Heirloom/.cache/tea-kettles").read_text(encoding="utf-8")
+		return (orchard_py_module.heirloom_folder(self.orchard) / ".cache/tea-kettles").read_text(encoding="utf-8")
 
 	def _install_files(self) -> dict[str, dict]:
 		files = operating_system_service_py_module.install_files(self.kind, user="robin", system_folder=self.system_folder)
@@ -377,12 +377,9 @@ def on_ubuntu(monkeypatch: pytest.MonkeyPatch) -> None:
 
 # The `@Machine` as the Scenario tells it.
 @pytest.fixture
-def machine(tmp_path: Path) -> _Machine:
+def machine(tmp_path: Path, stage_orchard) -> _Machine:
 	staged = _Machine(orchard=tmp_path / "home/robin/Orchard", system_folder=tmp_path / "system")
-	for grove in (staged.orchard / "Heirloom", staged.grove("Guest Book"), staged.grove("Sandbox")):
-		grove.mkdir(parents=True)
-		for marker in orchard_py_module.GROVE_MARKERS:
-			(grove / marker).write_text("", encoding="utf-8")
+	stage_orchard(staged.orchard, ("Guest Book", "Sandbox"))
 	for install_file in staged._install_files().values():
 		path = Path(install_file["path"])
 		path.parent.mkdir(parents=True, exist_ok=True)

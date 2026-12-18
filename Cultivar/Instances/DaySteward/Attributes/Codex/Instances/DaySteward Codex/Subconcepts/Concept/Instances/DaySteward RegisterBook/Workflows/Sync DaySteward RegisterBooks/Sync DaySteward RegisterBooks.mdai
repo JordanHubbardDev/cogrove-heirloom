@@ -4,6 +4,14 @@ Bring each `@DaySteward RegisterBook` up to date from its sources, and the Brief
 
 ---
 
+## `@Tag Hook`
+
+### `@Unattended AI Session`
+
+### `@Untrusted Text`
+
+---
+
 ## Cadence
 
 Its `@Cron Schedule` fires every four hours, a cadence `@The User` changes in their own `@Grove`.

@@ -53,7 +53,6 @@ _MDAI_HEADING_NODE_MAX_LEVEL = mdai_element_py_module.MDAI_HEADING_NODE_MAX_LEVE
 
 _ROOT_LEVEL = 1
 _ADDRESS_DELIMITER = " - "
-_AMENDS = "Amends"
 _MDAI_FENCE_TAG = "mdai"
 _BOM = "\ufeff"
 
@@ -1335,36 +1334,6 @@ class MdaiFile(_MdaiNodeOwner):
 		elif self._directive == form:
 			self._directive = None
 		self._bump_revision()
-
-	@property
-	def base_stem(self) -> str | None:
-		# `@Amendment Standard - Amends Slot`: the first H2, whose first line
-		# names one base. Lines after it are prose about the amendment.
-		first = next(iter(self._owner_children()), None)
-		if (
-			first is None
-			or first._level != _MDAI_HEADING_NODE_MIN_LEVEL
-			or _normalize_address(first._mdai_heading) != _normalize_address(_AMENDS)
-		):
-			return None
-		named = next(
-			(line.strip() for line in first._mdai_heading_body_text_lines if line.strip()),
-			None,
-		)
-		if named is None:
-			raise MdaiResolutionError("the Amends slot names no base")
-		written = CONCEPT_REFERENCE_RE.fullmatch(named)
-		stem, segments = split_mdai_heading_path(written.group(1)) if written else ("", [])
-		if segments or not stem.strip():
-			raise MdaiResolutionError(
-				f"the Amends slot names {named!r}, which is not one base"
-			)
-		return stem.strip()
-
-	@property
-	def base(self) -> MdaiFile | None:
-		stem = self.base_stem
-		return None if stem is None else MdaiFile.from_stem(stem)
 
 	@property
 	def blocks(self) -> tuple[object, ...]:

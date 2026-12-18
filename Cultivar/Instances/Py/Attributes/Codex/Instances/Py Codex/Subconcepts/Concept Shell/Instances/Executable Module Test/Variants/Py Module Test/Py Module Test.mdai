@@ -46,6 +46,12 @@ A test asserts on what Staging wrote, never on what the `@Grove` itself holds.
 
 ---
 
+## Test `@Orchard`
+
+`stage_orchard(root, ("Bakery", "Guest Book"))` makes the `@Heirloom` and the named `@Grove`s at their places under a temporary root and returns that root. Each folder holds just the markers that `@Orchard Py Module Wrapper - is_grove` reads. The scenario supplies any further files or history it needs.
+
+---
+
 ## Assets Table
 
 ### Conftest.py
@@ -56,4 +62,4 @@ A test asserts on what Staging wrote, never on what the `@Grove` itself holds.
 
 #### Description
 
-Holds `open_test_grove` and `test_grove` (`## Test Grove`), which pytest passes to each test that names one.
+Holds `open_test_grove`, `test_grove` (`## Test Grove`) and `stage_orchard` (`## Test Orchard`), which pytest passes to each test that names one.

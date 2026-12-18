@@ -80,6 +80,10 @@ Path: `Cultivar/Instances/AIC/Attributes/Codex/Instances/AIC Codex/Subconcepts/C
 
 Path: `Cultivar/Instances/DaySteward/Attributes/Codex/Instances/DaySteward Codex/Subconcepts/Concept/Instances/DaySteward Reminder/Workflows/Fire DaySteward Reminders/Fire DaySteward Reminders Py Script.py`. `@Fire DaySteward Reminders Py Script Wrapper`
 
+### heading_hook_py_script
+
+Path: `Cultivar/Instances/CoGrove/Attributes/Codex/Instances/CoGrove Codex/Subconcepts/Concept/Instances/The System/Subconcepts/Orchard/Subconcepts/Grove/Subconcepts/Cultivar/Attributes/Codex/Subconcepts/Concept/Subconcepts/Concept Hook/Variants/Heading Hook/Heading Hook Py Script.py`. `@Heading Hook Py Script Wrapper`
+
 ### insert_a_daysteward_event_py_script
 
 Path: `Cultivar/Instances/DaySteward/Attributes/Codex/Instances/DaySteward Codex/Subconcepts/Concept/Instances/DaySteward RegisterBook/Variants/DaySteward Calendar/Subconcepts/DaySteward Event/Workflows/Insert a DaySteward Event/Insert a DaySteward Event Py Script.py`. `@Insert a DaySteward Event Py Script Wrapper`

@@ -4,6 +4,14 @@ The `@GroveHost Machine Entry Point` lets every `@Grove` on a `@Machine` share o
 
 ---
 
+## `@Tag Hook`
+
+### `@Public Server`
+
+Serving the `@Orchard` requires `@Public Server` when the `## Address` is a domain.
+
+---
+
 ## Promises
 
 ### Set Up Once
@@ -13,14 +21,6 @@ Once `@The User` sets up the `@Machine`, a `@Grove` can go online, change what i
 ### Private Stays Private
 
 A `@Visitor` sees what a `@Grove` has chosen to show. Nothing else on the `@Machine` can be reached from the web, even if a `@Grove` asks for it to be shown.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Public Server`
-
-Serving the `@Orchard` requires `@Public Server` when the `## Address` is a domain.
 
 ---
 

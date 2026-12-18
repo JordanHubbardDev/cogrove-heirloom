@@ -130,7 +130,7 @@ Nothing changed because git has no remote named `origin` for this folder.
 
 #### Means
 
-The folder belongs to a `@Grove` inside `Groves/`, is a `@Work Grove` or lies outside an `@Orchard`. Nothing changed and `@Sync Heirloom Py Script` did not contact the remote.
+The folder belongs to another `@Grove` of the `@Orchard`, is a `@Work Grove` or lies outside an `@Orchard`. Nothing changed and `@Sync Heirloom Py Script` did not contact the remote.
 
 #### Keys
 

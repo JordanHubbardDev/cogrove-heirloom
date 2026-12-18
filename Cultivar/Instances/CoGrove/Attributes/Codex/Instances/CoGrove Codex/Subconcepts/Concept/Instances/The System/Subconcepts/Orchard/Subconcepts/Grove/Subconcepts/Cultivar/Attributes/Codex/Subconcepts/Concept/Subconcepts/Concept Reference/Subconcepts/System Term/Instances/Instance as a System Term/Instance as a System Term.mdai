@@ -10,7 +10,7 @@
 
 ## `@Concept`s
 
-`@Instance`, where it is one `@Concept Kind - Record` filed in the `Instances/` of its parent, and the sentence is about it: what it holds, or how it is filed, found, matched or read. It stands beside its parent, as the `@Operating System` `@Instance` does, where the parent names something outside `@The System`.
+`@Instance`, where the sentence is about one `@Concept Kind - Record` that travels with the shared work (`@Instance - What Travels Together`). It stands beside its parent, as the `@Operating System` `@Instance` does, where the parent names something outside `@The System`.
 `@Collector`, where it is the `Instances/` folder.
 `@Artifact`, where the `@Concept Kind - Record` belongs to its `@Machine`, tracked by `@Artifact History` and never committed to the `@Grove`.
 

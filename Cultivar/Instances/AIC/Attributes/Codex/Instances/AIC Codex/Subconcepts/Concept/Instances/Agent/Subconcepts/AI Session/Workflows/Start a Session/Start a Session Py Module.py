@@ -15,6 +15,7 @@ import assemble_files_py_module
 import bring_staging_in_py_module
 import coding_agent_harness_py_module
 import concept_reference_py_module
+import heading_hook_py_module
 import operating_system_py_module
 import orchard_py_module
 import py_lib_py_module
@@ -31,8 +32,8 @@ _README = "README.md"
 _GROVE_CHARTER = "Grove Charter"
 _WORK_GROVE = "work_grove"
 _TRIAL_WORK_GROVE = "trial_work_grove"
-# The `@Mdai Body Section` a `@Spec` carries to raise problems here (`@Start a Session - Raised Problems`).
-_RAISES_PROBLEMS = "Raises `@Start a Session` Problems"
+# The offer a `@Concept` answers to raise problems here.
+_RAISES_PROBLEMS = "`@Start a Session - Offers a Heading Hook - Raises Problems`"
 # `files` is long enough that a reader may take it in more than one read, so what an `@Agent` acts on comes before it.
 _WARNINGS = "warnings"
 _FILES = "files"
@@ -77,17 +78,7 @@ def _tended_codebases(root: Path, *, warnings: list[str]) -> list[dict]:
 
 
 def _raisers_of_problems() -> list[str]:
-	concepts: list[str] = []
-	payload = system_probe_py_module.probe_system(facet=["spec"])
-	for system_probe_record in payload["system_probe_records"]:
-		path = py_bootstrap.GROVE_FOLDER_ROOT / system_probe_record["path"]
-		# The parse decides; the substring only spares every other `@Spec` a parse.
-		if _RAISES_PROBLEMS not in path.read_text(encoding="utf-8"):
-			continue
-		raises = MdaiFile.from_path(path).get_mdai_heading(_RAISES_PROBLEMS, required=False)
-		if raises is not None and raises.level == 2:
-			concepts.append(system_probe_record["concept"])
-	return concepts
+	return [section["concept"] for section in heading_hook_py_module.collect(_RAISES_PROBLEMS)]
 
 
 def _problems_of(concept: str) -> list[str]:
@@ -107,6 +98,22 @@ def _raised_problems() -> list[str]:
 	return [problem for concept in concepts for problem in _problems_of(concept)]
 
 
+def _bundle_orchard_file(path: Path, *, files: dict[str, str], warnings: list[str]) -> None:
+	# The `@Orchard - Repository` holds these files outside the reach of the `@System Probe` of any `@Grove`.
+	try:
+		text = path.read_text(encoding="utf-8")
+	except FileNotFoundError:
+		return
+	except (OSError, UnicodeError) as exc:
+		warnings.append(f"Reading {path} failed: {_said(exc)}")
+		return
+	if text.strip():
+		if path.stem in files:
+			warnings.append(f"Could not include {path} because the bundle already holds {path.stem!r}.")
+			return
+		files[path.stem] = text
+
+
 def _tend_folder(payload: dict, *, warnings: list[str]) -> None:
 	try:
 		version_control_branch = version_control_py_module.current_version_control_branch()
@@ -119,6 +126,11 @@ def _tend_folder(payload: dict, *, warnings: list[str]) -> None:
 	root = py_bootstrap.GROVE_FOLDER_ROOT
 	# Told before the `@Version Control Branch` is weighed, since an `@Heirloom` is on the `@Main Branch` or the `@Staging Branch`.
 	payload["orchard"] = {"place": place, "path": None if orchard is None else str(orchard)}
+	if orchard is not None:
+		spec = orchard_py_module.spec_path(orchard)
+		payload["orchard"]["name"] = spec.stem
+		for path in (spec, orchard_py_module.charter_path(orchard)):
+			_bundle_orchard_file(path, files=payload[_FILES], warnings=warnings)
 	if in_work_grove:
 		payload["folder"] = {
 			"kind": _kind_of(version_control_branch),

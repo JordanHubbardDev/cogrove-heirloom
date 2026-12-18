@@ -12,7 +12,7 @@ import operating_system_py_module
 
 ## SystemRecord
 
-Frozen `name`, `detection` (its `@Operating System Standard - Detection` tests, each a `@Mdai File Py Module Wrapper - MdaiKeyLine`), `amends` (the name of the `@Instance` it amends, or `None`), and `text`, for one `@Operating System` `@Instance`.
+Frozen `name`, `detection` (its `@Operating System Standard - Detection` tests, each a `@Mdai File Py Module Wrapper - MdaiKeyLine`), `parent` (the name of the `@Instance` it is a `@Variant` of, or `None`), and `text`, for one `@Operating System` `@Instance`.
 
 ---
 
@@ -88,7 +88,7 @@ Raised where the `@Operating System` did not do an `@Operating System - Job`: it
 
 ## this_system
 
-The name of the `@Operating System` `@Instance` this process is on: of those `resolve_systems` finds, the one no other amends. `Unix OS` where none matches.
+The name of the `@Operating System` `@Instance` this process is on: of those `resolve_systems` finds, the one that is parent to no other. `Unix OS` where none matches.
 
 ### Use
 
@@ -159,7 +159,7 @@ Way
 
 ## resolve_systems
 
-Each `@Operating System` `@Instance` a process is on, and the warnings: each `@Instance` whose tests all hold, followed by each `@Instance` it amends in turn, with none repeated. An `@Instance` with no test is reached only through one that amends it. No match is a warning, and so is a test of an unknown kind, which leaves its `@Instance` unmatched.
+Each `@Operating System` `@Instance` a process is on, and the warnings: each `@Instance` whose tests all hold, followed by each parent above it in turn, with none repeated. An `@Instance` with no test is reached only through a `@Variant` of it. No match is a warning, and so is a test of an unknown kind, which leaves its `@Instance` unmatched.
 
 ### Use
 

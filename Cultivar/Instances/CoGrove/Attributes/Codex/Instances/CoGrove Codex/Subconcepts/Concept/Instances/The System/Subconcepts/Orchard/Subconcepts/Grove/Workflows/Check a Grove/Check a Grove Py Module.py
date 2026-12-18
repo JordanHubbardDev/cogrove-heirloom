@@ -269,7 +269,7 @@ def _check_git(root: Path) -> dict:
 	# Each kind of `@Grove` is held to each `@Version Control Branch` it needs. A `@Work Grove` is
 	# on the `@Work Grove - Branch` and needs the `@Staging Branch`, which it starts from and
 	# lands on. An `@Heirloom` left as cloned follows the `@Heirloom - Channel` and needs no
-	# other `@Version Control Branch`. Any other `@Grove` is one in `@Orchard Groves`.
+	# other `@Version Control Branch`. Each other `@Grove` is checked for the branches it needs for work.
 	if py_lib_py_module.is_work_grove(root=root):
 		warnings = _lacking(root, needed=(_STAGING_BRANCH,))
 	elif orchard_py_module.orchard_place(root=root)[0] == orchard_py_module.HEIRLOOM_GROVE:
@@ -277,7 +277,7 @@ def _check_git(root: Path) -> dict:
 		if version_control_branch not in orchard_py_module.HEIRLOOM_CHANNELS:
 			warnings.append(
 				f"`@Heirloom` is{where}, not on the `@Main Branch` or the `@Staging Branch`, the two an "
-				f"`@Heirloom - Channel` can be; work is made in a `@Grove` inside `@Orchard Groves` (git switch {_MAIN_BRANCH} "
+				f"`@Heirloom - Channel` can be; work is made in a `@Grove` of your own (git switch {_MAIN_BRANCH} "
 				f"for each `@Release` or git switch {_STAGING_BRANCH} for each `@Landing`, by `@The User`, once "
 				"nothing made here is left to carry out)"
 			)

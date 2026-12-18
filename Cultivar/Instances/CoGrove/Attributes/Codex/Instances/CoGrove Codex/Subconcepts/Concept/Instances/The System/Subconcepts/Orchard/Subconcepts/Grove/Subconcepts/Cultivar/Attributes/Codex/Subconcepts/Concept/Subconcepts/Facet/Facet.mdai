@@ -18,12 +18,6 @@ One `@Facet` can be a `@Variant` of another, which makes a `@Variant - Family`. 
 
 ---
 
-## Authority Flow
-
-Authority flows in a `@Concept` from one `@Facet` to another according to `@Intent Over Implementation`; from intent to implementation.
-
----
-
 ## Schema
 
 The `@Concept - Folder` of the `@Facet` itself, where it defines itself.

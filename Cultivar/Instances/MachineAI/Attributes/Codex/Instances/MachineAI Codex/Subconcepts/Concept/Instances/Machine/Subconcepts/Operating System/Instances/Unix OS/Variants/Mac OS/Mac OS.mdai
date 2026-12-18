@@ -1,0 +1,15 @@
+# Mac OS
+
+Apple's macOS.
+
+---
+
+## Detection
+
+platform darwin
+
+---
+
+## Shell
+
+`zsh`.

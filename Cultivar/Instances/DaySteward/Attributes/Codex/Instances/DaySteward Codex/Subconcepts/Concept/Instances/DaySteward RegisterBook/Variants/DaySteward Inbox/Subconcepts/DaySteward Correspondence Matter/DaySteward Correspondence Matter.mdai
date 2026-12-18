@@ -4,6 +4,16 @@ The working memory `@DaySteward` keeps of one conversation, while that conversat
 
 ---
 
+## `@Tag Hook`
+
+### `@Outbound Messaging`
+
+Sending a drafted reply.
+
+### `@Untrusted Text`
+
+---
+
 ## What It Holds
 
 The chain of replies, with the context and history that make it worth searching and taking into account, compiled across sources.
@@ -57,13 +67,3 @@ Delete the matter and all its contents from `@The System`.
 ## Outside Text
 
 A matter holds text written outside the `@Grove`, where a subject line used as an `@Mdai Heading`, or text quoted from a message, would fail the `@Mdai Linter`. Each carries `mdai-no-lint`.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Outbound Messaging`
-
-Sending a drafted reply.
-
-### `@Untrusted Text`

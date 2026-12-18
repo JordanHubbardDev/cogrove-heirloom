@@ -60,7 +60,7 @@ JSON. Exit 0: `name`, `destination`, `source`, `install_dependencies`, `commit` 
 
 ## Invocation
 
-From the `@Heirloom`, into `@Orchard Groves`.
+From the `@Heirloom`, plant Sandbox in the same `@Orchard` (`@Orchard - Place`).
 
 ```
 pycli create_a_grove_py_script ../Groves/Sandbox

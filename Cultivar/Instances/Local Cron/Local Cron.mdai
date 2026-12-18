@@ -4,6 +4,12 @@ Runs the recurring work of a `@Grove` with nobody there to start it, on a cadenc
 
 ---
 
+## `@Tag Hook`
+
+### `@Heirloom`
+
+---
+
 ## Promises
 
 ### The Cadence Lives With the Work
@@ -21,9 +27,3 @@ Recurring work that is failing, or has stopped running, is put before `@The User
 ### `@The User` Holds the Switch
 
 Nothing recurs until `@The User` turns `@Local Cron` on, and turning it off stops all of it.
-
----
-
-## `@Heirloom`
-
-`@Heirloom - Shipped`

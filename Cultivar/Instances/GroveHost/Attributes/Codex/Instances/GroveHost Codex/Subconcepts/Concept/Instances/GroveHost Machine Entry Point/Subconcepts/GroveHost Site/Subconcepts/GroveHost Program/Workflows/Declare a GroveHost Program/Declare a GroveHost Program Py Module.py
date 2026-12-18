@@ -21,14 +21,6 @@ def _listening(port: int) -> bool:
 	return False
 
 
-def _grove_named(orchard: Path, *, name: str) -> Path:
-	groves = orchard_py_module.orchard_groves(orchard)
-	target = next((folder for folder in groves if folder.name == name), None)
-	if target is None:
-		raise ValueError(f"{orchard} holds no `@Grove` named `{name}`: {', '.join(folder.name for folder in groves)}")
-	return target
-
-
 def _declared_port(grove: Path) -> int | None:
 	try:
 		grovehost_program = grovehost_program_py_module.declared_grovehost_program(grove)
@@ -47,7 +39,7 @@ def declare_grovehost_program(
 	listening: Callable[[int], bool] | None = None,
 ) -> dict:
 	listening = listening or _listening
-	target = _grove_named(orchard, name=primary_grove)
+	target = orchard_py_module.grove_named(orchard, name=primary_grove)
 	taken = {
 		port
 		for other in orchard_py_module.orchard_groves(orchard)

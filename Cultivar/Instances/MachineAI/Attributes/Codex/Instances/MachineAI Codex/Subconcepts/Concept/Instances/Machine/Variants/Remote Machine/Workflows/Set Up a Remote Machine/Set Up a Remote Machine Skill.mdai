@@ -90,7 +90,7 @@ Create a key on the `@Remote Machine` for this `@Grove` alone and add the public
 
 Ask `@The User` which web address they want before you clone the `@Grove`. Under `@Grove - Name`, the name of the `@Folder` on the server determines the hostname. The `@Folder` can have a different name on the `@Machine - Local`.
 
-Clone the `@Main Branch` into `@Orchard Groves` and configure the deploy key in the clone so that only this `@Grove` uses it.
+Clone the `@Main Branch` into the folder given by `@Orchard Py Module Wrapper - groves_folder` on the `@Remote Machine` and configure the deploy key in the clone so that only this `@Grove` uses it.
 
 ```
 git clone -b main -c core.sshCommand="ssh -i <key> -o IdentitiesOnly=yes" <SSH address> "<Folder name>"

@@ -124,7 +124,7 @@ def test_the_py_script_refuses_in_a_grove_inside_groves(
 	monkeypatch.setattr(py_bootstrap, "GROVE_FOLDER_ROOT", groves.guest_book)
 	assert declare_py_script.main(["--primary-grove", "Guest Book", "--service", "serve_guest_book_py_service"]) == 1
 	refusal = json.loads(capsys.readouterr().out)["error"]
-	assert "is a `@Grove` inside `@Orchard Groves`" in refusal
+	assert "is another `@Grove` in this `@Orchard`" in refusal
 	assert f'pycli -C "{groves.heirloom}" declare_a_grovehost_program_py_script --primary-grove \'Guest Book\' --service serve_guest_book_py_service' in refusal
 	assert not _declaration(groves.guest_book).exists()
 
@@ -147,15 +147,15 @@ class _Machine:
 
 	@property
 	def heirloom(self) -> Path:
-		return self.orchard / "Heirloom"
+		return orchard_py_module.heirloom_folder(self.orchard)
 
 	@property
 	def guest_book(self) -> Path:
-		return self.orchard / "Groves/Guest Book"
+		return orchard_py_module.groves_folder(self.orchard) / "Guest Book"
 
 	@property
 	def sandbox(self) -> Path:
-		return self.orchard / "Groves/Sandbox"
+		return orchard_py_module.groves_folder(self.orchard) / "Sandbox"
 
 	def declare(
 		self,
@@ -175,12 +175,9 @@ class _Machine:
 
 # The `@Orchard` as the Scenario tells it, before any `@GroveHost Program` is declared.
 @pytest.fixture
-def machine(tmp_path: Path) -> _Machine:
+def machine(tmp_path: Path, stage_orchard) -> _Machine:
 	staged = _Machine(orchard=tmp_path / "home/robin/Orchard")
-	for grove in (staged.heirloom, staged.guest_book, staged.sandbox):
-		grove.mkdir(parents=True)
-		for marker in orchard_py_module.GROVE_MARKERS:
-			(grove / marker).write_text("", encoding="utf-8")
+	stage_orchard(staged.orchard, ("Guest Book", "Sandbox"))
 	return staged
 
 

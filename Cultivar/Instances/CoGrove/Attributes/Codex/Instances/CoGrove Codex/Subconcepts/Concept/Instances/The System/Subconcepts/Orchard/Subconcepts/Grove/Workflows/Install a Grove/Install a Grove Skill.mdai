@@ -24,7 +24,7 @@ Until the `@Grove` is installed, `@Start a Session` cannot run (`@Install a Grov
 
 ### Learn the `@Machine`
 
-Tell which `@Operating System` the `@Machine` is, and read the `@Instance` that matches it and each `@Instance` it amends. A `@Machine` whose `@Operating System` has no `@Instance` goes by the nearest one (`@Operating System Standard - Filing`). Go on when you know how this `@Machine` installs a package, and who may run the install.
+Tell which `@Operating System` the `@Machine` is, and read the `@Instance` that matches it and each parent above that `@Instance` in its `@Variant - Family`. A `@Machine` whose `@Operating System` has no `@Instance` goes by the nearest one (`@Operating System Standard - Filing`). Go on when you know how this `@Machine` installs a package, and who may run the install.
 
 ### Read the Check
 

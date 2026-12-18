@@ -6,7 +6,7 @@ Update the `@Heirloom` from the official remote on its current `@Heirloom - Chan
 
 ## An `@Heirloom` and Nowhere Else
 
-`@Sync Heirloom` runs only in the folder that `@Orchard - Place` identifies as the `@Heirloom`. In any other folder, `@Sync Heirloom` refuses to run and explains why in a plain sentence. The refusal applies to a `@Grove` inside `Groves/`, a folder outside any `@Orchard` and a `@Work Grove`. A `@Grove` in `@Orchard Groves` takes in its own work through `@Bring Staging In`.
+`@Sync Heirloom` runs only in the folder that `@Orchard - Place` identifies as the `@Heirloom`. In any other folder, `@Sync Heirloom` refuses to run and explains why in a plain sentence. The refusal applies to every other `@Grove` in the `@Orchard`, a folder outside any `@Orchard` and a `@Work Grove`. Each working copy takes in what has landed through `@Bring Staging In`.
 
 ---
 
@@ -78,7 +78,7 @@ After the update, the sync lists the `@Artifact`s missing from the `@Heirloom` a
 
 ## Each `@Grove` Is Offered
 
-`@Sync Heirloom` changes no other `@Grove`. Once the `@Heirloom` is up to date, `@Sync Heirloom Skill` offers `@Sync a Grove` for each `@Grove` inside `Groves/` that descends from the `@Heirloom` and still lacks its changes, regardless of `upstream`. Each `@Grove` is synced only with approval from `@The User`.
+`@Sync Heirloom` changes no other `@Grove`. Once the `@Heirloom` is up to date, `@Sync Heirloom Skill` offers `@Sync a Grove` for each other `@Grove` in the `@Orchard` that descends from the `@Heirloom` and still lacks its changes, regardless of `upstream`. Each `@Grove` is synced only with approval from `@The User`.
 
 A cloned `@Grove` takes changes from its own remote and gets no offer under `@Sync a Grove - Where It Refuses - In a Grove That Was Cloned`. Because the decision belongs to `@The User`, `@Sync Heirloom Skill` makes the offers. `@Sync Heirloom Py Script` syncs no other `@Grove`.
 

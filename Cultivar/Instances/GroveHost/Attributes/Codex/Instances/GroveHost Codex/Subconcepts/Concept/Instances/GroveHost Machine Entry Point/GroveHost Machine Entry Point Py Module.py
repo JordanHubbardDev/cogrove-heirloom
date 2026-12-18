@@ -13,7 +13,6 @@ _ARTIFACT = "GroveHost Machine Entry Point Artifact"
 _TEMPLATE = "GroveHost Machine Entry Point File Template"
 _ADDRESS_MDAI_BODY_SECTION = "Address"
 _LOCALHOST = "localhost"
-_HEIRLOOM_FOLDER = "Heirloom"
 
 # The service the package of Caddy installs.
 CADDY_SERVICE = "caddy"
@@ -41,9 +40,9 @@ def heirloom_orchard(*, py_cli_command: str, root: Path | None = None) -> Path:
 			f"so there is none here. {py_cli_command} runs in the `@Heirloom` of an `@Orchard`."
 		)
 	if place == orchard_py_module.INSIDE_GROVES:
-		heirloom = orchard / _HEIRLOOM_FOLDER
+		heirloom = orchard_py_module.heirloom_folder(orchard)
 		raise ValueError(
-			f"{grove} is a `@Grove` inside `@Orchard Groves`, and `@GroveHost` acts in the `@Heirloom` alone: {heirloom}. "
+			f"{grove} is another `@Grove` in this `@Orchard`, and `@GroveHost` acts in the `@Heirloom` alone: {heirloom}. "
 			f'Run it there: pycli -C "{heirloom}" {py_cli_command}'
 		)
 	# What a `@Work Grove` holds is served once it reaches the `@Grove` it sits in.

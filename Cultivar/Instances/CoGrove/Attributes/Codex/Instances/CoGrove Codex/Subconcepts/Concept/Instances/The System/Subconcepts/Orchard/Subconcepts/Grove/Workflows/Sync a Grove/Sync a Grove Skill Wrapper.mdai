@@ -18,7 +18,7 @@ Source: <Source>
 
 #### Description
 
-The folder of the `@Grove` to sync, which must be inside `Groves/` in an `@Orchard`.
+The folder of a `@Grove` in the `@Orchard` other than the `@Heirloom` (`@Orchard - Place`).
 
 #### Default
 

@@ -4,6 +4,18 @@ Give `@The User` access to a `@Remote Machine` they can use as they please, depl
 
 ---
 
+## `@Tag Hook`
+
+### `@Grove Access`
+
+Installing software on the `@Remote Machine` requires `@Grove Access`, including root access when necessary.
+
+### `@Repository Administration`
+
+Adding the deploy key to the `@Remote Repository` requires `@Repository Administration`.
+
+---
+
 ## Promises
 
 ### Picked Up Where It Stands
@@ -17,15 +29,3 @@ Setup starts where the last run stopped and skips any work already done, whether
 ### No `@Grove` Goes Unasked
 
 Setting up access alone installs nothing on the `@Remote Machine`. If `@The User` asks to deploy this `@Grove`, the server uses a GitHub deploy key that can read only the `@Remote Repository` for this `@Grove` and cannot push changes.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Grove Access`
-
-Installing software on the `@Remote Machine` requires `@Grove Access`, including root access when necessary.
-
-### `@Repository Administration`
-
-Adding the deploy key to the `@Remote Repository` requires `@Repository Administration`.

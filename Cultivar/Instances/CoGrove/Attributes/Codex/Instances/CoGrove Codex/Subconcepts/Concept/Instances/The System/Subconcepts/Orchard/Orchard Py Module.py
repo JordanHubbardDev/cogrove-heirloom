@@ -21,21 +21,46 @@ HEIRLOOM_CHANNELS = (
 # The two root files that make every other file of a `@Grove` importable.
 GROVE_MARKERS = ("py_entry.py", "py_bootstrap.py")
 
-_HEIRLOOM_FOLDER = "Heirloom"
-_GROVES_FOLDER = "Groves"
+_HEIRLOOM_FOLDER = Path("Heirloom")
+_GROVES_FOLDER = Path("Groves")
 
 
 def is_grove(folder: Path) -> bool:
 	return all((folder / marker).is_file() for marker in GROVE_MARKERS)
 
 
+def heirloom_folder(orchard: Path) -> Path:
+	return orchard / _HEIRLOOM_FOLDER
+
+
+def groves_folder(orchard: Path) -> Path:
+	return orchard / _GROVES_FOLDER
+
+
+def spec_path(orchard: Path) -> Path:
+	return orchard / f"{orchard.name}.mdai"
+
+
+def charter_path(orchard: Path) -> Path:
+	return orchard / f"{orchard.name} Charter.mdai"
+
+
+def _root_above(folder: Path, *, relative: Path) -> Path | None:
+	# Match the whole path from the root, even when the folder has yet to be made.
+	for part in reversed(relative.parts):
+		if folder.name != part:
+			return None
+		folder = folder.parent
+	return folder
+
+
 def _place(folder: Path) -> tuple[str, Path | None]:
-	# Read from where the folder sits, so a folder not yet made has a place.
-	if folder.name == _HEIRLOOM_FOLDER and (folder.parent / _GROVES_FOLDER).is_dir():
-		return HEIRLOOM_GROVE, folder.parent
-	groves = folder.parent
-	if groves.name == _GROVES_FOLDER and (groves.parent / _HEIRLOOM_FOLDER).is_dir():
-		return INSIDE_GROVES, groves.parent
+	orchard = _root_above(folder, relative=_HEIRLOOM_FOLDER)
+	if orchard is not None and groves_folder(orchard).is_dir():
+		return HEIRLOOM_GROVE, orchard
+	orchard = _root_above(folder.parent, relative=_GROVES_FOLDER)
+	if orchard is not None and heirloom_folder(orchard).is_dir():
+		return INSIDE_GROVES, orchard
 	return NO_ORCHARD, None
 
 
@@ -48,10 +73,14 @@ def orchard_of(folder: Path) -> Path | None:
 	return _place(folder.resolve())[1]
 
 
-def heirloom_folder(orchard: Path) -> Path:
-	return orchard / _HEIRLOOM_FOLDER
-
-
 def orchard_groves(orchard: Path) -> list[Path]:
-	folders = [heirloom_folder(orchard), *sorted((orchard / _GROVES_FOLDER).iterdir())]
+	folders = [heirloom_folder(orchard), *sorted(groves_folder(orchard).iterdir())]
 	return [folder for folder in folders if is_grove(folder)]
+
+
+def grove_named(orchard: Path, *, name: str) -> Path:
+	groves = orchard_groves(orchard)
+	for folder in groves:
+		if folder.name == name:
+			return folder
+	raise ValueError(f"{orchard} holds no `@Grove` named `{name}`: {', '.join(folder.name for folder in groves)}")

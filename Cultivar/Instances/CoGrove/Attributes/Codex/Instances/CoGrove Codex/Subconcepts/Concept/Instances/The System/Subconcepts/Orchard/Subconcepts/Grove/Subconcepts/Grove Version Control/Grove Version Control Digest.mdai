@@ -74,7 +74,7 @@ Each `@Version Control - Merge` goes through `@Bring Staging In`, `@Make a Landi
 
 `@Sync Heirloom` brings the `@Heirloom` up to date.
 
-In a `@Grove` in `@Orchard Groves`, `@Bring Staging In` brings in what has landed on the `@Staging Branch`. When one `@Grove` was planted from another, `@Sync a Grove` brings in changes from the original `@Grove`.
+In a `@Grove` where work is done, `@Bring Staging In` brings in what has landed on the `@Staging Branch`. When one `@Grove` was planted from another, `@Sync a Grove` brings in changes from the original `@Grove`.
 
 `@Sync a Remote Machine` brings the `@Grove` on a `@Remote Machine` up to date with the `@Main Branch`.
 
