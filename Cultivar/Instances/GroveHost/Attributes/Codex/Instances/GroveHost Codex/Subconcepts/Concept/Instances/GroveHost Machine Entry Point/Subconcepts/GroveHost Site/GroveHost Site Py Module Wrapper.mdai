@@ -85,13 +85,17 @@ str
 
 list[GroveHostSiteRecord]
 
+### Raises
+
+As `@GroveHost Machine Entry Point Py Module Wrapper - site_address` raises.
+
 ---
 
 ## grovehost_sites
 
 Each `@Grove` of `orchard` and its address, as `grovehost_site_records` reads them, each given as its `entry`. It writes nothing, runs nothing, and holds no password.
 
-Each `@Grove` is `{ "grove", "root", "address", "served", "reason", "folder", "password", "service", "port", "grovehost_program_reason" }`. `grove` is its folder's name and `root` that folder. `address` is where it opens, `http://<name>.localhost` or `https://<name>.<domain>`, and `None` where its name makes no hostname. `served` is whether it can be served as it declares, and `reason` says why not. `folder` is the folder it shows, which is the `@Heirloom`'s copy of the `@GroveHost Site - Assets Table - Placeholder Page` where it declares none, and `None` where it is not served. `password` is whether one is asked. The password itself is in no part of it. `service` and `port` are what the `@Grove` declares of its `@GroveHost Program`, each `None` where it declares none, and `grovehost_program_reason` says why a declared `@GroveHost Program` is not run.
+Each `@Grove` is `{ "grove", "root", "address", "served", "reason", "folder", "password", "service", "port", "grovehost_program_reason" }`. `grove` is its folder's name and `root` that folder. `address` is where it opens, as `@GroveHost Machine Entry Point Py Module Wrapper - site_address` gives it for its hostname, and `None` where its name makes no hostname. `served` is whether it can be served as it declares, and `reason` says why not. `folder` is the folder it shows, which is the `@Heirloom`'s copy of the `@GroveHost Site - Assets Table - Placeholder Page` where it declares none, and `None` where it is not served. `password` is whether one is asked. The password itself is in no part of it. `service` and `port` are what the `@Grove` declares of its `@GroveHost Program`, each `None` where it declares none, and `grovehost_program_reason` says why a declared `@GroveHost Program` is not run.
 
 ### Use
 
@@ -133,6 +137,10 @@ str
 #### Type
 
 list[dict]
+
+### Raises
+
+As `grovehost_site_records` raises.
 
 ### reason
 

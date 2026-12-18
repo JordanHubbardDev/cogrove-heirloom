@@ -82,10 +82,10 @@ A Mac answers to neither name. Its `python3` is Apple's own, which is older than
 
 ### An Install Joins PATH in the Profile
 
-Nothing puts these folders on `PATH`: the `libexec/bin` that holds `python` and `pip`, the folder `~/Library/Python/<version>/bin` where `pip install --user` puts `pycli`, and `~/.local/bin`. One line in `~/.zprofile` adds them, for a terminal and for a job with no terminal alike. For Python 3.14 on Apple silicon it is:
+Nothing puts these folders on `PATH`: the `libexec/bin` that holds `python` and `pip`, the folder `~/Library/Python/<version>/bin` where `pip install --user` puts `pycli`, `~/.local/bin`, and the folder inside VS Code that holds `code` (`@VS Code IDE - Quirks - A Mac Keeps code Inside the App`). One line in `~/.zprofile` adds them, for a terminal and for a job with no terminal alike. For Python 3.14 on Apple silicon it is:
 
 ```
-export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$HOME/Library/Python/3.14/bin:$HOME/.local/bin:$PATH"
+export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$HOME/Library/Python/3.14/bin:$HOME/.local/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
 ```
 
 The first two folders carry the version of Python, so the line is written again when the floor of python rises. A new terminal reads the line, and one that was open before it was written does not.
@@ -101,6 +101,10 @@ macOS shows nothing from `terminal-notifier` until `@The User` allows it, and ru
 ### Each Notification Comes From terminal-notifier
 
 macOS names the app that sent a notification, and lets no process change the name. The name a notification is given shows under its title, and `@The User` turns each one off under terminal-notifier in System Settings, Notifications.
+
+### A Low Port of the Mac Itself Takes Root
+
+macOS refuses an account with no root each port below 1024 on `127.0.0.1` and on `::1`, and gives that account the same port on every address at once. `@Operating System Service Standard - Mac OS - An Installed Service` has what a service does there.
 
 ### The Disk Folds Case
 

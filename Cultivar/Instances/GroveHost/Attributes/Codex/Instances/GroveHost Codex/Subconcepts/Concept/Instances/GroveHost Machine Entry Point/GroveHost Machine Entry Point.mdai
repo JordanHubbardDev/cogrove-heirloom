@@ -54,4 +54,4 @@ The folder that holds each `## Site Config`.
 
 ## Account
 
-The user of the `@Machine` that the `@GroveHost Machine Entry Point` runs as. It is an account of its own, apart from `@The User`.
+The user of the `@Machine` that the `@GroveHost Machine Entry Point` runs as. Where its package gives it an account of its own, apart from `@The User`, it runs as that one.

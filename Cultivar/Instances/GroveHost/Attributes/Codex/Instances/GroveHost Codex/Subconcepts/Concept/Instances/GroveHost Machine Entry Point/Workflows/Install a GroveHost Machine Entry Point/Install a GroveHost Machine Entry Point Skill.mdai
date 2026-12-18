@@ -42,7 +42,7 @@ Where the `@GroveHost Machine Entry Point - Address` is a domain, a name under i
 
 ### Settle Root
 
-Most of what the report finds lacking is cleared as root, which `@Grove Access` covers. The `@Operating System` `@Instance` of the `@Machine`, and each `@Instance` it amends, says how this `@Machine` gives an `@Agent` root.
+`@Operating System Service Standard` says, for the `@Operating System` of this `@Machine`, what of the report is cleared as root, which `@Grove Access` covers. The `@Operating System` `@Instance` of the `@Machine`, and each `@Instance` it amends, says how this `@Machine` gives an `@Agent` root.
 
 Where the `@Artifact` of `@Grove Access` keeps root to `@The User`, or the `@Operating System` gives an `@Agent` none, give `@The User` each `@Command - Line` that takes root, and wait for each.
 
@@ -62,7 +62,7 @@ Where `caddy` is lacking, `@Install a Grove Skill` puts it on the `@Machine` bef
 
 #### Each File Beside Caddy's Config
 
-Put each of `machine_files` in place as root, the way `@Operating System Service Standard` says for this `@Operating System`. Caddy's service is started again after, so that it runs in its view of the disk.
+Put each of `machine_files` in place the way `@Operating System Service Standard` says for this `@Operating System`, as root where it says so. Caddy's service is started again after, so that it runs in its view of the disk.
 
 #### The Home Folder
 
