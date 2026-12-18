@@ -1,6 +1,6 @@
 # Main Branch
 
-The `@Version Control Branch` of a `@Grove` that an outside reader takes by default. It holds only what has been released.
+The `@Main Branch` contains only released work and is the default `@Version Control Branch` for outside readers of a `@Grove`.
 
 ---
 
@@ -12,34 +12,34 @@ The `@Version Control Branch` of a `@Grove` that an outside reader takes by defa
 
 ## An Outside Reader
 
-An outside reader takes the `@Main Branch` unless it asks for something else, as a human who clones the `@Grove` does, or GitHub when it shows the `@Remote Repository`, or a web server that serves it. What the `@Main Branch` holds is therefore what the `@Grove` has released.
+Anyone cloning a `@Grove` gets the `@Main Branch` by default. GitHub displays the `@Main Branch` when someone opens the `@Remote Repository`, and a web server serves the `@Main Branch` unless configured otherwise. Outside readers therefore see what the `@Grove` has released unless they request something else.
 
 ---
 
 ## On the Word of `@The User`
 
-What the `@Main Branch` holds is public, so the `@Main Branch` moves only when `@The User` says so. Nothing enforces this: an `@Agent` acts through the account of `@The User`, and nothing can tell the two apart. The promise rests on each `@Agent` keeping it, and `@The User` accepts that.
+The `@Main Branch` is public, so it moves only when `@The User` authorizes the change. An `@Agent` uses the same account as `@The User`, so `@The System` cannot tell them apart or enforce this rule. `@The User` accepts that the rule depends on each `@Agent` keeping its promise.
 
 ---
 
 ## No Commit of Its Own
 
-From the `@Version Control - Commit` a `@Grove` starts with, the `@Main Branch` takes none of its own: no work is committed on it, and no `@Staging Changeset` lands on it. It moves only to a `@Version Control - Commit` that the `@Staging Branch` already holds, so the two never part.
+After the initial `@Version Control - Commit` of a `@Grove`, nobody commits work directly to the `@Main Branch` and no `@Staging Changeset` lands there. The `@Main Branch` advances only to a `@Version Control - Commit` already on the `@Staging Branch`, so their histories never diverge.
 
 ---
 
 ## Behind the `@Staging Branch`
 
-A `@Release` is meant as a major checkpoint, and making one is no step of `@Make a Landing`, so the `@Staging Branch` is usually ahead of the `@Main Branch`. A `@Grove` where `@The User` never releases keeps the `@Main Branch` where it started, and loses nothing by it, since it and each `@Work Grove` work from the `@Staging Branch`.
+A `@Release` marks a major checkpoint. `@Make a Landing` does not make a `@Release`, so the `@Staging Branch` usually leads the `@Main Branch`. If `@The User` never makes a `@Release`, the `@Main Branch` stays at its starting point. Work can continue as usual because the `@Grove` and each `@Work Grove` work from the `@Staging Branch`.
 
 ---
 
 ## On Another `@Machine`
 
-On a `@Release - Remote Release`, `@Make a Release` moves the `@Main Branch` of the `@Remote Repository`. The one on any other `@Machine` is not brought along. Nothing depends on it where work is made. A `@Remote Machine` runs what its own holds, and `@Sync a Remote Machine` brings that one up.
+For a `@Release - Remote Release`, `@Make a Release` advances the `@Main Branch` on the `@Remote Repository` and leaves the `@Main Branch` on every other `@Machine` where it was. Development does not depend on the local `@Main Branch`. A `@Remote Machine` runs the version on its own `@Main Branch` until `@Sync a Remote Machine` updates it.
 
 ---
 
 ## Never Moved Back
 
-An outside reader may already hold what the `@Main Branch` held, so it never moves back. A `@Release` that turns out to be bad is taken back on the `@Staging Branch`, as `@Staging Branch - A Landing Is Taken Back` has it, and the `@Grove` is then released again. The bad `@Release` keeps its `@Version Control - Tag` and its place in history.
+The `@Main Branch` never moves backward because an outside reader may already have a copy. A faulty `@Release` is reversed on the `@Staging Branch` as described in `@Staging Branch - A Landing Is Taken Back`, and a new `@Release` publishes the correction. The faulty `@Release` keeps its `@Version Control - Tag` and its place in history.

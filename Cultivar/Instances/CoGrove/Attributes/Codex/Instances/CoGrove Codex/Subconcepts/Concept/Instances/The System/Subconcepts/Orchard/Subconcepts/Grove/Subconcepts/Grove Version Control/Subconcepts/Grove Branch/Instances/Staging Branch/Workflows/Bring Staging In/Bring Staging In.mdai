@@ -1,67 +1,69 @@
 # Bring Staging In
 
-Bring what the `@Staging Branch` holds into the `@Version Control Branch` a `@Grove` is on.
+Bring changes from the `@Staging Branch` into the current `@Version Control Branch` of a `@Grove`.
 
 ---
 
 ## Any Folder
 
-`@Bring Staging In` acts on whatever `@Version Control Branch` the `@Grove` is on, and works the same in the `@Grove - Primary` and in a `@Work Grove`. The `@Staging Branch` is the one `@Version Control Branch` it names.
+`@Bring Staging In` works on the current `@Version Control Branch` in both the `@Grove - Primary` and a `@Work Grove`. The `@Staging Branch` is the only `@Version Control Branch` that `@Bring Staging In` names.
 
 ---
 
 ## The Remote Comes First
 
-In a `@Grove` with a `@Remote Repository`, a run begins with `@Staging Branch - Fetch`, so it takes in what another `@Machine` or a teammate landed. A `@Machine` that cannot reach the `@Remote Repository` says so in one line, and brings in the `@Staging Branch` it has.
+In a `@Grove` with a `@Remote Repository`, `@Bring Staging In` starts with `@Staging Branch - Fetch` to include changes that a teammate or another `@Machine` landed. If this `@Machine` cannot reach the `@Remote Repository`, `@Bring Staging In` says so in one line and uses the local `@Staging Branch`.
 
 ---
 
 ## One Run at a Time
 
-The `@Grove - Primary` and each `@Work Grove` each have one run of this `@Workflow` at work at a time, whoever started it. Another run that finds it at work says so and touches nothing. A run settles only a merge it opened itself, and one that fails aborts that merge. A run that dies holds up no other.
+The `@Grove - Primary` and each `@Work Grove` allow only one run of `@Bring Staging In` per folder at a time, regardless of who started it. A second run in the same folder reports that another run is active and changes nothing.
 
-`@Sync a Grove` makes the same merge with another commit, and takes the same turn, so the two never merge into one `@Grove` at once.
+A run concludes or aborts only a merge it opened itself. A failed run aborts its own merge, and a run that dies leaves later runs free to proceed.
+
+`@Sync a Grove` performs the same merge as `@Bring Staging In` with a different commit. A shared merge lock prevents `@Sync a Grove` and `@Bring Staging In` from merging into the same `@Grove` at once.
 
 ---
 
 ## Opens Only When Asked
 
-A run concludes whenever nothing needs judging, so neither the `@Grove - Primary` nor any `@Work Grove` is left mid-merge by an `@AI Session` nobody is watching. A conflict in an authored file is named and no merge is opened. An `@Agent` that means to resolve it asks for the merge to open, and concludes or aborts it through this same `@Workflow`.
+When no decision is needed, `@Bring Staging In` concludes the merge so an unattended `@AI Session` leaves no merge open in the `@Grove - Primary` or a `@Work Grove`. If an authored file conflicts, `@Bring Staging In` names the file without opening a merge. An `@Agent` ready to resolve the conflict asks `@Bring Staging In` to open the merge and uses the same `@Workflow` to conclude or abort it.
 
 ---
 
 ## Generated Files Are Regenerated
 
-A generated file is never merged. A conflict in one is settled by regenerating it from the merged tree, and nothing reads its conflict markers on the way. Where the merged tree breaks a rule of `@Mdai Linter Standard - Ecosystem Rules` and cannot be regenerated, the merge concludes with the generated files the `@Grove` had, says so, and leaves the break to the `@Quality Gate`.
+`@Bring Staging In` never merges generated files. When a generated file conflicts, `@Bring Staging In` regenerates it from the merged tree without letting anything read its conflict markers. If a violation of `@Mdai Linter Standard - Ecosystem Rules` prevents regeneration, `@Bring Staging In` finishes the merge with the existing generated files, reports the problem and leaves it to the `@Quality Gate`.
 
 ---
 
 ## A Blocked Merge Says Why
 
-A file that would block the merge is named before anything is opened: one that `@Version Control - Add` holds, or one that is `@Version Control - Uncommitted` and that the `@Staging Branch` also changed. Only its owner can clear it, by committing.
+Before opening a merge, `@Bring Staging In` names each file that blocks it. Any file in `@Version Control - Add` blocks the merge, as does any `@Version Control - Uncommitted` file that the `@Staging Branch` changed. Only the owner can clear the obstruction by committing the file.
 
-`@Bring Staging In` never writes over a file that is not `@Version Control - Tracked`, whether or not it is `@Version Control - Ignored`. Where the `@Staging Branch` has a file at the path of one, the run names each such path and opens nothing. Only its owner can clear it, by moving it aside.
+`@Bring Staging In` never overwrites a file that is not `@Version Control - Tracked`, even if the file is `@Version Control - Ignored`. If the `@Staging Branch` contains a file at the same path, `@Bring Staging In` lists each conflicting path and opens no merge. Only the owner can move the file aside to clear the path.
 
 ---
 
 ## Nothing Is Lost
 
-While its merge is open, every other edit in the `@Grove` is left alone, and concluding it commits only what the merge itself touched and the generated files.
+While the merge is open, `@Bring Staging In` leaves all other edits in the `@Grove` alone. The merge commit includes only the files the merge touched and the generated files.
 
 ---
 
 ## What Arrived
 
-A run that brings the `@Staging Branch` in reports the files the merge changed.
+`@Bring Staging In` lists the files the merge changed.
 
 ---
 
 ## Whatever Arrives Is Installed
 
-A run that brings the `@Staging Branch` in, whether its merge concludes at once or once each conflict is resolved, then runs `@Install What Arrived` while it still holds its turn. Each file a step leaves `@Version Control - Uncommitted` is named with the run.
+Whether the merge finishes immediately or after conflict resolution, `@Bring Staging In` runs `@Install What Arrived` before releasing the merge lock. The result names each file an installation step leaves `@Version Control - Uncommitted`.
 
 ---
 
 ## An Artifact Stays Behind
 
-A merge moves only what is `@Version Control - Tracked`. Where it empties a path that still holds an `Artifacts/` folder, as it does when the `@Staging Branch` renamed or moved a `@Concept`, the run names each such folder and moves none of them. The `@Agent` finds where each `@Artifact` belongs now, and moves it there once `@The User` agrees.
+A merge moves only files that are `@Version Control - Tracked`. When a merge removes every tracked file from a path but leaves an `Artifacts/` folder behind, `@Bring Staging In` names the folder without moving it. A move or rename of a `@Concept` on the `@Staging Branch` can leave an `Artifacts/` folder behind this way. The `@Agent` finds where each `@Artifact` belongs and moves it there once `@The User` agrees.

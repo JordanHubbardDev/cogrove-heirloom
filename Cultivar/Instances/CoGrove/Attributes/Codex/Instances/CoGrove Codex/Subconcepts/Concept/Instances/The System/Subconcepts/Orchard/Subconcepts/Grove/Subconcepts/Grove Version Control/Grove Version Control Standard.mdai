@@ -4,27 +4,27 @@
 
 ## Access Control
 
-No limit here is law in itself. Each one protects something, and says what, so that an `@Agent` can reason from what is protected when it meets a case that nothing here foresaw. Outside those limits, an `@Agent` is allowed what it needs to carry out what is asked of it.
+In an unforeseen case, an `@Agent` decides what to do by considering the purpose of each limit and what it protects. Within the access limits, an `@Agent` may do whatever the task requires.
 
 ### Protected
 
 #### Shared History
 
-History that others hold or build on is not rewritten and not deleted. That keeps out a forced `@Version Control - Push`, and it keeps out `git reset --hard`, which moves a `@Version Control Branch` back and also throws away every edit that is `@Version Control - Uncommitted`. Any other operation that would do the same stays out with them.
+Nobody rewrites or deletes history that others have or build on. A forced `@Version Control - Push` and `git reset --hard` are forbidden, as is any operation with the same effect. Running `git reset --hard` can move a `@Version Control Branch` back and discard every `@Version Control - Uncommitted` edit.
 
 #### A Folder in Use
 
-A `@Grove` does not change under each `@Agent` at work in it. A switch of `@Version Control Branch` swaps the files under everyone in the `@Grove` at once, so `git checkout` and `git switch` stay out. A switch is made only where no `@Agent` has work yet.
+Switching the `@Version Control Branch` changes the files for everyone in the `@Grove` at once, so an `@Agent` can switch only before any `@Agent` starts work in the `@Grove`. While the `@Grove` is in use, an `@Agent` never runs `git checkout` or `git switch`.
 
 ### Open to an `@Agent`
 
-Whatever else a task needs is open to an `@Agent` with no permission asked, a push that is not forced included. Where `@The System` has a `@Workflow` for an operation, that `@Workflow` is the way to do it, because it checks what a raw `@Command - Line` would skip.
+An `@Agent` may perform any other operation the task requires without asking permission, including a `@Version Control - Push` without force. If `@The System` provides a `@Workflow` for an operation, the `@Agent` must use it because it runs checks that a direct `@Command - Line` would skip.
 
 ---
 
 ## Left Undone by a Merge
 
-Git carries each tracked file and nothing else, so whatever brings work into a `@Folder`, whether a `@Version Control - Merge`, a fast-forward or a plant, leaves the rest undone.
+Git brings only tracked files into a `@Folder`, so a `@Version Control - Merge`, a fast-forward and planting all leave the rest to be done separately.
 
 ### What the Files Ask For
 
@@ -32,8 +32,8 @@ Git carries each tracked file and nothing else, so whatever brings work into a `
 
 ### Generated Files
 
-A generated file is regenerated from the merged tree by `@Sync Probe Caches`, and is never merged.
+Generated files are never merged because `@Sync Probe Caches` regenerates them from the merged tree.
 
 ### Each `@Artifact` and the `@Env File`
 
-Each `@Artifact` and the `@Env File` sit in files that the `@Grove` ignores, so no merge carries them. `@Artifact History` tracks each `@Artifact`, in the `@Grove - Primary` alone. A `@Work Grove` is planted with a copy of each, and a change that one `@Folder` makes to one of them, and that another has to act on, is noted in the `@Sync Ledger`.
+A `@Grove` ignores each `@Artifact` and the `@Env File`, so a merge carries neither. `@Artifact History` tracks each `@Artifact` only in the `@Grove - Primary`. A `@Work Grove` starts with its own copies of the `@Artifact`s, and `@Retire a Work Grove Skill` brings each change to an `@Artifact` back to the `@Grove - Primary`.

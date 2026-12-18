@@ -17,11 +17,11 @@ Name: <Name>
 
 #### Description
 
-The name of the `@Remote Repository` on GitHub, where `@The User` wants another than the name of the `@Grove`.
+A different GitHub name for the `@Remote Repository` if `@The User` requests one.
 
 #### Values
 
-A name GitHub keeps as it is given (`@Create a Remote Repository Py Script Wrapper - Arguments Table - name`).
+A name GitHub accepts unchanged under `@Create a Remote Repository Py Script Wrapper - Arguments Table - name`.
 
 #### Default
 
@@ -31,7 +31,7 @@ The name of the `@Grove`.
 
 ## Outcome
 
-A private `@Remote Repository`, on the account of `@The User`.
+A private `@Remote Repository` on the account of `@The User`.
 
 ---
 

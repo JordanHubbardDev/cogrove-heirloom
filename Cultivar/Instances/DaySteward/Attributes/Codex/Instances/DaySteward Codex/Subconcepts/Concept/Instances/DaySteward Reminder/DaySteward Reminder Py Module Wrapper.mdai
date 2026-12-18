@@ -12,7 +12,7 @@ import daysteward_reminder_py_module
 
 ## DATABASE_TABLE
 
-The name of the `@Database Table` of `@DaySteward Reminder`, for each `@LocalDb` operation on a reminder.
+The `@Database Table` name for `@LocalDb` operations on a `@DaySteward Reminder`.
 
 ### Type
 
@@ -22,7 +22,7 @@ str
 
 ## checked_reminder
 
-The row a reminder is stored as, once it passes each rule of `@DaySteward Reminder`: its event is Attending and still to end, its time is one the event allows, and its alert is one `@DaySteward Alert` can show. The row holds a `title` and a `body` only where the reminder was given them.
+Returns the row to store after checking the rules for a `@DaySteward Reminder`. If the reminder belongs to an event, the event must be Attending, must not have ended and must allow the chosen reminder time. The alert must meet the requirements of `@DaySteward Alert`. The row stores a `title` or `body` only if the reminder supplies that field.
 
 ### Use
 
@@ -39,7 +39,7 @@ checked_reminder(
 
 ##### Description
 
-A reminder, keyed as `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder` keys one.
+A reminder with the keys described in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder`.
 
 ##### Positional
 
@@ -53,7 +53,7 @@ dict
 
 ##### Description
 
-The time its event is judged at, in `@Machine - Time`, for whether the event has ended.
+The time in `@Machine - Time` used to check whether the event has ended.
 
 ##### Required
 
@@ -69,13 +69,15 @@ dict
 
 ### Raises
 
-`ValueError` for a `reminder` that `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder` refuses, and as `@DaySteward Alert Py Module Wrapper - checked_alert` raises it for its alert. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+`ValueError` if `reminder` breaks a rule in `@Insert a DaySteward Reminder Py Module Wrapper - insert_reminder - Reminder` or `@DaySteward Alert Py Module Wrapper - checked_alert` rejects the alert.
+
+`DatabaseBusyError` under `@LocalDb Connection - Busy Database`.
 
 ---
 
 ## alert_columns
 
-The columns of the `@Database Table` one alert is stored in: its `title` and `body` as they are, and its `opens` as JSON text, or `None` where it has none.
+`alert_columns` returns the `@Database Table` columns for one alert, keeping `title` and `body` unchanged. `opens` contains JSON text, or `None` if absent.
 
 ### Use
 
@@ -91,7 +93,7 @@ alert_columns(
 
 ##### Description
 
-An alert, as `@DaySteward Alert Py Module Wrapper - checked_alert` returns it.
+An alert in the format returned by `@DaySteward Alert Py Module Wrapper - checked_alert`.
 
 ##### Positional
 
@@ -111,7 +113,7 @@ dict
 
 ## stored_alert
 
-The alert one row of the `@Database Table` holds, as `{title, body, opens}`. A reminder of an event holds `None` for each word it takes from the event, so its alert goes through `event_alert` before `@DaySteward Alert Py Module Wrapper - fire_alert` takes it.
+Returns the alert from one `@Database Table` row as `{title, body, opens}`. An event reminder stores `None` for any title or body it takes from the event. Pass the alert through `event_alert` to fill those fields before calling `@DaySteward Alert Py Module Wrapper - fire_alert`.
 
 ### Use
 
@@ -145,13 +147,13 @@ dict
 
 ### Raises
 
-`ValueError` for an `opens` that holds text that is not JSON.
+`ValueError` if `opens` contains invalid JSON.
 
 ---
 
 ## event_alert
 
-The alert of a reminder of an event as it shows: the `title` and `body` the reminder holds, and in place of each it holds none of, the event's title, or when the event starts and where.
+`event_alert` keeps any `title` or `body` the event reminder supplies. In the returned alert, the event title fills a missing `title` and the event's start time and location fill a missing `body`.
 
 ### Use
 
@@ -169,7 +171,7 @@ event_alert(
 
 ##### Description
 
-The alert the reminder holds, as `stored_alert` returns it.
+The alert returned by `stored_alert` for this reminder.
 
 ##### Positional
 
@@ -183,7 +185,7 @@ dict
 
 ##### Description
 
-The reminder's event, as a row of the `@Database Table` of `@DaySteward Event`.
+The row for the event in the `@Database Table` for `@DaySteward Event`.
 
 ##### Required
 
@@ -195,7 +197,7 @@ dict
 
 ##### Description
 
-The time the alert shows at, which the event's start is said beside, as `said_time` says it.
+`said_time` uses `beside`, the time the alert appears, to decide how to display the start of the event.
 
 ##### Required
 
@@ -213,7 +215,7 @@ dict
 
 ## remove_unfired
 
-Removes each reminder of one event that is still to fire, per `@DaySteward Reminder - Event Reminders`, and returns how many it removed. One that has fired stays.
+Removes all pending reminders for one event under `@DaySteward Reminder - Event Reminders` and returns the number removed. Reminders already marked as fired stay in place.
 
 ### Use
 
@@ -247,13 +249,13 @@ int
 
 ### Raises
 
-`ValueError` for a `@Database Table` the live database lacks. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+`ValueError` if the live database lacks the `@Database Table`. `DatabaseBusyError` under `@LocalDb Connection - Busy Database`.
 
 ---
 
 ## said_time
 
-A time as an alert says it: `at 15:00` where it falls on the day of `beside`, and `<weekday>, <month> <day>, at 15:00` on any other.
+Formats `moment` for an alert. For a time of 15:00, the result is `at 15:00` if `moment` falls on the same day as `beside` and `<weekday>, <month> <day>, at 15:00` otherwise.
 
 ### Use
 
@@ -280,7 +282,7 @@ datetime
 
 ##### Description
 
-The time the alert shows at. A `moment` in another year carries its year.
+`beside` is the time the alert appears. The alert includes the year of `moment` if it differs from the year of `beside`.
 
 ##### Required
 
@@ -298,7 +300,7 @@ str
 
 ## said_day
 
-A day as an alert says it: `<weekday>, <month> <day>`, with its year where that differs from the year of `beside`.
+Formats the date for an alert as `<weekday>, <month> <day>` and includes the year if it differs from the year of `beside`.
 
 ### Use
 
@@ -325,7 +327,7 @@ datetime
 
 ##### Description
 
-The time the alert shows at.
+The time the alert appears.
 
 ##### Required
 

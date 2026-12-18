@@ -4,7 +4,7 @@
 
 ## Instructions
 
-The shape of the `@Artifact` of one feed, under the name `@The User` gives the feed. Code adds its `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` here.
+Each feed has its own `@Artifact` named by `@The User`. Code adds the `@DaySteward RegisterBook Source - Sync State` after the last `@Mdai Body Section` in this template.
 
 ---
 
@@ -13,7 +13,7 @@ The shape of the `@Artifact` of one feed, under the name `@The User` gives the f
 ```mdai
 # [ The name `@The User` gives the feed. ]
 
-[ What the feed is, in a line. ]
+[ Describe the feed in one line. ]
 
 ---
 
@@ -25,5 +25,5 @@ The shape of the `@Artifact` of one feed, under the name `@The User` gives the f
 
 ## DaySteward Calendar Preferences
 
-[ What `@The User` follows from this feed and what to leave out, how far ahead to bring its events, which to offer as one approval, and when to offer a reminder. ]
+[ Say what `@The User` follows in this feed and what to leave out. Specify how far ahead to include events, which events to group for a single approval and when to offer a reminder. ]
 ```

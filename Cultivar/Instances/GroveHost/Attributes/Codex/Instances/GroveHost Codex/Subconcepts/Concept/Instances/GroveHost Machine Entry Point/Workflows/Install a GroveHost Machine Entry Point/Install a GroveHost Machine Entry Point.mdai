@@ -1,6 +1,6 @@
 # Install a GroveHost Machine Entry Point
 
-Put the `@GroveHost Machine Entry Point` onto this `@Machine`, with `@The User`, until the `@Machine` lacks no part of it and the `@Heirloom` opens at its address.
+Work with `@The User` to install the complete `@GroveHost Machine Entry Point` on this `@Machine` so the `@Heirloom` opens at its address.
 
 ---
 
@@ -8,12 +8,12 @@ Put the `@GroveHost Machine Entry Point` onto this `@Machine`, with `@The User`,
 
 ### Nothing Private Is Opened
 
-The install opens the `@Machine` to the `@GroveHost Machine Entry Point - Account` no further than the `@GroveHost Machine Entry Point` needs, and only once each secret that would open with it is closed.
+The installer grants the `@GroveHost Machine Entry Point - Account` only the access it needs on the `@Machine`. Before granting access, the installer protects every secret the account could otherwise read.
 
 ### Picked Up Where It Stopped
 
-A run changes only what the `@Machine` still lacks, so one that stopped short is finished by running it again.
+Each run skips work already done on the `@Machine` and picks up where the previous run stopped, even if it stopped early.
 
 ### What It Replaces Is Kept
 
-The config the package came with is kept beside the `@GroveHost Machine Entry Point - Main Config` that takes its place, and no later run writes over that copy.
+The original configuration from the package stays beside the `@GroveHost Machine Entry Point - Main Config` that replaces it, and later runs leave the original copy untouched.

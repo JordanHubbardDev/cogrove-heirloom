@@ -12,49 +12,53 @@
 
 ## Goal
 
-Have this `@Grove` on its `@Remote Machine` running what `@The User` released, with their yes to what changes, and see for yourself that it runs.
+Once `@The User` approves the changes, deploy the released version of this `@Grove` to its `@Remote Machine` and verify that the `@Grove` runs.
 
 ---
 
 ## Preparation
 
-### Learn Where It Runs
+### Identify the Server
 
-Each `@Artifact` of `@Remote Machine` in this `@Grove` says how to reach one. Where there are several, ask which. Where there is none, `@Set Up a Remote Machine Skill` comes first.
+Find the connection details in the `@Artifact` for the `@Remote Machine` in this `@Grove`. Ask `@The User` which server to update if the `@Grove` lists several. If the `@Grove` has no such `@Artifact`, run `@Set Up a Remote Machine Skill` first.
 
-`ssh <name> 'bash -lc "<command line>"'` runs a `@Command - Line` there. Where `ssh` is refused, `@The User` has no way in from this `@Machine`, and whoever holds one can open it. Work around nothing.
+Use `ssh <name> 'bash -lc "<command line>"'` to run a `@Command - Line` on the `@Remote Machine`. If the server refuses SSH access from this `@Machine`, stop. Someone who already has access can grant it to `@The User`.
 
 ---
 
 ## The Steps
 
-### Release What Is Wanted
+### Make a `@Release` if Needed
 
-Where `@The User` asked to release, or the `@Staging Branch` holds a `@Landing` they want live, run `@Make a Release Skill`. With nothing to release, go on: the `@Remote Machine` can still be behind.
+Run `@Make a Release Skill` if `@The User` asked for a `@Release` or wants to deploy an unreleased `@Landing` from the `@Staging Branch`. The `@Remote Machine` may still be running an older version, so continue even if there is nothing to release.
 
 ### Show What Would Change
 
-In the `@Grove` there, `@Version Control - Fetch`, and read what `origin/main` holds past where it stands. Someone else may have moved the `@Main Branch` since, so this can be more than the `@Release` just made.
+In the server copy of the `@Grove`, use `@Version Control - Fetch` and compare the current commit with `origin/main`. Someone else may have advanced the `@Main Branch` since the last `@Release` you made, so the update may include more changes than you expect.
 
-Read from `origin/main`, before any file moves, whether a `@Dependency` asks for a newer `@Command` than the `@Remote Machine` has. An install that fails over one leaves the `@Grove` with its files moved and its packages old, so each is installed first. Other `@Grove`s there share it, so say so.
+Read each `@Dependency` on `origin/main` to see whether the `@Remote Machine` needs a newer version of a `@Command`. Tell `@The User` when an upgrade will affect other `@Grove`s on the same server.
 
-Show `@The User` each `@Landing` by its title, and what has to be installed. Go on at their yes. A yes to the `@Make a Release - Report` covers the same `@Landing`s, where nothing more has come up.
+Show `@The User` the title of each `@Landing`, explain what you need to install and wait for approval before making changes. If `@The User` already approved the same `@Landing`s in the `@Make a Release - Report` and nothing else has changed, that approval still applies.
 
-### Move It
+### Update the Server Copy
 
-`git merge --ff-only origin/main`, on the `@Main Branch` there. Where git refuses, something was changed there by hand. Leave it as it is, tell `@The User` what it does, and recommend whether to bring it home and land it or to drop it.
+Install any required `@Command` upgrades first. Without those upgrades, the installation could fail after git updates the files, leaving the `@Grove` with new files and old packages.
 
-Then run `pycli install_what_arrived_py_script` there, and settle each step its `reason` names. The `@Grove` stays on the `@Main Branch`, so leave the warning that it is not on the `@Dev Branch`.
+In the server copy of the `@Grove`, run `git merge --ff-only origin/main` on the `@Main Branch`. If git refuses, leave the server copy intact. Explain to `@The User` what changed on the server and recommend whether to bring those changes back to the `@Machine - Local` for a `@Landing` or discard them.
 
-### See It Run
+After the update, run `pycli install_what_arrived_py_script` on the `@Remote Machine` and resolve each step that returns a `reason`. The server copy stays on the `@Main Branch`, so leave the warning about the `@Dev Branch` alone.
 
-Open its address, where it has one, and whatever the change touched. Where it does not run, read why there and say so before you change anything else. A `@Release` is taken back by a `@Landing` that undoes it, released in its turn (`@Main Branch - Never Moved Back`).
+### Verify the Deployment
+
+Open the web address of the `@Grove` if it has one, and test each part of the `@Grove` the update affected. If the `@Grove` fails to run, find the cause on the `@Remote Machine` and tell `@The User` before changing anything else. To undo a faulty `@Release`, follow `@Main Branch - Never Moved Back` and make a new `@Landing` that reverses the changes, then release the correction.
 
 ---
 
 ## Completeness Condition
 
-The `@Grove` on the `@Remote Machine` stands at the commit the `@Main Branch` holds, with what it runs on installed, and you saw it answer. Or it stands where it stood and still runs, and `@The User` knows what held it. They saw what would change before it did. Nothing changed there by hand was lost.
+You verified that the `@Grove` on the `@Remote Machine` runs the latest commit on the `@Main Branch` with all required software installed. If the update could not proceed, the previous version still runs and `@The User` knows why the update stopped.
+
+`@The User` saw the proposed changes before you made them. The update preserved every change made by hand on the server.
 
 ---
 

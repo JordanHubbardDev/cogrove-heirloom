@@ -6,13 +6,9 @@ import pytest
 import plant_a_work_grove_py_module
 
 
-_TEMPLATE = Path(__file__).parents[2] / "Subconcepts/Sync Ledger/Sync Ledger File Template.mdai"
-_BLANK_LEDGER = "# Sync Ledger Artifact\n\n---\n\n## Made Here\n\n---\n\n## Waiting Here\n"
 _KEPT = "Cultivar/Instances/Kept"
 _DEEP = "Cultivar/Instances/Kept/Subconcepts/" + "/".join(f"Level {n}" for n in range(12))
 _FRESH = "Cultivar/Instances/Fresh"
-_LEDGER_HOME = "Cultivar/Instances/Grove/Sync Ledger"
-_LEDGER = f"{_LEDGER_HOME}/Artifacts/Sync Ledger Artifact/Sync Ledger Artifact.mdai"
 
 
 def _git(*args: str, root: Path) -> str:
@@ -37,7 +33,6 @@ def grove(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 	_write(root / ".gitignore", text=".env\n**/Artifacts/\n/.worktrees/\n")
 	_write(root / f"{_KEPT}/Kept.mdai", text="# Kept\n")
 	_write(root / f"{_DEEP}/Level 11.mdai", text="# Level 11\n")
-	_write(root / f"{_LEDGER_HOME}/Sync Ledger File Template.mdai", text=_TEMPLATE.read_text(encoding="utf-8"))
 	_git("add", "-A", root=root)
 	_git("commit", "-q", "-m", "base", root=root)
 	_git("branch", "-m", "master", "main", root=root)
@@ -52,7 +47,6 @@ def grove(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 	_write(root / f"{_KEPT}/Artifacts/Note/Assets/inner.txt", text="inner")
 	_write(root / f"{_DEEP}/Artifacts/Card/Card.mdai", text="# Card\n")
 	_write(root / f"{_FRESH}/Artifacts/New/New.mdai", text="# New\n")
-	_write(root / _LEDGER, text="# Sync Ledger Artifact\n\n---\n\n## Made Here\n\n### A note\n\nKept here.\n")
 	return root
 
 
@@ -112,9 +106,6 @@ def test_plant_makes_a_whole_work_grove_from_the_staging_branch(grove: Path, ste
 		"left_behind": [f"{_FRESH}/Artifacts/New"],
 	}
 
-	assert planted["ledger"] == _LEDGER
-	assert (work_grove / _LEDGER).read_text(encoding="utf-8") == _BLANK_LEDGER
-
 	assert steps == [
 		("install_dependencies_py_script", work_grove),
 		("install_what_arrived_py_script", work_grove),
@@ -149,7 +140,6 @@ def test_a_rerun_finishes_a_half_plant_and_keeps_each_edit(
 	work_grove = grove / ".worktrees/alpha"
 	(work_grove / f"{_KEPT}/Artifacts/Note/Note.mdai").write_text("# Note\n\nEdited.\n", encoding="utf-8")
 	(work_grove / f"{_DEEP}/Artifacts/Card/Card.mdai").unlink()
-	(work_grove / _LEDGER).write_text(_BLANK_LEDGER + "\n### Noted\n\nHere.\n", encoding="utf-8")
 
 	planted = plant_a_work_grove_py_module.plant("alpha", root=grove)
 	assert planted["resumed"] is True
@@ -157,7 +147,6 @@ def test_a_rerun_finishes_a_half_plant_and_keeps_each_edit(
 	assert planted["artifacts"]["files"] == 1
 	assert "Edited." in (work_grove / f"{_KEPT}/Artifacts/Note/Note.mdai").read_text(encoding="utf-8")
 	assert (work_grove / f"{_DEEP}/Artifacts/Card/Card.mdai").is_file()
-	assert "Noted" in (work_grove / _LEDGER).read_text(encoding="utf-8")
 
 
 def test_a_grove_with_no_staging_branch_is_refused_before_anything_is_written(grove: Path, steps: list) -> None:
@@ -195,7 +184,6 @@ def test_a_trial_starts_from_the_folder_it_is_planted_in(grove: Path, steps: lis
 	assert (work_grove / ".env").read_text(encoding="utf-8") == "SECRET=1\n"
 	assert (work_grove / f"{_FRESH}/Artifacts/New/New.mdai").is_file()
 	assert planted["artifacts"] == {"copied": 3, "files": 4, "left_behind": []}
-	assert (work_grove / _LEDGER).read_text(encoding="utf-8") == _BLANK_LEDGER
 
 	assert [name for name, _root in steps] == [
 		"install_dependencies_py_script",

@@ -16,7 +16,7 @@ import version_control_py_module
 # The `@Orchard` of `@The User` holds an `@Heirloom` and, inside `Groves/`, a `@Grove` planted
 # from it the way `@Create a Grove` plants one: a `@Version Control Repository` of its own that starts
 # at the commit the `@Heirloom` held, with a `@Main Branch`, a `@Staging Branch`, a
-# `@Dev Branch`, a `v0`, and no `@Remote Repository`. `@The User` has since changed their
+# `@Dev Branch`, a `v0.0`, and no `@Remote Repository`. `@The User` has since changed their
 # `@Grove` as they liked.
 #
 # Each `@Landing` then arrives in the `@Heirloom`, as one merge commit with its name,
@@ -270,13 +270,13 @@ def test_a_second_run_in_the_folder_touches_nothing(orchard: _Orchard) -> None:
 def test_no_tag_and_no_remote_is_taken_from_the_heirloom(orchard: _Orchard) -> None:
 	_commit(orchard.grove, files={"mine.txt": "my own\n"}, message="A file of my own")
 	orchard.land("a-new-page", files={"page.txt": "new\n"})
-	_git("tag", "v1", root=orchard.heirloom)
+	_git("tag", "v0.1", root=orchard.heirloom)
 	_git("remote", "add", "origin", str(orchard.root / "official.git"), root=orchard.heirloom)
 	was = set(_refs(orchard.grove))
 	result = orchard.sync()
 	assert result["status"] == "brought_in"
 	assert _git("remote", root=orchard.grove) == ""
-	assert _git("tag", root=orchard.grove).split() == ["v0"]
+	assert _git("tag", root=orchard.grove).split() == ["v0.0"]
 	# No ref of any kind was made: the `@Dev Branch` moved, and nothing else.
 	assert {name for name, _ in _refs(orchard.grove)} == {name for name, _ in was}
 	assert not (orchard.grove / ".git" / "FETCH_HEAD").exists()
@@ -718,7 +718,7 @@ def _add_concept(root: Path, *, name: str) -> None:
 
 # A `@Grove` as `Create a Grove` plants one: a `@Version Control Repository` of its own that starts at the
 # commit its source's folder holds, fetched by path, with no remote and no tag
-# but its own `v0`.
+# but its own `v0.0`.
 def _plant(destination: Path, *, source: Path) -> None:
 	destination.mkdir(parents=True)
 	_git("init", "-q", "--initial-branch=dev", root=destination)
@@ -727,7 +727,7 @@ def _plant(destination: Path, *, source: Path) -> None:
 		root=destination,
 	)
 	_git("branch", "staging", "main", root=destination)
-	_git("tag", "v0", "main", root=destination)
+	_git("tag", "v0.0", "main", root=destination)
 	_git("switch", "-q", "-C", "dev", "main", root=destination)
 
 

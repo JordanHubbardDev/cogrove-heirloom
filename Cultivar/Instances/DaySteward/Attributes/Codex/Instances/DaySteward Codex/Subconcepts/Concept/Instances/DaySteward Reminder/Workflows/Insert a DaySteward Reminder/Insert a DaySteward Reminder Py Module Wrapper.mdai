@@ -12,7 +12,7 @@ import insert_a_daysteward_reminder_py_module
 
 ## insert_reminder
 
-Sets one reminder, and returns its row as stored, with a `title` and a `body` only where the reminder was given them. A reminder already set for the same event at the same time, and still to fire, is returned as it stands, and nothing is written.
+`insert_reminder` sets one reminder and returns its stored row. The row stores a value for `title` or `body` only when the reminder supplies that field. If a reminder for the same event at the same time has yet to fire, `insert_reminder` returns the existing row unchanged and writes nothing.
 
 ### Use
 
@@ -46,32 +46,32 @@ dict
 
 ### Raises
 
-`ValueError` for a `reminder` that `insert_reminder - Reminder` refuses, and as `@DaySteward Alert Py Module Wrapper - checked_alert` raises it for its alert. `DatabaseBusyError`, per `@LocalDb Connection - Busy Database`.
+`ValueError` if `reminder` breaks a rule in `insert_reminder - Reminder` or if `@DaySteward Alert Py Module Wrapper - checked_alert` rejects the alert. `DatabaseBusyError` as described in `@LocalDb Connection - Busy Database`.
 
 ### Reminder
 
-An object. Any key not named below is refused.
+An object with only the keys listed below.
 
 #### event_key
 
-The key of the `@DaySteward Event` the reminder is for. The event is Attending and still to end, or the reminder is refused. A reminder with none is one with no event.
+For an event reminder, give the key of an Attending `@DaySteward Event` that has not ended. A reminder without an event has no event key.
 
 #### minutes_before
 
-How many minutes before the event's start the reminder fires, 0 or more. It comes with `event_key`.
+To count back from the start of an event, supply `event_key` and set `minutes_before` to a whole number of minutes, 0 or more.
 
 #### fires_at
 
-A time of the reminder's own, as ISO-8601 text. A zoned time moves to `@Machine - Time`. A reminder with no event needs it. A reminder of an event takes it in place of `minutes_before`, and it falls no later than the event's end.
+Give the time the reminder should fire as ISO-8601 text in `fires_at`. Code converts a time with a time zone to `@Machine - Time`. A reminder without an event requires `fires_at`. An event reminder can use `fires_at` instead of `minutes_before`, with a time no later than the end of the event.
 
 #### title
 
-The title of its alert. A reminder with no event needs one. A reminder of an event that gives none shows the event's title as it stands when the reminder fires.
+A reminder without an event requires an alert title. If an event reminder has no title, the alert uses the event's title when the reminder fires.
 
 #### body
 
-The body of its alert. A reminder of an event that gives none says when the event starts, and where, as the event stands when the reminder fires.
+The alert body. If an event reminder has no body, the alert shows the event's start time and location as they stand when the reminder fires.
 
 #### opens
 
-The link the body of its alert opens, as `checked_alert` takes it.
+The link that opens when `@The User` clicks the alert body, in the format `checked_alert` accepts.

@@ -13,7 +13,7 @@ _ASKED_FOR = re.compile(r"^[0-9a-f]{7,40}$")
 
 
 def make_a_release(
-	*, release: str | None = None, title: str | None = None, notes: str | None = None
+	*, release: str | None = None, title: str | None = None, notes: str | None = None, major: bool = False
 ) -> dict:
 	asked_for = None if release is None else release.strip().lower()
 	if asked_for is not None and _ASKED_FOR.match(asked_for) is None:
@@ -67,30 +67,24 @@ def make_a_release(
 		)
 
 	numbered = grove_version_control_py_module.numbered_releases(version_control_branches["tags"])
-	last = max(
-		(
-			number
-			for number, commit in numbered.items()
-			if commit is not None
-			and version_control_py_module.is_ancestor(ancestor=commit, descendant=staging_branch)
-		),
-		default=None,
-	)
+	last = grove_version_control_py_module.last_release(numbered, until=staging_branch)
 	if last is None:
 		return _refused(
 			base,
 			reason=(
 				"No tag of a `@Release` is in the history of the `@Staging Branch`, so no `@Landing` of this "
 				f"`@Grove` can be counted. The count of a `@Grove` starts at "
-				f"`{_TAG_LETTER}0`. Nothing moved."
+				f"`{grove_version_control_py_module.FIRST_RELEASE_TAG}`. Nothing moved."
 			),
 		)
 	landings = grove_version_control_py_module.landings(since=numbered[last], until=staging_branch)
-	number = last + 1
-	tag = f"{_TAG_LETTER}{number}"
+	last_major, last_minor = last
+	number = (last_major + 1, 0) if major else (last_major, last_minor + 1)
+	tag = grove_version_control_py_module.release_tag(number)
+	last_tag = grove_version_control_py_module.release_tag(last)
 	# Newest first, so the newest has the highest count.
 	for count, landing in zip(range(len(landings), 0, -1), landings):
-		landing["version"] = f"{_TAG_LETTER}{last}.{count}"
+		landing["version"] = f"{last_tag}.{count}"
 	remarks = []
 	if landings and main_branch == staging_branch:
 		remarks.append(
@@ -99,8 +93,8 @@ def make_a_release(
 			"tags it."
 		)
 	base.update(
-		last_release=f"{_TAG_LETTER}{last}",
-		stands_at=f"{_TAG_LETTER}{last}.{len(landings)}",
+		last_release=last_tag,
+		stands_at=grove_version_control_py_module.full_version(last, landings=len(landings), commit=staging_branch),
 		version=tag if landings else None,
 		landings=landings,
 		remarks=remarks,
@@ -145,8 +139,8 @@ def make_a_release(
 					f"{'title' if not title else 'notes'} for it. Nothing moved."
 				),
 			)
-		return _release_on_remote(base, remote=remote, tag=tag, title=f"{tag}: {title}", notes=notes)
-	return _release_on_machine(base, tag=tag)
+		return _release_on_remote(base, remote=remote, number=number, title=f"{tag}: {title}", notes=notes)
+	return _release_on_machine(base, number=number)
 
 
 def _in_the_way(base: dict, *, tag: str, taken: bool) -> dict | None:
@@ -227,8 +221,9 @@ def _held_by_remote_quality_gate(base: dict, *, remote_quality_gate: dict) -> di
 
 
 def _release_on_remote(
-	base: dict, *, remote: github_forge_py_module.Remote, tag: str, title: str, notes: str
+	base: dict, *, remote: github_forge_py_module.Remote, number: tuple[int, int], title: str, notes: str
 ) -> dict:
+	tag = grove_version_control_py_module.release_tag(number)
 	staging_branch = base["staging_branch"]
 	try:
 		github_forge_py_module.move_forward(remote, version_control_branch=_MAIN_BRANCH, commit=staging_branch)
@@ -241,7 +236,7 @@ def _release_on_remote(
 		github_forge_py_module.make_tag(remote, name=tag, commit=staging_branch)
 	except github_forge_py_module.Refused as exc:
 		return _half_made(base, tag=tag, said=str(exc))
-	released = _released(base)
+	released = _released(base, number=number)
 	# The `@Release` stands without its page, so a page that GitHub refuses takes nothing back.
 	try:
 		released["page"] = github_forge_py_module.make_release_page(remote, tag=tag, title=title, text=notes)
@@ -263,7 +258,8 @@ def _release_on_remote(
 	return {**released, "fetched": True}
 
 
-def _release_on_machine(base: dict, *, tag: str) -> dict:
+def _release_on_machine(base: dict, *, number: tuple[int, int]) -> dict:
+	tag = grove_version_control_py_module.release_tag(number)
 	staging_branch = base["staging_branch"]
 	# Never forced, so git refuses a move that is not a fast-forward, and any
 	# move while a folder has the `@Main Branch` open.
@@ -281,18 +277,17 @@ def _release_on_machine(base: dict, *, tag: str) -> dict:
 	made = version_control_py_module.run_git_raw("tag", "--no-sign", tag, staging_branch)
 	if made.returncode != 0:
 		return _half_made(base, tag=tag, said=(made.stderr or made.stdout).strip())
-	return _released(base)
+	return _released(base, number=number)
 
 
-def _released(base: dict) -> dict:
-	last = base["version"]
+def _released(base: dict, *, number: tuple[int, int]) -> dict:
 	return {
 		**base,
 		"ok": True,
 		"status": "released",
 		"main_branch": base["staging_branch"],
-		"last_release": last,
-		"stands_at": f"{last}.0",
+		"last_release": base["version"],
+		"stands_at": grove_version_control_py_module.full_version(number, landings=0, commit=base["staging_branch"]),
 	}
 
 

@@ -12,9 +12,11 @@ import daysteward_page_source_py_module
 
 ## fetch_pages
 
-Fetches each page the `@Artifact` of one `@DaySteward Page Source` names, and writes each as fetched to a file of its own under `.cache/daysteward-page-source/<source>/`. Returns `{source, pages, failed}`: each of `pages` as `{page, file, bytes}`, with the `@Grove - Path` of the file, and each of `failed` as `{page, why}`.
+Fetch each page listed in the `@Artifact` for one `@DaySteward Page Source` and save it exactly as fetched in a separate file under `.cache/daysteward-page-source/<source>/`.
 
-Each fetch empties the source's folder first, so it holds only the pages the `@Artifact` names.
+Return `{source, pages, failed}`. Each entry in `pages` has the form `{page, file, bytes}`, where `file` is the `@Grove - Path` of the saved page. Each entry in `failed` has the form `{page, why}`.
+
+Before fetching the pages, `fetch_pages` empties the source's folder so only pages listed in the `@Artifact` remain.
 
 ### Use
 
@@ -30,7 +32,7 @@ fetch_pages(
 
 ##### Description
 
-The name of the `@Artifact` of the source.
+The name of the source's `@Artifact`.
 
 ##### Positional
 
@@ -48,4 +50,4 @@ dict
 
 ### Raises
 
-`ValueError` for a name no `@Artifact` holds, an `@Artifact` that names no page, or one none of whose pages could be fetched.
+`fetch_pages` raises `ValueError` if no `@Artifact` matches the name, the `@Artifact` lists no pages or every page fails to fetch.

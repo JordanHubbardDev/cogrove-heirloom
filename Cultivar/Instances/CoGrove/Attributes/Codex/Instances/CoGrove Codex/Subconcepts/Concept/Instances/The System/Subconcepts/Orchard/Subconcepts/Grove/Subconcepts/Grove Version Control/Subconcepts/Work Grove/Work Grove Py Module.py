@@ -13,8 +13,6 @@ _WORK_GROVE_BRANCH_PREFIX = "work/"
 _TRIAL_WORK_GROVE_BRANCH_PREFIX = "trial/"
 _INSTANCES = "Cultivar/Instances"
 
-SYNC_LEDGER_ARTIFACT = "Sync Ledger Artifact"
-
 # A name becomes a folder and a `@Work Grove - Branch`, and every path in the
 # `@Work Grove` grows by its length.
 _NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")

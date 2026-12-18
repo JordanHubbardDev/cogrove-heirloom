@@ -22,7 +22,7 @@ string
 
 #### description
 
-The title of its alert. A reminder of an event that holds none shows the event's title as it stands when the reminder fires.
+The alert title. If an event reminder has no title, the alert uses the current event title when the reminder fires.
 
 ### body
 
@@ -32,7 +32,7 @@ string
 
 #### description
 
-The body of its alert. A reminder of an event that holds none says when the event starts, and where, as the event stands when the reminder fires.
+The alert body. If an event reminder has no body, the alert uses the current event start time and location when the reminder fires.
 
 ### opens
 
@@ -42,7 +42,7 @@ string
 
 #### description
 
-The link the body of its alert opens, as JSON.
+The link opened by the alert body, stored as JSON.
 
 ### event_key
 
@@ -52,7 +52,7 @@ string
 
 #### description
 
-The key of the `@DaySteward Event` it is set for.
+The key of the `@DaySteward Event` the reminder is for.
 
 ### fired_at
 
@@ -62,7 +62,7 @@ datetime
 
 #### description
 
-When it was marked as fired. A reminder with none is still to fire.
+`fired_at` holds the time the reminder was marked as fired. A reminder without a `fired_at` timestamp is still pending.
 
 ---
 

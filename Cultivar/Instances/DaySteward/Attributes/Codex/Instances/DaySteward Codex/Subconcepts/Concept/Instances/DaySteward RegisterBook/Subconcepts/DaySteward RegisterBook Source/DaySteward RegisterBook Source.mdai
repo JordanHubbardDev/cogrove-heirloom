@@ -1,30 +1,30 @@
 # DaySteward RegisterBook Source
 
-A place that one kind of thing reaches `@The User` from, such as a mail account, a calendar feed, or a web page.
+A `@DaySteward RegisterBook Source`, such as a mail account, calendar feed or web page, supplies one kind of information to `@The User`.
 
 ---
 
 ## `@Artifact`
 
-Each source is an `@Artifact` of its kind, under the name `@The User` gives it. The `@Artifact` holds the place, how it is reached, the preferences of `@The User` for the `@DaySteward RegisterBook` it feeds, and its Sync State. The kind's `@File Template` is its shape.
+Each source is an `@Artifact` named by `@The User` and formatted according to the `@File Template` for that kind of source. The `@Artifact` identifies the source, explains how to reach it and stores its Sync State and the preferences of `@The User` for the `@DaySteward RegisterBook` it feeds.
 
 ---
 
 ## What It Feeds
 
-A source feeds one `@DaySteward RegisterBook`. A place that yields more than one kind of thing, such as an account whose connector reads both meetings and notes, is set up as one source for each `@DaySteward RegisterBook` it feeds, each under its own name.
+A source feeds one `@DaySteward RegisterBook`. When one place supplies several kinds of information, set up a separately named source for each `@DaySteward RegisterBook` it feeds. An account whose connector reads both meetings and notes needs a source for each.
 
 ---
 
 ## Kinds
 
-Each `@Variant` is a kind of source, and its `@Spec` says how that kind is read. A sync reads each source as its kind says, and knows no kind by name.
+Each `@Variant` is a kind of source with reading instructions in its `@Spec`, so a sync can follow the instructions without knowing any kind by name.
 
 ---
 
 ## Preferences
 
-The `@Artifact` of a source holds one `@Mdai Body Section`, `<RegisterBook> Preferences`, titled for the `@DaySteward RegisterBook` the source feeds, with the preferences of `@The User` for it in prose: what to follow, what to leave out, and where a first read starts. The preferences add to the `@DaySteward RegisterBook - General Rules` of that `@DaySteward RegisterBook`, and hold where the two differ.
+The source's `@Artifact` has one `@Mdai Body Section` titled `<RegisterBook> Preferences` for the `@DaySteward RegisterBook` it feeds. The preferences of `@The User` describe in prose what to follow, what to leave out and where the first read starts. These preferences supplement the `@DaySteward RegisterBook - General Rules` and take precedence wherever the two differ.
 
 ---
 
@@ -34,30 +34,30 @@ Code writes the `## Sync State` of each `@Artifact`, through `@Sync a DaySteward
 
 ### Read Began
 
-When the read now open began. A read that closes or fails removes it. A read opened over one that never closed keeps the earlier time.
+Read Began stores the start time of the open read. If a read is still open, the next read keeps the original start time. Closing a read or marking it as failed clears Read Began.
 
 ### Last Successful Read
 
-When the last read that closed began. The next read of the source's messages starts from here, so what arrives during a read is met by the next one.
+Last Successful Read stores the start time of the last read that closed successfully. The next read of the source's messages starts at Last Successful Read to catch messages that arrived during the previous read.
 
 ### Last Error
 
-Why the last read failed, and when, as one line. A read that closes removes it. A failed read leaves Last Successful Read as it is.
+Last Error stores the time and reason for the last failed read on one line. Closing a read clears Last Error, while a failed read leaves Last Successful Read unchanged.
 
 ---
 
 ## Name
 
-A source keeps its name. Each event it gave the calendar carries the name, and is keyed from it.
+A source keeps its name because each event it adds to the calendar carries that name and uses it as part of its key.
 
 ---
 
 ## Dropping
 
-Dropping a source drops its events, through `@Delete a DaySteward RegisterBook Source`.
+`@Delete a DaySteward RegisterBook Source` removes the source and its events.
 
 ---
 
 ## Reading Only
 
-A sync only reads at a source. It marks, moves, and labels nothing there, since another `@Grove` may read the same account.
+A sync only reads from the source and never marks, moves or labels anything there because another `@Grove` may read the same account.

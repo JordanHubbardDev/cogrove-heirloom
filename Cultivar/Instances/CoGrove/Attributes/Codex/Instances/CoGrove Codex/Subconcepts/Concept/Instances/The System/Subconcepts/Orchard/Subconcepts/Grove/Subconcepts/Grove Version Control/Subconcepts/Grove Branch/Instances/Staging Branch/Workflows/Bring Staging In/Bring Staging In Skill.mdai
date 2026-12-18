@@ -12,7 +12,7 @@
 
 ## Goal
 
-Bring what the `@Staging Branch` holds into the `@Version Control Branch` this `@Grove` is on, and leave the `@Grove` ready to work in: what arrived works here, and every change of anyone else's is where they left it.
+Bring the changes from the `@Staging Branch` into the current `@Version Control Branch` of this `@Grove`. Leave the `@Grove` ready for work, with the incoming changes working here and everyone else's changes where they left them.
 
 ---
 
@@ -20,35 +20,39 @@ Bring what the `@Staging Branch` holds into the `@Version Control Branch` this `
 
 ### Read the Status
 
-`pycli bring_staging_in_py_script` brings it in wherever nothing needs judging, and `@Bring Staging In Py Script Wrapper - Status Table` says what each status means. Run it again as often as the work needs.
+Run `pycli bring_staging_in_py_script` to bring in the `@Staging Branch` wherever no decision is needed. Use `@Bring Staging In Py Script Wrapper - Status Table` to interpret the result and run `@Bring Staging In Py Script` again as often as needed.
 
-A `fetch_error` means the `@Staging Branch` on this `@Machine` did not follow that of the `@Remote Repository`, most often because the `@Machine` is offline. What was brought in is the one on this `@Machine`.
+A `fetch_error` means this `@Machine` could not update its `@Staging Branch` from the `@Remote Repository`, so the run used the local `@Staging Branch`. The usual cause of a `fetch_error` is an offline `@Machine`.
 
 #### What Is Someone Else's
 
-Each file named in `blocking` or `in_the_way`, each folder in `stranded_artifacts`, and a merge you did not open belong to someone else, most often `@The User`. Leave each one as it is, and say what it holds back. It clears once its owner commits it, moves it aside, or says where it goes. A folder in `stranded_artifacts` was left by a `@Concept` the `@Staging Branch` moved: find where that `@Concept` went, and move each `@Artifact` there with `@Move Files` once `@The User` agrees.
+The files in `blocking` or `in_the_way`, the folders in `stranded_artifacts` and any merge you did not open belong to someone else, usually `@The User`. Leave each item as you found it and explain what it blocks. The owner can commit the work, move it aside or say where it belongs.
 
-On `busy`, another run is at work in this folder, often that of another `@AI Session`, and it may be one of `@Sync a Grove`. Run again once it is done.
+Each folder in `stranded_artifacts` remains where a `@Concept` used to be on the `@Staging Branch`. Find the new location of the `@Concept` and use `@Move Files` to move each `@Artifact` there once `@The User` agrees.
+
+A `busy` result means another run is using this folder, often in another `@AI Session`. The run may be `@Sync a Grove` or another `@Bring Staging In`. Try again when the run using the folder finishes.
 
 #### What Arrived
 
-A run that brings the `@Staging Branch` in also takes each step of `@Install What Arrived`. A `regenerate_error` means the merged tree breaks a rule of `@Mdai Linter Standard - Ecosystem Rules`, and `@Run a Quality Gate Pass Skill` repairs the break with an ordinary commit.
+When `@Bring Staging In` brings in the `@Staging Branch`, it also runs each step of `@Install What Arrived`. A `regenerate_error` means the merged tree breaks one of the `@Mdai Linter Standard - Ecosystem Rules`, so use `@Run a Quality Gate Pass Skill` to fix the violation with an ordinary commit.
 
-On `unfinished`, what arrived is in, and `reason` gives each step that is left. Take one that failed again where what it says reads as passing, such as a package index that could not be reached. One that is held waits for your judgment, and for that of `@The User` where it would lose something of theirs. Each one in `findings` is cleared as `@Install a Grove Skill` clears it.
+On `unfinished`, the changes are already in place and `reason` lists the remaining steps. Retry a failed step if the error looks temporary, such as an unreachable package index. Each step on hold needs your judgment. If `@The User` would lose anything by proceeding, ask them to decide too. Resolve each entry in `findings` as described in `@Install a Grove Skill`.
 
-Each file in `left_changed` was written by a step from the declarations it found, most often a lock file that arrived out of step with them. Commit it through `@Commit a Writeset` where those declarations are committed.
+An installation step wrote each file in `left_changed` from the declarations it found, often because a lock file arrived out of date with those declarations. Use `@Commit a Writeset` to commit each file in `left_changed` where its declarations are committed.
 
 ### Resolve an Open Merge
 
-A conflict in an authored file is named to `@The User`, and `--open` opens the merge once they say to resolve it now.
+Tell `@The User` about each conflict in an authored file. Use `--open` to open the merge only after `@The User` agrees to resolve the conflict now.
 
-With the merge open, every commit in the folder is refused, so work through it without delay. For each file in `conflicts`, `git show :2:<path>` gives the folder's own side and `git show :3:<path>` that of the `@Staging Branch`. Write the file to hold what each side meant. Leave each generated file alone, since concluding regenerates it. `--conclude` concludes the merge, and `--abort` gives it up.
+An open merge blocks every commit in the folder, so resolve it promptly. For each file in `conflicts`, `git show :2:<path>` shows the local version and `git show :3:<path>` shows the version from the `@Staging Branch`. Write the file to preserve the intent of both versions. Leave generated files alone because concluding the merge regenerates them. Use `--conclude` to finish the merge or `--abort` to abandon it.
 
 ---
 
 ## Completeness Condition
 
-The `@Grove` holds what the `@Staging Branch` holds, or `@The User` knows what holds it back and whose it is to clear. Nothing of anyone else's was changed, moved or committed, and no merge is left open. What arrived works here, each step the merge left undone taken or before `@The User`. They know in a line or two what arrived, whether the `@Remote Repository` was reached, and each `@Artifact` left behind.
+The `@Grove` includes every change on the `@Staging Branch`, or `@The User` knows what blocked the update and who can resolve it. You left no merge open and did not change, move or commit anyone else's work.
+
+The incoming changes work in this `@Grove`. For each step the merge left undone, you either completed the step or put it before `@The User`. In a line or two, you told `@The User` what arrived, whether the run reached the `@Remote Repository` and which `@Artifact`s stayed behind.
 
 ---
 

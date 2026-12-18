@@ -1,6 +1,6 @@
 # Staging Branch
 
-The `@Version Control Branch` of a `@Grove` that holds each `@Landing`, and that the `@Grove - Primary` and each `@Work Grove` start from and bring in.
+The `@Staging Branch` is the `@Version Control Branch` that contains every `@Landing` in a `@Grove`. The `@Grove - Primary` and each `@Work Grove` start from the `@Staging Branch` and bring in updates from it.
 
 ---
 
@@ -12,36 +12,36 @@ The `@Version Control Branch` of a `@Grove` that holds each `@Landing`, and that
 
 ## Not Released Yet
 
-What the `@Staging Branch` holds beyond the `@Main Branch` is not released, however long that takes.
+Work on the `@Staging Branch` that has yet to reach the `@Main Branch` remains unreleased, however long it waits.
 
 ---
 
 ## Where Folders Meet
 
-The `@Staging Branch` is the one `@Version Control Branch` that the `@Grove - Primary` or a `@Work Grove` reads or merges. Direct work and the `@Staging Changeset` of a `@Work Grove` therefore meet only there: neither holds the commits of the other until they have landed and been brought in.
+The `@Staging Branch` is the only `@Version Control Branch` that the `@Grove - Primary` or a `@Work Grove` reads or merges. Direct work and the `@Staging Changeset` from a `@Work Grove` meet only on the `@Staging Branch`. Neither side gets the commits from the other until those commits land and are brought in.
 
 ---
 
 ## Never Checked Out
 
-In a `@Grove` in `@Orchard Groves`, neither the `@Grove - Primary` nor any `@Work Grove` has the `@Staging Branch` checked out. `@Make a Landing` and `@Bring Staging In` each move the `@Staging Branch` without checking it out, and git refuses to move a `@Version Control Branch` that a `@Folder` has checked out.
+In a `@Grove` in `@Orchard Groves`, neither the `@Grove - Primary` nor any `@Work Grove` has the `@Staging Branch` checked out. Both `@Make a Landing` and `@Bring Staging In` move the `@Staging Branch` without checking it out. Git refuses to move a `@Version Control Branch` checked out in any `@Folder`.
 
 ---
 
 ## Fetch
 
-A `@Version Control - Fetch` brings the `@Staging Branch` to what the `@Remote Repository` holds.
+A `@Version Control - Fetch` updates the `@Staging Branch` to match the copy on the `@Remote Repository`.
 
 ---
 
 ## A `@Landing` Is Taken Back
 
-A `@Landing` that turns out to be bad is taken back by a new `@Staging Changeset` that holds the `@Version Control - Revert` of it, and lands as any other does. The `@Version Control - Revert` is made in a `@Grove`, left `@Version Control - Uncommitted`, and then committed there through `@Commit a Writeset`.
+A new `@Staging Changeset` undoes a faulty `@Landing` by including a `@Version Control - Revert` of that `@Landing`. The `@Version Control - Revert` stays `@Version Control - Uncommitted` in the `@Grove` until `@Commit a Writeset` commits it there. The new `@Staging Changeset` lands like any other.
 
-Work that was taken back this way does not return by landing the old `@Staging Changeset` again. The `@Staging Branch` already holds its commits, so a second `@Version Control - Merge` of them brings nothing in. The work returns only through a `@Version Control - Revert` of the `@Version Control - Revert`.
+The `@Staging Branch` already contains the commits from the original `@Staging Changeset`, so a second `@Version Control - Merge` adds nothing and cannot restore the work. Only a `@Version Control - Revert` of the earlier `@Version Control - Revert` restores the work.
 
 ---
 
 ## Where It Starts
 
-The `@Staging Branch` is made when a `@Grove` is planted, at the `@Version Control - Commit` the plant starts from, and the `@Main Branch` and the `@Dev Branch` start there with it (`@Create a Grove - Steps - Each Version Control Branch`). A `@Grove` that is cloned takes the one of the `@Remote Repository` it was cloned from, so that no two `@Machine`s make a `@Staging Branch` of their own.
+Under `@Create a Grove - Steps - Each Version Control Branch`, the `@Staging Branch`, `@Main Branch` and `@Dev Branch` all start at the initial `@Version Control - Commit` of a newly planted `@Grove`. A cloned `@Grove` uses the `@Staging Branch` from its `@Remote Repository`, so every `@Machine` works from the same `@Staging Branch`.

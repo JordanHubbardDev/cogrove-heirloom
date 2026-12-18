@@ -12,8 +12,8 @@
 
 ### It Ends
 
-A `@Trial Work Grove` is removed by `@Discard a Trial Work Grove` once the `@Agent` that planted it has what it came for, and no later than the end of the `@AI Session` of that `@Agent`. All it holds goes with it.
+As soon as the `@Agent` has what it needs, it uses `@Discard a Trial Work Grove` to remove the `@Trial Work Grove` it planted. The `@Agent` must remove the `@Trial Work Grove` by the end of its `@AI Session`. Removal deletes everything in the `@Trial Work Grove`.
 
 ### Nothing Is Synced
 
-Each `@Artifact` in a `@Trial Work Grove` is a copy to break. None is synced anywhere, its `@Sync Ledger Artifact` stays blank, and an open one does not hold back the clearing of `@Sync Ledger - Made Here` in the `@Grove - Primary`.
+Each `@Artifact` in a `@Trial Work Grove` is a copy the `@Agent` can safely break because the copy never syncs anywhere.

@@ -12,11 +12,15 @@ import bring_staging_in_py_module
 
 ## bring_staging_in
 
-Carry out `@Bring Staging In` in this `@Grove`. Where `@Version Control Py Module Wrapper - has_remote` is true it begins with `@Staging Branch - Fetch`, which is refused when the `@Staging Branch` on this `@Machine` and that of the `@Remote Repository` have parted, and which is given up after 60 seconds; one that fails is reported and the call goes on with the `@Staging Branch` on this `@Machine`. The merge itself is `@Grove Version Control Py Module Wrapper - merge_in`, given the `@Staging Branch`: it does nothing more when the `@Version Control Branch` this `@Grove` is on already holds what the `@Staging Branch` holds, fast-forwards when that `@Version Control Branch` has no commit of its own, and decides the rest from a preview before anything is opened. A conflict in a generated file alone is merged, regenerated in this process by `@Sync Probe Caches Py Module Wrapper - generate_all`, and concluded in this one call, and a conflict in an authored file is refused unless `open_merge` is set. Only a merge this call opened is ever concluded or aborted by it.
+`bring_staging_in` runs `@Bring Staging In` in this `@Grove`, starting with `@Staging Branch - Fetch` when `@Version Control Py Module Wrapper - has_remote` returns true. The fetch times out after 60 seconds, and Git refuses it if the `@Staging Branch` on this `@Machine` has diverged from the one in the `@Remote Repository`. If the fetch fails, `bring_staging_in` reports the failure and continues with the `@Staging Branch` on this `@Machine`.
 
-Each call takes the folder's turn for its whole run, through `@Grove Version Control Py Module Wrapper - merge_turn`. A call of this, `conclude_merge` or `abort_merge` that finds the turn held, whoever called it, returns `busy` and touches nothing. A `@Work Grove` and the `@Grove - Primary` each have their own turn, and a process that dies lets go of its turn at once.
+`@Grove Version Control Py Module Wrapper - merge_in` brings the `@Staging Branch` into the current `@Version Control Branch`. The merge changes nothing when the current `@Version Control Branch` already contains every commit on the `@Staging Branch`. With no commits of its own, the current `@Version Control Branch` fast-forwards to the `@Staging Branch`. Otherwise, a preview checks for conflicts before the merge opens.
 
-A call that brings the `@Staging Branch` in then takes each step of `@Install What Arrived`, still within its turn, through `@Install What Arrived Py Module Wrapper - install_after_merge`. A step that is left is returned as `unfinished`, and what was brought in stays.
+If only generated files conflict, `bring_staging_in` merges, regenerates the files in the same process with `@Sync Probe Caches Py Module Wrapper - generate_all` and concludes the merge in one call. A conflict in an authored file blocks the merge unless `open_merge` is set. `bring_staging_in` concludes or aborts only a merge it opened itself.
+
+`bring_staging_in`, `conclude_merge` and `abort_merge` each hold the folder's merge lock for the entire call through `@Grove Version Control Py Module Wrapper - merge_turn`. If another call holds the lock, the new call returns `busy` and changes nothing, regardless of who called it. The `@Grove - Primary` and each `@Work Grove` have separate locks. A process releases its lock as soon as it exits.
+
+After bringing in the `@Staging Branch`, `bring_staging_in` keeps the lock while `@Install What Arrived Py Module Wrapper - install_after_merge` runs the steps of `@Install What Arrived`. If any step remains unfinished, `bring_staging_in` returns `unfinished` and keeps the changes.
 
 ### Use
 
@@ -32,7 +36,7 @@ bring_staging_in(
 
 ##### Description
 
-Open the merge when an authored file conflicts, and leave it open for `conclude_merge` or `abort_merge`. Each generated file in conflict is put back to the folder's own side meanwhile.
+When an authored file conflicts, leave the merge open for `conclude_merge` or `abort_merge` and keep the local version of each conflicting generated file until the merge ends.
 
 ##### Type
 
@@ -44,7 +48,7 @@ False
 
 ### Returns
 
-`ok`, `status`, `version_control_branch` (null when detached), `staging_branch` and `head` as commit ids, `fetched` and `fetch_error` as `@Bring Staging In Py Script Wrapper - Returns - The Remote` gives them, and the keys `@Bring Staging In Py Script Wrapper - Status Table` gives for its status. `ok` is false on a refusal and on `unfinished`, and each of those carries `reason`, one sentence to say aloud.
+The result includes `ok`, `status`, `version_control_branch` (null when detached) and the commit IDs `staging_branch` and `head`. `@Bring Staging In Py Script Wrapper - Returns - The Remote` explains when the result includes `fetched` and `fetch_error`. `@Bring Staging In Py Script Wrapper - Status Table` lists the other keys for each status. On refusal or `unfinished`, `ok` is false and `reason` explains why in one sentence to read aloud.
 
 #### Type
 
@@ -52,13 +56,15 @@ dict
 
 ### Raises
 
-`RuntimeError` when the `@Version Control Repository` has no `@Staging Branch`, or a git step fails. A merge the call had opened is aborted first, and the message says whether it was.
+`bring_staging_in` raises `RuntimeError` if the `@Version Control Repository` has no `@Staging Branch` or a Git step fails. Before raising the exception, `bring_staging_in` tries to abort any merge it opened and says whether the abort succeeded.
 
 ---
 
 ## conclude_merge
 
-Conclude a merge `bring_staging_in` opened, taking the folder's turn and installing what arrived as `bring_staging_in` does. Puts each generated file in conflict back to the folder's own side and regenerates, then adds the paths the merge left unmerged and the generated files, never the folder at large, and commits with git's own merge message. Refused as `unresolved` while a file the merge added or left unmerged holds a conflict marker; the merge stays open. It fetches nothing.
+`conclude_merge` completes a merge that `bring_staging_in` opened. Like `bring_staging_in`, `conclude_merge` takes the merge lock and installs what arrived, but skips the fetch.
+
+`conclude_merge` restores the local version of each conflicting generated file. If a file the merge added or left unmerged still contains a conflict marker, `conclude_merge` returns `unresolved` and leaves the merge open. Otherwise, `conclude_merge` regenerates the files, stages only the paths the merge left unmerged and the generated files, then commits with Git's own merge message.
 
 ### Use
 
@@ -68,7 +74,7 @@ conclude_merge()
 
 ### Returns
 
-As `bring_staging_in`: `brought_in`, `unfinished`, `unresolved` or `busy`.
+`conclude_merge` returns a result in the same format as `bring_staging_in`, with status `brought_in`, `unfinished`, `unresolved` or `busy`.
 
 #### Type
 
@@ -76,13 +82,13 @@ dict
 
 ### Raises
 
-`RuntimeError` when no merge is open, or a git step fails.
+`conclude_merge` raises `RuntimeError` when no merge is open or a git step fails.
 
 ---
 
 ## abort_merge
 
-Abort the open merge, taking the folder's turn as `bring_staging_in` does. The folder's edits to files the merge did not touch stay.
+Abort the open merge under the same lock as `bring_staging_in`. Edits to files the merge did not touch stay in place.
 
 ### Use
 
@@ -92,7 +98,7 @@ abort_merge()
 
 ### Returns
 
-As `bring_staging_in`: `aborted` or `busy`.
+`abort_merge` returns a result in the same format as `bring_staging_in`, with status `aborted` or `busy`.
 
 #### Type
 
@@ -100,4 +106,4 @@ dict
 
 ### Raises
 
-`RuntimeError` when no merge is open, or git refuses the abort.
+`abort_merge` raises `RuntimeError` when no merge is open or git refuses the abort.

@@ -12,7 +12,9 @@ import restart_a_grovehost_program_py_module
 
 ## restart_grovehost_program
 
-Restart the `@GroveHost Program` of the `@Grove` named `primary_grove`, with no password asked. Returns `primary_grove`, `unit`, what `@Operating System Service Py Module Wrapper - service_name` gives, and `running`, what `@Operating System Service Py Module Wrapper - service_runs` gives once the restart is done.
+Restarts the `@GroveHost Program` for the `@Grove` named by `primary_grove` without prompting for a password.
+
+The returned dictionary contains `primary_grove`, `unit` and `running`. `@Operating System Service Py Module Wrapper - service_name` supplies the `unit` name, and `running` indicates whether `@Operating System Service Py Module Wrapper - service_runs` found the unit running after the restart.
 
 ### Use
 
@@ -30,7 +32,7 @@ restart_grovehost_program(
 
 ##### Description
 
-The `@Orchard` `@Folder - Root`, as `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard` returns it.
+The `@Orchard` `@Folder - Root` returned by `@GroveHost Machine Entry Point Py Module Wrapper - heirloom_orchard`.
 
 ##### Required
 
@@ -54,7 +56,7 @@ str
 
 ##### Description
 
-As `@Operating System Service Py Module Wrapper - restart_service` takes it.
+The `@Function` passed to `@Operating System Service Py Module Wrapper - restart_service` and `@Operating System Service Py Module Wrapper - service_runs`.
 
 ##### Type
 
@@ -72,4 +74,6 @@ dict
 
 ### Raises
 
-`ValueError` where `orchard` holds no `@Grove` of that name and where the last sync left that `@Grove` no `@GroveHost Program`. `@Operating System Py Module Wrapper - OperatingSystemError` as `@Operating System Service Py Module Wrapper - restart_service` raises it.
+`ValueError` if `orchard` contains no `@Grove` named `primary_grove` or the last sync left that `@Grove` without a `@GroveHost Program` to restart.
+
+`@Operating System Py Module Wrapper - OperatingSystemError` if `@Operating System Service Py Module Wrapper - restart_service` raises it.

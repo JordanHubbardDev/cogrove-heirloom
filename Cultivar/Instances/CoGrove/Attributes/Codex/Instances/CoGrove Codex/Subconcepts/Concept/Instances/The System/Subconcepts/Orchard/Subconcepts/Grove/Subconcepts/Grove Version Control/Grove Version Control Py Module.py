@@ -28,9 +28,16 @@ def _current_head(*, root: Path | None = None) -> str:
 MAIN_BRANCH = "main"
 STAGING_BRANCH = "staging"
 DEV_BRANCH = "dev"
-# The tag of a `@Release` is this letter and its number, and nothing else.
+# The tag of a `@Release` is this letter, its major number, a dot and its minor number, and nothing else.
 RELEASE_TAG_LETTER = "v"
-_RELEASE_TAG = re.compile(r"^v(0|[1-9][0-9]*)$")
+_RELEASE_TAG = re.compile(r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+# Where the count of versions of a `@Grove` starts (`@Release - Versions`).
+FIRST_RELEASE_TAG = "v0.0"
+_README = "README.md"
+# The backtick is written as `\x60`, so the pattern is not read as a `@Concept Reference`.
+_MATURITY = re.compile(r"\x60@Grove Maturity - ([^\x60]+)\x60")
+_UNNAMED_MATURITY = "Pre-Alpha"
+_UNMARKED_MATURITY = "Production"
 # GitHub cuts the title of a commit off past this many characters.
 TITLE_LIMIT = 72
 
@@ -79,16 +86,56 @@ def release_tags() -> dict[str, str]:
 	return tags
 
 
-def numbered_releases(tags: dict[str, str]) -> dict[int, str | None]:
-	# Each `@Release` by its number, with the commit its tag points at. A tag
+def release_tag(number: tuple[int, int]) -> str:
+	major, minor = number
+	return f"{RELEASE_TAG_LETTER}{major}.{minor}"
+
+
+def numbered_releases(tags: dict[str, str]) -> dict[tuple[int, int], str | None]:
+	# Each `@Release` by its major and minor number, with the commit its tag points at. A tag
 	# made by a raw `git tag` can hold an object of its own, which is followed
 	# to its commit, and one this `@Machine` does not hold is kept with no commit.
 	numbered = {}
 	for name, held in tags.items():
 		match = _RELEASE_TAG.match(name)
 		if match is not None:
-			numbered[int(match[1])] = version_control_py_module.commit_of(held)
+			numbered[int(match[1]), int(match[2])] = version_control_py_module.commit_of(held)
 	return numbered
+
+
+def last_release(numbered: dict[tuple[int, int], str | None], *, until: str) -> tuple[int, int] | None:
+	return max(
+		(
+			number
+			for number, commit in numbered.items()
+			if commit is not None
+			and version_control_py_module.is_ancestor(ancestor=commit, descendant=until)
+		),
+		default=None,
+	)
+
+
+def full_version(number: tuple[int, int], *, landings: int, commit: str) -> str:
+	# The `@Grove Maturity` is read from the `README.md` that `commit` holds, so a
+	# version says what was true there, whatever the folder has changed since.
+	readme = version_control_py_module.run_git_raw("show", f"{commit}:{_README}")
+	named = _MATURITY.search(readme.stdout) if readme.returncode == 0 else None
+	maturity = named[1] if named is not None else _UNNAMED_MATURITY
+	version = f"{release_tag(number)}.{landings}"
+	if maturity == _UNMARKED_MATURITY:
+		return version
+	return f"{version}-{maturity.lower().replace(' ', '-')}"
+
+
+def current_version() -> str | None:
+	commit = staging_branch_commit()
+	if commit is None:
+		return None
+	numbered = numbered_releases(release_tags())
+	number = last_release(numbered, until=commit)
+	if number is None:
+		return None
+	return full_version(number, landings=len(landings(since=numbered[number], until=commit)), commit=commit)
 
 
 def stranded_artifacts(*, old_head: str, head: str, root: Path | None = None) -> list[str]:
@@ -170,7 +217,7 @@ def _commit_artifacts(artifacts: list[str], *, message: str) -> dict:
 	if py_lib_py_module.is_work_grove():
 		return {
 			"paths": artifacts,
-			"not_kept": "a `@Work Grove` keeps no `@Artifact History`; the change reaches the `@Grove - Primary` through the `@Sync Ledger`",
+			"not_kept": "a `@Work Grove` keeps no `@Artifact History`; the change reaches the `@Grove - Primary` when `@Retire a Work Grove` settles each difference",
 		}
 	try:
 		sha = artifact_history_py_module.commit_paths(artifacts, message=message)

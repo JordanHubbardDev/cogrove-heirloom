@@ -4,10 +4,10 @@
 
 ## Cleaning Up or Shortening a File
 
-`@Editor Tool Skill Wrapper` cuts each statement the file can do without, and moves what belongs in another file there. What stays keeps its full length, so a shorter file is as easy to read as it was.
+`@Editor Tool Skill Wrapper` cuts unnecessary statements and moves misplaced material to the file where it belongs. The remaining statements keep their full length so the shorter file stays as easy to read.
 
 ---
 
 ## Making a File Read Better
 
-`@Review Prose in a File Skill Wrapper` rewrites the wording and keeps what the file means. An `@Mdai Heading` it rewords is followed in each file that names it.
+`@Review Prose in a File Skill Wrapper` improves the wording without changing the meaning and updates every file that names an `@Mdai Heading` it rewords.

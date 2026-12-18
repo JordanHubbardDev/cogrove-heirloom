@@ -14,33 +14,35 @@
 
 ### Say What It Does
 
-Tell `@The User` what `@GroveHost` is, from its `@Cultivar Charter`, and what this set up asks of them: where the `@Orchard` is served, and what this `@Grove` shows there.
+Use the `@GroveHost Cultivar Charter` to explain `@GroveHost` to `@The User` and make clear that they decide where to serve the `@Orchard` and what this `@Grove` will show.
 
 ### Read the Place
 
-Tell where the `@Grove` sits, per `@Orchard - Place`: in the folder of the `@Heirloom`, in a `@Grove` inside `Groves/`, or outside an `@Orchard`.
+Use `@Orchard - Place` to determine whether this `@Grove` is the `@Heirloom`, sits inside `Groves/` or lies outside an `@Orchard`.
 
 ### Settle the `@Artifact`
 
 #### In the `@Heirloom`
 
-Ask `@The User` for the `@GroveHost Machine Entry Point - Address` of the `@Orchard` on this `@Machine`: `localhost`, which keeps it to this `@Machine` alone, or a domain of theirs that points at this `@Machine`. Write `@GroveHost Machine Entry Point Artifact` per `@GroveHost Machine Entry Point File Template`.
+Ask `@The User` to choose the `@GroveHost Machine Entry Point - Address` for the `@Orchard` on this `@Machine`. With `localhost`, only this `@Machine` can reach the `@Orchard`. For public access, use a domain that belongs to `@The User` and points to this `@Machine`. Use `@GroveHost Machine Entry Point File Template` to fill in `@GroveHost Machine Entry Point Artifact`.
 
-Then offer `@Install a GroveHost Machine Entry Point Skill`, and run it on a yes.
+Offer to run `@Install a GroveHost Machine Entry Point Skill` and run it only if `@The User` agrees.
 
-Where they want no entry point yet, write the stub of `@GroveHost Machine Entry Point Artifact` (`@Artifact Standard - Filling`).
+If `@The User` wants to postpone setup of the `@GroveHost Machine Entry Point`, write a stub for `@GroveHost Machine Entry Point Artifact` as described in `@Artifact Standard - Filling`.
 
 #### In a `@Grove` Inside `@Orchard Groves`
 
-Write the stub of `@GroveHost Machine Entry Point Artifact`. That of the `@Heirloom` is the one read (`@GroveHost Machine Entry Point Standard - Address`).
+Under `@GroveHost Machine Entry Point Standard - Address`, only the address in the `@Heirloom` applies, so write a stub for `@GroveHost Machine Entry Point Artifact`.
 
 #### Outside an `@Orchard`
 
-Write the stub of `@GroveHost Machine Entry Point Artifact`, and tell `@The User` an entry point serves an `@Orchard`, so this `@Grove` has none.
+Write a stub for `@GroveHost Machine Entry Point Artifact`. Tell `@The User` that a `@GroveHost Machine Entry Point` serves an `@Orchard`, so this `@Grove` has none.
 
 ### Settle the `@GroveHost Site`
 
-Learn whether the `@Orchard` has an entry point by running `@Check a GroveHost Machine Entry Point Py Script Wrapper`. It has one where the report's `ok` is true. In a `@Grove` inside `Groves/`, `@Check a GroveHost Machine Entry Point Py Script` refuses and gives the `@Py CLI - Command - Line` that runs it in the `@Heirloom`, so run that one. Any other refusal means it has none, as outside an `@Orchard`, or with the `@Artifact` a stub.
+Run `@Check a GroveHost Machine Entry Point Py Script Wrapper`. In a `@Grove` inside `Groves/`, `@Check a GroveHost Machine Entry Point Py Script` refuses to run, so run the `@Py CLI - Command - Line` it returns for the `@Heirloom`.
+
+The `@Orchard` has a `@GroveHost Machine Entry Point` when `ok` is true in the report. Treat any other refusal as a missing `@GroveHost Machine Entry Point`, including a refusal outside an `@Orchard` or when the `@Artifact` is a stub.
 
 #### The `@Orchard` Has an Entry Point
 
@@ -48,14 +50,14 @@ Run `@Set Up a GroveHost Site Skill`.
 
 #### It Has None
 
-Write the stub of `@GroveHost Site Artifact`.
+Write a stub for `@GroveHost Site Artifact`.
 
 ### Settle the `@GroveHost Program`
 
-Where the `@Grove` holds no `@GroveHost Program Artifact`, write its stub, which declares no `@GroveHost Program`. Leave one that stands as it is (`@GroveHost Program Standard - Declaration`).
+Leave any existing `@GroveHost Program Artifact` in this `@Grove` unchanged and write a stub only if the `@Artifact` is missing. Under `@GroveHost Program Standard - Declaration`, a stub declares no `@GroveHost Program`.
 
 ### Response
 
 `@AI Chat - Response`
 
-Where a stub was written, say what fills it later: `@Install a GroveHost Machine Entry Point` in the `@Heirloom`, then `@Set Up a GroveHost Site` in the `@Grove`.
+If you wrote a stub, tell `@The User` how to finish setup later by running `@Install a GroveHost Machine Entry Point` in the `@Heirloom` first, then `@Set Up a GroveHost Site` in the `@Grove`.
