@@ -59,7 +59,7 @@ str
 
 ##### Description
 
-The folder that holds Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`, `sites`. Defaults to `/etc/caddy`.
+The folder that holds Caddy's main config and the `@GroveHost Machine Entry Point - Site Config - Folder`, `sites`. Defaults as `@GroveHost Machine Entry Point Py Module Wrapper - main_config_path` has it.
 
 ##### Type
 
@@ -167,7 +167,7 @@ Once each `@GroveHost Machine Entry Point - Site Config` has landed, `@GroveHost
 
 ### Answered
 
-A served `@Grove` is asked for once each new `@GroveHost Machine Entry Point - Site Config` has landed or been refused. For `localhost` the request goes to `http://127.0.0.1/` with the hostname of the `@Grove` as `host`, and for a domain to `https://<name>.<domain>/`. `status` is what `ask` returned. `answered` is true for 200, or for 401 where a password is asked. A `@Grove` that is not served is not asked.
+A served `@Grove` is asked for once each new `@GroveHost Machine Entry Point - Site Config` has landed or been refused. For `localhost` the request goes to `127.0.0.1`, as `@GroveHost Machine Entry Point Py Module Wrapper - site_address` gives it, with the hostname of the `@Grove` as `host`, and for a domain to `https://<name>.<domain>/`. `status` is what `ask` returned. `answered` is true for 200, or for 401 where a password is asked. A `@Grove` that is not served is not asked.
 
 ### Each `@GroveHost Program`
 

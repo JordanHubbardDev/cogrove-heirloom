@@ -14,6 +14,8 @@ import check_a_grovehost_machine_entry_point_py_module
 
 What the `@Machine` holds of the entry point for `orchard`, served at `address`. Returns `ok`, `orchard`, `address`, `main_config`, `main_config_path`, `grovehost_machine_entry_point_site_config_folder`, `machine_files`, what `@GroveHost Machine Entry Point Py Module Wrapper - machine_files` gives, and `checks`, each `{ "name", "status", "detail" }` with `status` one of `ok` and `lacking`. `ok` is true when no check is lacking. It writes nothing, and runs nothing as root.
 
+On an `@Operating System` that keeps no service, the report holds the `caddy` and `service` checks alone. `main_config`, `main_config_path` and `grovehost_machine_entry_point_site_config_folder` are each `None` there, and `machine_files` is empty.
+
 ### Use
 
 ```
