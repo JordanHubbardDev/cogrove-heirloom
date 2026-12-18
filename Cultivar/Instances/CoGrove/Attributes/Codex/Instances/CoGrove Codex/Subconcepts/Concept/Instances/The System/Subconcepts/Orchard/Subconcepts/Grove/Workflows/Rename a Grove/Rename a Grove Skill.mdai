@@ -49,10 +49,10 @@ Read `@Rename a Grove`. Where this `@AI Session` is in the `@Grove` to be rename
 ### Find What Relies on the Name
 
 ```
-grep -rlxF '## Relies on the Name of Its `@Grove`' "<Grove>/Cultivar" --include='*.mdai'
+pycli -C "<Grove>" heading_hook_py_script --heading-hook "Rename a Grove - Offers a Heading Hook - Relies on the Name"
 ```
 
-Read that `@Mdai Body Section` in each file it lists. Go on when you could say what each one asks for before the rename, what it asks for after, and which of it this `@Grove` calls for.
+Read the `answer` of each section it returns. Go on when you could say what each one asks for before the rename, what it asks for after, and which of it this `@Grove` calls for.
 
 ### Find What Is Named for the `@Grove`
 

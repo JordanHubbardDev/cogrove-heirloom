@@ -122,7 +122,9 @@ Once the sync brings in the newer copy of `@The System`, the `@Grove` gets a `@S
 
 ---
 
-## Relies on the Name of Its `@Grove`
+## Relies on the Name
+
+`@Rename a Grove - Offers a Heading Hook - Relies on the Name`
 
 A `@Grove` planted from another stores the path to its source as `upstream`.
 

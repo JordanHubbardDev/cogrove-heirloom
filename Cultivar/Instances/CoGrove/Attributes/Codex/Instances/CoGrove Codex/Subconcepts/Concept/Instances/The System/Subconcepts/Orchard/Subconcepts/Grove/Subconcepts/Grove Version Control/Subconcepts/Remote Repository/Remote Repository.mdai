@@ -56,7 +56,9 @@ The token never appears on a `@Command - Line`, in the output of a `@Py Script` 
 
 ---
 
-## Relies on the Name of Its `@Grove`
+## Relies on the Name
+
+`@Rename a Grove - Offers a Heading Hook - Relies on the Name`
 
 A `@Remote Repository` often shares the name of its `@Grove` but works just as well under another name.
 

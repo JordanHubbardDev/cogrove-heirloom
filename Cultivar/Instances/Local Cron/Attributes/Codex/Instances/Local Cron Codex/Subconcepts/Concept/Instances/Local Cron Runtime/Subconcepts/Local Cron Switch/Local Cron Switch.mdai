@@ -16,7 +16,9 @@ The switch turns on in the `@Grove - Primary` alone, since a second scheduler in
 
 ---
 
-## Relies on the Name of Its `@Grove`
+## Relies on the Name
+
+`@Rename a Grove - Offers a Heading Hook - Relies on the Name`
 
 The `@Operating System` holds the path of the `@Grove` while the switch is on, and the switch is found again by that path.
 

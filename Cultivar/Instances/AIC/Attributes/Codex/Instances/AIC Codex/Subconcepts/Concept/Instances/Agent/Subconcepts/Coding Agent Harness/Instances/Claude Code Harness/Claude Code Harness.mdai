@@ -50,7 +50,9 @@ You can ask for a short explanation, the evidence behind a result or a summary o
 
 ---
 
-## Relies on the Name of Its `@Grove`
+## Relies on the Name
+
+`@Rename a Grove - Offers a Heading Hook - Relies on the Name`
 
 For each `@Folder`, `@Claude Code Harness` keeps every `@AI Chat` and the `@Coding Agent Harness - Memory` together in a project folder under `~/.claude/projects/`.
 
