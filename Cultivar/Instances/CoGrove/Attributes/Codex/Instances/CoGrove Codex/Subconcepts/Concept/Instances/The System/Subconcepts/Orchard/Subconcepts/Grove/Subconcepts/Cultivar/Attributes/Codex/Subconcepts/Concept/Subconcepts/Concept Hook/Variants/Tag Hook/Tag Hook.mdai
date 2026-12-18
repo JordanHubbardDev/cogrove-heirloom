@@ -4,6 +4,12 @@ Reminds whoever opens a file of a `@Concept` that bears on it.
 
 ---
 
+## Tag
+
+A tag is the name of one `@Concept Hook - Provider`, carried by a file that the `@Concept Hook - Provider` bears on.
+
+---
+
 ## Using a Tag
 
 A file keeps the tags it carries together, so a reader can tell a tag from a section about the same `@Concept`. A reader who does not recognize a tag can follow the tag to its `@Concept Hook - Provider` and find out what the tag asks of them.

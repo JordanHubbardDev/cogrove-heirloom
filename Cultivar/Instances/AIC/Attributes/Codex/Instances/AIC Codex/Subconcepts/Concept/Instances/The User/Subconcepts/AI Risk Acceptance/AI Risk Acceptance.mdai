@@ -44,11 +44,11 @@ What an `@Agent` does while it works to keep the risk small.
 
 ## Offers a `@Tag Hook`
 
-Each permission is a tag. The tag tells an `@Agent` that the work a file describes takes the permission, so the `@Agent` raises the permission where `## A Point Is Raised Once` calls for it, and takes the `### Care` of the permission as it works.
+Each permission is a `@Tag Hook - Tag`. The `@Tag Hook - Tag` tells an `@Agent` that the work a file describes takes the permission, so the `@Agent` raises the permission where `## A Point Is Raised Once` calls for it, and takes the `### Care` of the permission as it works.
 
-A `@Concept` whose work takes a permission carries the tag where an `@Agent` reads before it does the work: on the `@Spec` of the `@Concept`, or on the `@Skill` of a `@Workflow`. A file that holds what a permission is about, such as a file of `@Untrusted Text`, carries the tag as well, so that an `@Agent` who reads that file cold sees it.
+A `@Concept` whose work takes a permission carries the `@Tag Hook - Tag` on its `@Spec`, which `@The User` reads as well as an `@Agent`. A file that holds what a permission is about, such as a file of `@Untrusted Text`, carries the `@Tag Hook - Tag` as well, so that an `@Agent` who reads that file cold sees it.
 
-The text below the tag, where there is any, says which part of the work takes the permission.
+The text below the `@Tag Hook - Tag`, where there is any, says which part of the work takes the permission.
 
 ---
 

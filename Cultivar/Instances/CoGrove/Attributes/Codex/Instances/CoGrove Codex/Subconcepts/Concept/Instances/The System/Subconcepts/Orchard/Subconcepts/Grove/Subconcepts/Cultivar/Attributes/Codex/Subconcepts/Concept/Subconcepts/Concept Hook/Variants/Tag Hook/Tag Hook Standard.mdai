@@ -25,3 +25,7 @@ A `@Concept Hook - Provider` makes its offer under `` ## Offers a `@Tag Hook` ``
 
 Whoever takes down a `@<Book>` whose file carries this tag reads the `@<Book>` at a table and never opens it flat. The file of each `@<Book>` with a loose binding carries the tag, and says below the tag what is loose.
 ```
+
+### On the `@Spec` of a Parent
+
+Under `@Variant - Family`, what a parent says under `` ## Offers a `@Tag Hook` `` holds for each `@Variant` of it, so a `@Variant` serves as a tag without that section on its own `@Spec`. A reader who follows a tag to a `@Spec` without the section finds the section on the `@Spec` of a parent.

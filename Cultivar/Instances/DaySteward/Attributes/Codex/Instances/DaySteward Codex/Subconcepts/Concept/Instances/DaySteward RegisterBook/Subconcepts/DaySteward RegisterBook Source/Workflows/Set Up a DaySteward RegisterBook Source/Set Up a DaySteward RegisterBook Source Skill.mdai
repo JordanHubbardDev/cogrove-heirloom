@@ -2,12 +2,6 @@
 
 ---
 
-## `@Tag Hook`
-
-### `@Untrusted Text`
-
----
-
 ## Use
 
 ```
@@ -74,7 +68,7 @@ If signing in requires a new `@AI Session`, stop here and keep the source declar
 
 ### Raise What a Sync Takes
 
-Every later read uses each permission that `@Sync DaySteward RegisterBooks Skill` carries as a tag. Raise each permission that lacks an `@Artifact` with `@The User` as described in `@AI Risk Acceptance - A Point Is Raised Once - Raised Ahead`.
+Every later read uses each permission that `@Sync DaySteward RegisterBooks` carries as a `@Tag Hook - Tag`. Raise each permission that lacks an `@Artifact` with `@The User` as described in `@AI Risk Acceptance - A Point Is Raised Once - Raised Ahead`.
 
 ### Write Its `@Artifact`
 

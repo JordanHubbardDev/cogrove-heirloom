@@ -21,7 +21,7 @@ Omit a slot nothing is decided for, its `@Mdai Heading` and all.
 
 ### `@Amendment`
 
-[ The brand this one amends, per `@Cultivar Brand - Brand Family`. | Omit the tag on a root. Each `@Mdai Body Section` after it then holds only what differs, and one that matches the base is omitted. ]
+[ The brand this one amends, per `@Cultivar Brand - Brand Family`. | Omit the `@Tag Hook - Tag` on a root. Each `@Mdai Body Section` after it then holds only what differs, and one that matches the base is omitted. ]
 
 ---
 

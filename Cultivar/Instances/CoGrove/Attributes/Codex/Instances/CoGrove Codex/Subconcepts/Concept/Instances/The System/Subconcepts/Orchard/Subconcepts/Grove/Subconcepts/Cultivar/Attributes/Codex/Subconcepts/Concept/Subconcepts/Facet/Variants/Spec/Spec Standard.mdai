@@ -26,4 +26,4 @@ When a part of the `@Concept` has no `@Concept` of its own, the `@Spec` says wha
 
 ### Tags
 
-A tag that says what a `@Concept` is to another `@Concept`, as the tag of `@Heirloom` does, is identity, so it goes on the `@Spec`.
+A `@Tag Hook - Tag` that says what a `@Concept` is to another `@Concept`, as the `@Tag Hook - Tag` of `@Heirloom` does, is identity, so it goes on the `@Spec`.
