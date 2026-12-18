@@ -18,7 +18,7 @@ A delete is never undone. `@The User` sees all of it at once, for every `@Grove`
 
 ## What Is Its Own
 
-Whatever was made for the `@Orchard` alone goes with it: what bears its path or its name, what runs from its `@Folder`, and what serves nothing but `@The System`.
+Whatever `@The System` wrote on the `@Machine` goes with the `@Orchard`, and so does whatever an `@Agent` wrote there in order to install it. Most of it bears the path or the name of the `@Orchard`, or runs from its `@Folder`.
 
 ---
 
@@ -27,6 +27,8 @@ Whatever was made for the `@Orchard` alone goes with it: what bears its path or 
 An install also brings what others made, such as a package or a login, and the rest of the `@Machine` can use it. Something else may have come to rely on it since, and nothing on the `@Machine` says whether it has.
 
 All of it stays as it is. The `@Agent` weighs none of it and recommends nothing about it, and `@The User` hears only that it stays.
+
+The same holds for a line about the `@Orchard` that such a program keeps in a file of its own, among everything else it keeps there. The line stays with the file.
 
 ---
 
