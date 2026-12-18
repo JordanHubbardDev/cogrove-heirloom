@@ -74,9 +74,11 @@ If the project folder for the new path does not yet exist, rename the old projec
 
 The project folder of a `@Grove` (`## Relies on the Name`) stays under `~/.claude/projects/` once the `@Grove` is gone, and so does that of each `@Work Grove` in it. A `@Grove` later made at the same path opens with each `@AI Chat` and the `@Coding Agent Harness - Memory` of the deleted one.
 
+`~/.claude.json` keeps the trust that `@The User` gave the `@Folder`. `@Claude Code Harness` rewrites that file while it runs, so the entry stays where it is.
+
 ### Before the Delete
 
-Tell `@The User` that each `@AI Chat` held in the `@Grove` goes with it.
+Tell `@The User` that each `@AI Chat` held in the `@Grove` goes with it, and that a `@Grove` later made at the same path opens as one they already trust.
 
 ### After the Delete
 

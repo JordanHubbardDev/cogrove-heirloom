@@ -36,4 +36,4 @@ Snapshots: `@LocalDb Data Backup`. Restoring one: `@LocalDb Data Restore`.
 
 `@Delete a Grove - Offers a Heading Hook - Warns on Grove Deletion`
 
-`localdb.db` and each snapshot of it exist in the `@Folder` of the `@Grove` alone, so every row of every `@Database Table` is lost with it. `@LocalDb Get Count Py Script Wrapper` says how many rows a `@Database Table` holds.
+`localdb.db` and each snapshot of it exist in the `@Folder` of the `@Grove` alone, so every row of every `@Database Table` is lost with it.

@@ -37,15 +37,13 @@ Read `@Delete a Grove`. Where this `@AI Session` is in the `@Grove` to be delete
 
 ### Find What Takes Part
 
-Collect each `@Heading Hook` that `@Delete a Grove` offers, in the `@Grove` of this `@AI Session`.
+Collect each `@Heading Hook` that `@Delete a Grove` offers.
 
 ```
-pycli heading_hook_py_script --heading-hook "Delete a Grove - Offers a Heading Hook - <Name>"
+pycli -C "<Grove>" heading_hook_py_script --heading-hook "Delete a Grove - Offers a Heading Hook - <Name>"
 ```
 
-The `@Grove` to be deleted has a copy of `@The System` of its own, and a `@Cultivar` found only there can answer a `@Heading Hook` too. Where that copy offers them, collect there as well.
-
-Read the `answer` of each section, then look in the `@Grove` to be deleted for what it speaks of. Go on when you could say what that `@Grove` holds that nothing else does, what is kept or running for it outside its `@Folder`, and what of it stands beyond this `@Machine`.
+Read the `answer` of each section, then look in the `@Grove` for what it speaks of. Go on when you could say what the `@Grove` holds that nothing else does, what is kept or running for it outside its `@Folder`, and what of it stands beyond this `@Machine`.
 
 ---
 
@@ -53,7 +51,7 @@ Read the `answer` of each section, then look in the `@Grove` to be deleted for w
 
 ### Agree to All of It at Once
 
-Give `@The User` one list, in their own terms: what is lost for good, what is taken down, and what stays standing for them to deal with. Where something on the list could still be kept, say how.
+Give `@The User` one list, in plain words: what is lost for good, what is taken down, and what stays standing for them to deal with. Where something on the list could still be kept, say how. In the same reply, ask them to close each editor window and each `@AI Chat` that is open in the `@Grove`.
 
 Nothing is changed before they say yes to it.
 
@@ -65,7 +63,7 @@ A run that stops between here and the delete leaves the `@Grove` standing with s
 
 ### The `@Folder`
 
-Ask `@The User` to close each editor window and each `@AI Chat` that is open in the `@Grove`, and wait until they say it is done. Then `rm -rf "<Grove>"`.
+Once `@The User` has said that each one is closed, `rm -rf "<Grove>"`.
 
 ### After
 
