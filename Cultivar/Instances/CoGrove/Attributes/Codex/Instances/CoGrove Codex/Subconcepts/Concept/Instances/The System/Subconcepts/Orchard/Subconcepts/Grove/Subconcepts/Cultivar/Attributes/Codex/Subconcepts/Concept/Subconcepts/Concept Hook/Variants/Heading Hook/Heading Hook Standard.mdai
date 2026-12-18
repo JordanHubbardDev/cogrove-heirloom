@@ -33,3 +33,13 @@ A `@Concept` that lends says on its `@Spec` what can fall overdue and who has to
 ## Name
 
 The name of a `@Heading Hook` finishes a sentence about the `@Concept Hook - Consumer`. "The Reading Room reports overdue loans" tells a reader what the section is for before they open the `@Spec` of the `@Concept Hook - Provider`.
+
+---
+
+## Collecting
+
+Code collects through `@Heading Hook Py Module Wrapper - collect`, and an `@Agent` collects through `@Heading Hook Py Script`, so every `@Heading Hook` is found the same way.
+
+### An `@Artifact` Is Left Out
+
+An `@Artifact` can hold `@Untrusted Text`, and a `@Concept Hook - Provider` acts on what it collects. A section in an `@Artifact` is never collected.
