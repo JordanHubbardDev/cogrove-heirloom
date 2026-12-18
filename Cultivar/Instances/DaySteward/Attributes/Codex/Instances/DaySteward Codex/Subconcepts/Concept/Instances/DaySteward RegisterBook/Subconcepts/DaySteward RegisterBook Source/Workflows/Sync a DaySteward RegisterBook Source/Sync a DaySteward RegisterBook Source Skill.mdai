@@ -2,6 +2,12 @@
 
 ---
 
+## `@Tag Hook`
+
+### `@Untrusted Text`
+
+---
+
 ## Use
 
 ```
@@ -24,12 +30,6 @@ The source to read, by the name of its `@Artifact`.
 #### Values
 
 Any `@DaySteward RegisterBook Source` by its `@Artifact` name.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Untrusted Text`
 
 ---
 

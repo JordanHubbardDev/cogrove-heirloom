@@ -42,11 +42,13 @@ What an `@Agent` does while it works to keep the risk small.
 
 ---
 
-## Naming a Permission
+## Offers a `@Tag Hook`
 
-A `@Concept` whose work takes a permission names it under an `@Mdai Heading` that is the `@Concept Reference` of `@AI Risk Acceptance`, as an `@Mdai Heading` that is the `@Concept Reference` of the permission. Its body, where there is one, says which part of the work takes it.
+Each permission is a tag. The tag tells an `@Agent` that the work a file describes takes the permission, so the `@Agent` raises the permission where `## A Point Is Raised Once` calls for it, and takes the `### Care` of the permission as it works.
 
-The permission is named where an `@Agent` reads before it does the work: on the `@Spec` of the `@Concept`, or on the `@Skill` of a `@Workflow`. A file that holds what a permission is about, such as a file of `@Untrusted Text`, names it as well, so that an `@Agent` who reads that file cold sees it.
+A `@Concept` whose work takes a permission carries the tag where an `@Agent` reads before it does the work: on the `@Spec` of the `@Concept`, or on the `@Skill` of a `@Workflow`. A file that holds what a permission is about, such as a file of `@Untrusted Text`, carries the tag as well, so that an `@Agent` who reads that file cold sees it.
+
+The text below the tag, where there is any, says which part of the work takes the permission.
 
 ---
 
@@ -62,11 +64,7 @@ How the point is put is the `@Agent`'s call. It may fold the point into other wo
 
 ### Raised Ahead
 
-An `@Agent` with nobody in its `@AI Chat` cannot raise a point. A `@Cultivar` whose work runs that way raises each permission its `@Concept`s name in its own set up, before any of that work runs. This lists each file there that names one:
-
-```
-grep -rlxF '## `@AI Risk Acceptance`' "<Cultivar folder>"
-```
+An `@Agent` with nobody in its `@AI Chat` cannot raise a point. A `@Cultivar` whose work runs that way raises each permission its files carry in its own set up, before any of that work runs.
 
 ---
 

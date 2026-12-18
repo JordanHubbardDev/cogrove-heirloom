@@ -2,6 +2,12 @@
 
 ---
 
+## `@Tag Hook`
+
+### `@Untrusted Text`
+
+---
+
 ## `@DaySteward Reminder` LocalDb Table
 
 ### fires_at
@@ -73,9 +79,3 @@ datetime
 #### description
 
 `fired_at` holds the time the reminder was marked as fired. A reminder without a `fired_at` timestamp is still pending.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Untrusted Text`

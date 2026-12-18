@@ -4,6 +4,14 @@ Update this `@Grove` on a `@Remote Machine` to the latest commit on the `@Main B
 
 ---
 
+## `@Tag Hook`
+
+### `@Grove Access`
+
+An `@Agent` uses `@Grove Access` to install the software a `@Release` needs on the `@Remote Machine`.
+
+---
+
 ## Promises
 
 ### Only What Was Released
@@ -17,11 +25,3 @@ Only the `@Main Branch` is deployed to the `@Remote Machine`.
 ### Nothing There Is Lost
 
 Git updates the server copy of the `@Grove` only by fast-forward. If anyone edited a file or made a commit on the server, git refuses the update and leaves the files and commits intact.
-
----
-
-## `@AI Risk Acceptance`
-
-### `@Grove Access`
-
-An `@Agent` uses `@Grove Access` to install the software a `@Release` needs on the `@Remote Machine`.
